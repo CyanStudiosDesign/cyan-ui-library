@@ -1,7 +1,7 @@
 const Home = () => {
   return (
     <>
-      <div>Home</div>
+      <div>my name is billa. karta hu kulla</div>
     </>
   );
 };
