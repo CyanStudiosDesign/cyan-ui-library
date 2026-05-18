@@ -1,6 +1,6 @@
-import FAQsection from "./components/blocks/FaqSection/FaqSection";
+import Footer from "@/src/components/blocks/footer/Footer";
 
 export default function Home() {
-  return <FAQsection />;
+  return <Footer />;
 }
 //FaqSection Checkout
