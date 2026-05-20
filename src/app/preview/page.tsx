@@ -1,6 +1,4 @@
-import Footer from "@/src/components/blocks/footer/Footer";
-
-export default function Home() {
-  return <Footer />;
+import OrderCollapsible from "../../components/ui/collapsible/Collapsible";
+export default function Page() {
+  return <OrderCollapsible />;
 }
-//FaqSection Checkout
