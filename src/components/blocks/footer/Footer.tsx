@@ -1,108 +1,61 @@
-import { Poppins } from "next/font/google";
+import { Poppins, Noto_Serif_Georgian } from "next/font/google";
+import {
+  footerData,
+  studioCard,
+  legalLinks,
+  iconsLink,
+  copyrightText,
+} from "./data/data";
+import Image from "next/image";
+
 const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+const notoSerifGeorgian = Noto_Serif_Georgian({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 const Footer = () => {
   return (
-    <footer className={`${poppins.className} w-full bg-black`}>
+    <footer
+      className={`${poppins.className} hidden md:block w-full min-h-screen bg-black`}
+    >
       <section className="flex justify-between px-4 py-16">
         <div className="text-white">left</div>
         {/*RIGHT */}
-        <div className="grid grid-cols-3 gap-16 w-[60%]">
-          <div className="flex flex-col">
-            <p className="text-zinc-500 text-xs mb-6">Learn</p>
-            <div className="flex flex-col gap-5 text-white text-md ">
-              <p className="hover:underline cursor-pointer">Labs</p>
-              <p className="hover:underline cursor-pointer">Weight Loss</p>
-              <p className="hover:underline cursor-pointer">Sexual Health</p>
-              <p className="hover:underline cursor-pointer">Testosterone</p>
-              <p className="hover:underline cursor-pointer">Hair Regrowth</p>
-              <p className="hover:underline cursor-pointer">Mental Health</p>
-              <p className="hover:underline cursor-pointer">Drug Comparisons</p>
-              <p className="hover:underline cursor-pointer">
-                Drugs Medications
-              </p>
-              <p className="hover:underline cursor-pointer">
-                About the Company
-              </p>
-            </div>
-
-            <p className="text-zinc-500 text-sm mt-8  mb-4">Tools</p>
-            <div className="flex flex-col gap-5 text-white text-md">
-              <p className="hover:underline cursor-pointer">BMI Calculator</p>
-              <p className="hover:underline cursor-pointer">
-                Calculate Your Daily Calories Burned
-              </p>
-              <p className="hover:underline cursor-pointer">
-                Calculate Your Caloric Deficit.
-              </p>
-              <p className="hover:underline cursor-pointer">
-                Protein Calculator
-              </p>
-              <p className="hover:underline cursor-pointer">
-                Calculate Your Daily Water Intake
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col">
-            <p className="text-zinc-500 text-xs mb-6 ">Popular</p>
-            <div className="flex flex-col gap-5 text-white text-md">
-              <p className="hover:underline cursor-pointer">GLP-1 Injections</p>
-              <div className="flex flex-col ">
-                <p className="">Sildenafil</p>
-                <p className="text-zinc-500 text-sm">Generic for Viagra®</p>
-              </div>
-              <div className="flex flex-col">
-                <p className="hover:underline cursor-pointer">Tadalafil</p>
-                <p className="text-zinc-500 text-sm">Generic for Cialis®</p>
-              </div>
-              <p className="hover:underline cursor-pointer">
-                Minoxidil Solution
-              </p>
-              <p className="hover:underline cursor-pointer">
-                Finasteride Pills
-              </p>
-              <p className="hover:underline cursor-pointer">
-                Topical Finasteride
-              </p>
-              <p>Sertraline for PE</p>
-
-              <div className="flex flex-col">
-                <p className="hover:underline cursor-pointer">Sertraline</p>
-                <p className="text-zinc-500 text-sm">Generic for Zoloft®</p>
-              </div>
-              <div className="flex flex-col">
-                <p className="hover:underline cursor-pointer">Escitalopram</p>
-                <p className="text-zinc-500 text-sm ">Generic for Lexapro®</p>
+        {/* Mobile Footer */}
+        <div className=" lg:columns-4 md:columns-2  md:block hidden gap-16 w-[60%] ">
+          {footerData.map((column) => (
+            <div
+              key={column.heading}
+              className="flex flex-col break-inside-avoid "
+            >
+              <p className="text-zinc-500 text-xs mb-6">{column.heading}</p>
+              <div className="flex flex-col gap-5 text-white text-md ">
+                {column.items.map((item) => (
+                  <a
+                    key={item.title}
+                    href={item.link}
+                    className="hover:underline cursor-pointer"
+                  >
+                    {item.title}
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
-
-          <div className="flex flex-col">
-            <p className="text-zinc-500 text-xs mb-6">Hims</p>
-            <div className="flex flex-col gap-5 text-white text-md">
-              <p className="hover:underline cursor-pointer">About Us</p>
-              <p className="hover:underline cursor-pointer">Good Health</p>
-              <p className="hover:underline cursor-pointer">How It Works</p>
-              <p className="hover:underline cursor-pointer">Medical Experts</p>
-              <p className="hover:underline cursor-pointer">
-                Editorial Standards
-              </p>
-              <p className="hover:underline cursor-pointer">Hims Benefits</p>
-              <p className="hover:underline cursor-pointer">FAQs</p>
-              <p className="hover:underline cursor-pointer">Investors</p>
-              <p className="hover:underline cursor-pointer">Professionals</p>
-              <p className="hover:underline cursor-pointer">Providers</p>
-              <p className="hover:underline cursor-pointer">
-                Customer Help Center
-              </p>
-              <p>Press Center</p>
-            </div>
-          </div>
-          <div className="flex gap-3 items-center justify-center">
-            {/* Facebook */}
+          ))}
+        </div>
+      </section>
+      <div className="flex justify-around px-10 my-8">
+        <div className=""></div>
+        <div className="flex gap-3 items-center justify-center">
+          {/* Facebook */}
+          <a
+            href={iconsLink.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span className="h-12 w-12 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-white transition cursor-pointer pr-1 group ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -115,8 +68,9 @@ const Footer = () => {
                 />
               </svg>
             </span>
-
-            {/* X / Twitter */}
+          </a>
+          {/* X / Twitter */}
+          <a href={iconsLink.X} target="_blank" rel="noopener noreferrer">
             <span className="h-12 w-12 rounded-full bg-zinc-800 flex items-center justify-center  cursor-pointer group hover:bg-white transition ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -129,8 +83,13 @@ const Footer = () => {
                 />
               </svg>
             </span>
-
-            {/* Instagram */}
+          </a>
+          {/* Instagram */}
+          <a
+            href={iconsLink.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span className="h-12 w-12 rounded-full bg-zinc-800 flex items-center justify-center cursor-pointer group hover:bg-white transition">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -143,8 +102,9 @@ const Footer = () => {
                 />
               </svg>
             </span>
-
-            {/* TikTok */}
+          </a>
+          {/* TikTok */}
+          <a href={iconsLink.tiktok} target="_blank" rel="noopener noreferrer">
             <span className="h-12 w-12 rounded-full bg-zinc-800 flex items-center justify-center group cursor-pointer hover:bg-white transition">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -157,9 +117,84 @@ const Footer = () => {
                 />
               </svg>
             </span>
-          </div>
+          </a>
         </div>
-      </section>
+        {/* cyanstudios card */}
+        <a href={studioCard.link} target="_blank" rel="noopener noreferrer">
+          <div className="group bg-zinc-900 rounded-3xl px-4 py-4 w-[320px] flex items-center   justify-between hover:bg-white transition cursor-pointer">
+            {/* Left side */}
+            <div className="flex items-center  gap-4">
+              {/* Imagees */}
+              <div className="relative w-14 h-14 rounded-2xl overflow-hidden">
+                <Image
+                  src={studioCard.image}
+                  alt={studioCard.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              {/* cyan studios textt */}
+              <div className="flex flex-col">
+                <h3
+                  className={`${notoSerifGeorgian.className} text-white text-2xl font-bold leading-none group-hover:text-zinc-800 transition`}
+                >
+                  {studioCard.name}
+                </h3>
+
+                <p className="text-zinc-500 text-xs mt-1 group-hover:text-zinc-400 transition">
+                  {studioCard.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Rightt icons send  */}
+            <div className="text-white group-hover:text-zinc-900 transition">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 19 22"
+                className="w-6 h-6"
+              >
+                <path
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  d="M18 14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"
+                />
+                <path
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="2"
+                  d="m11 13 6.5-6.5"
+                />
+                <path
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M13.5 6H18v4.5"
+                />
+              </svg>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      {/* Legal section */}
+      <div className="px-10 pb-10 pt-20 ">
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-white text-sm mb-6">
+          {legalLinks.map((privacy) => (
+            <a
+              key={privacy.title}
+              href={privacy.link}
+              className="hover:underline cursor-pointer"
+            >
+              {privacy.title}
+            </a>
+          ))}
+        </div>
+        <p className="text-zinc-400 text-sm">{copyrightText}</p>
+      </div>
     </footer>
   );
 };

@@ -1,6 +1,5 @@
-import Footer from "@/src/components/blocks/footer/Footer";
+import Footer from "../../components/blocks/footer/Footer";
 
 export default function Home() {
-  return <Footer />;
+  return <div className=""></div>;
 }
-//FaqSection Checkout
