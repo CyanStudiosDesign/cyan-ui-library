@@ -32,3 +32,17 @@ body {
   }
 }
 */
+
+/* this css is for testimonial block and preview page. It includes global styles and resets, as well as some optional theming variables for future use. */
+
+@import "tailwindcss";
+.testimonial-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonial-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* testimonial the end */
