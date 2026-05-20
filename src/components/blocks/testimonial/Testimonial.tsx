@@ -62,14 +62,14 @@ const testimonials: CardProps[] = [
     role: "Book Writer",
     quote:
       "Finally, a sleep tracker that's easy to use and actually motivates me to improve my sleep. Best health choice I've made this year.",
-    image: "/testimonial-images/Woman.jpeg",
+    image: "/testimonial-images/Woman3.jpeg",
   },
   {
     name: "Jessica Wise",
     role: "Book Writer",
     quote:
       "Finally, a sleep tracker that's easy to use and actually motivates me to improve my sleep. Best health choice I've made this year.",
-    image: "/testimonial-images/Woman.jpeg",
+    image: "/testimonial-images/Woman3.jpeg",
   },
   {
     name: "Jessica Wise",
@@ -122,7 +122,7 @@ export default function Testimonial() {
         <div className="relative z-1 grid min-h-127.5 grid-cols-[minmax(260px,360px)_minmax(230px,1fr)] items-stretch gap-8.5 rounded-[18px] border border-white/80 bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,0.9),transparent_38%),linear-gradient(135deg,var(--testimonial-card)_0%,rgba(231,242,243,0.86)_100%)] py-10.5 pr-12 pl-10.5 shadow-[0_28px_58px_rgba(47,64,70,0.15),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-sm -ml-50 max-[1180px]:ml-0 max-[1180px]:grid-cols-1 max-sm:min-h-auto max-sm:gap-7 max-sm:p-4.5">
           <div className="relative min-h-106.5 overflow-hidden rounded-2xl shadow-[0_24px_42px_rgba(69,86,91,0.12)] max-sm:min-h-80">
             <Image
-              src="/testimonial-images/Woman.jpg"
+              src="/testimonial-images/Woman2.jpg"
               alt="Woman drinking tea in the morning"
               fill
               sizes="(max-width: 768px) 100vw, 360px"
