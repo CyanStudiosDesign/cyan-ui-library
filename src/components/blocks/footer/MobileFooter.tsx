@@ -30,6 +30,17 @@ const MobileFooter = () => {
     <footer
       className={`${poppins.className} md:hidden block w-full bg-black px-6 min-h-screen py-12`}
     >
+      <div className=" mb-8">
+        <span className="flex justify-center items-center  ">
+          <Image
+            src="/footer-images/zenVitel_b_bg.jpg"
+            alt="logo"
+            width={300}
+            height={120}
+            className="object-contain "
+          />
+        </span>
+      </div>
       {/* Accordion sections */}
       <Accordion className="flex flex-col">
         {footerData.map((column) => (

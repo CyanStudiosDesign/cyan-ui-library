@@ -75,3 +75,5 @@ export const legalLinks = [
 
 export const copyrightText =
   "© 2026 Hims & Hers Health, Inc. All rights reserved. HIMS, HERS, H, and HIMS & HERS are trademarks of Hims, Inc.";
+  export const toastMessage = "This is a toast message!"; 
+  

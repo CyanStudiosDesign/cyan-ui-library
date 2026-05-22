@@ -6,10 +6,7 @@ const Home = () => {
   return (
     <>
       <main className="h-screen w-full">
-        <div>
-          <Footer />
-          <MobileFooter />
-        </div>
+        <div></div>
       </main>
     </>
   );

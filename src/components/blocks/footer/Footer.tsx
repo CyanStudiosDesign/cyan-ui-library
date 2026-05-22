@@ -1,4 +1,5 @@
 import { Poppins, Noto_Serif_Georgian } from "next/font/google";
+
 import {
   footerData,
   studioCard,
@@ -22,7 +23,15 @@ const Footer = () => {
       className={`${poppins.className} hidden md:block w-full min-h-screen bg-black`}
     >
       <section className="flex justify-between px-4 py-16">
-        <div className="text-white">left</div>
+        <div className=" flex flex-col ">
+          <Image
+            src="/footer-images/zenVitel_b_bg.jpg"
+            alt="logo"
+            width={500}
+            height={100}
+            className="object-contain mb-6"
+          />
+        </div>
         {/*RIGHT */}
         {/* Mobile Footer */}
         <div className=" lg:columns-4 md:columns-2  md:block hidden gap-16 w-[60%] ">
