@@ -1,48 +1,196 @@
 @import "tailwindcss";
 
-/* 1. Base Reset & Global Styles */
-body {
-  background-color: #ffffff; 
-  color: #171717;            
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  /* ─────────────────────────────────────────
+     BACKGROUNDS
+     Usage: bg-canvas, bg-surface, bg-subtle
+  ───────────────────────────────────────── */
+  --color-canvas: #ffffff; /* page background */
+  --color-surface: #f9f9f9; /* cards, panels */
+  --color-subtle: #f1f1f1; /* hover tints, dividers */
+  --color-inverse: #111111; /* dark fill, inverted sections */
+  --color-disabled: #f3f4f6; /* disabled input/button bg */
+
+  /* ─────────────────────────────────────────
+     FOREGROUND (TEXT)
+     Usage: text-fg, text-fg-muted, text-fg-subtle
+  ───────────────────────────────────────── */
+  --color-fg: #111111; /* primary copy */
+  --color-fg-muted: #6b7280; /* secondary / helper text */
+  --color-fg-subtle: #9ca3af; /* disabled labels, placeholders */
+  --color-fg-inverse: #ffffff; /* text on dark/inverse backgrounds */
+
+  /* ─────────────────────────────────────────
+     BRAND
+     Usage: bg-primary, text-primary, border-primary
+  ───────────────────────────────────────── */
+  --color-primary: #0e7490;
+  --color-primary-hover: #0e7490;
+
+  /* ─────────────────────────────────────────
+     BORDERS
+     Usage: border-base, border-strong, border-disabled
+  ───────────────────────────────────────── */
+  --color-border: #e5e7eb; /* default lines */
+  --color-border-strong: #6366f1; /* focus, active */
+  --color-border-disabled: #e5e7eb; /* disabled inputs */
+
+  /* ─────────────────────────────────────────
+     SEMANTIC TRIPLETS
+     base   → icon color, border accent
+     subtle → soft background tint (use for banners/alerts)
+     strong → readable text on that tint
+  ───────────────────────────────────────── */
+  --color-success: #16a34a;
+  --color-success-subtle: #f0fdf4;
+  --color-success-strong: #14532d;
+
+  --color-warning: #d97706;
+  --color-warning-subtle: #fffbeb;
+  --color-warning-strong: #78350f;
+
+  --color-danger: #dc2626;
+  --color-danger-subtle: #fef2f2;
+  --color-danger-strong: #7f1d1d;
+
+  --color-info: #2563eb;
+  --color-info-subtle: #eff6ff;
+  --color-info-strong: #1e3a8a;
+
+  /* ─────────────────────────────────────────
+     FOCUS RING
+     Usage: apply .focus-ring-visible utility class
+  ───────────────────────────────────────── */
+  --ring: #6366f1;
+  --ring-offset: 2px;
+
+  /* ─────────────────────────────────────────
+     SPACING — 8pt grid, 8 steps only
+     DO NOT use values outside this scale
+  ───────────────────────────────────────── */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* ─────────────────────────────────────────
+     TYPOGRAPHY
+  ───────────────────────────────────────── */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --text-xs: 0.75rem; /* 12px — badges, labels */
+  --text-sm: 0.875rem; /* 14px — captions, table cells */
+  --text-base: 1rem; /* 16px — body copy */
+  --text-lg: 1.25rem; /* 20px — card titles, subheadings */
+  --text-xl: 1.5rem; /* 24px — section headings */
+
+  --font-normal: 400; /* body copy */
+  --font-medium: 500; /* labels, headings, emphasis */
+
+  --leading-tight: 1.25; /* headings */
+  --leading-normal: 1.6; /* body copy */
+
+  /* ─────────────────────────────────────────
+     RADIUS
+  ───────────────────────────────────────── */
+  --radius-sm: 4px; /* chips, tags */
+  --radius-md: 8px; /* inputs, buttons */
+  --radius-lg: 12px; /* cards, modals */
+  --radius-full: 9999px; /* pills, avatars */
+
+  /* ─────────────────────────────────────────
+     SHADOWS
+  ───────────────────────────────────────── */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 16px 0 rgb(0 0 0 / 0.1);
+
+  /* ─────────────────────────────────────────
+     ANIMATION
+  ───────────────────────────────────────── */
+  --duration-fast: 100ms; /* hover, micro-interactions */
+  --duration-base: 200ms; /* panels, dropdowns */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entering */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* leaving */
+
+  /* ─────────────────────────────────────────
+     BREAKPOINTS
+  ───────────────────────────────────────── */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* ─────────────────────────────────────────
+     Z-INDEX — semantic layers, never use raw numbers
+  ───────────────────────────────────────── */
+  --z-base: 0;
+  --z-sticky: 100; /* nav bars */
+  --z-dropdown: 200; /* menus, selects */
+  --z-popover: 300; /* tooltips, popovers */
+  --z-modal: 400; /* dialogs, drawers */
+  --z-toast: 500; /* notifications */
+
+  /* ─────────────────────────────────────────
+     CONTAINERS
+  ───────────────────────────────────────── */
+  --container-sm: 640px; /* prose, auth pages */
+  --container-md: 1024px; /* main app shell */
+  --container-lg: 1280px; /* wide dashboards */
 }
 
-/* ======================================================
-  FUTURE THEMING (Optional)
-  Uncomment this block later if you want to support 
-  dynamic themes or bg-background / text-foreground utilities.
-  ======================================================
+/* ─────────────────────────────────────────
+   DARK THEME
+   Only overrides values that change — everything
+   else (spacing, radius, z-index) stays the same
+───────────────────────────────────────── */
+[data-theme="dark"] {
+  --color-canvas: #0f0f11;
+  --color-surface: #1a1a1e;
+  --color-subtle: #26262c;
+  --color-inverse: #f9f9f9;
+  --color-disabled: #1e1e24;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-fg: #f3f4f6;
+  --color-fg-muted: #c9cbcf;
+  --color-fg-subtle: #4b5563;
+  --color-fg-inverse: #111111;
+
+  --color-primary: #22d3ee;
+  --color-primary-hover: #06b6d4;
+  --ring: #818cf8;
+
+  --color-border: #2e2e36;
+  --color-border-strong: #818cf8;
+  --color-border-disabled: #2e2e36;
+
+  --color-success: #4ade80;
+  --color-success-subtle: #052e16;
+  --color-success-strong: #bbf7d0;
+
+  --color-warning: #fbbf24;
+  --color-warning-subtle: #1c1200;
+  --color-warning-strong: #fef08a;
+
+  --color-danger: #f87171;
+  --color-danger-subtle: #1f0707;
+  --color-danger-strong: #fecaca;
+
+  --color-info: #60a5fa;
+  --color-info-subtle: #0a1628;
+  --color-info-strong: #bfdbfe;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─────────────────────────────────────────
+   FOCUS RING UTILITY
+   Use .focus-ring-visible on every interactive element
+───────────────────────────────────────── */
+@layer utilities {
+  .focus-ring-visible:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: var(--ring-offset);
   }
 }
-*/
-
-/* this css is for testimonial block and preview page. It includes global styles and resets, as well as some optional theming variables for future use. */
-
-@import "tailwindcss";
-.testimonial-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.testimonial-scroll {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* testimonial the end */
