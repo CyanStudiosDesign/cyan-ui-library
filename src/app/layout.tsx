@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "../components/providers/ThemeProvider";
+import Link from "next/link";
+import { ThemeToggle } from "@/components/ui/theme/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Cyan UI Library",
@@ -13,8 +16,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <ThemeProvider>
+        <body className="min-h-full bg-canvas">
+          <nav className="w-full h-12 flex px-8 items-center justify-end gap-4 bg-surface">
+            <Link className="text-fg-muted text-sm" href="/">
+              Home
+            </Link>
+            <Link className="text-fg-muted text-sm" href="/dev/sandbox">
+              Sandbox
+            </Link>
+            <Link className="text-fg-muted text-sm" href="/dev/preview">
+              Preview
+            </Link>
+            <Link className="text-fg-muted text-sm" href="/dev/docs">
+              Docs
+            </Link>
+            <ThemeToggle />
+          </nav>
+          {children}
+        </body>
+      </ThemeProvider>
     </html>
   );
 }
