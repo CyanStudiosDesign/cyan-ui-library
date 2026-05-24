@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/accordian";
 import { ReactNode } from "react";
 
+import  Tooltip  from "@/components/ui/tooltip/tooltip";
+
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -66,6 +68,43 @@ export const registry: ComponentEntry[] = [
           <AccordionContent>Y</AccordionContent>
         </AccordionItem>
       </Accordion>
+    ),
+  },
+  {
+    id: "Tooltip",
+    name: "Tooltip",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+      <div className="flex gap-10">
+        
+        <Tooltip tooltipText="Tooltip on Left" position="left">
+          <button className="rounded bg-purple-500 px-4 py-2 text-white">
+            Left
+          </button>
+        </Tooltip>
+        
+        <Tooltip tooltipText="Tooltip on Top" position="top">
+          <button className="rounded bg-blue-500 px-4 py-2 text-white">
+            Top
+          </button>
+        </Tooltip>
+
+        <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
+          <button className="rounded bg-green-500 px-4 py-2 text-white">
+            Bottom
+          </button>
+        </Tooltip>
+
+
+        <Tooltip tooltipText="Tooltip on Right" position="right">
+          <button className="rounded bg-red-500 px-4 py-2 text-white">
+            Right
+          </button>
+        </Tooltip>
+
+      </div>
+    </div>
     ),
   },
 
