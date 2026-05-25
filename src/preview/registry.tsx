@@ -14,8 +14,18 @@ import {
 } from "@/components/ui/accordian";
 import { ReactNode } from "react";
 
-import  Tooltip  from "@/components/ui/tooltip/tooltip";
+import Tooltip from "@/components/ui/tooltip/tooltip";
 
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet/sheet";
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -71,43 +81,91 @@ export const registry: ComponentEntry[] = [
     ),
   },
   {
-    id: "Tooltip",
+    id: "sheet",
+    name: "Sheet",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4">
+        <div>
+          <p className="text-lg font-medium leading-tight text-fg">Sheet</p>
+          <p className="text-sm font-normal leading-normal text-fg-muted">
+            A Sheet is a responsive panel that slides in from the edge of the
+            screen.
+          </p>
+        </div>
+
+        <Sheet>
+          <SheetTrigger className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+            Open Sheet
+          </SheetTrigger>
+
+          <SheetContent side="right">
+            <SheetHeader>
+              <SheetTitle>Project settings</SheetTitle>
+              <SheetDescription>
+                Update Details & Save Your Changes.
+              </SheetDescription>
+            </SheetHeader>
+
+            <div className="mt-6 rounded-lg border border-border bg-surface p-4">
+              <p className="text-sm font-medium leading-normal text-fg">
+                Sheet content
+              </p>
+              <p className="mt-2 text-sm font-normal leading-normal text-fg-muted">
+                This Sheet is used to demonstrate the Sheet component. You can
+                put any content here, such as forms, settings, or additional
+                information. The Sheet will slide in from the right and can be
+                closed by clicking outside or using the close button.
+              </p>
+            </div>
+
+            <SheetFooter>
+              <SheetClose className="rounded-md border border-border bg-surface px-4 py-3 text-base font-medium text-fg hover:bg-subtle focus-ring-visible">
+                Cancel
+              </SheetClose>
+              <SheetClose className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+                Save changes
+              </SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      </div>
+    ),
+  },
+  {
+    id: "tooltip",
     name: "Tooltip",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="flex gap-10">
-        
-        <Tooltip tooltipText="Tooltip on Left" position="left">
-          <button className="rounded bg-purple-500 px-4 py-2 text-white">
-            Left
-          </button>
-        </Tooltip>
-        
-        <Tooltip tooltipText="Tooltip on Top" position="top">
-          <button className="rounded bg-blue-500 px-4 py-2 text-white">
-            Top
-          </button>
-        </Tooltip>
+      <div className="flex min-h-screen items-center justify-center bg-canvas">
+        <div className="flex flex-wrap gap-6">
+          <Tooltip tooltipText="Tooltip on Left" position="left">
+            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+              Left
+            </button>
+          </Tooltip>
 
-        <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
-          <button className="rounded bg-green-500 px-4 py-2 text-white">
-            Bottom
-          </button>
-        </Tooltip>
+          <Tooltip tooltipText="Tooltip on Top" position="top">
+            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+              Top
+            </button>
+          </Tooltip>
 
+          <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
+            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+              Bottom
+            </button>
+          </Tooltip>
 
-        <Tooltip tooltipText="Tooltip on Right" position="right">
-          <button className="rounded bg-red-500 px-4 py-2 text-white">
-            Right
-          </button>
-        </Tooltip>
-
+          <Tooltip tooltipText="Tooltip on Right" position="right">
+            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+              Right
+            </button>
+          </Tooltip>
+        </div>
       </div>
-    </div>
     ),
   },
-
   {
     id: "badge",
     name: "Badge",
@@ -132,7 +190,6 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
   {
     id: "input",
     name: "Input",
