@@ -6,6 +6,8 @@
 // That's it.
 // ─────────────────────────────────────────────────────────────
 
+import Carousel from "@/components/blocks/carousel/Carousel";
+import Testimonial from "@/components/blocks/testimonial/Testimonial";
 import {
   Accordion,
   AccordionContent,
@@ -170,6 +172,14 @@ export const registry: ComponentEntry[] = [
           </div>
         ))}
       </div>
+    ),
+  },
+  {
+    id: "carousel",
+    name: "Carousel",
+    category: "Blocks",
+    preview: (
+      <Carousel />
     ),
   },
 ];
