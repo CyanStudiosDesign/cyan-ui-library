@@ -7,7 +7,8 @@ import {
   useId,
   type HTMLAttributes,
 } from "react";
-import { AccordionContext } from "./Accordian";
+import { AccordionContext } from "./Accordion";
+import { cn } from "@/lib/utils";
 
 type AccordionItemContextValue = {
   value: string;
@@ -40,7 +41,7 @@ type AccordionItemProps = HTMLAttributes<HTMLDivElement> & {
 export default function AccordionItem({
   children,
   value,
-  className = "",
+  className,
   ...props
 }: AccordionItemProps) {
   const accordion = useContext(AccordionContext);
@@ -50,12 +51,8 @@ export default function AccordionItem({
     throw new Error("AccordionItem must be used inside Accordion.");
   }
 
-  const { openItem, setOpenItem } = accordion;
-  const isOpen = openItem === value;
-
-  function toggleItem() {
-    setOpenItem((currentItem) => (currentItem === value ? null : value));
-  }
+  const { openItems, toggleItem } = accordion;
+  const isOpen = openItems.includes(value);
 
   return (
     <AccordionItemContext.Provider
@@ -64,10 +61,14 @@ export default function AccordionItem({
         isOpen,
         triggerId: `${id}-trigger`,
         contentId: `${id}-content`,
-        toggleItem,
+        toggleItem: () => toggleItem(value),
       }}
     >
-      <div className={className} {...props}>
+      <div
+        className={cn("border-b border-border last:border-b-0", className)}
+        data-state={isOpen ? "open" : "closed"}
+        {...props}
+      >
         {children}
       </div>
     </AccordionItemContext.Provider>
