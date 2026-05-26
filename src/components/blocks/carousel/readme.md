@@ -5,6 +5,28 @@ It supports smooth horizontal scrolling, responsive layouts, custom navigation b
 
 ---
 
+# Installation
+
+Install the required dependencies:
+
+```bash
+npm install embla-carousel-react lucide-react
+```
+
+or
+
+```bash
+yarn add embla-carousel-react lucide-react
+```
+
+or
+
+```bash
+pnpm add embla-carousel-react lucide-react
+```
+
+---
+
 # Import
 
 ```tsx
