@@ -28,6 +28,9 @@ export interface ComponentEntry {
   preview: ReactNode; // what renders in the main area
 }
 
+// Carousel Card Temporary Data
+import data from "@/lib/data/cardDetails";
+
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
   {
@@ -179,7 +182,7 @@ export const registry: ComponentEntry[] = [
     name: "Carousel",
     category: "Blocks",
     preview: (
-      <Carousel />
+      <Carousel data={data} />
     ),
   },
 ];
