@@ -1,112 +1,136 @@
 "use client";
 
-import React from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import {
-  PrevButton,
-  NextButton,
-  usePrevNextButtons,
-} from "./CarouselArrowButton";
-import {
-  CarouselCard,
-  CarouselCardHeader,
-  CarouselCardContent,
-  CarouselCardFooter,
-} from "./CarouselCard";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import React, { createContext, useContext } from "react";
+import useEmblaCarousel, { UseEmblaCarouselType } from "embla-carousel-react";
 import { cn } from "@/lib/utils";
+import { usePrevNextButtons } from "./CarouselArrowButton";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-export interface CarouselItemData {
-  name: string;
-  img: string;
-  content: string;
-  buttonText?: string;
-  onButtonClick?: () => void;
+
+export type CarouselColumns = {
+  sm?: "1" | "2";
+  md?: "1" | "2" | "3";
+  lg?: "1" | "2" | "3" | "4";
+};
+
+type CarouselContextProps = {
+  carouselRef: UseEmblaCarouselType[0];
+  api: UseEmblaCarouselType[1];
+  prevBtnDisabled: boolean;
+  nextBtnDisabled: boolean;
+  onPrevButtonClick: () => void;
+  onNextButtonClick: () => void;
+  columns?: CarouselColumns; 
+};
+
+const CarouselContext = createContext<CarouselContextProps | null>(null);
+
+function useCarousel() {
+  const context = useContext(CarouselContext);
+  if (!context) throw new Error("useCarousel must be used within <Carousel />");
+  return context;
 }
 
-interface CarouselProps {
-  data: CarouselItemData[];
+
+const smMap = { "1": "basis-full", "2": "basis-1/2" };
+const mdMap = { "1": "md:basis-full", "2": "md:basis-1/2", "3": "md:basis-1/3" };
+const lgMap = { "1": "lg:basis-full", "2": "lg:basis-1/2", "3": "lg:basis-1/3", "4": "lg:basis-1/4" };
+
+interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
+  opts?: Parameters<typeof useEmblaCarousel>[0];
+  plugins?: Parameters<typeof useEmblaCarousel>[1];
+  columns?: CarouselColumns; 
 }
 
-const Carousel = ({ data = [] }: CarouselProps) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: false,
-    duration: 40,
-    align: "start",
-    slidesToScroll: "auto",
-  });
+const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
+  ({ opts, plugins, columns, className, children, ...props }, ref) => {
+    const [carouselRef, api] = useEmblaCarousel(
+      { loop: false, duration: 40, align: "start", slidesToScroll: "auto", ...opts },
+      plugins
+    );
 
-  const {
-    prevBtnDisabled,
-    nextBtnDisabled,
-    onPrevButtonClick,
-    onNextButtonClick,
-  } = usePrevNextButtons(emblaApi);
+    const { prevBtnDisabled, nextBtnDisabled, onPrevButtonClick, onNextButtonClick } =
+      usePrevNextButtons(api);
 
-  if (!data || data.length === 0) {
     return (
-      <div className="w-full text-center py-10 text-fg-muted">
-        No carousel items to display.
+      <CarouselContext.Provider
+        value={{
+          carouselRef,
+          api,
+          prevBtnDisabled,
+          nextBtnDisabled,
+          onPrevButtonClick,
+          onNextButtonClick,
+          columns, 
+        }}
+      >
+        <main ref={ref} className={cn("bg-canvas flex justify-center items-center w-full", className)} {...props}>
+          <div className="w-full px-8 lg:px-12 relative">{children}</div>
+        </main>
+      </CarouselContext.Provider>
+    );
+  }
+);
+Carousel.displayName = "Carousel";
+
+const CarouselContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, children, ...props }, ref) => {
+    const { carouselRef } = useCarousel();
+    return (
+      <div ref={carouselRef} className="overflow-hidden w-full flex items-stretch">
+        <div ref={ref} className={cn("flex w-full", className)} {...props}>{children}</div>
       </div>
     );
   }
+);
+CarouselContent.displayName = "CarouselContent";
 
-  return (
-    <main className="bg-canvas flex justify-center items-center w-full">
-      <div className="w-full max-w-6xl px-8 lg:px-12 relative">
-        <div
-          className="overflow-hidden w-full flex items-stretch"
-          ref={emblaRef}
-        >
-          <div className="flex w-full">
-            {data.map((item, index) => (
-              <div
-                key={index}
-                className="min-w-0 flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.3333%] flex px-2"
-              >
-                <CarouselCard>
-                  <CarouselCardHeader imgSrc={item.img} imgAlt={item.name} />
+const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => {
+    const { columns } = useCarousel();
 
-                  <CarouselCardContent
-                    title={item.name}
-                    description={item.content}
-                  />
-                  <CarouselCardFooter
-                    buttonText={item.buttonText}
-                    onButtonClick={item.onButtonClick}
-                  />
-                </CarouselCard>
-              </div>
-            ))}
-          </div>
-        </div>
+   
+    const smClass = smMap[columns?.sm || "1"];
+    const mdClass = mdMap[columns?.md || "2"];
+    const lgClass = lgMap[columns?.lg || "3"];
 
-        {/* Previous Arrow Button Component */}
-        <PrevButton
-          onClick={onPrevButtonClick}
-          disabled={prevBtnDisabled}
-          className={cn(
-            "max-lg:hidden cursor-pointer absolute top-1/2 -translate-y-1/2 -left-1 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-primary hover:bg-primary-hover shadow-lg hover:scale-105 transition-all duration-200 disabled:hidden ml-2",
-          )}
-          aria-label="Previous slide"
-        >
-          <ArrowLeft className="w-5 h-5 text-fg" />
-        </PrevButton>
+    return (
+      <div
+        ref={ref}
+        role="group"
+        aria-roledescription="slide"
+        className={cn(
+          "min-w-0 shrink-0 grow-0 flex px-2", 
+          smClass, 
+          mdClass, 
+          lgClass, 
+          className
+        )}
+        {...props}
+      />
+    );
+  }
+);
+CarouselItem.displayName = "CarouselItem";
 
-        {/* Next Arrow Button Component */}
-        <NextButton
-          onClick={onNextButtonClick}
-          disabled={nextBtnDisabled}
-          className={cn(
-            "max-lg:hidden cursor-pointer absolute top-1/2 -translate-y-1/2 -right-1 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-primary hover:bg-primary-hover shadow-lg hover:scale-105 transition-all duration-200 disabled:hidden mr-2",
-          )}
-          aria-label="Next slide"
-        >
-          <ArrowRight className="w-5 h-5 text-fg" />
-        </NextButton>
-      </div>
-    </main>
-  );
-};
+const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.HTMLAttributes<HTMLButtonElement>>(
+  ({ className, ...props }, ref) => {
+    const { prevBtnDisabled, onPrevButtonClick } = useCarousel();
+    return (
+      <button ref={ref} type="button" disabled={prevBtnDisabled} onClick={onPrevButtonClick} className={cn("max-lg:hidden cursor-pointer absolute top-1/2 -translate-y-1/2 -left-1 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-primary hover:bg-primary-hover shadow-lg disabled:hidden ml-2", className)} {...props}><ArrowLeft className="w-5 h-5 text-fg" /></button>
+    );
+  }
+);
+CarouselPrevious.displayName = "CarouselPrevious";
 
-export default Carousel;
+const CarouselNext = React.forwardRef<HTMLButtonElement, React.HTMLAttributes<HTMLButtonElement>>(
+  ({ className, ...props }, ref) => {
+    const { nextBtnDisabled, onNextButtonClick } = useCarousel();
+    return (
+      <button ref={ref} type="button" disabled={nextBtnDisabled} onClick={onNextButtonClick} className={cn("max-lg:hidden cursor-pointer absolute top-1/2 -translate-y-1/2 -right-1 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-primary hover:bg-primary-hover shadow-lg disabled:hidden mr-2", className)} {...props}><ArrowRight className="w-5 h-5 text-fg" /></button>
+    );
+  }
+);
+CarouselNext.displayName = "CarouselNext";
+
+export { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext };

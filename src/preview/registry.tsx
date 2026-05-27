@@ -6,7 +6,23 @@
 // That's it.
 // ─────────────────────────────────────────────────────────────
 
-import Carousel from "@/components/blocks/carousel/Carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/blocks/carousel/Carousel"; 
+
+import { 
+  CarouselCard, 
+  CarouselCardHeader, 
+  CarouselCardContent, 
+  CarouselCardFooter 
+} from "@/components/blocks/carousel/CarouselCard";
+
+import { data } from "@/lib/data/cardDetails"; 
+
 import Testimonial from "@/components/blocks/testimonial/Testimonial";
 import {
   Accordion,
@@ -28,8 +44,6 @@ export interface ComponentEntry {
   preview: ReactNode; // what renders in the main area
 }
 
-// Carousel Card Temporary Data
-import data from "@/lib/data/cardDetails";
 
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
@@ -178,11 +192,29 @@ export const registry: ComponentEntry[] = [
     ),
   },
   {
-    id: "carousel",
-    name: "Carousel",
-    category: "Blocks",
-    preview: (
-      <Carousel data={data} />
-    ),
-  },
+  id: "carousel",
+  name: "Carousel",
+  category: "Blocks",
+  preview: (
+    <Carousel columns={{ sm: "1", md: "2", lg: "3" }}>
+      <CarouselContent>
+        {data.map((item, index) => (
+          <CarouselItem key={index}>
+            <CarouselCard>
+              <CarouselCardHeader imgSrc={item.img} imgAlt={item.name} />
+              
+              <CarouselCardContent 
+                title={item.name} 
+                description={item.content} 
+              />
+              
+              <CarouselCardFooter buttonText={item.buttonText || "View Details"} />
+            </CarouselCard>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  ),}
 ];
