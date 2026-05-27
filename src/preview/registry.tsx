@@ -14,7 +14,9 @@ import {
 } from "@/components/ui/accordion";
 import { ReactNode } from "react";
 
-import  Tooltip  from "@/components/ui/tooltip/tooltip";
+import Tooltip from "@/components/ui/tooltip/tooltip";
+
+import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
 
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
@@ -117,35 +119,32 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="flex gap-10">
-        
-        <Tooltip tooltipText="Tooltip on Left" position="left">
-          <button className="rounded bg-purple-500 px-4 py-2 text-white">
-            Left
-          </button>
-        </Tooltip>
-        
-        <Tooltip tooltipText="Tooltip on Top" position="top">
-          <button className="rounded bg-blue-500 px-4 py-2 text-white">
-            Top
-          </button>
-        </Tooltip>
+        <div className="flex gap-10">
+          <Tooltip tooltipText="Tooltip on Left" position="left">
+            <button className="rounded bg-purple-500 px-4 py-2 text-white">
+              Left
+            </button>
+          </Tooltip>
 
-        <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
-          <button className="rounded bg-green-500 px-4 py-2 text-white">
-            Bottom
-          </button>
-        </Tooltip>
+          <Tooltip tooltipText="Tooltip on Top" position="top">
+            <button className="rounded bg-blue-500 px-4 py-2 text-white">
+              Top
+            </button>
+          </Tooltip>
 
+          <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
+            <button className="rounded bg-green-500 px-4 py-2 text-white">
+              Bottom
+            </button>
+          </Tooltip>
 
-        <Tooltip tooltipText="Tooltip on Right" position="right">
-          <button className="rounded bg-red-500 px-4 py-2 text-white">
-            Right
-          </button>
-        </Tooltip>
-
+          <Tooltip tooltipText="Tooltip on Right" position="right">
+            <button className="rounded bg-red-500 px-4 py-2 text-white">
+              Right
+            </button>
+          </Tooltip>
+        </div>
       </div>
-    </div>
     ),
   },
 
@@ -215,6 +214,36 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
+  {
+    id: "select",
+    name: "Select",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4 max-w-sm">
+        <Select title="Select an option">
+          <SelectGroup title="Fruits">
+            <SelectItem>Apple</SelectItem>
+            <SelectItem>Banana</SelectItem>
+            <SelectItem>Orange</SelectItem>
+            <SelectItem>Blueberry</SelectItem>
+            <SelectItem>Strawberry</SelectItem>
+            <SelectItem>Grapes</SelectItem>
+            <SelectItem>Pineapple</SelectItem>
+          </SelectGroup>
+
+          <SelectGroup title="Vegetables">
+            <SelectItem>Carrot</SelectItem>
+            <SelectItem>Broccoli</SelectItem>
+            <SelectItem>Spinach</SelectItem>
+            <SelectItem>Tomato</SelectItem>
+            <SelectItem>Cucumber</SelectItem>
+            <SelectItem>Bell Pepper</SelectItem>
+            <SelectItem>Onion</SelectItem>
+          </SelectGroup>
+        </Select>
+      </div>
+    ),
+  },
   // ── Blocks ───────────────────────────────────────────────────
   {
     id: "card",
