@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import React from "react";
 
 type SelectGroupProps = {
@@ -17,16 +18,10 @@ export function SelectGroup({
 }: SelectGroupProps) {
   return (
     <div
-      className={`
-  px-[var(--spacing-4)]
-  py-[var(--spacing-2)]
-    ${showDivider ? "border-b border-[var(--color-border)]" : ""}
-      `}
+      className={cn("px-4", "py-2", { "border-b border-border": showDivider })}
     >
-      <p className="text-sm font-medium text-[var(--color-fg-muted)]">
-        {title}
-      </p>
-      <div className="mt-1">
+      <p className={cn("text-sm font-medium text-fg-muted")}>{title}</p>
+      <div className={cn("mt-1")}>
         {React.Children.map(children, (child: any) =>
           React.cloneElement(child, {
             onSelect,

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
 
 import React, { useState, useRef, useEffect } from "react";
@@ -43,48 +44,48 @@ export function Select({ title, children }: SelectProps) {
     >
       <button
         onClick={() => setOpen(!open)}
-        className="
-          focus-ring-visible
-          flex h-10 w-full items-center justify-between
-          rounded-[var(--radius-md)]
-          border border-[var(--color-border)]
-          bg-[var(--color-surface)]
-          px-[var(--spacing-4)]
-          text-[var(--text-sm)]
-          font-[var(--font-medium)]
-          text-[var(--color-fg)]
-          shadow-[var(--shadow-sm)]
-          transition-all
-          duration-[var(--duration-fast)]
-          ease-[var(--ease-out)]
-          hover:bg-[var(--color-subtle)]
-           min-h-[44px]
-        "
+        className={cn(
+          "focus-ring-visible",
+          "flex h-10 w-full items-center justify-between",
+          "rounded-md",
+          "border-border",
+          "bg-surface",
+          "px-4",
+          "text-sm",
+          "font-medium",
+          "text-fg",
+          "shadow-sm",
+          "transition-all",
+          "duration-fast",
+          "ease-out",
+          "hover:bg-subtle",
+          "min-h-11",
+        )}
       >
         <span className="truncate">{selected}</span>
 
         <ChevronDown
           size={18}
-          className={`
-             flex-shrink-0
-            text-[var(--color-fg-muted)]
-            transition-transform
-            duration-[var(--duration-base)]
-            ${open ? "rotate-180" : ""}
-          `}
+          className={cn(
+            "shrink-0",
+            "text-fg-muted",
+            "transition-transform",
+            "duration-base",
+            { "rotate-180": open },
+          )}
         />
       </button>
 
       {open && (
         <div
-          className="
-            absolute top-full mt-2 z-[var(--z-dropdown)]
-            w-full   max-h-60 overflow-auto
-            rounded-[var(--radius-md)]
-            border border-[var(--color-border)]
-            bg-[var(--color-surface)]
-            shadow-[var(--shadow-md)]
-          "
+          className={cn(
+            "absolute top-full mt-2 z-dropdown",
+            "w-full max-h-60 overflow-auto",
+            "rounded-md",
+            "border-border",
+            "bg-surface",
+            "shadow-md",
+          )}
         >
           {React.Children.map(children, (child: any) => {
             return React.cloneElement(child, {
