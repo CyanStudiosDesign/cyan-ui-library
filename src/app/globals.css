@@ -148,14 +148,14 @@
    else (spacing, radius, z-index) stays the same
 ───────────────────────────────────────── */
 [data-theme="dark"] {
-  --color-canvas: #0f0f11;
-  --color-surface: #1a1a1e;
-  --color-subtle: #26262c;
-  --color-inverse: #f9f9f9;
+  --color-canvas: #0a0a0a;
+  --color-surface: #151515;
+  --color-subtle: #262626;
+  --color-inverse: #e5e5e5;
   --color-disabled: #1e1e24;
 
-  --color-fg: #f3f4f6;
-  --color-fg-muted: #c9cbcf;
+  --color-fg: #e5e5e5;
+  --color-fg-muted: #a7a7a7;
   --color-fg-subtle: #4b5563;
   --color-fg-inverse: #111111;
 
