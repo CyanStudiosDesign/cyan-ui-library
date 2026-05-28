@@ -13,7 +13,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ReactNode } from "react";
-
+import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
 import Tooltip from "@/components/ui/tooltip/tooltip";
 
 import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
@@ -22,6 +22,16 @@ import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
 // import { Alert }  from "@/components/ui/Alert/Alert"
+
+const fruits = [
+  "Apple",
+  "Banana",
+  "Orange",
+  "Mango",
+  "Pineapple",
+  "Grapes",
+  "Watermelon",
+];
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -60,59 +70,65 @@ export const registry: ComponentEntry[] = [
     ),
   },
   {
-  id: "accordion",
-  name: "Accordion",
-  category: "UI",
-  preview: (
-    <div className="max-w-xl flex gap-2 flex-col">
-      <Accordion defaultValue="shipping" type="single">
-        <AccordionItem value="shipping">
-          <AccordionTrigger>How does shipping work?</AccordionTrigger>
-          <AccordionContent>
-            Orders are packed within 24 hours and include tracking once they leave the warehouse.
-          </AccordionContent>
-        </AccordionItem>
+    id: "accordion",
+    name: "Accordion",
+    category: "UI",
+    preview: (
+      <div className="max-w-xl flex gap-2 flex-col">
+        <Accordion defaultValue="shipping" type="single">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="returns">
-          <AccordionTrigger>Can I return an item?</AccordionTrigger>
-          <AccordionContent>
-            Yes. Unused items can be returned within 30 days with the original receipt.
-          </AccordionContent>
-        </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="support">
-          <AccordionTrigger>Where can I get support?</AccordionTrigger>
-          <AccordionContent>
-            Contact the support team from your account page and we will help you out.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
 
-      <Accordion type="multiple" defaultValue="shipping">
-        <AccordionItem value="shipping">
-          <AccordionTrigger>How does shipping work?</AccordionTrigger>
-          <AccordionContent>
-            Orders are packed within 24 hours and include tracking once they leave the warehouse.
-          </AccordionContent>
-        </AccordionItem>
+        <Accordion type="multiple" defaultValue="shipping">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="returns">
-          <AccordionTrigger>Can I return an item?</AccordionTrigger>
-          <AccordionContent>
-            Yes. Unused items can be returned within 30 days with the original receipt.
-          </AccordionContent>
-        </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="support">
-          <AccordionTrigger>Where can I get support?</AccordionTrigger>
-          <AccordionContent>
-            Contact the support team from your account page and we will help you out.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </div>
-  ),
-},
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ),
+  },
   {
     id: "Tooltip",
     name: "Tooltip",
@@ -147,7 +163,16 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
+  {
+    id: "scroll-area",
+    name: "Scroll Area",
+    category: "UI",
+    preview: (
+      <div className="flex items-center justify-center">
+        <ScrollArea title="Fruits" items={fruits} height="320px" />
+      </div>
+    ),
+  },
   {
     id: "badge",
     name: "Badge",
