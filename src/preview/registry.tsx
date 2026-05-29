@@ -15,7 +15,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ReactNode } from "react";
-
+import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
 import Tooltip from "@/components/ui/tooltip/tooltip";
 import { sep } from "path";
 import { Skeleton } from "@/components/ui/skeleton/Skeleton";
@@ -41,6 +41,15 @@ import {
 // import { Badge }  from "@/components/ui/Badge/Badge"
 // import { Alert }  from "@/components/ui/Alert/Alert"
 
+const fruits = [
+  "Apple",
+  "Banana",
+  "Orange",
+  "Mango",
+  "Pineapple",
+  "Grapes",
+  "Watermelon",
+];
 import Alert from "@/components/ui/alert/Alert";
 
 export interface ComponentEntry {
@@ -173,7 +182,16 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
+  {
+    id: "scroll-area",
+    name: "Scroll Area",
+    category: "UI",
+    preview: (
+      <div className="flex items-center justify-center">
+        <ScrollArea title="Fruits" items={fruits} height="320px" />
+      </div>
+    ),
+  },
   {
     id: "badge",
     name: "Badge",
