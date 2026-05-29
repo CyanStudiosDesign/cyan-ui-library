@@ -21,6 +21,7 @@ import { Separator } from "@/components/ui/separator/Separator";
 import { Sheet } from "@/components/ui/sheet/Sheet";
 
 import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
+import DialogUi from "@/components/ui/dialog/DialogUi";
 import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
 import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 
@@ -384,6 +385,11 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "dialog",
+    name: "Dialog",
+    category: "UI",
+    preview: <DialogUi />,
   //Avatar-----------------------------------------------------
   {
     id: "avatar-profile",
