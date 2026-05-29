@@ -11,21 +11,15 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordian";
+} from "@/components/ui/accordion";
 import { ReactNode } from "react";
 
 import Tooltip from "@/components/ui/tooltip/tooltip";
+import { sep } from "path";
+import { Separator } from "@/components/ui/seperator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Sheet } from "@/components/ui/sheet/sheet";
 
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet/sheet";
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -72,93 +66,88 @@ export const registry: ComponentEntry[] = [
     name: "Accordion",
     category: "UI",
     preview: (
-      <Accordion>
-        <AccordionItem value="">
-          <AccordionTrigger>X</AccordionTrigger>
-          <AccordionContent>Y</AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    ),
-  },
-  {
-    id: "sheet",
-    name: "Sheet",
-    category: "UI",
-    preview: (
-      <div className="flex flex-col gap-4">
-        <div>
-          <p className="text-lg font-medium leading-tight text-fg">Sheet</p>
-          <p className="text-sm font-normal leading-normal text-fg-muted">
-            A Sheet is a responsive panel that slides in from the edge of the
-            screen.
-          </p>
-        </div>
+      <div className="max-w-xl flex gap-2 flex-col">
+        <Accordion defaultValue="shipping" type="single">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
 
-        <Sheet>
-          <SheetTrigger className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
-            Open Sheet
-          </SheetTrigger>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
 
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>Project settings</SheetTitle>
-              <SheetDescription>
-                Update Details & Save Your Changes.
-              </SheetDescription>
-            </SheetHeader>
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
 
-            <div className="mt-6 rounded-lg border border-border bg-surface p-4">
-              <p className="text-sm font-medium leading-normal text-fg">
-                Sheet content
-              </p>
-              <p className="mt-2 text-sm font-normal leading-normal text-fg-muted">
-                This Sheet is used to demonstrate the Sheet component. You can
-                put any content here, such as forms, settings, or additional
-                information. The Sheet will slide in from the right and can be
-                closed by clicking outside or using the close button.
-              </p>
-            </div>
+        <Accordion type="multiple" defaultValue="shipping">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
 
-            <SheetFooter>
-              <SheetClose className="rounded-md border border-border bg-surface px-4 py-3 text-base font-medium text-fg hover:bg-subtle focus-ring-visible">
-                Cancel
-              </SheetClose>
-              <SheetClose className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
-                Save changes
-              </SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </div>
     ),
   },
   {
-    id: "tooltip",
+    id: "Tooltip",
     name: "Tooltip",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-canvas">
-        <div className="flex flex-wrap gap-6">
+      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+        <div className="flex gap-10">
           <Tooltip tooltipText="Tooltip on Left" position="left">
-            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+            <button className="rounded bg-purple-500 px-4 py-2 text-white">
               Left
             </button>
           </Tooltip>
 
           <Tooltip tooltipText="Tooltip on Top" position="top">
-            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+            <button className="rounded bg-blue-500 px-4 py-2 text-white">
               Top
             </button>
           </Tooltip>
 
           <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
-            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+            <button className="rounded bg-green-500 px-4 py-2 text-white">
               Bottom
             </button>
           </Tooltip>
 
           <Tooltip tooltipText="Tooltip on Right" position="right">
-            <button className="rounded-md bg-primary px-4 py-3 text-base font-medium text-fg-inverse hover:bg-primary-hover focus-ring-visible">
+            <button className="rounded bg-red-500 px-4 py-2 text-white">
               Right
             </button>
           </Tooltip>
@@ -166,6 +155,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
   {
     id: "badge",
     name: "Badge",
@@ -190,6 +180,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
   {
     id: "input",
     name: "Input",
@@ -230,7 +221,52 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4">
+        <Skeleton className="h-4 w-40 rounded-md" />
+        <Skeleton className="h-4 w-32 rounded-md" />
+        <Skeleton className="h-20 w-full rounded-md" />
+      </div>
+    ),
+  },
 
+  {
+    id: "separator",
+    name: "Separator",
+    category: "UI",
+    preview: (
+      <div className="flex items-center gap-4 text-sm text-fg">
+        <span>Dashboard</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Analytics</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Settings</span>
+      </div>
+    ),
+  },
+
+  {
+    id: "sheet",
+    name: "Sheet",
+    category: "UI",
+    preview: (
+      <Sheet>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-lg font-medium text-fg">Sheet Component</h2>
+
+          <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
+        </div>
+      </Sheet>
+    ),
+  },
   // ── Blocks ───────────────────────────────────────────────────
   {
     id: "card",
