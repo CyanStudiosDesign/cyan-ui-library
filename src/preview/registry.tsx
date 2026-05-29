@@ -15,9 +15,23 @@ import {
 import { ReactNode } from "react";
 
 import Tooltip from "@/components/ui/tooltip/tooltip";
+import { sep } from "path";
+import { Skeleton } from "@/components/ui/skeleton/Skeleton";
+import { Separator } from "@/components/ui/separator/Separator";
+import { Sheet } from "@/components/ui/sheet/Sheet";
 
 import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
 import DialogUi from "@/components/ui/dialog/DialogUi";
+import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
+import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+
+import {
+  CheckboxCard,
+  CheckboxDescription,
+  CheckboxIndicator,
+  CheckboxLabel,
+} from "@/components/ui/checkbox";
+
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -219,8 +233,52 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4">
+        <Skeleton className="h-4 w-40 rounded-md" />
+        <Skeleton className="h-4 w-32 rounded-md" />
+        <Skeleton className="h-20 w-full rounded-md" />
+      </div>
+    ),
+  },
 
   {
+    id: "separator",
+    name: "Separator",
+    category: "UI",
+    preview: (
+      <div className="flex items-center gap-4 text-sm text-fg">
+        <span>Dashboard</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Analytics</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Settings</span>
+      </div>
+    ),
+  },
+
+  {
+    id: "sheet",
+    name: "Sheet",
+    category: "UI",
+    preview: (
+      <Sheet>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-lg font-medium text-fg">Sheet Component</h2>
+
+          <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
+        </div>
+      </Sheet>
+    ),
+  },
     id: "select",
     name: "Select",
     category: "UI",
@@ -250,6 +308,46 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  {
+    id: "Checkbox",
+    name: "Checkbox",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-6 px-10 py-4 justify-center">
+        <CheckboxLabel>
+          <CheckboxIndicator />
+          Accept terms and conditions
+        </CheckboxLabel>
+
+        <div className="flex flex-col gap-1">
+          <CheckboxLabel>
+            <CheckboxIndicator />
+            Accept terms and conditions
+          </CheckboxLabel>
+          <CheckboxDescription>
+            By clicking this checkbox, you agree to the terms.
+          </CheckboxDescription>
+        </div>
+
+        <CheckboxLabel>
+          <CheckboxIndicator disabled />
+          Accept terms and conditions
+        </CheckboxLabel>
+
+        <CheckboxCard>
+          <CheckboxLabel>
+            <CheckboxIndicator />
+            Enable notifications
+          </CheckboxLabel>
+          <CheckboxDescription>
+            You can enable or disable notifications at any time.
+          </CheckboxDescription>
+        </CheckboxCard>
+      </div>
+    ),
+  },
+
   // ── Blocks ───────────────────────────────────────────────────
   {
     id: "card",
@@ -292,5 +390,33 @@ export const registry: ComponentEntry[] = [
     name: "Dialog",
     category: "UI",
     preview: <DialogUi />,
+  //Avatar-----------------------------------------------------
+  {
+    id: "avatar-profile",
+    name: "Avatar",
+    category: "UI",
+    preview: (
+      <div className="flex gap-4 items-center">
+        <AvatarProfile
+          imageUrl="/studio.jpg"
+          imageAlt="Profile Image"
+          fallbackText="CS"
+        />
+
+        <AvatarProfile
+          imageUrl="/tudio.jpg"
+          imageAlt="Broken Image"
+          fallbackText="CS"
+        />
+      </div>
+    ),
+  },
+
+  //Toast----------------------------------------------------
+  {
+    id: "toast",
+    name: "Toast",
+    category: "UI",
+    preview: <ToastVisibility />,
   },
 ];
