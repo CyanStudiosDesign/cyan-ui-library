@@ -20,6 +20,8 @@ import { Skeleton } from "@/components/ui/skeleton/Skeleton";
 import { Separator } from "@/components/ui/separator/Separator";
 import { Sheet } from "@/components/ui/sheet/Sheet";
 
+import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
+
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -265,6 +267,35 @@ export const registry: ComponentEntry[] = [
           <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
         </div>
       </Sheet>
+    ),
+  },
+    id: "select",
+    name: "Select",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4 max-w-sm">
+        <Select title="Select an option">
+          <SelectGroup title="Fruits">
+            <SelectItem>Apple</SelectItem>
+            <SelectItem>Banana</SelectItem>
+            <SelectItem>Orange</SelectItem>
+            <SelectItem>Blueberry</SelectItem>
+            <SelectItem>Strawberry</SelectItem>
+            <SelectItem>Grapes</SelectItem>
+            <SelectItem>Pineapple</SelectItem>
+          </SelectGroup>
+
+          <SelectGroup title="Vegetables">
+            <SelectItem>Carrot</SelectItem>
+            <SelectItem>Broccoli</SelectItem>
+            <SelectItem>Spinach</SelectItem>
+            <SelectItem>Tomato</SelectItem>
+            <SelectItem>Cucumber</SelectItem>
+            <SelectItem>Bell Pepper</SelectItem>
+            <SelectItem>Onion</SelectItem>
+          </SelectGroup>
+        </Select>
+      </div>
     ),
   },
   // ── Blocks ───────────────────────────────────────────────────
