@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-
+//this is skeleton feature
 export const Skeleton = ({ className }: { className?: string }) => {
   return (
     <div

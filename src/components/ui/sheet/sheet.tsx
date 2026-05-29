@@ -18,7 +18,7 @@ export const Sheet = ({ children, className }: SheetProps) => {
         onClick={() => setOpen(true)}
         className="bg-primary text-fg-inverse px-4 py-2 rounded-md"
       >
-        Open The Sheet
+        Open Sheet
       </button>
 
       <div

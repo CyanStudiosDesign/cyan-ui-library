@@ -16,9 +16,9 @@ import { ReactNode } from "react";
 
 import Tooltip from "@/components/ui/tooltip/tooltip";
 import { sep } from "path";
-import { Separator } from "@/components/ui/seperator";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Sheet } from "@/components/ui/sheet/sheet";
+import { Skeleton } from "@/components/ui/skeleton/Skeleton";
+import { Separator } from "@/components/ui/separator/Separator";
+import { Sheet } from "@/components/ui/sheet/Sheet";
 
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
