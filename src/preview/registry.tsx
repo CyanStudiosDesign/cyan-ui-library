@@ -6,6 +6,8 @@
 // That's it.
 // ─────────────────────────────────────────────────────────────
 
+import React from "react";
+
 import {
   Accordion,
   AccordionContent,
@@ -38,6 +40,8 @@ import {
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
 // import { Alert }  from "@/components/ui/Alert/Alert"
+
+import Alert from "@/components/ui/alert/Alert";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -310,6 +314,68 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "alert",
+    name: "Alert",
+    category: "UI",
+    preview: React.createElement(() => {
+      const [visibleAlerts, setVisibleAlerts] = React.useState({
+        error: true,
+        info: true,
+        success: true,
+        warning: true,
+      });
+
+      const handleClose = (key: keyof typeof visibleAlerts) => {
+        setVisibleAlerts((prev) => ({
+          ...prev,
+          [key]: false,
+        }));
+      };
+      return (
+        <div className="flex flex-col gap-4 w-full">
+          {visibleAlerts.error && (
+            <Alert
+              severity="error"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("error")}
+            />
+          )}
+
+          {visibleAlerts.info && (
+            <Alert
+              severity="info"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("info")}
+            />
+          )}
+
+          {visibleAlerts.success && (
+            <Alert
+              severity="success"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("success")}
+            />
+          )}
+
+          {visibleAlerts.warning && (
+            <Alert
+              severity="warning"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("warning")}
+            />
+          )}
+        </div>
+      );
+    })
 
   {
   id: "typography",
