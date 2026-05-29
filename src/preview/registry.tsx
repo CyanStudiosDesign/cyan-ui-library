@@ -21,6 +21,8 @@ import { Separator } from "@/components/ui/separator/Separator";
 import { Sheet } from "@/components/ui/sheet/Sheet";
 
 import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
+import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
+import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
@@ -334,5 +336,34 @@ export const registry: ComponentEntry[] = [
         ))}
       </div>
     ),
+  },
+  //Avatar-----------------------------------------------------
+  {
+    id: "avatar-profile",
+    name: "Avatar",
+    category: "UI",
+    preview: (
+      <div className="flex gap-4 items-center">
+        <AvatarProfile
+          imageUrl="/studio.jpg"
+          imageAlt="Profile Image"
+          fallbackText="CS"
+        />
+
+        <AvatarProfile
+          imageUrl="/tudio.jpg"
+          imageAlt="Broken Image"
+          fallbackText="CS"
+        />
+      </div>
+    ),
+  },
+
+  //Toast----------------------------------------------------
+  {
+    id: "toast",
+    name: "Toast",
+    category: "UI",
+    preview: <ToastVisibility />,
   },
 ];
