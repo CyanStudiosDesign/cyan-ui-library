@@ -15,6 +15,10 @@ import {
 import { ReactNode } from "react";
 
 import Tooltip from "@/components/ui/tooltip/tooltip";
+import { sep } from "path";
+import { Skeleton } from "@/components/ui/skeleton/Skeleton";
+import { Separator } from "@/components/ui/separator/Separator";
+import { Sheet } from "@/components/ui/sheet/Sheet";
 
 import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
 
@@ -60,59 +64,65 @@ export const registry: ComponentEntry[] = [
     ),
   },
   {
-  id: "accordion",
-  name: "Accordion",
-  category: "UI",
-  preview: (
-    <div className="max-w-xl flex gap-2 flex-col">
-      <Accordion defaultValue="shipping" type="single">
-        <AccordionItem value="shipping">
-          <AccordionTrigger>How does shipping work?</AccordionTrigger>
-          <AccordionContent>
-            Orders are packed within 24 hours and include tracking once they leave the warehouse.
-          </AccordionContent>
-        </AccordionItem>
+    id: "accordion",
+    name: "Accordion",
+    category: "UI",
+    preview: (
+      <div className="max-w-xl flex gap-2 flex-col">
+        <Accordion defaultValue="shipping" type="single">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="returns">
-          <AccordionTrigger>Can I return an item?</AccordionTrigger>
-          <AccordionContent>
-            Yes. Unused items can be returned within 30 days with the original receipt.
-          </AccordionContent>
-        </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="support">
-          <AccordionTrigger>Where can I get support?</AccordionTrigger>
-          <AccordionContent>
-            Contact the support team from your account page and we will help you out.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
 
-      <Accordion type="multiple" defaultValue="shipping">
-        <AccordionItem value="shipping">
-          <AccordionTrigger>How does shipping work?</AccordionTrigger>
-          <AccordionContent>
-            Orders are packed within 24 hours and include tracking once they leave the warehouse.
-          </AccordionContent>
-        </AccordionItem>
+        <Accordion type="multiple" defaultValue="shipping">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="returns">
-          <AccordionTrigger>Can I return an item?</AccordionTrigger>
-          <AccordionContent>
-            Yes. Unused items can be returned within 30 days with the original receipt.
-          </AccordionContent>
-        </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
 
-        <AccordionItem value="support">
-          <AccordionTrigger>Where can I get support?</AccordionTrigger>
-          <AccordionContent>
-            Contact the support team from your account page and we will help you out.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </div>
-  ),
-},
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ),
+  },
   {
     id: "Tooltip",
     name: "Tooltip",
@@ -213,8 +223,52 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4">
+        <Skeleton className="h-4 w-40 rounded-md" />
+        <Skeleton className="h-4 w-32 rounded-md" />
+        <Skeleton className="h-20 w-full rounded-md" />
+      </div>
+    ),
+  },
 
   {
+    id: "separator",
+    name: "Separator",
+    category: "UI",
+    preview: (
+      <div className="flex items-center gap-4 text-sm text-fg">
+        <span>Dashboard</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Analytics</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Settings</span>
+      </div>
+    ),
+  },
+
+  {
+    id: "sheet",
+    name: "Sheet",
+    category: "UI",
+    preview: (
+      <Sheet>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-lg font-medium text-fg">Sheet Component</h2>
+
+          <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
+        </div>
+      </Sheet>
+    ),
+  },
     id: "select",
     name: "Select",
     category: "UI",
