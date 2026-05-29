@@ -24,6 +24,13 @@ import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
 import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
 import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 
+import {
+  CheckboxCard,
+  CheckboxDescription,
+  CheckboxIndicator,
+  CheckboxLabel,
+} from "@/components/ui/checkbox";
+
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -300,6 +307,46 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  {
+    id: "Checkbox",
+    name: "Checkbox",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-6 px-10 py-4 justify-center">
+        <CheckboxLabel>
+          <CheckboxIndicator />
+          Accept terms and conditions
+        </CheckboxLabel>
+
+        <div className="flex flex-col gap-1">
+          <CheckboxLabel>
+            <CheckboxIndicator />
+            Accept terms and conditions
+          </CheckboxLabel>
+          <CheckboxDescription>
+            By clicking this checkbox, you agree to the terms.
+          </CheckboxDescription>
+        </div>
+
+        <CheckboxLabel>
+          <CheckboxIndicator disabled />
+          Accept terms and conditions
+        </CheckboxLabel>
+
+        <CheckboxCard>
+          <CheckboxLabel>
+            <CheckboxIndicator />
+            Enable notifications
+          </CheckboxLabel>
+          <CheckboxDescription>
+            You can enable or disable notifications at any time.
+          </CheckboxDescription>
+        </CheckboxCard>
+      </div>
+    ),
+  },
+
   // ── Blocks ───────────────────────────────────────────────────
   {
     id: "card",
