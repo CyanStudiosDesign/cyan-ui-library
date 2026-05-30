@@ -24,8 +24,8 @@
      BRAND
      Usage: bg-primary, text-primary, border-primary
   ───────────────────────────────────────── */
-  --color-primary: #0e7490;
-  --color-primary-hover: #0e7490;
+  --color-primary: oklch(58.6% 0.253 17.585);
+  --color-primary-hover: oklch(64.5% 0.246 16.439);
 
   /* ─────────────────────────────────────────
      BORDERS
@@ -159,8 +159,8 @@
   --color-fg-subtle: #4b5563;
   --color-fg-inverse: #111111;
 
-  --color-primary: #22d3ee;
-  --color-primary-hover: #06b6d4;
+  --color-primary: oklch(58.6% 0.253 17.585);
+  --color-primary-hover: oklch(64.5% 0.246 16.439);
   --ring: #818cf8;
 
   --color-border: #2e2e36;

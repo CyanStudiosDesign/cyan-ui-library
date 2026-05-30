@@ -18,9 +18,7 @@ import { ReactNode } from "react";
 import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
 import Tooltip from "@/components/ui/tooltip/tooltip";
 import { sep } from "path";
-import { Skeleton } from "@/components/ui/skeleton/Skeleton";
 import { Separator } from "@/components/ui/separator/Separator";
-import { Sheet } from "@/components/ui/sheet/Sheet";
 
 import { Text } from "@/components/ui/typography/Typography";
 
@@ -52,6 +50,8 @@ const fruits = [
   "Watermelon",
 ];
 import Alert from "@/components/ui/alert/Alert";
+import { Skeleton } from "@/components/ui/skeleton/skeleton";
+import { Sheet } from "@/components/ui/sheet/sheet";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -304,6 +304,7 @@ export const registry: ComponentEntry[] = [
       </Sheet>
     ),
   },
+  {
     id: "select",
     name: "Select",
     category: "UI",
@@ -394,70 +395,76 @@ export const registry: ComponentEntry[] = [
           )}
         </div>
       );
-    })
-
+    }),
+  },
   {
-  id: "typography",
-  name: "Typography",
-  category: "UI",
-  preview: (
-    <div className="flex max-w-2xl flex-col gap-6">
-      <div className="space-y-2">
-        <Text variant="h1">Typography</Text>
-        <Text variant="lead">
-          A simple text component built from the design tokens in globals.css.
+    id: "typography",
+    name: "Typography",
+    category: "UI",
+    preview: (
+      <div className="flex max-w-2xl flex-col gap-6">
+        <div className="space-y-2">
+          <Text variant="h1">Typography</Text>
+          <Text variant="lead">
+            A simple text component built from the design tokens in globals.css.
+          </Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Headings</Text>
+          <Text variant="h1">Heading 1</Text>
+          <Text variant="h2">Heading 2</Text>
+          <Text variant="h3">Heading 3</Text>
+          <Text variant="h4">Heading 4</Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Body</Text>
+          <Text variant="para">
+            This is normal paragraph text for body copy and general interface
+            content.
+          </Text>
+          <Text variant="muted">
+            This is muted text for secondary information.
+          </Text>
+          <Text variant="small">
+            This is small text for compact supporting copy.
+          </Text>
+          <Text variant="caption">
+            This is caption text for metadata, notes, and helper content.
+          </Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Inline</Text>
+          <Text variant="label">Email address</Text>
+          <Text variant="link" className="inline-block">
+            View documentation
+          </Text>
+          <Text variant="para">
+            Run <Text variant="code">npm run dev</Text> to start the app.
+          </Text>
+          <Text variant="para">
+            Press <Text variant="kbd">Cmd K</Text> to open search.
+          </Text>
+          <Text variant="para">
+            This sentence has <Text variant="strong">medium emphasis</Text>.
+          </Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Status</Text>
+          <Text variant="success">Your changes were saved successfully.</Text>
+          <Text variant="error">Something went wrong. Please try again.</Text>
+        </div>
+
+        <Text variant="blockquote">
+          Simplicity is the ultimate sophistication.
         </Text>
       </div>
-
-      <div className="space-y-2">
-        <Text variant="h2">Headings</Text>
-        <Text variant="h1">Heading 1</Text>
-        <Text variant="h2">Heading 2</Text>
-        <Text variant="h3">Heading 3</Text>
-        <Text variant="h4">Heading 4</Text>
-      </div>
-
-      <div className="space-y-2">
-        <Text variant="h2">Body</Text>
-        <Text variant="para">
-          This is normal paragraph text for body copy and general interface content.
-        </Text>
-        <Text variant="muted">This is muted text for secondary information.</Text>
-        <Text variant="small">This is small text for compact supporting copy.</Text>
-        <Text variant="caption">
-          This is caption text for metadata, notes, and helper content.
-        </Text>
-      </div>
-
-      <div className="space-y-2">
-        <Text variant="h2">Inline</Text>
-        <Text variant="label">Email address</Text>
-        <Text variant="link" className="inline-block">
-          View documentation
-        </Text>
-        <Text variant="para">
-          Run <Text variant="code">npm run dev</Text> to start the app.
-        </Text>
-        <Text variant="para">
-          Press <Text variant="kbd">Cmd K</Text> to open search.
-        </Text>
-        <Text variant="para">
-          This sentence has <Text variant="strong">medium emphasis</Text>.
-        </Text>
-      </div>
-
-      <div className="space-y-2">
-        <Text variant="h2">Status</Text>
-        <Text variant="success">Your changes were saved successfully.</Text>
-        <Text variant="error">Something went wrong. Please try again.</Text>
-      </div>
-
-      <Text variant="blockquote">
-        Simplicity is the ultimate sophistication.
-      </Text>
-    </div>
-  ),
-},
+    ),
+  },
+  {
     id: "Checkbox",
     name: "Checkbox",
     category: "UI",
@@ -538,6 +545,7 @@ export const registry: ComponentEntry[] = [
     name: "Dialog",
     category: "UI",
     preview: <DialogUi />,
+  },
   //Avatar-----------------------------------------------------
   {
     id: "avatar-profile",
