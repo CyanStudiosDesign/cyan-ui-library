@@ -10,21 +10,23 @@ import Container from "@/components/ui/otp/Container";
 
 ## Basic Usage
 
-`Container` is self-contained and takes no props. Drop it in wherever you need an OTP input.
+`Container` renders 4 fields by default. Drop it in wherever you need an OTP input.
 
 ```tsx
 <Container />
 ```
 
-## How It Works
+## Custom Length
 
-The component renders **4 input fields** by default, controlled by the `input_count` constant at the top of the file.
+Pass a `length` prop to render a different number of fields.
 
 ```tsx
-const input_count = 4;
-```
+// 4 fields (default)
+<Container />
 
-Change this value to render a different number of fields — for example, set it to `6` for a 6-digit OTP.
+// 6 fields
+<Container length={6} />
+```
 
 ## Keyboard Behavior
 
@@ -40,7 +42,9 @@ The component handles focus automatically so users can type through the fields w
 
 ## Container
 
-`Container` takes no props. Input count, focus management, and validation are all handled internally.
+| Prop     | Type     | Default | Description                           |
+| -------- | -------- | ------- | ------------------------------------- |
+| `length` | `number` | `4`     | Number of OTP input fields to render. |
 
 ## Digit-only Validation
 
@@ -63,6 +67,7 @@ The component uses design tokens from `globals.css`, such as:
 - `--color-border`
 - `--color-border-strong`
 - `--color-fg`
+- `--color-fg-muted`
 - `--radius-md`
 - `--shadow-sm`
 - `--spacing-1`, `--spacing-3`, `--spacing-12`
@@ -70,12 +75,9 @@ The component uses design tokens from `globals.css`, such as:
 - `--leading-tight`
 - `--duration-fast`
 
-Each input is `h-20 w-20` (80×80px) with `text-6xl` for large, readable digits. Spacing between fields is controlled by `m-[var(--spacing-3)]`.
+Each input is `h-20 w-20` (80×80px) with `text-5xl` for large, readable digits. Spacing between fields is controlled by `m-[var(--spacing-3)]`.
 
 ```tsx
-// To change the number of fields, update the constant
-const input_count = 6;
-
 // To change field size, update the input className
 className = "h-16 w-16 text-4xl ...";
 ```
@@ -84,7 +86,7 @@ className = "h-16 w-16 text-4xl ...";
 
 - `Container` is a `"use client"` component and must run in the browser.
 - The first input is auto-focused on mount via `useEffect`.
-- Input state is stored as an array of strings, one entry per field.
+- Input state is stored as an array of strings, one entry per field, sized to `length`.
 - `maxLength={1}` is set on each input to prevent multi-character paste into a single field.
 - Focus management is handled via a `useRef` array (`refArr`) that holds references to each input element.
 - To read the final OTP value, join the array: `inputArray.join("")`.

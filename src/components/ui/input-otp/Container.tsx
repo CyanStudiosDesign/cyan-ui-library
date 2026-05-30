@@ -1,11 +1,13 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 
-const input_count = 4;
+type ContainerProps = {
+  length?: number;
+};
 
-const Container = () => {
+const Container = ({ length = 4 }: ContainerProps) => {
   const refArr = useRef<(HTMLInputElement | null)[]>([]);
-  const [inputArray, setInputArray] = useState(new Array(input_count).fill(""));
+  const [inputArray, setInputArray] = useState(new Array(length).fill(""));
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -16,7 +18,7 @@ const Container = () => {
     let newInputArray = [...inputArray];
     newInputArray[index] = val;
     setInputArray(newInputArray);
-    if (val && index < input_count - 1) {
+    if (val && index < length - 1) {
       refArr.current[index + 1]?.focus();
     }
   };
@@ -39,7 +41,7 @@ const Container = () => {
       <h1
         className="
           font-[var(--font-medium)]
-          text-7xl
+          text-5xl
           leading-[var(--leading-tight)]
           tracking-tight
           mt-[var(--spacing-12)]
@@ -61,12 +63,12 @@ const Container = () => {
               border border-[var(--color-border)]
               h-20 w-20
               rounded-[var(--radius-md)]
-              text-6xl
+              text-5xl
               p-[var(--spacing-1)]
               font-[var(--font-medium)]
               m-[var(--spacing-3)]
               text-center
-              text-[var(--color-fg)]
+              text-[var(--color-fg-muted)]
               bg-[var(--color-surface)]
               shadow-[var(--shadow-sm)]
               focus:border-[var(--color-border-strong)]

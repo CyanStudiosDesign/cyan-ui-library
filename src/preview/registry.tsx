@@ -323,6 +323,6 @@ export const registry: ComponentEntry[] = [
     id: "otp-input",
     name: "Otp Input",
     category: "UI",
-    preview: <Container />,
+    preview: <Container length={5} />,
   },
 ];
