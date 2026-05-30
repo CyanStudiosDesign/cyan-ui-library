@@ -48,36 +48,45 @@ return (
 
 ## ModalUi
 
-| Prop          | Type         | Default  | Description                                                       |
-| ------------- | ------------ | -------- | ----------------------------------------------------------------- |
-| `handleClose` | `() => void` | Required | Callback fired when the close button or Cancel button is clicked. |
+| Prop          | Type         | Default  | Description                                                                 |
+| ------------- | ------------ | -------- | --------------------------------------------------------------------------- |
+| `handleClose` | `() => void` | Required | Callback fired when the overlay, close button, or Cancel button is clicked. |
 
 ## Close Behavior
 
-The modal can be closed in two ways — via the `X` icon button in the header, or the Cancel button in the footer. Both call the same `handleClose` callback passed in by the parent.
+The modal can be closed in three ways — clicking the backdrop overlay, the `X` icon button in the header, or the Cancel button in the footer. All three call the same `handleClose` callback passed in by the parent.
 
 ```tsx
+// Backdrop overlay — clicking anywhere outside the modal card
+<div className="fixed inset-0 ..." onClick={handleClose}>
+
 // X button — top right of the modal
 <button onClick={handleClose}>
   <X size={20} />
 </button>
 
-// Cancel button — bottom left of the footer
+// Cancel button — bottom right of the footer
 <button onClick={handleClose}>Cancel</button>
 ```
 
-Note: clicking outside the modal does not close it. Add an `onClick` handler to the overlay `div` if you need that behaviour.
+Click events on the modal card itself are stopped from bubbling up to the overlay using `e.stopPropagation()`, so interacting with the form does not accidentally close the modal.
 
 ## Styling
 
-The modal uses hardcoded Tailwind classes and does not rely on design tokens from `globals.css`. Key styles include:
+The component uses design tokens from `globals.css`, such as:
 
-- `bg-black/40 backdrop-blur-[4px]` — dimmed, blurred overlay
-- `bg-zinc-950` — modal background
-- `border border-white/10` — subtle border
-- `shadow-2xl` — drop shadow
-- `bg-zinc-900/50` — footer and input background
-- `rounded-xl` — modal corner radius
+- `--color-fg`
+- `--color-fg-muted`
+- `--color-fg-inverse`
+- `--color-surface`
+- `--color-canvas`
+- `--color-subtle`
+- `--color-primary`
+- `--color-primary-hover`
+- `--color-border`
+- `--color-border-strong`
+- `--radius-lg`, `--radius-md`
+- `--shadow-md`
 
 To change the modal width, update `max-w-[400px]` on the inner container.
 
@@ -92,7 +101,7 @@ To change the modal width, update `max-w-[400px]` on the inner container.
 ## Notes
 
 - `DialogUi` is a `"use client"` component and must run in the browser.
-- `ModalUi` is a presentational component but is intended to be used inside a `"use client"` boundary since it receives a callback prop.
+- `ModalUi` is a presentational component but must be used inside a `"use client"` boundary since it receives a callback prop.
 - The modal is rendered using `fixed inset-0`, so it overlays the entire viewport regardless of where it is placed in the tree.
 - The Save changes button has no `onClick` handler by default — wire it up to your own submit logic.
 - `ModalUi` contains a Name and Username field. These are uncontrolled inputs with no state — manage them yourself if you need their values.
