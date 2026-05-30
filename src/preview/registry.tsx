@@ -28,6 +28,7 @@ import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
 import DialogUi from "@/components/ui/dialog/DialogUi";
 import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
 import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+import Container from "../components/ui/input-otp/Container";
 
 import {
   CheckboxCard,
@@ -565,5 +566,12 @@ export const registry: ComponentEntry[] = [
     name: "Toast",
     category: "UI",
     preview: <ToastVisibility />,
+  },
+  //OTP INPUT--------------------------------------
+  {
+    id: "otp-input",
+    name: "Otp Input",
+    category: "UI",
+    preview: <Container length={5} />,
   },
 ];
