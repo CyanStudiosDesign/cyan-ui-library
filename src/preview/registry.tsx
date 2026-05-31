@@ -28,6 +28,20 @@ import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
 import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 import Container from "../components/ui/input-otp/Container";
 
+import Spinner from "@/components/ui/spinner/Spinner";
+import { 
+  Loader2, 
+  RefreshCw, 
+  RotateCw, 
+  Compass, 
+  Disc, 
+  Loader, 
+  Settings, 
+  Sun, 
+  HelpCircle, 
+  CircleDot 
+} from "lucide-react";
+
 import {
   CheckboxCard,
   CheckboxDescription,
@@ -501,6 +515,35 @@ export const registry: ComponentEntry[] = [
         </CheckboxCard>
       </div>
     ),
+  },
+  {
+    id: "Spinner",
+    name: "spinner",
+    category: "UI",
+    preview: (
+      <div className="grid grid-cols-4 gap-4">
+            <Spinner />
+            <Spinner size="sm" speed="fast" color="#3b82f6" />
+            <Spinner size="lg" thickness="xl" color="#22c55e" />
+            <Spinner size="xl" speed="fast" thickness="lg" color="#ef4444" />
+            <Spinner size="md" thickness="lg" color="#f97316" />
+            <Spinner size="lg" color="#f7c59f" thickness="sm" />
+            <Spinner size="lg" speed="medium" color="#a855f7" />
+            <Spinner size="md" icon={<Loader2 />} color="#eab308" />
+            <Spinner size="lg" speed="fast" icon={<RefreshCw />} color="#06b6d4" />
+            <Spinner size="xl" icon={<RotateCw />} color="#ec4899" />
+            <Spinner size="lg" speed="fast" icon={<Compass />} color="#10b981" />
+            <Spinner size="md" icon={<Disc />} color="#6366f1" />
+            <Spinner size="sm" thickness="sm" color="#94a3b8" />
+            <Spinner size="md" speed="medium" icon={<Loader2 strokeWidth={5} />} color="#38bdf8" />
+            <Spinner size="xl" speed="fast" icon={<Loader />} color="#f43f5e" />
+            <Spinner size="lg" speed="medium" icon={<Settings />} color="#64748b" />
+            <Spinner size="md" speed="fast" icon={<Sun />} color="#eab308" />
+            <Spinner size="md" thickness="xl" color="#14b8a6" />
+            <Spinner size="sm" speed="medium" icon={<CircleDot />} color="#a855f7" />
+            <Spinner size="xl" speed="fast" icon={<HelpCircle />} color="#6366f1" />
+          </div>
+    )
   },
 
   // ── Blocks ───────────────────────────────────────────────────
