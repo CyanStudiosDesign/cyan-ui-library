@@ -42,6 +42,18 @@ import {
   CircleDot,
 } from "lucide-react";
 
+// Drop Down Menu
+import {
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownLabel,
+  DropdownSeparator,
+  DropdownShortcut,
+  DropdownSub,
+  DropdownTrigger,
+} from "@/components/ui/dropdown-menu/DropDownMenu";
+
 import {
   CheckboxCard,
   CheckboxDescription,
@@ -616,6 +628,45 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "DropDown Menu",
+    name: "Dropdown menu",
+    category: "UI",
+    preview: (
+      <div className="">
+        <Dropdown>
+          <DropdownTrigger>Options</DropdownTrigger>
+
+          <DropdownContent>
+            <DropdownLabel>My Account</DropdownLabel>
+
+            <DropdownItem href="#profile">
+              <span>Profile</span>
+              <DropdownShortcut>⇧⌘P</DropdownShortcut>
+            </DropdownItem>
+
+            <DropdownItem href="#settings">
+              <span>Settings</span>
+              <DropdownShortcut>⌘S</DropdownShortcut>
+            </DropdownItem>
+
+            <DropdownSub label="Invite Users">
+              <DropdownItem><span>Via Email</span></DropdownItem>
+              <DropdownItem><span>Copy Link</span></DropdownItem>
+              <DropdownItem><span>Paste Link</span></DropdownItem>
+            </DropdownSub>
+
+            <DropdownSeparator />
+
+            <DropdownItem className="text-danger hover:bg-danger-subtle">
+              <span>Log out</span>
+              <DropdownShortcut>⇧⌘Q</DropdownShortcut>
+            </DropdownItem>
+          </DropdownContent>
+        </Dropdown>
+      </div>
+    ),
+  },
 
   // ── Blocks ───────────────────────────────────────────────────
   {
@@ -660,6 +711,7 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: <DialogUi />,
   },
+
   //Avatar-----------------------------------------------------
   {
     id: "avatar-profile",
