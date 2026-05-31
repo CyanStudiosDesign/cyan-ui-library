@@ -1,305 +1,275 @@
-# Invoice Table Component
+# Table
 
-A modern and responsive invoice table component built using React and Tailwind CSS.
+A reusable compound Table component built with React and Tailwind CSS.
 
-This component displays invoice details such as:
+The component is split into multiple building blocks, allowing you to compose tables in a clean and flexible way.
 
-- Invoice Number
-- Payment Status
-- Payment Method
-- Amount
+## Preview
 
-The component is fully dynamic and renders invoice data using the JavaScript `.map()` method.
-
----
-
-# Preview
-
-The table includes:
-
-- Dark theme UI
-- Hover effects
-- Footer total section
-- Clean spacing
-- Responsive centered layout
-
-Watch this component in dark theme for the best UI experience.
+| Invoice | Status | Method | Amount |
+|----------|----------|----------|----------|
+| INV001 | Paid | Credit Card | $250.00 |
+| INV002 | Pending | PayPal | $150.00 |
+| INV003 | Unpaid | Bank Transfer | $350.00 |
 
 ---
 
-# Tech Stack
+## File Structure
 
-- React
-- JavaScript
-- Tailwind CSS
-
----
-
-# Component Structure
-
-```bash
+```txt
 table/
-│
-├── Body.jsx
+├── Table.tsx
+├── TableHeader.tsx
+├── TableBody.tsx
+├── TableRow.tsx
+├── TableHead.tsx
+├── TableCell.tsx
+├── TableFooter.tsx
+├── TableCaption.tsx
+├── TableDemo.tsx
 └── README.md
 ```
 
 ---
 
-# How This Component Works
+## Features
 
-## 1. Import React
-
-```jsx
-import React from "react";
-```
-
-React is imported to create the component.
-
----
-
-# 2. Data Array
-
-```jsx
-const data = [
-  {
-    Invoice :"INV001",
-    Status : "Paid",
-    Method : "Credit Card",
-    Amount : "$2500.00"
-  }
-]
-```
-
-A `data` array is created at the top of the file.
-
-Each object inside the array represents one invoice.
-
-Every invoice contains:
-
-| Property | Description |
-|---|---|
-| `Invoice` | Invoice ID |
-| `Status` | Payment status |
-| `Method` | Payment method |
-| `Amount` | Invoice amount |
+- Compound component pattern
+- Fully composable
+- Custom styling through className
+- Tailwind CSS based
+- Supports headers, body, footer, and captions
+- TypeScript support
 
 ---
 
-# 3. Functional Component
+## Installation
 
-```jsx
-export default function Body()
-```
+Copy the `table` folder into your project.
 
-A React functional component named `Body` is created and exported.
-
-This component returns the complete invoice table UI.
-
----
-
-# 4. Main Container
-
-```jsx
-<div className="flex justify-center items-center h-screen w-full flex-col gap-4">
-```
-
-This div is used to center the content on the screen.
-
-### Tailwind Classes Used
-
-| Class | Purpose |
-|---|---|
-| `flex` | Enables flexbox |
-| `justify-center` | Centers horizontally |
-| `items-center` | Centers vertically |
-| `h-screen` | Full screen height |
-| `w-full` | Full width |
-| `flex-col` | Vertical layout |
-| `gap-4` | Adds spacing |
-
----
-
-# 5. Table Element
-
-```jsx
-<table className="w-[500px] border-collapse text-white">
-```
-
-Creates the invoice table.
-
-### Styling Used
-
-| Class | Purpose |
-|---|---|
-| `w-[500px]` | Fixed table width |
-| `border-collapse` | Removes double borders |
-| `text-white` | White text color |
-
----
-
-# 6. Table Header
-
-```jsx
-<thead>
-```
-
-The table header contains column titles.
-
-### Columns
-
-- Invoice
-- Status
-- Method
-- Amount
-
-```jsx
-<tr className="hover:bg-zinc-800 border-b border-zinc-800">
-```
-
-Adds:
-
-- bottom border
-- hover background effect
-
----
-
-# 7. Table Body
-
-```jsx
-<tbody>
-```
-
-The table body renders all invoices dynamically using `.map()`.
-
-```jsx
-{data.map((data) => (
-```
-
-The `.map()` method loops through every invoice object and creates a new table row.
-
-Each row displays:
-
-```jsx
-<td>{data.Invoice}</td>
-<td>{data.Status}</td>
-<td>{data.Method}</td>
-<td>{data.Amount}</td>
+```txt
+src/
+└── components/
+    └── ui/
+        └── table/
+            ├── Table.tsx
+            ├── TableHeader.tsx
+            ├── TableBody.tsx
+            ├── TableRow.tsx
+            ├── TableHead.tsx
+            ├── TableCell.tsx
+            ├── TableFooter.tsx
+            ├── TableCaption.tsx
+            ├── TableDemo.tsx
+            └── README.md
 ```
 
 ---
 
-# 8. Key Property
+## Basic Usage
 
-```jsx
-key={data.Invoice}
-```
+```tsx
+import { Table } from "./Table";
+import { TableHeader } from "./TableHeader";
+import { TableRow } from "./TableRow";
+import { TableHead } from "./TableHead";
+import { TableBody } from "./TableBody";
+import { TableCell } from "./TableCell";
 
-React requires a unique `key` for every item inside a loop.
-
-Here, the invoice ID is used as the unique key.
-
----
-
-# 9. Table Footer
-
-```jsx
-<tfoot>
-```
-
-The footer section displays the total amount.
-
-```jsx
-<td colSpan={3}>Total</td>
-```
-
-`colSpan={3}` merges three columns into one cell.
-
-The final column shows the total amount.
-
----
-
-# 10. Footer Description
-
-```jsx
-<div className="text-zinc-400">
-  A list of your recent invoices.
-</div>
-```
-
-Displays a small muted description below the table.
-
----
-
-# Tailwind CSS Classes Used
-
-| Class | Purpose |
-|---|---|
-| `bg-zinc-900` | Dark background |
-| `hover:bg-zinc-800` | Hover effect |
-| `border-zinc-800` | Border color |
-| `text-white` | White text |
-| `text-zinc-400` | Muted text |
-| `text-right` | Align text right |
-| `p-2` | Padding |
-| `font-bold` | Bold text |
-
----
-
-# Features
-
-- Dynamic invoice rendering
-- Clean dark UI
-- Hover effects
-- Responsive centered layout
-- Footer total section
-- Reusable component structure
-- Beginner friendly code
-
----
-
-# Usage
-
-```jsx
-import Body from "./Body";
-```
-
----
-
-# Example
-
-```jsx
-function App() {
+export default function Example() {
   return (
-    <div className="bg-black min-h-screen">
-      <Body />
-    </div>
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Name</TableHead>
+          <TableHead>Email</TableHead>
+        </TableRow>
+      </TableHeader>
+
+      <TableBody>
+        <TableRow>
+          <TableCell>John Doe</TableCell>
+          <TableCell>john@example.com</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
   );
 }
 ```
 
 ---
 
-# Customization
+## Complete Example
 
-You can easily customize:
+```tsx
+<Table className="w-[500px]">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
 
-- table width
-- colors
-- typography
-- spacing
-- hover effects
-- borders
+  <TableBody>
+    <TableRow>
+      <TableCell>INV001</TableCell>
+      <TableCell>Paid</TableCell>
+      <TableCell>Credit Card</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
 
-using Tailwind utility classes.
+  <TableFooter>
+    <TableRow>
+      <TableCell>Total</TableCell>
+      <TableCell />
+      <TableCell />
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>
+
+<TableCaption>
+  A list of your recent invoices.
+</TableCaption>
+```
 
 ---
 
-# Notes
+## Components
 
-- This component uses Tailwind CSS utility classes directly.
-- Global CSS or theme variables are not used in this component.
-- The table data is currently static but can easily be replaced with API data.
+### Table
+
+Root table container.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
 
 ---
 
+### TableHeader
+
+Wrapper around the table header.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+### TableBody
+
+Wrapper around the table body.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+### TableRow
+
+Represents a single row.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+### TableHead
+
+Represents a header cell.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+### TableCell
+
+Represents a body cell.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+### TableFooter
+
+Wrapper around the table footer.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+### TableCaption
+
+Displays a caption below the table.
+
+| Prop | Type |
+|--------|--------|
+| children | ReactNode |
+| className | string |
+
+---
+
+## Demo Component
+
+The package includes a ready-made demo component.
+
+```tsx
+import TableDemo from "./TableDemo";
+
+export default function Example() {
+  return <TableDemo />;
+}
+```
+
+---
+
+## Registry Example
+
+```tsx
+{
+  id: "table",
+  name: "Table",
+  category: "Blocks",
+  preview: <TableDemo />,
+}
+```
+
+This allows users to preview the entire table component directly from your component registry.
+
+---
+
+## Dependencies
+
+```tsx
+import { cn } from "@/lib/utils";
+```
+
+Used for merging default and custom class names.
+
+---
+
+## Notes
+
+- Built using the Compound Component Pattern.
+- Each table section is a separate reusable component.
+- Designed for design systems and component libraries.
+- Supports custom Tailwind styling through className props.

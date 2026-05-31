@@ -1,9 +1,18 @@
-import TableBody from "./TableBody";
+import { cn } from "@/lib/utils";
+import React, { ReactNode } from "react";
 
-export default function Table() {
+interface Props {
+  children: ReactNode;
+  className?: string;
+}
+export const Table = ({ className, children }: Props) => {
   return (
     <>
-      <div><TableBody/></div>
+      <table
+        className={cn( "w-[500px] border-collapse text-fg",className)}
+      >
+        {children}
+      </table>
     </>
   );
-}
+};

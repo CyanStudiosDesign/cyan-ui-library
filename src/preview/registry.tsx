@@ -16,6 +16,9 @@ import { ReactNode } from "react";
 
 import  Tooltip  from "@/components/ui/tooltip/tooltip";
 
+import { ProgressDemo } from "@/components/ui/progress/ProgressDemo";
+import TableDemo from "@/components/blocks/table/TableDemo";
+
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -71,6 +74,13 @@ export const registry: ComponentEntry[] = [
     ),
   },
   {
+  id: "progress",
+  name: "Progress",
+  category: "ui",
+  preview: <ProgressDemo />,
+},
+
+  {
     id: "Tooltip",
     name: "Tooltip",
     category: "UI",
@@ -107,6 +117,12 @@ export const registry: ComponentEntry[] = [
     </div>
     ),
   },
+  {
+  id: "table",
+  name: "Table",
+  category: "blocks",
+  preview: <TableDemo />,
+},
 
   {
     id: "badge",
