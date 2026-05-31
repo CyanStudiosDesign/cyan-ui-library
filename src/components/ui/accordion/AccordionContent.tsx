@@ -1,7 +1,8 @@
 "use client";
 
 import { ReactNode, type HTMLAttributes } from "react";
-import { useAccordionItem } from "./AccordianItem";
+import { useAccordionItem } from "./AccordionItem";
+import { cn } from "@/lib/utils";
 
 type AccordionContentProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
@@ -9,7 +10,7 @@ type AccordionContentProps = HTMLAttributes<HTMLDivElement> & {
 
 export default function AccordionContent({
   children,
-  className = "",
+  className,
   ...props
 }: AccordionContentProps) {
   const { contentId, isOpen, triggerId } = useAccordionItem();
@@ -17,18 +18,18 @@ export default function AccordionContent({
   return (
     <div
       aria-labelledby={triggerId}
-      className={`grid transition-all duration-300 ease-in-out ${
-        isOpen
-          ? "grid-rows-[1fr] opacity-100"
-          : "grid-rows-[0fr] opacity-0"
-      }`}
-      hidden={false}
+      className={cn(
+        "grid transition-all duration-200 ease-out",
+        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+      )}
       id={contentId}
       role="region"
       {...props}
     >
       <div className="overflow-hidden">
-        <div className={className}>{children}</div>
+        <div className={cn("px-4 pb-4 pt-1 text-sm leading-normal text-fg-muted", className)}>
+          {children}
+        </div>
       </div>
     </div>
   );

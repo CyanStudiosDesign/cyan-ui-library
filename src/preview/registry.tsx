@@ -6,15 +6,34 @@
 // That's it.
 // ─────────────────────────────────────────────────────────────
 
+import React from "react";
+
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordian";
+} from "@/components/ui/accordion";
 import { ReactNode } from "react";
+import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
+import Tooltip from "@/components/ui/tooltip/tooltip";
+import { sep } from "path";
+import { Separator } from "@/components/ui/separator/Separator";
 
-import  Tooltip  from "@/components/ui/tooltip/tooltip";
+import { Text } from "@/components/ui/typography/Typography";
+
+import { Select, SelectGroup, SelectItem } from "@/components/ui/select";
+import DialogUi from "@/components/ui/dialog/DialogUi";
+import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
+import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+import Container from "../components/ui/input-otp/Container";
+
+import {
+  CheckboxCard,
+  CheckboxDescription,
+  CheckboxIndicator,
+  CheckboxLabel,
+} from "@/components/ui/checkbox";
 
 import { ProgressDemo } from "@/components/ui/progress/ProgressDemo";
 import TableDemo from "@/components/blocks/table/TableDemo";
@@ -23,6 +42,19 @@ import TableDemo from "@/components/blocks/table/TableDemo";
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
 // import { Alert }  from "@/components/ui/Alert/Alert"
+
+const fruits = [
+  "Apple",
+  "Banana",
+  "Orange",
+  "Mango",
+  "Pineapple",
+  "Grapes",
+  "Watermelon",
+];
+import Alert from "@/components/ui/alert/Alert";
+import { Skeleton } from "@/components/ui/skeleton/skeleton";
+import { Sheet } from "@/components/ui/sheet/sheet";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -65,12 +97,59 @@ export const registry: ComponentEntry[] = [
     name: "Accordion",
     category: "UI",
     preview: (
-      <Accordion>
-        <AccordionItem value="">
-          <AccordionTrigger>X</AccordionTrigger>
-          <AccordionContent>Y</AccordionContent>
-        </AccordionItem>
-      </Accordion>
+      <div className="max-w-xl flex gap-2 flex-col">
+        <Accordion defaultValue="shipping" type="single">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+
+        <Accordion type="multiple" defaultValue="shipping">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How does shipping work?</AccordionTrigger>
+            <AccordionContent>
+              Orders are packed within 24 hours and include tracking once they
+              leave the warehouse.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>
+              Yes. Unused items can be returned within 30 days with the original
+              receipt.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="support">
+            <AccordionTrigger>Where can I get support?</AccordionTrigger>
+            <AccordionContent>
+              Contact the support team from your account page and we will help
+              you out.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
     ),
   },
   {
@@ -86,43 +165,45 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="flex gap-10">
-        
-        <Tooltip tooltipText="Tooltip on Left" position="left">
-          <button className="rounded bg-purple-500 px-4 py-2 text-white">
-            Left
-          </button>
-        </Tooltip>
-        
-        <Tooltip tooltipText="Tooltip on Top" position="top">
-          <button className="rounded bg-blue-500 px-4 py-2 text-white">
-            Top
-          </button>
-        </Tooltip>
+        <div className="flex gap-10">
+          <Tooltip tooltipText="Tooltip on Left" position="left">
+            <button className="rounded bg-purple-500 px-4 py-2 text-white">
+              Left
+            </button>
+          </Tooltip>
 
-        <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
-          <button className="rounded bg-green-500 px-4 py-2 text-white">
-            Bottom
-          </button>
-        </Tooltip>
+          <Tooltip tooltipText="Tooltip on Top" position="top">
+            <button className="rounded bg-blue-500 px-4 py-2 text-white">
+              Top
+            </button>
+          </Tooltip>
 
+          <Tooltip tooltipText="Tooltip on Bottom" position="bottom">
+            <button className="rounded bg-green-500 px-4 py-2 text-white">
+              Bottom
+            </button>
+          </Tooltip>
 
-        <Tooltip tooltipText="Tooltip on Right" position="right">
-          <button className="rounded bg-red-500 px-4 py-2 text-white">
-            Right
-          </button>
-        </Tooltip>
-
+          <Tooltip tooltipText="Tooltip on Right" position="right">
+            <button className="rounded bg-red-500 px-4 py-2 text-white">
+              Right
+            </button>
+          </Tooltip>
+        </div>
       </div>
-    </div>
     ),
   },
   {
-  id: "table",
-  name: "Table",
-  category: "blocks",
-  preview: <TableDemo />,
-},
+    id: "scroll-area",
+    name: "Scroll Area",
+    category: "UI",
+    preview: (
+      <div className="flex items-center justify-center">
+        <ScrollArea title="Fruits" items={fruits} height="320px" />
+      </div>
+    ),
+  },
+ 
 
   {
     id: "badge",
@@ -189,6 +270,250 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4">
+        <Skeleton className="h-4 w-40 rounded-md" />
+        <Skeleton className="h-4 w-32 rounded-md" />
+        <Skeleton className="h-20 w-full rounded-md" />
+      </div>
+    ),
+  },
+
+  {
+    id: "separator",
+    name: "Separator",
+    category: "UI",
+    preview: (
+      <div className="flex items-center gap-4 text-sm text-fg">
+        <span>Dashboard</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Analytics</span>
+
+        <Separator variant="vertical" className="h-6" />
+
+        <span>Settings</span>
+      </div>
+    ),
+  },
+
+  {
+    id: "sheet",
+    name: "Sheet",
+    category: "UI",
+    preview: (
+      <Sheet>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-lg font-medium text-fg">Sheet Component</h2>
+
+          <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
+        </div>
+      </Sheet>
+    ),
+  },
+  {
+    id: "select",
+    name: "Select",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4 max-w-sm">
+        <Select title="Select an option">
+          <SelectGroup title="Fruits">
+            <SelectItem>Apple</SelectItem>
+            <SelectItem>Banana</SelectItem>
+            <SelectItem>Orange</SelectItem>
+            <SelectItem>Blueberry</SelectItem>
+            <SelectItem>Strawberry</SelectItem>
+            <SelectItem>Grapes</SelectItem>
+            <SelectItem>Pineapple</SelectItem>
+          </SelectGroup>
+
+          <SelectGroup title="Vegetables">
+            <SelectItem>Carrot</SelectItem>
+            <SelectItem>Broccoli</SelectItem>
+            <SelectItem>Spinach</SelectItem>
+            <SelectItem>Tomato</SelectItem>
+            <SelectItem>Cucumber</SelectItem>
+            <SelectItem>Bell Pepper</SelectItem>
+            <SelectItem>Onion</SelectItem>
+          </SelectGroup>
+        </Select>
+      </div>
+    ),
+  },
+  {
+    id: "alert",
+    name: "Alert",
+    category: "UI",
+    preview: React.createElement(() => {
+      const [visibleAlerts, setVisibleAlerts] = React.useState({
+        error: true,
+        info: true,
+        success: true,
+        warning: true,
+      });
+
+      const handleClose = (key: keyof typeof visibleAlerts) => {
+        setVisibleAlerts((prev) => ({
+          ...prev,
+          [key]: false,
+        }));
+      };
+      return (
+        <div className="flex flex-col gap-4 w-full">
+          {visibleAlerts.error && (
+            <Alert
+              severity="error"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("error")}
+            />
+          )}
+
+          {visibleAlerts.info && (
+            <Alert
+              severity="info"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("info")}
+            />
+          )}
+
+          {visibleAlerts.success && (
+            <Alert
+              severity="success"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("success")}
+            />
+          )}
+
+          {visibleAlerts.warning && (
+            <Alert
+              severity="warning"
+              variant="subtle"
+              title="Storage Limit"
+              description="Your workspace is currently at 84% capacity limit."
+              onClose={() => handleClose("warning")}
+            />
+          )}
+        </div>
+      );
+    }),
+  },
+  {
+    id: "typography",
+    name: "Typography",
+    category: "UI",
+    preview: (
+      <div className="flex max-w-2xl flex-col gap-6">
+        <div className="space-y-2">
+          <Text variant="h1">Typography</Text>
+          <Text variant="lead">
+            A simple text component built from the design tokens in globals.css.
+          </Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Headings</Text>
+          <Text variant="h1">Heading 1</Text>
+          <Text variant="h2">Heading 2</Text>
+          <Text variant="h3">Heading 3</Text>
+          <Text variant="h4">Heading 4</Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Body</Text>
+          <Text variant="para">
+            This is normal paragraph text for body copy and general interface
+            content.
+          </Text>
+          <Text variant="muted">
+            This is muted text for secondary information.
+          </Text>
+          <Text variant="small">
+            This is small text for compact supporting copy.
+          </Text>
+          <Text variant="caption">
+            This is caption text for metadata, notes, and helper content.
+          </Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Inline</Text>
+          <Text variant="label">Email address</Text>
+          <Text variant="link" className="inline-block">
+            View documentation
+          </Text>
+          <Text variant="para">
+            Run <Text variant="code">npm run dev</Text> to start the app.
+          </Text>
+          <Text variant="para">
+            Press <Text variant="kbd">Cmd K</Text> to open search.
+          </Text>
+          <Text variant="para">
+            This sentence has <Text variant="strong">medium emphasis</Text>.
+          </Text>
+        </div>
+
+        <div className="space-y-2">
+          <Text variant="h2">Status</Text>
+          <Text variant="success">Your changes were saved successfully.</Text>
+          <Text variant="error">Something went wrong. Please try again.</Text>
+        </div>
+
+        <Text variant="blockquote">
+          Simplicity is the ultimate sophistication.
+        </Text>
+      </div>
+    ),
+  },
+  {
+    id: "Checkbox",
+    name: "Checkbox",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-6 px-10 py-4 justify-center">
+        <CheckboxLabel>
+          <CheckboxIndicator />
+          Accept terms and conditions
+        </CheckboxLabel>
+
+        <div className="flex flex-col gap-1">
+          <CheckboxLabel>
+            <CheckboxIndicator />
+            Accept terms and conditions
+          </CheckboxLabel>
+          <CheckboxDescription>
+            By clicking this checkbox, you agree to the terms.
+          </CheckboxDescription>
+        </div>
+
+        <CheckboxLabel>
+          <CheckboxIndicator disabled />
+          Accept terms and conditions
+        </CheckboxLabel>
+
+        <CheckboxCard>
+          <CheckboxLabel>
+            <CheckboxIndicator />
+            Enable notifications
+          </CheckboxLabel>
+          <CheckboxDescription>
+            You can enable or disable notifications at any time.
+          </CheckboxDescription>
+        </CheckboxCard>
+      </div>
+    ),
+  },
 
   // ── Blocks ───────────────────────────────────────────────────
   {
@@ -227,4 +552,52 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "dialog",
+    name: "Dialog",
+    category: "UI",
+    preview: <DialogUi />,
+  },
+  //Avatar-----------------------------------------------------
+  {
+    id: "avatar-profile",
+    name: "Avatar",
+    category: "UI",
+    preview: (
+      <div className="flex gap-4 items-center">
+        <AvatarProfile
+          imageUrl="/studio.jpg"
+          imageAlt="Profile Image"
+          fallbackText="CS"
+        />
+
+        <AvatarProfile
+          imageUrl="/tudio.jpg"
+          imageAlt="Broken Image"
+          fallbackText="CS"
+        />
+      </div>
+    ),
+  },
+
+  //Toast----------------------------------------------------
+  {
+    id: "toast",
+    name: "Toast",
+    category: "UI",
+    preview: <ToastVisibility />,
+  },
+  //OTP INPUT--------------------------------------
+  {
+    id: "otp-input",
+    name: "Otp Input",
+    category: "UI",
+    preview: <Container length={5} />,
+  },
+  {
+  id: "table",
+  name: "Table",
+  category: "blocks",
+  preview: <TableDemo />,
+},
 ];

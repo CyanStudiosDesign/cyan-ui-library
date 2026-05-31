@@ -69,9 +69,10 @@ export const legalLinks = [
   { title: "Telehealth Consent & Open Payments", link: "/telehealth-consent" },
   { title: "Consumer Health Data Privacy Policy", link: "/health-privacy" },
   { title: "Your privacy choices", link: "/privacy-choices" },
-  {title:"consumer health jairaj ",links:"/google"},
+  {title:"consumer health good ",links:"/google"},
   
 ];
 
 export const copyrightText =
   "© 2026 Hims & Hers Health, Inc. All rights reserved. HIMS, HERS, H, and HIMS & HERS are trademarks of Hims, Inc.";
+   
