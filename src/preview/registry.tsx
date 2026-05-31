@@ -60,6 +60,9 @@ export interface ComponentEntry {
   preview: ReactNode; // what renders in the main area
 }
 
+import Toggle from "@/components/ui/toggle/Toggle";
+import { Bookmark, Star, Circle, Apple } from "lucide-react";
+
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
   {
@@ -501,6 +504,53 @@ export const registry: ComponentEntry[] = [
         </CheckboxCard>
       </div>
     ),
+  },
+  {
+    id: "Toggle",
+    name: "toggle",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-2">
+      <Toggle
+      label="Bookmark"
+      ariaLabel="Bookmark this page"
+      icon={<Bookmark />}
+      variant="secondary"
+      size="sm"
+      defaultChecked={false}
+      // disabled
+    />
+
+    <Toggle
+      label="Star"
+      ariaLabel="Bookmark this page"
+      icon={<Star />}
+      variant="secondary"
+      size="md"
+      defaultChecked={false}
+      // disabled
+    />
+
+    <Toggle
+      label="Circle"
+      ariaLabel="Bookmark this page"
+      icon={<Circle />}
+      variant="secondary"
+      size="lg"
+      defaultChecked={false}
+      // disabled
+    />
+    <Toggle
+      label="Apple"
+      ariaLabel="Bookmark this page"
+      icon={<Apple />}
+      variant="secondary"
+      size="lg"
+      defaultChecked={false}
+      disabled
+    />
+    </div>
+    )
   },
 
   // ── Blocks ───────────────────────────────────────────────────
