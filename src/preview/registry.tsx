@@ -55,6 +55,7 @@ const fruits = [
 import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
+import TabsDemo from "@/components/blocks/tabs/TabsDemo";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -599,5 +600,11 @@ export const registry: ComponentEntry[] = [
   name: "Table",
   category: "blocks",
   preview: <TableDemo />,
+},
+{
+  id: "tabs",
+  name: "Tabs",
+  category: "blocks",
+  preview: <TabsDemo />,
 },
 ];
