@@ -54,7 +54,11 @@ import {
   DropdownTrigger,
 } from "@/components/ui/dropdown-menu/DropDownMenu";
 
-import { RangeSlider, RangeSliderContent, RangeSliderThumb } from "@/components/ui/range-slider/RangeSlider";
+import {
+  RangeSlider,
+  RangeSliderContent,
+  RangeSliderThumb,
+} from "@/components/ui/range-slider/RangeSlider";
 
 import {
   CheckboxCard,
@@ -100,7 +104,7 @@ import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
- //-------------------------------Accordion-------------------------------
+  //-------------------------------Accordion-------------------------------
   {
     id: "accordion",
     name: "Accordion",
@@ -163,61 +167,61 @@ export const registry: ComponentEntry[] = [
   },
   //-------------------------------Button-------------------------------
   {
-  id: "button",
-  name: "Button",
-  category: "UI",
-  preview: (
-    <div className="flex max-w-3xl flex-col gap-6">
-      <div className="space-y-2">
-        <h2 className="text-lg font-medium leading-tight text-fg">
-          Button Variants
-        </h2>
+    id: "button",
+    name: "Button",
+    category: "UI",
+    preview: (
+      <div className="flex max-w-3xl flex-col gap-6">
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Button Variants
+          </h2>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <Button>Primary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="subtle">Subtle</Button>
-          <Button variant="danger">Danger</Button>
-          <Button variant="info">Info</Button>
-          <Button variant="success">Success</Button>
-          <Button variant="warning">Warning</Button>
-          <Button variant="link">Link</Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>Primary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="subtle">Subtle</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="info">Info</Button>
+            <Button variant="success">Success</Button>
+            <Button variant="warning">Warning</Button>
+            <Button variant="link">Link</Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Button Sizes
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button size="icon">+</Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Disabled
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button disabled>Primary</Button>
+            <Button variant="outline" disabled>
+              Outline
+            </Button>
+            <Button variant="danger" disabled>
+              Danger
+            </Button>
+          </div>
         </div>
       </div>
-
-      <div className="space-y-2">
-        <h2 className="text-lg font-medium leading-tight text-fg">
-          Button Sizes
-        </h2>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Button size="sm">Small</Button>
-          <Button size="md">Medium</Button>
-          <Button size="lg">Large</Button>
-          <Button size="icon">+</Button>
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <h2 className="text-lg font-medium leading-tight text-fg">
-          Disabled
-        </h2>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Button disabled>Primary</Button>
-          <Button variant="outline" disabled>
-            Outline
-          </Button>
-          <Button variant="danger" disabled>
-            Danger
-          </Button>
-        </div>
-      </div>
-    </div>
-  ),
-},
-//-------------------------------Tooltip-------------------------------
+    ),
+  },
+  //-------------------------------Tooltip-------------------------------
   {
     id: "progress",
     name: "Progress",
@@ -273,15 +277,15 @@ export const registry: ComponentEntry[] = [
 
   //-------------------------------Navigation Menu-------------------------------
   {
-  id: "navigation-menu",
-  name: "Navigation Menu",
-  category: "UI",
-  preview: (
-    <div className="min-h-56 max-w-3xl">
-      <NavigationMenu />
-    </div>
-  ),
-},
+    id: "navigation-menu",
+    name: "Navigation Menu",
+    category: "UI",
+    preview: (
+      <div className="min-h-56 max-w-3xl">
+        <NavigationMenu />
+      </div>
+    ),
+  },
   //-------------------------------Separator-------------------------------
   {
     id: "badge",
@@ -738,114 +742,165 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="max-w-md space-y-8">
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                1. Default Single Handle (Volume/Progress)
-              </label>
-              <RangeSlider min={0} max={100} defaultValue={[40]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                2. Standard Dual Handle Range (Default Colors)
-              </label>
-              <RangeSlider min={0} max={100} defaultValue={[25, 75]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-                <RangeSliderThumb index={1} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                3. Deep Pink Single Handle (Step 10)
-              </label>
-              <RangeSlider min={0} max={100} step={10} colorScheme="deeppink" defaultValue={[30]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                4. Edge-to-Edge Span (Disabled)
-              </label>
-              <RangeSlider min={0} max={100} step={10} disabled defaultValue={[0, 100]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-                <RangeSliderThumb index={1} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                5. Design System Tokens (CSS Variable)
-              </label>
-              <RangeSlider colorScheme="var(--color-warning, #f59e0b)" defaultValue={[60]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                6. High-Increment Aggressive Snapping (Min 1, Max 5, Step 1)
-              </label>
-              <RangeSlider min={1} max={5} step={1} colorScheme="#10b981" defaultValue={[2, 4]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-                <RangeSliderThumb index={1} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                7. Macro Scale Financial Bounds (0 to 10,000, Step 250)
-              </label>
-              <RangeSlider min={0} max={10000} step={250} colorScheme="#0284c7" defaultValue={[1250, 6750]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-                <RangeSliderThumb index={1} />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                8. Modified Track Height Layout (Chunkier Styling)
-              </label>
-              <RangeSlider min={0} max={100} colorScheme="#e11d48" defaultValue={[50]}>
-                <RangeSliderContent className="h-4 w-full bg-rose-100 rounded-md" />
-                <RangeSliderThumb index={0} className="h-6 w-6 bg-white border-2 rounded-md shadow-lg" />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                9. Minimalist Precision Variant (Thin Track, Large Handle)
-              </label>
-              <RangeSlider min={0} max={100} colorScheme="#111827" defaultValue={[15, 85]}>
-                <RangeSliderContent className="h-0.5 w-full bg-gray-100" />
-                <RangeSliderThumb index={0} className="h-7 w-7 bg-gray-900 border-4 border-white shadow-xl hover:scale-105" />
-                <RangeSliderThumb index={1} className="h-7 w-7 bg-gray-900 border-4 border-white shadow-xl hover:scale-105" />
-              </RangeSlider>
-            </div>
-      
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                10. Negative Bounds Spectrum (-100 to +100, Center Balanced)
-              </label>
-              <RangeSlider min={-100} max={100} step={5} colorScheme="#7c3aed" defaultValue={[-50, 25]}>
-                <RangeSliderContent />
-                <RangeSliderThumb index={0} />
-                <RangeSliderThumb index={1} />
-              </RangeSlider>
-            </div>
-      
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            1. Default Single Handle (Volume/Progress)
+          </label>
+          <RangeSlider min={0} max={100} defaultValue={[40]}>
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            2. Standard Dual Handle Range (Default Colors)
+          </label>
+          <RangeSlider min={0} max={100} defaultValue={[25, 75]}>
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            3. Deep Pink Single Handle (Step 10)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            step={10}
+            colorScheme="deeppink"
+            defaultValue={[30]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            4. Edge-to-Edge Span (Disabled)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            step={10}
+            disabled
+            defaultValue={[0, 100]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            5. Design System Tokens (CSS Variable)
+          </label>
+          <RangeSlider
+            colorScheme="var(--color-warning, #f59e0b)"
+            defaultValue={[60]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            6. High-Increment Aggressive Snapping (Min 1, Max 5, Step 1)
+          </label>
+          <RangeSlider
+            min={1}
+            max={5}
+            step={1}
+            colorScheme="#10b981"
+            defaultValue={[2, 4]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            7. Macro Scale Financial Bounds (0 to 10,000, Step 250)
+          </label>
+          <RangeSlider
+            min={0}
+            max={10000}
+            step={250}
+            colorScheme="#0284c7"
+            defaultValue={[1250, 6750]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            8. Modified Track Height Layout (Chunkier Styling)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            colorScheme="#e11d48"
+            defaultValue={[50]}
+          >
+            <RangeSliderContent className="h-4 w-full bg-rose-100 rounded-md" />
+            <RangeSliderThumb
+              index={0}
+              className="h-6 w-6 bg-white border-2 rounded-md shadow-lg"
+            />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            9. Minimalist Precision Variant (Thin Track, Large Handle)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            colorScheme="#111827"
+            defaultValue={[15, 85]}
+          >
+            <RangeSliderContent className="h-0.5 w-full bg-gray-100" />
+            <RangeSliderThumb
+              index={0}
+              className="h-7 w-7 bg-gray-900 border-4 border-white shadow-xl hover:scale-105"
+            />
+            <RangeSliderThumb
+              index={1}
+              className="h-7 w-7 bg-gray-900 border-4 border-white shadow-xl hover:scale-105"
+            />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            10. Negative Bounds Spectrum (-100 to +100, Center Balanced)
+          </label>
+          <RangeSlider
+            min={-100}
+            max={100}
+            step={5}
+            colorScheme="#7c3aed"
+            defaultValue={[-50, 25]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
       </div>
-    )
+    ),
   },
 
   // ── Blocks ───────────────────────────────────────────────────
@@ -981,4 +1036,3 @@ export const registry: ComponentEntry[] = [
     preview: <Switch switchText="Aeroplane Mode" />,
   },
 ];
-  
