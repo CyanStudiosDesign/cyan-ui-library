@@ -92,7 +92,7 @@ export interface ComponentEntry {
 
 import Toggle from "@/components/ui/toggle/Toggle";
 import { Bookmark, Star, Circle, Apple } from "lucide-react";
-
+import Switch from "@/components/ui/switch/Switch";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
   {
@@ -794,5 +794,11 @@ export const registry: ComponentEntry[] = [
         </Marquee>
       </div>
     ),
+  },
+  {
+    id: "switch",
+    name: "Switch",
+    category: "UI",
+    preview: <Switch switchText="Aeroplane Mode" />,
   },
 ];
