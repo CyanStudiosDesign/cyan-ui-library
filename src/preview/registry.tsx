@@ -81,6 +81,8 @@ const fruits = [
 import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
+import { Button } from "@/components/ui/buttons/Buttons";
+import NavigationMenu from "@/components/ui/navigationMenu/NavigationMenu";
 import Marquee from "@/components/ui/marquee/Marquee";
 
 export interface ComponentEntry {
@@ -95,33 +97,7 @@ import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
-  {
-    id: "button",
-    name: "Button",
-    category: "UI",
-    preview: (
-      <div className="flex flex-wrap gap-3 items-center">
-        <button className="bg-primary text-fg-inverse px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
-          Primary
-        </button>
-        <button className="border border-primary text-primary px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
-          Outline
-        </button>
-        <button className="border border-border text-fg-muted px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
-          Ghost
-        </button>
-        <button
-          disabled
-          className="bg-disabled text-fg-subtle border border-border-disabled px-4 py-2 rounded-md text-sm font-medium cursor-not-allowed"
-        >
-          Disabled
-        </button>
-        <button className="bg-danger-subtle text-danger-strong border border-danger px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
-          Danger
-        </button>
-      </div>
-    ),
-  },
+ //-------------------------------Accordion-------------------------------
   {
     id: "accordion",
     name: "Accordion",
@@ -182,6 +158,63 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //-------------------------------Button-------------------------------
+  {
+  id: "button",
+  name: "Button",
+  category: "UI",
+  preview: (
+    <div className="flex max-w-3xl flex-col gap-6">
+      <div className="space-y-2">
+        <h2 className="text-lg font-medium leading-tight text-fg">
+          Button Variants
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button>Primary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="subtle">Subtle</Button>
+          <Button variant="danger">Danger</Button>
+          <Button variant="info">Info</Button>
+          <Button variant="success">Success</Button>
+          <Button variant="warning">Warning</Button>
+          <Button variant="link">Link</Button>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <h2 className="text-lg font-medium leading-tight text-fg">
+          Button Sizes
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
+          <Button size="lg">Large</Button>
+          <Button size="icon">+</Button>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <h2 className="text-lg font-medium leading-tight text-fg">
+          Disabled
+        </h2>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button disabled>Primary</Button>
+          <Button variant="outline" disabled>
+            Outline
+          </Button>
+          <Button variant="danger" disabled>
+            Danger
+          </Button>
+        </div>
+      </div>
+    </div>
+  ),
+},
+//-------------------------------Tooltip-------------------------------
   {
     id: "progress",
     name: "Progress",
@@ -223,6 +256,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //-------------------------------Scroll Area-------------------------------
   {
     id: "scroll-area",
     name: "Scroll Area",
@@ -234,6 +268,18 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
+  //-------------------------------Navigation Menu-------------------------------
+  {
+  id: "navigation-menu",
+  name: "Navigation Menu",
+  category: "UI",
+  preview: (
+    <div className="min-h-56 max-w-3xl">
+      <NavigationMenu />
+    </div>
+  ),
+},
+  //-------------------------------Separator-------------------------------
   {
     id: "badge",
     name: "Badge",
@@ -258,6 +304,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //-------------------------------Input-------------------------------
 
   {
     id: "input",
@@ -299,6 +346,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //-------------------------------Skeleton-------------------------------
   {
     id: "skeleton",
     name: "Skeleton",
@@ -311,6 +359,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  //-------------------------------Badge-------------------------------
 
   {
     id: "separator",
@@ -331,6 +381,7 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
+  //-------------------------------Sheet-------------------------------
   {
     id: "sheet",
     name: "Sheet",
@@ -345,6 +396,7 @@ export const registry: ComponentEntry[] = [
       </Sheet>
     ),
   },
+  //-------------------------------Dialog-------------------------------
   {
     id: "select",
     name: "Select",
@@ -375,6 +427,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //-------------------------------Alert-------------------------------
   {
     id: "alert",
     name: "Alert",
@@ -438,6 +491,7 @@ export const registry: ComponentEntry[] = [
       );
     }),
   },
+  //-------------------------------Typography-------------------------------
   {
     id: "typography",
     name: "Typography",
@@ -505,6 +559,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //-------------------------------Checkbox-------------------------------
   {
     id: "Checkbox",
     name: "Checkbox",
@@ -802,3 +857,4 @@ export const registry: ComponentEntry[] = [
     preview: <Switch switchText="Aeroplane Mode" />,
   },
 ];
+  
