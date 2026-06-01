@@ -81,6 +81,7 @@ const fruits = [
 import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
+import Marquee from "@/components/ui/marquee/Marquee";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -651,9 +652,15 @@ export const registry: ComponentEntry[] = [
             </DropdownItem>
 
             <DropdownSub label="Invite Users">
-              <DropdownItem><span>Via Email</span></DropdownItem>
-              <DropdownItem><span>Copy Link</span></DropdownItem>
-              <DropdownItem><span>Paste Link</span></DropdownItem>
+              <DropdownItem>
+                <span>Via Email</span>
+              </DropdownItem>
+              <DropdownItem>
+                <span>Copy Link</span>
+              </DropdownItem>
+              <DropdownItem>
+                <span>Paste Link</span>
+              </DropdownItem>
             </DropdownSub>
 
             <DropdownSeparator />
@@ -753,5 +760,39 @@ export const registry: ComponentEntry[] = [
     name: "Table",
     category: "blocks",
     preview: <TableDemo />,
+  },
+  {
+    id: "marquee",
+    name: "Marquee",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-12">
+        <Marquee speed={1.5} gap={48} className="bg-zinc-200 py-6 text-black">
+          <>
+            <span className="text-5xl font-bold uppercase">Web Developer</span>
+            <span className="text-3xl">✦</span>
+            <span className="text-5xl font-bold uppercase">UI Designer</span>
+            <span className="text-3xl">✦</span>
+            <span className="text-5xl font-bold uppercase">Engineer</span>
+          </>
+        </Marquee>
+
+        <Marquee
+          reverseOnScroll
+          pauseOnHover
+          angle={-4}
+          speed={2}
+          gap={64}
+          className="bg-blue-600 py-6 text-white"
+        >
+          <>
+            <span className="text-4xl font-medium uppercase">
+              Available for work
+            </span>
+            <span className="text-3xl">●</span>
+          </>
+        </Marquee>
+      </div>
+    ),
   },
 ];
