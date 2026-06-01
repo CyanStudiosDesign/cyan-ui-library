@@ -83,6 +83,7 @@ const fruits = [
 import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
+import TabsDemo from "@/components/blocks/tabs/TabsDemo";
 import { Button } from "@/components/ui/buttons/Buttons";
 import NavigationMenu from "@/components/ui/navigationMenu/NavigationMenu";
 import Marquee from "@/components/ui/marquee/Marquee";
@@ -928,11 +929,17 @@ export const registry: ComponentEntry[] = [
     preview: <Container length={5} />,
   },
   {
-    id: "table",
-    name: "Table",
-    category: "blocks",
-    preview: <TableDemo />,
-  },
+  id: "table",
+  name: "Table",
+  category: "blocks",
+  preview: <TableDemo />,
+},
+{
+  id: "tabs",
+  name: "Tabs",
+  category: "blocks",
+  preview: <TabsDemo />,
+},
   {
     id: "marquee",
     name: "Marquee",
