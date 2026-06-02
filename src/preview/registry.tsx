@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import React from "react";
-
+import { Resizable } from "@/components/ui/resizable";
 import {
   Accordion,
   AccordionContent,
@@ -17,7 +17,6 @@ import {
 import { ReactNode } from "react";
 import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
 import Tooltip from "@/components/ui/tooltip/tooltip";
-import { sep } from "path";
 import { Separator } from "@/components/ui/separator/Separator";
 
 import { Text } from "@/components/ui/typography/Typography";
@@ -121,6 +120,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  //----------------------------Accordion-----------------------------
   {
     id: "accordion",
     name: "Accordion",
@@ -181,6 +182,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  //----------------------------Progress-----------------------------
   {
     id: "progress",
     name: "Progress",
@@ -188,6 +191,68 @@ export const registry: ComponentEntry[] = [
     preview: <ProgressDemo />,
   },
 
+  //----------------------------Resizable-----------------------------
+  {
+    id: "resizable",
+    name: "Resizable",
+    category: "UI",
+    preview: (
+      <div className="h-[calc(100vh-8rem)] w-full overflow-hidden rounded-md border border-border">
+        <Resizable
+          leftPanel={<div className="h-full bg-red-200" />}
+          rightPanel={
+            <Resizable
+              leftPanel={<div className="h-full bg-orange-200" />}
+              rightPanel={
+                <Resizable
+                  direction="vertical"
+                  leftPanel={<div className="h-full bg-green-200" />}
+                  rightPanel={
+                    <Resizable
+                      direction="vertical"
+                      leftPanel={<div className="h-full bg-teal-200" />}
+                      rightPanel={
+                        <Resizable
+                          direction="horizontal"
+                          leftPanel={<div className="h-full bg-cyan-200" />}
+                          rightPanel={
+                            <Resizable
+                              direction="vertical"
+                              leftPanel={<div className="h-full bg-blue-200" />}
+                              rightPanel={
+                                <Resizable
+                                  direction="horizontal"
+                                  leftPanel={
+                                    <div className="h-full bg-indigo-200" />
+                                  }
+                                  rightPanel={
+                                    <Resizable
+                                      direction="vertical"
+                                      leftPanel={
+                                        <div className="h-full bg-purple-200" />
+                                      }
+                                      rightPanel={
+                                        <div className="h-full bg-pink-200" />
+                                      }
+                                    />
+                                  }
+                                />
+                              }
+                            />
+                          }
+                        />
+                      }
+                    />
+                  }
+                />
+              }
+            />
+          }
+        />
+      </div>
+    ),
+  },
+  //----------------------------Tooltip-----------------------------
   {
     id: "Tooltip",
     name: "Tooltip",
@@ -222,6 +287,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Scroll Area-----------------------------
   {
     id: "scroll-area",
     name: "Scroll Area",
@@ -232,7 +298,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
+  //----------------------------Separator-----------------------------
   {
     id: "badge",
     name: "Badge",
@@ -257,7 +323,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
+  //----------------------------Input-----------------------------
   {
     id: "input",
     name: "Input",
@@ -298,6 +364,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Skeleton-----------------------------
   {
     id: "skeleton",
     name: "Skeleton",
@@ -310,7 +377,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
+  //----------------------------Badge-----------------------------
   {
     id: "separator",
     name: "Separator",
@@ -329,7 +396,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-
+  //----------------------------Sheet-----------------------------
   {
     id: "sheet",
     name: "Sheet",
@@ -344,6 +411,7 @@ export const registry: ComponentEntry[] = [
       </Sheet>
     ),
   },
+  //----------------------------Select-----------------------------
   {
     id: "select",
     name: "Select",
@@ -374,6 +442,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Alert-----------------------------
   {
     id: "alert",
     name: "Alert",
@@ -437,6 +506,7 @@ export const registry: ComponentEntry[] = [
       );
     }),
   },
+  //----------------------------Typography-----------------------------
   {
     id: "typography",
     name: "Typography",
@@ -504,6 +574,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Checkbox-----------------------------
   {
     id: "Checkbox",
     name: "Checkbox",
@@ -542,6 +613,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Spinner-----------------------------
   {
     id: "Spinner",
     name: "spinner",
@@ -581,6 +653,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Toggle-----------------------------
   {
     id: "Toggle",
     name: "toggle",
@@ -628,6 +701,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------DropDown Menu-----------------------------
   {
     id: "DropDown Menu",
     name: "Dropdown menu",
@@ -651,9 +725,15 @@ export const registry: ComponentEntry[] = [
             </DropdownItem>
 
             <DropdownSub label="Invite Users">
-              <DropdownItem><span>Via Email</span></DropdownItem>
-              <DropdownItem><span>Copy Link</span></DropdownItem>
-              <DropdownItem><span>Paste Link</span></DropdownItem>
+              <DropdownItem>
+                <span>Via Email</span>
+              </DropdownItem>
+              <DropdownItem>
+                <span>Copy Link</span>
+              </DropdownItem>
+              <DropdownItem>
+                <span>Paste Link</span>
+              </DropdownItem>
             </DropdownSub>
 
             <DropdownSeparator />
