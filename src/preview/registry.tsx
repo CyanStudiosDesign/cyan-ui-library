@@ -102,6 +102,7 @@ export interface ComponentEntry {
 import Toggle from "@/components/ui/toggle/Toggle";
 import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
+import Password from "@/components/ui/password/Password";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
   //-------------------------------Accordion-------------------------------
@@ -984,17 +985,17 @@ export const registry: ComponentEntry[] = [
     preview: <Container length={5} />,
   },
   {
-  id: "table",
-  name: "Table",
-  category: "blocks",
-  preview: <TableDemo />,
-},
-{
-  id: "tabs",
-  name: "Tabs",
-  category: "blocks",
-  preview: <TabsDemo />,
-},
+    id: "table",
+    name: "Table",
+    category: "blocks",
+    preview: <TableDemo />,
+  },
+  {
+    id: "tabs",
+    name: "Tabs",
+    category: "blocks",
+    preview: <TabsDemo />,
+  },
   {
     id: "marquee",
     name: "Marquee",
@@ -1034,5 +1035,11 @@ export const registry: ComponentEntry[] = [
     name: "Switch",
     category: "UI",
     preview: <Switch switchText="Aeroplane Mode" />,
+  },
+  {
+    id: "password",
+    name: "Password",
+    category: "UI",
+    preview: <Password />,
   },
 ];
