@@ -137,6 +137,7 @@ import TabsDemo from "@/components/blocks/tabs/TabsDemo";
 import { Button } from "@/components/ui/buttons/Buttons";
 import NavigationMenu from "@/components/ui/navigationMenu/NavigationMenu";
 import Marquee from "@/components/ui/marquee/Marquee";
+import TreeView, { TreeFolder, TreeItem } from "@/components/ui/tree-view/TreeView";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -153,61 +154,6 @@ export const registry: ComponentEntry[] = [
 
   
   // ── UI ──────────────────────────────────────────────────────
-  {
-    id: "button",
-    name: "Button",
-    category: "UI",
-    preview: (
-      <div className="flex max-w-3xl flex-col gap-6">
-        <div className="space-y-2">
-          <h2 className="text-lg font-medium leading-tight text-fg">
-            Button Variants
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button>Primary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="subtle">Subtle</Button>
-            <Button variant="danger">Danger</Button>
-            <Button variant="info">Info</Button>
-            <Button variant="success">Success</Button>
-            <Button variant="warning">Warning</Button>
-            <Button variant="link">Link</Button>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2 className="text-lg font-medium leading-tight text-fg">
-            Button Sizes
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-            <Button size="icon">+</Button>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2 className="text-lg font-medium leading-tight text-fg">
-            Disabled
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button disabled>Primary</Button>
-            <Button variant="outline" disabled>
-              Outline
-            </Button>
-            <Button variant="danger" disabled>
-              Danger
-            </Button>
-          </div>
-        </div>
-      </div>
-    ),
-  },
 
   //----------------------------Accordion-----------------------------
   {
@@ -270,6 +216,160 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  //-------------------------------Button-------------------------------
+  {
+    id: "button",
+    name: "Button",
+    category: "UI",
+    preview: (
+      <div className="flex max-w-3xl flex-col gap-6">
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Button Variants
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>Primary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="subtle">Subtle</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="info">Info</Button>
+            <Button variant="success">Success</Button>
+            <Button variant="warning">Warning</Button>
+            <Button variant="link">Link</Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Button Sizes
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button size="icon">+</Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Disabled
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button disabled>Primary</Button>
+            <Button variant="outline" disabled>
+              Outline
+            </Button>
+            <Button variant="danger" disabled>
+              Danger
+            </Button>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+
+  //-------------------------------Tree View-------------------------------
+  {
+  id: "tree-view",
+  name: "Tree View",
+  category: "UI",
+  preview: (
+    <div className="max-w-xl">
+      <TreeView
+        label="my-app-2"
+        defaultOpenIds={[
+          "my-app-2",
+        ]}
+      >
+        <TreeFolder label="src">
+          <TreeFolder label="app">
+            <TreeItem label="layout.tsx" />
+            <TreeItem label="page.tsx" />
+            <TreeItem label="globals.css" />
+
+            <TreeFolder label="dev">
+              <TreeFolder label="sandbox">
+                <TreeItem label="page.tsx" />
+              </TreeFolder>
+
+              <TreeFolder label="preview">
+                <TreeItem label="page.tsx" />
+              </TreeFolder>
+
+              <TreeFolder label="docs">
+                <TreeItem label="page.tsx" />
+                <TreeItem label="docs.css" />
+              </TreeFolder>
+            </TreeFolder>
+          </TreeFolder>
+
+          <TreeFolder label="components">
+            <TreeFolder label="ui">
+              <TreeFolder label="tree-view">
+                <TreeItem label="TreeView.tsx" />
+              </TreeFolder>
+
+              <TreeFolder label="accordion" >
+                <TreeItem label="Accordion.tsx" />
+                <TreeItem label="AccordionItem.tsx" />
+                <TreeItem label="AccordionTrigger.tsx" />
+                <TreeItem label="AccordionContent.tsx" />
+              </TreeFolder>
+
+              <TreeFolder label="buttons">
+                <TreeItem label="Buttons.tsx" />
+                <TreeItem label="readme.md" />
+              </TreeFolder>
+            </TreeFolder>
+
+            <TreeFolder label="blocks">
+              <TreeFolder label="tabs">
+                <TreeItem label="Tabs.tsx" />
+                <TreeItem label="TabsList.tsx" />
+                <TreeItem label="TabsTrigger.tsx" />
+                <TreeItem label="TabsContent.tsx" />
+              </TreeFolder>
+
+              <TreeFolder label="table">
+                <TreeItem label="Table.tsx" />
+                <TreeItem label="TableRow.tsx" />
+                <TreeItem label="TableCell.tsx" />
+              </TreeFolder>
+            </TreeFolder>
+          </TreeFolder>
+
+          <TreeFolder label="lib">
+            <TreeItem label="utils.ts" />
+          </TreeFolder>
+
+          <TreeFolder label="preview">
+            <TreeItem label="registry.tsx" />
+          </TreeFolder>
+        </TreeFolder>
+
+        <TreeFolder label="public">
+          <TreeItem label="studio.jpg" />
+          <TreeFolder label="testimonial-images">
+            <TreeItem label="Woman1.jpg" />
+            <TreeItem label="Woman2.jpg" />
+            <TreeItem label="Woman3.jpeg" />
+          </TreeFolder>
+        </TreeFolder>
+
+        <TreeItem label="package.json" />
+        <TreeItem label="next.config.ts" />
+        <TreeItem label="tsconfig.json" />
+        <TreeItem label="README.md" />
+      </TreeView>
+    </div>
+  ),
+},
 
   //----------------------------Progress-----------------------------
   {

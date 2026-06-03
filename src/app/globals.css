@@ -310,6 +310,9 @@
    <input  className="focus-ring-visible" />
    <a      className="focus-ring-visible" />
 ───────────────────────────────────────── */
+
+
+/* these css is for tree view  */
 @layer utilities {
   .focus-ring-visible:focus-visible {
     outline: 2px solid var(--ring);
@@ -324,5 +327,47 @@
   .no-scrollbar {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
+  }
+}
+
+@layer components {
+  .tree-view {
+    --tree-line-color: color-mix(
+      in oklch,
+      var(--color-fg-subtle) 70%,
+      var(--color-border)
+    );
+  }
+
+  .tree-view-branch {
+    position: relative;
+  }
+
+  .tree-view-branch::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 12px;
+    width: 1px;
+    background: var(--tree-line-color);
+  }
+
+  .tree-view-row {
+    position: relative;
+  }
+
+  .tree-view-row[data-level="0"]::before {
+    display: none;
+  }
+
+  .tree-view-row[data-level]:not([data-level="0"])::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 16px;
+    height: 1px;
+    background: var(--tree-line-color);
   }
 }
