@@ -53,6 +53,38 @@ import {
   DropdownTrigger,
 } from "@/components/ui/dropdown-menu/DropDownMenu";
 
+// Command-Menu
+import {
+  Command,
+  CommandTrigger,
+  CommandInput,
+  CommandList,
+  CommandGroup,
+  CommandItem,
+  CommandEmpty,
+  CommandShortcut,
+  CommandSeparator,
+} from "@/components/ui/command-menu/CommandMenu";
+import {
+  User,
+  Plus,
+  Monitor,
+  Moon,
+  LayoutDashboard,
+  Folder,
+  FileText,
+  CreditCard,
+  Bell,
+  Shield,
+  LogOut,
+  Mail,
+  MessageSquare,
+  Users,
+  Terminal,
+  Code2,
+  Trash2,
+} from "lucide-react";
+
 // Range Slider Component
 import {
   RangeSlider,
@@ -62,17 +94,17 @@ import {
 
 // Badge Component
 import Badge from "@/components/ui/badge/Badge";
-import { 
-  CheckCircle2, 
-  AlertTriangle, 
-  XCircle, 
-  Info, 
-  Sparkles, 
-  Flame, 
-  Heart, 
-  Lock, 
-  Clock 
-} from 'lucide-react';
+import {
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Info,
+  Sparkles,
+  Flame,
+  Heart,
+  Lock,
+  Clock,
+} from "lucide-react";
 
 import {
   CheckboxCard,
@@ -209,63 +241,6 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
-  //-------------------------------Button-------------------------------
-  {
-    id: "button",
-    name: "Button",
-    category: "UI",
-    preview: (
-      <div className="flex max-w-3xl flex-col gap-6">
-        <div className="space-y-2">
-          <h2 className="text-lg font-medium leading-tight text-fg">
-            Button Variants
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button>Primary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="subtle">Subtle</Button>
-            <Button variant="danger">Danger</Button>
-            <Button variant="info">Info</Button>
-            <Button variant="success">Success</Button>
-            <Button variant="warning">Warning</Button>
-            <Button variant="link">Link</Button>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2 className="text-lg font-medium leading-tight text-fg">
-            Button Sizes
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-            <Button size="icon">+</Button>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <h2 className="text-lg font-medium leading-tight text-fg">
-            Disabled
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button disabled>Primary</Button>
-            <Button variant="outline" disabled>
-              Outline
-            </Button>
-            <Button variant="danger" disabled>
-              Danger
-            </Button>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  
   //----------------------------Progress-----------------------------
   {
     id: "progress",
@@ -393,6 +368,175 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  //-------------------------------Command Menu------------------------
+  {
+    id: "Command Menu",
+    name: "Command Menu",
+    category: "UI",
+    preview: (
+      <Command>
+        <CommandTrigger className="flex gap-1">
+          <Spinner size="sm" thickness="lg" color="gray" />
+          <span>Click Me</span>
+        </CommandTrigger>
+
+        <CommandInput placeholder="Type a command or search settings..." />
+
+        <CommandList>
+          <CommandEmpty>No actions or pages found...</CommandEmpty>
+
+          <CommandGroup heading="Quick Actions">
+            <CommandItem keywords={["new", "add", "make", "create"]}>
+              <Plus className="h-4 w-4" />
+              <span>Create New Project</span>
+              <CommandShortcut>⌘N</CommandShortcut>
+            </CommandItem>
+
+            <CommandItem keywords={["file", "document", "scratchpad"]}>
+              <FileText className="h-4 w-4" />
+              <span>Create New File</span>
+              <CommandShortcut>⌘T</CommandShortcut>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["add", "collaborator", "share", "add member"]}
+            >
+              <Users className="h-4 w-4" />
+              <span>Invite Team Member</span>
+              <CommandShortcut>⌘I</CommandShortcut>
+            </CommandItem>
+
+            <CommandItem keywords={["console", "logs", "developer", "shell"]}>
+              <Terminal className="h-4 w-4" />
+              <span>Toggle Developer Console</span>
+              <CommandShortcut>⌘`</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+
+          <CommandSeparator />
+
+          <CommandGroup heading="Navigation">
+            <CommandItem keywords={["home", "root", "analytics", "overview"]}>
+              <LayoutDashboard className="h-4 w-4" />
+              <span>Go to Dashboard</span>
+              <CommandShortcut>⌘D</CommandShortcut>
+            </CommandItem>
+
+            <CommandItem keywords={["hello", "account", "me", "avatar", "bio"]}>
+              <User className="h-4 w-4" />
+              <span>Go to Profile</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["projects", "work", "repositories", "repos"]}
+            >
+              <Folder className="h-4 w-4" />
+              <span>View All Projects</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["inbox", "messages", "chat", "dm", "slack"]}
+            >
+              <MessageSquare className="h-4 w-4" />
+              <span>Open Messages</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["billing", "invoice", "plans", "pricing", "card"]}
+            >
+              <CreditCard className="h-4 w-4" />
+              <span>Billing & Subscriptions</span>
+            </CommandItem>
+          </CommandGroup>
+
+          <CommandSeparator />
+
+          <CommandGroup heading="Settings & Configuration">
+            <CommandItem
+              keywords={["preferences", "options", "admin", "config"]}
+            >
+              <Settings className="h-4 w-4" />
+              <span>System Settings</span>
+              <CommandShortcut>⌘,</CommandShortcut>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["alerts", "mentions", "emails", "pings", "sounds"]}
+            >
+              <Bell className="h-4 w-4" />
+              <span>Notification Settings</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["privacy", "password", "auth", "two factor", "2fa"]}
+            >
+              <Shield className="h-4 w-4" />
+              <span>Security & Privacy</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["tokens", "webhooks", "dev", "secrets", "credentials"]}
+            >
+              <Code2 className="h-4 w-4" />
+              <span>Developer API Keys</span>
+            </CommandItem>
+          </CommandGroup>
+
+          <CommandSeparator />
+
+          <CommandGroup heading="Theme Preferences">
+            <CommandItem keywords={["dark", "night", "black", "midnight"]}>
+              <Moon className="h-4 w-4" />
+              <span>Switch to Dark Mode</span>
+            </CommandItem>
+
+            <CommandItem keywords={["light", "day", "white", "bright"]}>
+              <Sun className="h-4 w-4" />
+              <span>Switch to Light Mode</span>
+            </CommandItem>
+
+            <CommandItem keywords={["system", "auto", "default", "os", "sync"]}>
+              <Monitor className="h-4 w-4" />
+              <span>Sync with System Theme</span>
+            </CommandItem>
+          </CommandGroup>
+
+          <CommandSeparator />
+
+          <CommandGroup heading="Support & Account">
+            <CommandItem
+              keywords={["docs", "faq", "help", "guide", "tutorial"]}
+            >
+              <HelpCircle className="h-4 w-4" />
+              <span>Documentation & Help</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["email", "contact", "ticket", "issue", "bug"]}
+            >
+              <Mail className="h-4 w-4" />
+              <span>Contact Support Team</span>
+            </CommandItem>
+
+            <CommandItem
+              keywords={["cache", "reset", "clear", "wipe", "flush"]}
+            >
+              <Trash2 className="h-4 w-4" />
+              <span>Clear Application Cache</span>
+            </CommandItem>
+
+            <CommandItem keywords={["signout", "exit", "logout", "leave"]}>
+              <LogOut className="h-4 w-4 text-destructive" />
+              <span className="text-destructive">Log Out Account</span>
+              <CommandShortcut>⇧⌘Q</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  
   //-------------------------------Badge-------------------------------
   {
     id: "Badge",
@@ -400,108 +544,113 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex flex-col items-start gap-4">
+        <Badge
+          variant="success"
+          size="md"
+          icon={
+            <CheckCircle2 size={14} className="text-success stroke-[2.5]" />
+          }
+          className="backdrop-blur-md bg-success-subtle/40 dark:bg-success-subtle/20 text-success-strong border-success/20"
+        >
+          Task Completed
+        </Badge>
 
-      <Badge 
-        variant="success" 
-        size="md"
-        icon={<CheckCircle2 size={14} className="text-success stroke-[2.5]" />}
-        className="backdrop-blur-md bg-success-subtle/40 dark:bg-success-subtle/20 text-success-strong border-success/20"
-      >
-        Task Completed
-      </Badge>
+        <Badge
+          variant="success"
+          size="md"
+          icon={<CheckCircle2 size={14} className="text-success-subtle" />}
+          className="bg-linear-to-br from-success to-emerald-700 text-fg-inverse border-none font-bold shadow-sm shadow-success/10 tracking-wide"
+        >
+          Verified Author
+        </Badge>
 
-      <Badge 
-        variant="success" 
-        size="md"
-        icon={<CheckCircle2 size={14} className="text-success-subtle" />} 
-        className="bg-linear-to-br from-success to-emerald-700 text-fg-inverse border-none font-bold shadow-sm shadow-success/10 tracking-wide"
-      >
-        Verified Author
-      </Badge>
+        <Badge
+          variant="warning"
+          size="md"
+          icon={
+            <AlertTriangle size={14} className="text-warning animate-bounce" />
+          }
+          className="backdrop-blur-md bg-warning-subtle/50 dark:bg-warning-subtle/20 text-warning-strong border-warning/30 font-semibold shadow-sm"
+        >
+          Attention Required
+        </Badge>
 
-    
-      <Badge 
-        variant="warning" 
-        size="md"
-        icon={<AlertTriangle size={14} className="text-warning animate-bounce" />}
-        className="backdrop-blur-md bg-warning-subtle/50 dark:bg-warning-subtle/20 text-warning-strong border-warning/30 font-semibold shadow-sm"
-      >
-        Attention Required
-      </Badge>
+        <Badge
+          variant="error"
+          disabled
+          size="md"
+          icon={<XCircle size={14} className="text-danger-subtle" />}
+          className="bg-linear-to-r from-danger to-red-700 text-fg-inverse border-none font-bold shadow-md shadow-danger/10"
+        >
+          Payment Failed
+        </Badge>
 
-   
-      <Badge 
-        variant="error" 
-        disabled
-        size="md"
-        icon={<XCircle size={14}  className="text-danger-subtle" />} 
-        className="bg-linear-to-r from-danger to-red-700 text-fg-inverse border-none font-bold shadow-md shadow-danger/10"
-      >
-        Payment Failed
-      </Badge>
+        <Badge
+          variant="info"
+          size="md"
+          icon={<Info size={14} className="text-info" />}
+          iconPosition="right"
+          className="backdrop-blur-md bg-info-subtle/50 text-info-strong border-info/30 font-semibold"
+        >
+          Feature Update
+        </Badge>
 
-   
-      <Badge 
-        variant="info" 
-        size="md"
-        icon={<Info size={14} className="text-info" />} 
-        iconPosition="right"
-        className="backdrop-blur-md bg-info-subtle/50 text-info-strong border-info/30 font-semibold"
-      >
-        Feature Update
-      </Badge>
+        <Badge
+          variant="neutral"
+          size="md"
+          icon={
+            <Sparkles
+              size={14}
+              fill="currentColor"
+              className="text-amber-300 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]"
+            />
+          }
+          className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 text-white border-none font-bold animate-pulse shadow-lg shadow-purple-500/20 tracking-wide"
+        >
+          AI Generated
+        </Badge>
 
+        <Badge
+          size="lg"
+          icon={
+            <Flame size={14} fill="currentColor" className="text-orange-200" />
+          }
+          className="bg-linear-to-r from-orange-500 to-amber-500 text-white border-none font-bold shadow-md shadow-orange-500/20"
+        >
+          Trending Now
+        </Badge>
 
-      <Badge 
-        variant="neutral"
-        size="md"
-        icon={<Sparkles size={14} fill="currentColor" className="text-amber-300 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]" />} 
-        className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 text-white border-none font-bold animate-pulse shadow-lg shadow-purple-500/20 tracking-wide"
-      >
-        AI Generated
-      </Badge>
+        <Badge
+          variant="neutral"
+          size="md"
+          icon={<Lock size={12} className="text-fg-subtle" />}
+          className="bg-subtle/80 backdrop-blur-sm text-fg-muted border-border uppercase tracking-widest shadow-none"
+        >
+          Private Beta
+        </Badge>
 
-    
-      <Badge 
-        size="lg"
-        icon={<Flame size={14} fill="currentColor" className="text-orange-200" />} 
-        className="bg-linear-to-r from-orange-500 to-amber-500 text-white border-none font-bold shadow-md shadow-orange-500/20"
-      >
-        Trending Now
-      </Badge>
+        <Badge
+          disabled
+          variant="neutral"
+          size="md"
+          icon={
+            <Heart size={14} fill="currentColor" className="text-pink-500" />
+          }
+          className="backdrop-blur-xl bg-pink-500/10 dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 border-pink-400/30 font-bold tracking-wide"
+        >
+          Favorites
+        </Badge>
 
-   
-      <Badge 
-        variant="neutral" 
-        size="md"
-        icon={<Lock size={12} className="text-fg-subtle" />} 
-        className="bg-subtle/80 backdrop-blur-sm text-fg-muted border-border uppercase tracking-widest shadow-none"
-      >
-        Private Beta
-      </Badge>
-
-      
-      <Badge 
-        disabled
-        variant="neutral"
-        size="md"
-        icon={<Heart size={14} fill="currentColor" className="text-pink-500" />} 
-        className="backdrop-blur-xl bg-pink-500/10 dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 border-pink-400/30 font-bold tracking-wide"
-      >
-        Favorites
-      </Badge>
-
-  
-      <Badge 
-        variant="warning"
-        size="md"
-        icon={<Spinner size="md" thickness="lg" color="#f97316" />} 
-        className="bg-warning-subtle dark:bg-warning-subtle/30 text-warning-strong border border-warning/20 font-semibold shadow-sm"
-      >
-        In Review
-      </Badge>
-    </div>
-    )
+        <Badge
+          variant="warning"
+          size="md"
+          icon={<Spinner size="md" thickness="lg" color="#f97316" />}
+          className="bg-warning-subtle dark:bg-warning-subtle/30 text-warning-strong border border-warning/20 font-semibold shadow-sm"
+        >
+          In Review
+        </Badge>
+      </div>
+    ),
   },
   //-------------------------------Input-------------------------------
 
