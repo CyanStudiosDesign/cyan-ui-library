@@ -18,7 +18,7 @@ export function SelectGroup({
 }: SelectGroupProps) {
   return (
     <div
-      className={cn("px-4", "py-2", { "border-b border-border": showDivider })}
+      className={cn("px-4", "py-2", { "border border-border": showDivider })}
     >
       <p className={cn("text-sm font-medium text-fg-muted")}>{title}</p>
       <div className={cn("mt-1")}>
