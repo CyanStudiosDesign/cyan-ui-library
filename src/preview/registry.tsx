@@ -53,6 +53,27 @@ import {
   DropdownTrigger,
 } from "@/components/ui/dropdown-menu/DropDownMenu";
 
+// Range Slider Component
+import {
+  RangeSlider,
+  RangeSliderContent,
+  RangeSliderThumb,
+} from "@/components/ui/range-slider/RangeSlider";
+
+// Badge Component
+import Badge from "@/components/ui/badge/Badge";
+import { 
+  CheckCircle2, 
+  AlertTriangle, 
+  XCircle, 
+  Info, 
+  Sparkles, 
+  Flame, 
+  Heart, 
+  Lock, 
+  Clock 
+} from 'lucide-react';
+
 import {
   CheckboxCard,
   CheckboxDescription,
@@ -80,6 +101,10 @@ const fruits = [
 import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
+import TabsDemo from "@/components/blocks/tabs/TabsDemo";
+import { Button } from "@/components/ui/buttons/Buttons";
+import NavigationMenu from "@/components/ui/navigationMenu/NavigationMenu";
+import Marquee from "@/components/ui/marquee/Marquee";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -90,7 +115,7 @@ export interface ComponentEntry {
 
 import Toggle from "@/components/ui/toggle/Toggle";
 import { Bookmark, Star, Circle, Apple } from "lucide-react";
-
+import Switch from "@/components/ui/switch/Switch";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
   {
@@ -183,6 +208,63 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
+  //-------------------------------Button-------------------------------
+  {
+    id: "button",
+    name: "Button",
+    category: "UI",
+    preview: (
+      <div className="flex max-w-3xl flex-col gap-6">
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Button Variants
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>Primary</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="subtle">Subtle</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="info">Info</Button>
+            <Button variant="success">Success</Button>
+            <Button variant="warning">Warning</Button>
+            <Button variant="link">Link</Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Button Sizes
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm">Small</Button>
+            <Button size="md">Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button size="icon">+</Button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <h2 className="text-lg font-medium leading-tight text-fg">
+            Disabled
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button disabled>Primary</Button>
+            <Button variant="outline" disabled>
+              Outline
+            </Button>
+            <Button variant="danger" disabled>
+              Danger
+            </Button>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  
   //----------------------------Progress-----------------------------
   {
     id: "progress",
@@ -287,7 +369,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //----------------------------Scroll Area-----------------------------
+  //-------------------------------Scroll Area-------------------------------
   {
     id: "scroll-area",
     name: "Scroll Area",
@@ -298,32 +380,130 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //----------------------------Separator-----------------------------
+
+  //-------------------------------Navigation Menu-------------------------------
   {
-    id: "badge",
-    name: "Badge",
+    id: "navigation-menu",
+    name: "Navigation Menu",
     category: "UI",
     preview: (
-      <div className="flex flex-wrap gap-2">
-        {[
-          ["bg-primary text-fg-inverse", "Primary"],
-          ["bg-success-subtle text-success-strong", "Success"],
-          ["bg-warning-subtle text-warning-strong", "Warning"],
-          ["bg-danger-subtle text-danger-strong", "Danger"],
-          ["bg-info-subtle text-info-strong", "Info"],
-          ["bg-subtle text-fg-muted", "Neutral"],
-        ].map(([cls, label]) => (
-          <span
-            key={label}
-            className={`${cls} px-2 py-0.5 rounded-full text-xs font-medium`}
-          >
-            {label}
-          </span>
-        ))}
+      <div className="min-h-56 max-w-3xl">
+        <NavigationMenu />
       </div>
     ),
   },
-  //----------------------------Input-----------------------------
+  //-------------------------------Badge-------------------------------
+  {
+    id: "Badge",
+    name: "Badge",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col items-start gap-4">
+
+      <Badge 
+        variant="success" 
+        size="md"
+        icon={<CheckCircle2 size={14} className="text-success stroke-[2.5]" />}
+        className="backdrop-blur-md bg-success-subtle/40 dark:bg-success-subtle/20 text-success-strong border-success/20"
+      >
+        Task Completed
+      </Badge>
+
+      <Badge 
+        variant="success" 
+        size="md"
+        icon={<CheckCircle2 size={14} className="text-success-subtle" />} 
+        className="bg-linear-to-br from-success to-emerald-700 text-fg-inverse border-none font-bold shadow-sm shadow-success/10 tracking-wide"
+      >
+        Verified Author
+      </Badge>
+
+    
+      <Badge 
+        variant="warning" 
+        size="md"
+        icon={<AlertTriangle size={14} className="text-warning animate-bounce" />}
+        className="backdrop-blur-md bg-warning-subtle/50 dark:bg-warning-subtle/20 text-warning-strong border-warning/30 font-semibold shadow-sm"
+      >
+        Attention Required
+      </Badge>
+
+   
+      <Badge 
+        variant="error" 
+        disabled
+        size="md"
+        icon={<XCircle size={14}  className="text-danger-subtle" />} 
+        className="bg-linear-to-r from-danger to-red-700 text-fg-inverse border-none font-bold shadow-md shadow-danger/10"
+      >
+        Payment Failed
+      </Badge>
+
+   
+      <Badge 
+        variant="info" 
+        size="md"
+        icon={<Info size={14} className="text-info" />} 
+        iconPosition="right"
+        className="backdrop-blur-md bg-info-subtle/50 text-info-strong border-info/30 font-semibold"
+      >
+        Feature Update
+      </Badge>
+
+
+      <Badge 
+        variant="neutral"
+        size="md"
+        icon={<Sparkles size={14} fill="currentColor" className="text-amber-300 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]" />} 
+        className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 text-white border-none font-bold animate-pulse shadow-lg shadow-purple-500/20 tracking-wide"
+      >
+        AI Generated
+      </Badge>
+
+    
+      <Badge 
+        size="lg"
+        icon={<Flame size={14} fill="currentColor" className="text-orange-200" />} 
+        className="bg-linear-to-r from-orange-500 to-amber-500 text-white border-none font-bold shadow-md shadow-orange-500/20"
+      >
+        Trending Now
+      </Badge>
+
+   
+      <Badge 
+        variant="neutral" 
+        size="md"
+        icon={<Lock size={12} className="text-fg-subtle" />} 
+        className="bg-subtle/80 backdrop-blur-sm text-fg-muted border-border uppercase tracking-widest shadow-none"
+      >
+        Private Beta
+      </Badge>
+
+      
+      <Badge 
+        disabled
+        variant="neutral"
+        size="md"
+        icon={<Heart size={14} fill="currentColor" className="text-pink-500" />} 
+        className="backdrop-blur-xl bg-pink-500/10 dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 border-pink-400/30 font-bold tracking-wide"
+      >
+        Favorites
+      </Badge>
+
+  
+      <Badge 
+        variant="warning"
+        size="md"
+        icon={<Spinner size="md" thickness="lg" color="#f97316" />} 
+        className="bg-warning-subtle dark:bg-warning-subtle/30 text-warning-strong border border-warning/20 font-semibold shadow-sm"
+      >
+        In Review
+      </Badge>
+    </div>
+    )
+  },
+  //-------------------------------Input-------------------------------
+
   {
     id: "input",
     name: "Input",
@@ -364,7 +544,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //----------------------------Skeleton-----------------------------
+  //-------------------------------Skeleton-------------------------------
   {
     id: "skeleton",
     name: "Skeleton",
@@ -377,7 +557,9 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //----------------------------Badge-----------------------------
+
+  //-------------------------------Seperator-------------------------------
+
   {
     id: "separator",
     name: "Separator",
@@ -396,7 +578,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //----------------------------Sheet-----------------------------
+
+  //-------------------------------Sheet-------------------------------
   {
     id: "sheet",
     name: "Sheet",
@@ -616,7 +799,7 @@ export const registry: ComponentEntry[] = [
   //----------------------------Spinner-----------------------------
   {
     id: "Spinner",
-    name: "spinner",
+    name: "Spinner",
     category: "UI",
     preview: (
       <div className="grid grid-cols-4 gap-4">
@@ -747,6 +930,172 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "Range Slider",
+    name: "Range Slider",
+    category: "UI",
+    preview: (
+      <div className="max-w-md space-y-8">
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            1. Default Single Handle (Volume/Progress)
+          </label>
+          <RangeSlider min={0} max={100} defaultValue={[40]}>
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            2. Standard Dual Handle Range (Default Colors)
+          </label>
+          <RangeSlider min={0} max={100} defaultValue={[25, 75]}>
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            3. Deep Pink Single Handle (Step 10)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            step={10}
+            colorScheme="deeppink"
+            defaultValue={[30]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            4. Edge-to-Edge Span (Disabled)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            step={10}
+            disabled
+            defaultValue={[0, 100]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            5. Design System Tokens (CSS Variable)
+          </label>
+          <RangeSlider
+            colorScheme="var(--color-warning, #f59e0b)"
+            defaultValue={[60]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            6. High-Increment Aggressive Snapping (Min 1, Max 5, Step 1)
+          </label>
+          <RangeSlider
+            min={1}
+            max={5}
+            step={1}
+            colorScheme="#10b981"
+            defaultValue={[2, 4]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            7. Macro Scale Financial Bounds (0 to 10,000, Step 250)
+          </label>
+          <RangeSlider
+            min={0}
+            max={10000}
+            step={250}
+            colorScheme="#0284c7"
+            defaultValue={[1250, 6750]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            8. Modified Track Height Layout (Chunkier Styling)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            colorScheme="#e11d48"
+            defaultValue={[50]}
+          >
+            <RangeSliderContent className="h-4 w-full bg-rose-100 rounded-md" />
+            <RangeSliderThumb
+              index={0}
+              className="h-6 w-6 bg-white border-2 rounded-md shadow-lg"
+            />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            9. Minimalist Precision Variant (Thin Track, Large Handle)
+          </label>
+          <RangeSlider
+            min={0}
+            max={100}
+            colorScheme="#111827"
+            defaultValue={[15, 85]}
+          >
+            <RangeSliderContent className="h-0.5 w-full bg-gray-100" />
+            <RangeSliderThumb
+              index={0}
+              className="h-7 w-7 bg-gray-900 border-4 border-white shadow-xl hover:scale-105"
+            />
+            <RangeSliderThumb
+              index={1}
+              className="h-7 w-7 bg-gray-900 border-4 border-white shadow-xl hover:scale-105"
+            />
+          </RangeSlider>
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            10. Negative Bounds Spectrum (-100 to +100, Center Balanced)
+          </label>
+          <RangeSlider
+            min={-100}
+            max={100}
+            step={5}
+            colorScheme="#7c3aed"
+            defaultValue={[-50, 25]}
+          >
+            <RangeSliderContent />
+            <RangeSliderThumb index={0} />
+            <RangeSliderThumb index={1} />
+          </RangeSlider>
+        </div>
+      </div>
+    ),
+  },
 
   // ── Blocks ───────────────────────────────────────────────────
   {
@@ -829,9 +1178,55 @@ export const registry: ComponentEntry[] = [
     preview: <Container length={5} />,
   },
   {
-    id: "table",
-    name: "Table",
-    category: "blocks",
-    preview: <TableDemo />,
+  id: "table",
+  name: "Table",
+  category: "blocks",
+  preview: <TableDemo />,
+},
+{
+  id: "tabs",
+  name: "Tabs",
+  category: "blocks",
+  preview: <TabsDemo />,
+},
+  {
+    id: "marquee",
+    name: "Marquee",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-12">
+        <Marquee speed={1.5} gap={48} className="bg-zinc-200 py-6 text-black">
+          <>
+            <span className="text-5xl font-bold uppercase">Web Developer</span>
+            <span className="text-3xl">✦</span>
+            <span className="text-5xl font-bold uppercase">UI Designer</span>
+            <span className="text-3xl">✦</span>
+            <span className="text-5xl font-bold uppercase">Engineer</span>
+          </>
+        </Marquee>
+
+        <Marquee
+          reverseOnScroll
+          pauseOnHover
+          angle={-4}
+          speed={2}
+          gap={64}
+          className="bg-blue-600 py-6 text-white"
+        >
+          <>
+            <span className="text-4xl font-medium uppercase">
+              Available for work
+            </span>
+            <span className="text-3xl">●</span>
+          </>
+        </Marquee>
+      </div>
+    ),
+  },
+  {
+    id: "switch",
+    name: "Switch",
+    category: "UI",
+    preview: <Switch switchText="Aeroplane Mode" />,
   },
 ];
