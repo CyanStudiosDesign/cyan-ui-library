@@ -13,7 +13,7 @@ import { Search } from "lucide-react";
 
 interface CommandContextType {
   isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
+  setIsOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   registerItem: (id: string, isVisible: boolean) => void;
@@ -23,8 +23,8 @@ interface CommandContextType {
 
 interface CommandProps {
   children: ReactNode;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  open?: boolean; 
+  onOpenChange?: (open: boolean) => void; 
 }
 interface TriggerProps {
   children: ReactNode;
@@ -63,28 +63,38 @@ interface SeparatorProps {
 
 const CommandContext = createContext<CommandContextType | undefined>(undefined);
 
-const useCommand = () => {
+// ==========================================
+// Custom Hook: useCommand()
+// ==========================================
+export const useCommand = () => {
   const context = useContext(CommandContext);
   if (!context)
     throw new Error(
-      "Command components must be used within a <Command /> provider",
+      "Command sub-components must be used within a <Command /> wrapper",
     );
   return context;
 };
 
-// ==========================================
-// 1. Main Command Wrapper & Overlay
-// ==========================================
 export function Command({ children, open, onOpenChange }: CommandProps) {
+
   const [internalOpen, setInternalOpen] = useState(false);
+  
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleItemsMap, setVisibleItemsMap] = useState<
     Record<string, boolean>
   >({});
   const containerRef = useRef<HTMLDivElement>(null);
-
+ 
   const isOpen = open !== undefined ? open : internalOpen;
-  const setIsOpen = onOpenChange !== undefined ? onOpenChange : setInternalOpen;
+
+  const setIsOpen = (value: boolean | ((prev: boolean) => boolean)) => {
+    if (onOpenChange !== undefined) {
+      const nextOpen = typeof value === "function" ? value(isOpen) : value;
+      onOpenChange(nextOpen);
+    } else {
+      setInternalOpen(value);
+    }
+  };
 
   const visibleItemsCount =
     Object.values(visibleItemsMap).filter(Boolean).length;
@@ -106,23 +116,34 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
   };
 
   useEffect(() => {
+    if (isOpen) {
+      const originalStyle = window.getComputedStyle(document.body).overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = originalStyle;
+      };
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setIsOpen(!isOpen);
+        setIsOpen((prev) => !prev);
       }
     };
-
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [isOpen, setIsOpen]);
+  }, [isOpen]); 
 
+ 
   useEffect(() => {
     if (!isOpen) {
       setSearchQuery("");
       setVisibleItemsMap({});
     }
   }, [isOpen]);
+
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -145,15 +166,15 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, setIsOpen]);
+  }, [isOpen]);
 
-  // Find the trigger button element in children
-  const triggerChild = React.Children.toArray(children).find(
+  const childrenArray = React.Children.toArray(children);
+  const triggerChild = childrenArray.find(
     (child) => React.isValidElement(child) && child.type === CommandTrigger,
   );
 
-  // Filter out the modal wrapper elements
-  const modalContentChildren = React.Children.toArray(children).filter(
+  
+  const modalContentChildren = childrenArray.filter(
     (child) => !(React.isValidElement(child) && child.type === CommandTrigger),
   );
 
@@ -186,7 +207,7 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
 }
 
 // ==========================================
-// 2. Command Trigger Button
+// 2. Command Trigger Component
 // ==========================================
 export function CommandTrigger({ children, className = "" }: TriggerProps) {
   const { setIsOpen } = useCommand();
@@ -240,7 +261,7 @@ export function CommandInput({
 }
 
 // ==========================================
-// 4. Command List (Container for items)
+// 4. Command List
 // ==========================================
 export function CommandList({ children, className = "" }: ListProps) {
   return (
@@ -257,7 +278,7 @@ export function CommandList({ children, className = "" }: ListProps) {
 }
 
 // ==========================================
-// 5. Command Group (Heading sections)
+// 5. Command Group
 // ==========================================
 export function CommandGroup({
   children,
@@ -287,7 +308,7 @@ export function CommandGroup({
 }
 
 // ==========================================
-// 6. Command Item (Selectable Rows)
+// 6. Command Item
 // ==========================================
 export function CommandItem({
   children,
@@ -340,7 +361,7 @@ export function CommandItem({
 }
 
 // ==========================================
-// 7. Command Empty (Fallback State)
+// 7. Command Empty
 // ==========================================
 export function CommandEmpty({ children, className = "" }: EmptyProps) {
   const { searchQuery, visibleItemsCount } = useCommand();

@@ -151,8 +151,6 @@ import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
 import Password from "@/components/ui/password/Password";
 export const registry: ComponentEntry[] = [
-
-  
   // ── UI ──────────────────────────────────────────────────────
 
   //----------------------------Accordion-----------------------------
@@ -505,165 +503,176 @@ export const registry: ComponentEntry[] = [
     name: "Command Menu",
     category: "UI",
     preview: (
-      <Command>
-        <CommandTrigger className="flex gap-1">
-          <Spinner size="sm" thickness="lg" color="gray" />
-          <span>Click Me</span>
-        </CommandTrigger>
+      <>
+        <Command>
+          <CommandTrigger className="flex gap-1">
+            <Spinner size="sm" thickness="lg" color="gray" />
+            <span>Click Me</span>
+          </CommandTrigger>
+          <CommandInput placeholder="Type a command or search settings..." />
 
-        <CommandInput placeholder="Type a command or search settings..." />
+          <CommandList>
+            <CommandEmpty>No actions or pages found...</CommandEmpty>
 
-        <CommandList>
-          <CommandEmpty>No actions or pages found...</CommandEmpty>
+            <CommandGroup heading="Quick Actions">
+              <CommandItem keywords={["new", "add", "make", "create"]}>
+                <Plus className="h-4 w-4" />
+                <span>Create New Project</span>
+                <CommandShortcut>⌘N</CommandShortcut>
+              </CommandItem>
 
-          <CommandGroup heading="Quick Actions">
-            <CommandItem keywords={["new", "add", "make", "create"]}>
-              <Plus className="h-4 w-4" />
-              <span>Create New Project</span>
-              <CommandShortcut>⌘N</CommandShortcut>
-            </CommandItem>
+              <CommandItem keywords={["file", "document", "scratchpad"]}>
+                <FileText className="h-4 w-4" />
+                <span>Create New File</span>
+                <CommandShortcut>⌘T</CommandShortcut>
+              </CommandItem>
 
-            <CommandItem keywords={["file", "document", "scratchpad"]}>
-              <FileText className="h-4 w-4" />
-              <span>Create New File</span>
-              <CommandShortcut>⌘T</CommandShortcut>
-            </CommandItem>
+              <CommandItem
+                keywords={["add", "collaborator", "share", "add member"]}
+              >
+                <Users className="h-4 w-4" />
+                <span>Invite Team Member</span>
+                <CommandShortcut>⌘I</CommandShortcut>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["add", "collaborator", "share", "add member"]}
-            >
-              <Users className="h-4 w-4" />
-              <span>Invite Team Member</span>
-              <CommandShortcut>⌘I</CommandShortcut>
-            </CommandItem>
+              <CommandItem keywords={["console", "logs", "developer", "shell"]}>
+                <Terminal className="h-4 w-4" />
+                <span>Toggle Developer Console</span>
+                <CommandShortcut>⌘`</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
 
-            <CommandItem keywords={["console", "logs", "developer", "shell"]}>
-              <Terminal className="h-4 w-4" />
-              <span>Toggle Developer Console</span>
-              <CommandShortcut>⌘`</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
+            <CommandSeparator />
 
-          <CommandSeparator />
+            <CommandGroup heading="Navigation">
+              <CommandItem keywords={["home", "root", "analytics", "overview"]}>
+                <LayoutDashboard className="h-4 w-4" />
+                <span>Go to Dashboard</span>
+                <CommandShortcut>⌘D</CommandShortcut>
+              </CommandItem>
 
-          <CommandGroup heading="Navigation">
-            <CommandItem keywords={["home", "root", "analytics", "overview"]}>
-              <LayoutDashboard className="h-4 w-4" />
-              <span>Go to Dashboard</span>
-              <CommandShortcut>⌘D</CommandShortcut>
-            </CommandItem>
+              <CommandItem
+                keywords={["hello", "account", "me", "avatar", "bio"]}
+              >
+                <User className="h-4 w-4" />
+                <span>Go to Profile</span>
+              </CommandItem>
 
-            <CommandItem keywords={["hello", "account", "me", "avatar", "bio"]}>
-              <User className="h-4 w-4" />
-              <span>Go to Profile</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["projects", "work", "repositories", "repos"]}
+              >
+                <Folder className="h-4 w-4" />
+                <span>View All Projects</span>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["projects", "work", "repositories", "repos"]}
-            >
-              <Folder className="h-4 w-4" />
-              <span>View All Projects</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["inbox", "messages", "chat", "dm", "slack"]}
+              >
+                <MessageSquare className="h-4 w-4" />
+                <span>Open Messages</span>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["inbox", "messages", "chat", "dm", "slack"]}
-            >
-              <MessageSquare className="h-4 w-4" />
-              <span>Open Messages</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["billing", "invoice", "plans", "pricing", "card"]}
+              >
+                <CreditCard className="h-4 w-4" />
+                <span>Billing & Subscriptions</span>
+              </CommandItem>
+            </CommandGroup>
 
-            <CommandItem
-              keywords={["billing", "invoice", "plans", "pricing", "card"]}
-            >
-              <CreditCard className="h-4 w-4" />
-              <span>Billing & Subscriptions</span>
-            </CommandItem>
-          </CommandGroup>
+            <CommandSeparator />
 
-          <CommandSeparator />
+            <CommandGroup heading="Settings & Configuration">
+              <CommandItem
+                keywords={["preferences", "options", "admin", "config"]}
+              >
+                <Settings className="h-4 w-4" />
+                <span>System Settings</span>
+                <CommandShortcut>⌘,</CommandShortcut>
+              </CommandItem>
 
-          <CommandGroup heading="Settings & Configuration">
-            <CommandItem
-              keywords={["preferences", "options", "admin", "config"]}
-            >
-              <Settings className="h-4 w-4" />
-              <span>System Settings</span>
-              <CommandShortcut>⌘,</CommandShortcut>
-            </CommandItem>
+              <CommandItem
+                keywords={["alerts", "mentions", "emails", "pings", "sounds"]}
+              >
+                <Bell className="h-4 w-4" />
+                <span>Notification Settings</span>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["alerts", "mentions", "emails", "pings", "sounds"]}
-            >
-              <Bell className="h-4 w-4" />
-              <span>Notification Settings</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["privacy", "password", "auth", "two factor", "2fa"]}
+              >
+                <Shield className="h-4 w-4" />
+                <span>Security & Privacy</span>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["privacy", "password", "auth", "two factor", "2fa"]}
-            >
-              <Shield className="h-4 w-4" />
-              <span>Security & Privacy</span>
-            </CommandItem>
+              <CommandItem
+                keywords={[
+                  "tokens",
+                  "webhooks",
+                  "dev",
+                  "secrets",
+                  "credentials",
+                ]}
+              >
+                <Code2 className="h-4 w-4" />
+                <span>Developer API Keys</span>
+              </CommandItem>
+            </CommandGroup>
 
-            <CommandItem
-              keywords={["tokens", "webhooks", "dev", "secrets", "credentials"]}
-            >
-              <Code2 className="h-4 w-4" />
-              <span>Developer API Keys</span>
-            </CommandItem>
-          </CommandGroup>
+            <CommandSeparator />
 
-          <CommandSeparator />
+            <CommandGroup heading="Theme Preferences">
+              <CommandItem keywords={["dark", "night", "black", "midnight"]}>
+                <Moon className="h-4 w-4" />
+                <span>Switch to Dark Mode</span>
+              </CommandItem>
 
-          <CommandGroup heading="Theme Preferences">
-            <CommandItem keywords={["dark", "night", "black", "midnight"]}>
-              <Moon className="h-4 w-4" />
-              <span>Switch to Dark Mode</span>
-            </CommandItem>
+              <CommandItem keywords={["light", "day", "white", "bright"]}>
+                <Sun className="h-4 w-4" />
+                <span>Switch to Light Mode</span>
+              </CommandItem>
 
-            <CommandItem keywords={["light", "day", "white", "bright"]}>
-              <Sun className="h-4 w-4" />
-              <span>Switch to Light Mode</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["system", "auto", "default", "os", "sync"]}
+              >
+                <Monitor className="h-4 w-4" />
+                <span>Sync with System Theme</span>
+              </CommandItem>
+            </CommandGroup>
 
-            <CommandItem keywords={["system", "auto", "default", "os", "sync"]}>
-              <Monitor className="h-4 w-4" />
-              <span>Sync with System Theme</span>
-            </CommandItem>
-          </CommandGroup>
+            <CommandSeparator />
 
-          <CommandSeparator />
+            <CommandGroup heading="Support & Account">
+              <CommandItem
+                keywords={["docs", "faq", "help", "guide", "tutorial"]}
+              >
+                <HelpCircle className="h-4 w-4" />
+                <span>Documentation & Help</span>
+              </CommandItem>
 
-          <CommandGroup heading="Support & Account">
-            <CommandItem
-              keywords={["docs", "faq", "help", "guide", "tutorial"]}
-            >
-              <HelpCircle className="h-4 w-4" />
-              <span>Documentation & Help</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["email", "contact", "ticket", "issue", "bug"]}
+              >
+                <Mail className="h-4 w-4" />
+                <span>Contact Support Team</span>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["email", "contact", "ticket", "issue", "bug"]}
-            >
-              <Mail className="h-4 w-4" />
-              <span>Contact Support Team</span>
-            </CommandItem>
+              <CommandItem
+                keywords={["cache", "reset", "clear", "wipe", "flush"]}
+              >
+                <Trash2 className="h-4 w-4" />
+                <span>Clear Application Cache</span>
+              </CommandItem>
 
-            <CommandItem
-              keywords={["cache", "reset", "clear", "wipe", "flush"]}
-            >
-              <Trash2 className="h-4 w-4" />
-              <span>Clear Application Cache</span>
-            </CommandItem>
-
-            <CommandItem keywords={["signout", "exit", "logout", "leave"]}>
-              <LogOut className="h-4 w-4 text-destructive" />
-              <span className="text-destructive">Log Out Account</span>
-              <CommandShortcut>⇧⌘Q</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
+              <CommandItem keywords={["signout", "exit", "logout", "leave"]}>
+                <LogOut className="h-4 w-4 text-destructive" />
+                <span className="text-destructive">Log Out Account</span>
+                <CommandShortcut>⇧⌘Q</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </>
     ),
   },
 
