@@ -18,7 +18,7 @@ export function CheckboxCard({ children }: CheckboxCardProps) {
     <CheckboxCardContext.Provider value={{ checked, onChange: setChecked }}>
       <div
         className={cn(
-          "flex flex-col gap-1 p-4 rounded-lg border transition-all duration-200",
+          "flex flex-col  p-2 rounded-lg border transition-all duration-200",
           checked
             ? "bg-primary/10 border-primary text-foreground"
             : "bg-surface border-border hover:bg-muted",

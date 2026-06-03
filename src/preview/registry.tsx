@@ -113,6 +113,13 @@ import {
   CheckboxLabel,
 } from "@/components/ui/checkbox";
 
+import Drawer from "@/components/ui/drawer/Drawer";
+import { Textarea } from "@/components/ui/text-area/Textarea";
+import { Inputgroup } from "@/components/ui/input-group/Inputgroup";
+import { Label } from "@/components/ui/label/Label";
+import { Inputinline } from "@/components/ui/input-group/Inputinline";
+import Sidebar from "@/components/ui/sidebar/Sidebar";
+import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 import { ProgressDemo } from "@/components/ui/progress/ProgressDemo";
 import TableDemo from "@/components/blocks/table/TableDemo";
 
@@ -1043,7 +1050,7 @@ export const registry: ComponentEntry[] = [
     name: "Checkbox",
     category: "UI",
     preview: (
-      <div className="flex flex-col gap-6 px-10 py-4 justify-center">
+      <div className="flex flex-col gap-4 px-10 py-4 justify-center">
         <CheckboxLabel>
           <CheckboxIndicator />
           Accept terms and conditions
@@ -1377,6 +1384,72 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
+  {
+    id: "Drawer",
+    name: "Drawer",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+        <Drawer
+          trigger={
+            <button className="border border-border rounded-md px-4 py-2 text-sm font-medium text-fg bg-canvas hover:bg-subtle transition-colors duration-fast focus-ring-visible">
+              Open Drawer
+            </button>
+          }
+        >
+          <p>Drawer content goes here</p>
+        </Drawer>
+      </div>
+    ),
+  },
+
+  {
+    id: "text-area",
+    name: "Text-Area",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+        <Textarea />
+      </div>
+    ),
+  },
+
+  {
+    id: "input-group",
+    name: "Input Group",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4 min-h-screen items-center justify-center bg-gray-100">
+        <Inputgroup />
+        <Inputinline />
+      </div>
+    ),
+  },
+
+  {
+    id: "label",
+    name: "Label",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-screen items-center justify-center p-4 bg-gray-100">
+        <Label>
+          <CheckboxIndicator></CheckboxIndicator>Accept terms and conditons
+        </Label>
+      </div>
+    ),
+  },
+  {
+    id: "sidebar",
+    name: "Sidebar",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-screen  p-4 bg-gray-100">
+        <SidebarProvider>
+          <Sidebar />
+        </SidebarProvider>
+      </div>
+    ),
+  },
   // ── Blocks ───────────────────────────────────────────────────
   {
     id: "card",

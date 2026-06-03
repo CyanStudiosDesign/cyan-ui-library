@@ -8,7 +8,7 @@ export function CheckboxDescription({ children }: CheckboxDescriptionProps) {
   return (
     <div
       className={cn(
-        "text-sm sm:text-base text-fg px-6 sm:px-8 py-1 sm:py-2 w-full",
+        "text-sm  text-fg px-6 leading-none sm:px-8 mt-0 pt-0 sm:py-1 w-full",
       )}
     >
       {children}

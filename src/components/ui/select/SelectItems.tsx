@@ -12,12 +12,13 @@ export function SelectItem({ children, onSelect }: SelectItemProps) {
       className={cn(
         "cursor-pointer",
         "px-4",
-        "py-3",
+        "py-2",
         "text-sm",
         "text-fg",
         "transition-colors",
         "duration-fast",
         "hover:bg-subtle",
+        "rounded-md",
       )}
     >
       {children}
