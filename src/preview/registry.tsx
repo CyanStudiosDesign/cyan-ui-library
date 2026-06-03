@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import React from "react";
-
+import { Resizable } from "@/components/ui/resizable";
 import {
   Accordion,
   AccordionContent,
@@ -17,7 +17,6 @@ import {
 import { ReactNode } from "react";
 import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
 import Tooltip from "@/components/ui/tooltip/tooltip";
-import { sep } from "path";
 import { Separator } from "@/components/ui/separator/Separator";
 
 import { Text } from "@/components/ui/typography/Typography";
@@ -119,7 +118,35 @@ import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
-  //-------------------------------Accordion-------------------------------
+  {
+    id: "button",
+    name: "Button",
+    category: "UI",
+    preview: (
+      <div className="flex flex-wrap gap-3 items-center">
+        <button className="bg-primary text-fg-inverse px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
+          Primary
+        </button>
+        <button className="border border-primary text-primary px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
+          Outline
+        </button>
+        <button className="border border-border text-fg-muted px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
+          Ghost
+        </button>
+        <button
+          disabled
+          className="bg-disabled text-fg-subtle border border-border-disabled px-4 py-2 rounded-md text-sm font-medium cursor-not-allowed"
+        >
+          Disabled
+        </button>
+        <button className="bg-danger-subtle text-danger-strong border border-danger px-4 py-2 rounded-md text-sm font-medium focus-ring-visible">
+          Danger
+        </button>
+      </div>
+    ),
+  },
+
+  //----------------------------Accordion-----------------------------
   {
     id: "accordion",
     name: "Accordion",
@@ -180,6 +207,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
   //-------------------------------Button-------------------------------
   {
     id: "button",
@@ -236,7 +264,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //-------------------------------Tooltip-------------------------------
+  
+  //----------------------------Progress-----------------------------
   {
     id: "progress",
     name: "Progress",
@@ -244,6 +273,68 @@ export const registry: ComponentEntry[] = [
     preview: <ProgressDemo />,
   },
 
+  //----------------------------Resizable-----------------------------
+  {
+    id: "resizable",
+    name: "Resizable",
+    category: "UI",
+    preview: (
+      <div className="h-[calc(100vh-8rem)] w-full overflow-hidden rounded-md border border-border">
+        <Resizable
+          leftPanel={<div className="h-full bg-red-200" />}
+          rightPanel={
+            <Resizable
+              leftPanel={<div className="h-full bg-orange-200" />}
+              rightPanel={
+                <Resizable
+                  direction="vertical"
+                  leftPanel={<div className="h-full bg-green-200" />}
+                  rightPanel={
+                    <Resizable
+                      direction="vertical"
+                      leftPanel={<div className="h-full bg-teal-200" />}
+                      rightPanel={
+                        <Resizable
+                          direction="horizontal"
+                          leftPanel={<div className="h-full bg-cyan-200" />}
+                          rightPanel={
+                            <Resizable
+                              direction="vertical"
+                              leftPanel={<div className="h-full bg-blue-200" />}
+                              rightPanel={
+                                <Resizable
+                                  direction="horizontal"
+                                  leftPanel={
+                                    <div className="h-full bg-indigo-200" />
+                                  }
+                                  rightPanel={
+                                    <Resizable
+                                      direction="vertical"
+                                      leftPanel={
+                                        <div className="h-full bg-purple-200" />
+                                      }
+                                      rightPanel={
+                                        <div className="h-full bg-pink-200" />
+                                      }
+                                    />
+                                  }
+                                />
+                              }
+                            />
+                          }
+                        />
+                      }
+                    />
+                  }
+                />
+              }
+            />
+          }
+        />
+      </div>
+    ),
+  },
+  //----------------------------Tooltip-----------------------------
   {
     id: "Tooltip",
     name: "Tooltip",
@@ -503,7 +594,7 @@ export const registry: ComponentEntry[] = [
       </Sheet>
     ),
   },
-  //-------------------------------Dialog-------------------------------
+  //----------------------------Select-----------------------------
   {
     id: "select",
     name: "Select",
@@ -534,7 +625,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //-------------------------------Alert-------------------------------
+  //----------------------------Alert-----------------------------
   {
     id: "alert",
     name: "Alert",
@@ -598,7 +689,7 @@ export const registry: ComponentEntry[] = [
       );
     }),
   },
-  //-------------------------------Typography-------------------------------
+  //----------------------------Typography-----------------------------
   {
     id: "typography",
     name: "Typography",
@@ -666,7 +757,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  //-------------------------------Checkbox-------------------------------
+  //----------------------------Checkbox-----------------------------
   {
     id: "Checkbox",
     name: "Checkbox",
@@ -705,6 +796,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------Spinner-----------------------------
   {
     id: "Spinner",
     name: "Spinner",
@@ -744,7 +836,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  
+  //----------------------------Toggle-----------------------------
   {
     id: "Toggle",
     name: "toggle",
@@ -792,6 +884,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  //----------------------------DropDown Menu-----------------------------
   {
     id: "DropDown Menu",
     name: "Dropdown menu",
