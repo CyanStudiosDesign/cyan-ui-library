@@ -171,10 +171,10 @@
      font-semibold → subheadings, card titles    font-semibold
      font-bold     → display headings, price tags, CTAs  font-bold
   ───────────────────────────────────────── */
-  --font-normal: 400; /* font-normal   */
-  --font-medium: 500; /* font-medium   */
-  --font-semibold: 600; /* font-semibold */
-  --font-bold: 700; /* font-bold     */
+  --font-weight-normal: 400; /* font-normal   */
+  --font-weight-medium: 500; /* font-medium   */
+  --font-weight-semibold: 600; /* font-semibold */
+  --font-weight-bold: 700; /* font-bold     */
 
   /* ─────────────────────────────────────────
      TYPOGRAPHY — LINE HEIGHTS
