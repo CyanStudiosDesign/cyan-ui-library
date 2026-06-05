@@ -53,6 +53,8 @@ export default function Page() {
 | `children`    | `React.ReactNode`                          | —       | The trigger element wrapped by the tooltip |
 | `tooltipText` | `string`                                   | —       | Text displayed inside the tooltip bubble |
 | `position`    | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | Which side of the trigger the tooltip appears on |
+| `duration`    | `75 \| 100 \| 150 \| 200 \| 300 \| 500`   | `200`   | Transition duration in milliseconds |
+| `className`   | `string`                                  | —       | Additional classes applied to the tooltip bubble |
 
 ---
 
@@ -63,6 +65,14 @@ export default function Page() {
 <Tooltip tooltipText="Appears below"  position="bottom"> <button>Bottom</button> </Tooltip>
 <Tooltip tooltipText="Appears left"   position="left">   <button>Left</button>   </Tooltip>
 <Tooltip tooltipText="Appears right"  position="right">  <button>Right</button>  </Tooltip>
+```
+
+## Custom Duration
+
+```tsx
+<Tooltip tooltipText="Saved" duration={300}>
+  <button>Hover me</button>
+</Tooltip>
 ```
 
 ---
@@ -119,11 +129,12 @@ The component reads from your CSS design system. Ensure these variables are defi
 | Variable            | Role                          |
 |---------------------|-------------------------------|
 | `--color-border`    | Tooltip bubble border color   |
+| `--color-inverse`   | Default tooltip background    |
+| `--color-fg-inverse`| Default tooltip text color    |
 | `--shadow-sm`       | Subtle drop shadow            |
 | `--text-sm`         | Font size (`0.875rem`)        |
 | `--font-medium`     | Font weight (`500`)           |
 | `--z-popover`       | Z-index layer (`300`)         |
-| `--color-primary`   | Tooltip background fill       |
 
 ---
 
