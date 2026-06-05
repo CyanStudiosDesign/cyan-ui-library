@@ -66,6 +66,17 @@ import {
   CommandSeparator,
 } from "@/components/ui/command-menu/CommandMenu";
 
+// Card Component
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardMedia,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  CardAction,
+} from "@/components/ui/card/Card";
 import { Calendar } from "@/components/ui/calendar/Calendar";
 
 import {
@@ -147,7 +158,10 @@ import TabsDemo from "@/components/blocks/tabs/TabsDemo";
 import { Button } from "@/components/ui/buttons/Buttons";
 import NavigationMenu from "@/components/ui/navigationMenu/NavigationMenu";
 import Marquee from "@/components/ui/marquee/Marquee";
-import TreeView, { TreeFolder, TreeItem } from "@/components/ui/tree-view/TreeView";
+import TreeView, {
+  TreeFolder,
+  TreeItem,
+} from "@/components/ui/tree-view/TreeView";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -161,8 +175,6 @@ import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
 import Password from "@/components/ui/password/Password";
 export const registry: ComponentEntry[] = [
-
-  
   // ── UI ──────────────────────────────────────────────────────
 
   //----------------------------Accordion-----------------------------
@@ -286,100 +298,95 @@ export const registry: ComponentEntry[] = [
 
   //-------------------------------Tree View-------------------------------
   {
-  id: "tree-view",
-  name: "Tree View",
-  category: "UI",
-  preview: (
-    <div className="max-w-xl">
-      <TreeView
-        label="my-app-2"
-        defaultOpenIds={[
-          "my-app-2",
-        ]}
-      >
-        <TreeFolder label="src">
-          <TreeFolder label="app">
-            <TreeItem label="layout.tsx" />
-            <TreeItem label="page.tsx" />
-            <TreeItem label="globals.css" />
+    id: "tree-view",
+    name: "Tree View",
+    category: "UI",
+    preview: (
+      <div className="max-w-xl">
+        <TreeView label="my-app-2" defaultOpenIds={["my-app-2"]}>
+          <TreeFolder label="src">
+            <TreeFolder label="app">
+              <TreeItem label="layout.tsx" />
+              <TreeItem label="page.tsx" />
+              <TreeItem label="globals.css" />
 
-            <TreeFolder label="dev">
-              <TreeFolder label="sandbox">
-                <TreeItem label="page.tsx" />
-              </TreeFolder>
+              <TreeFolder label="dev">
+                <TreeFolder label="sandbox">
+                  <TreeItem label="page.tsx" />
+                </TreeFolder>
 
-              <TreeFolder label="preview">
-                <TreeItem label="page.tsx" />
-              </TreeFolder>
+                <TreeFolder label="preview">
+                  <TreeItem label="page.tsx" />
+                </TreeFolder>
 
-              <TreeFolder label="docs">
-                <TreeItem label="page.tsx" />
-                <TreeItem label="docs.css" />
-              </TreeFolder>
-            </TreeFolder>
-          </TreeFolder>
-
-          <TreeFolder label="components">
-            <TreeFolder label="ui">
-              <TreeFolder label="tree-view">
-                <TreeItem label="TreeView.tsx" />
-              </TreeFolder>
-
-              <TreeFolder label="accordion" >
-                <TreeItem label="Accordion.tsx" />
-                <TreeItem label="AccordionItem.tsx" />
-                <TreeItem label="AccordionTrigger.tsx" />
-                <TreeItem label="AccordionContent.tsx" />
-              </TreeFolder>
-
-              <TreeFolder label="buttons">
-                <TreeItem label="Buttons.tsx" />
-                <TreeItem label="readme.md" />
+                <TreeFolder label="docs">
+                  <TreeItem label="page.tsx" />
+                  <TreeItem label="docs.css" />
+                </TreeFolder>
               </TreeFolder>
             </TreeFolder>
 
-            <TreeFolder label="blocks">
-              <TreeFolder label="tabs">
-                <TreeItem label="Tabs.tsx" />
-                <TreeItem label="TabsList.tsx" />
-                <TreeItem label="TabsTrigger.tsx" />
-                <TreeItem label="TabsContent.tsx" />
+            <TreeFolder label="components">
+              <TreeFolder label="ui">
+                <TreeFolder label="tree-view">
+                  <TreeItem label="TreeView.tsx" />
+                </TreeFolder>
+
+                <TreeFolder label="accordion">
+                  <TreeItem label="Accordion.tsx" />
+                  <TreeItem label="AccordionItem.tsx" />
+                  <TreeItem label="AccordionTrigger.tsx" />
+                  <TreeItem label="AccordionContent.tsx" />
+                </TreeFolder>
+
+                <TreeFolder label="buttons">
+                  <TreeItem label="Buttons.tsx" />
+                  <TreeItem label="readme.md" />
+                </TreeFolder>
               </TreeFolder>
 
-              <TreeFolder label="table">
-                <TreeItem label="Table.tsx" />
-                <TreeItem label="TableRow.tsx" />
-                <TreeItem label="TableCell.tsx" />
+              <TreeFolder label="blocks">
+                <TreeFolder label="tabs">
+                  <TreeItem label="Tabs.tsx" />
+                  <TreeItem label="TabsList.tsx" />
+                  <TreeItem label="TabsTrigger.tsx" />
+                  <TreeItem label="TabsContent.tsx" />
+                </TreeFolder>
+
+                <TreeFolder label="table">
+                  <TreeItem label="Table.tsx" />
+                  <TreeItem label="TableRow.tsx" />
+                  <TreeItem label="TableCell.tsx" />
+                </TreeFolder>
               </TreeFolder>
+            </TreeFolder>
+
+            <TreeFolder label="lib">
+              <TreeItem label="utils.ts" />
+            </TreeFolder>
+
+            <TreeFolder label="preview">
+              <TreeItem label="registry.tsx" />
             </TreeFolder>
           </TreeFolder>
 
-          <TreeFolder label="lib">
-            <TreeItem label="utils.ts" />
+          <TreeFolder label="public">
+            <TreeItem label="studio.jpg" />
+            <TreeFolder label="testimonial-images">
+              <TreeItem label="Woman1.jpg" />
+              <TreeItem label="Woman2.jpg" />
+              <TreeItem label="Woman3.jpeg" />
+            </TreeFolder>
           </TreeFolder>
 
-          <TreeFolder label="preview">
-            <TreeItem label="registry.tsx" />
-          </TreeFolder>
-        </TreeFolder>
-
-        <TreeFolder label="public">
-          <TreeItem label="studio.jpg" />
-          <TreeFolder label="testimonial-images">
-            <TreeItem label="Woman1.jpg" />
-            <TreeItem label="Woman2.jpg" />
-            <TreeItem label="Woman3.jpeg" />
-          </TreeFolder>
-        </TreeFolder>
-
-        <TreeItem label="package.json" />
-        <TreeItem label="next.config.ts" />
-        <TreeItem label="tsconfig.json" />
-        <TreeItem label="README.md" />
-      </TreeView>
-    </div>
-  ),
-},
+          <TreeItem label="package.json" />
+          <TreeItem label="next.config.ts" />
+          <TreeItem label="tsconfig.json" />
+          <TreeItem label="README.md" />
+        </TreeView>
+      </div>
+    ),
+  },
 
   //----------------------------Progress-----------------------------
   {
@@ -674,6 +681,226 @@ export const registry: ComponentEntry[] = [
           </CommandGroup>
         </CommandList>
       </Command>
+    ),
+  },
+
+  //-------------------------------Card--------------------------------
+  {
+    id: "Card",
+    name: "Card",
+    category: "UI",
+    preview: (
+      <div className="grid grid-cols-2 gap-2 items-center justify-items-start">
+        <Card
+          size="md"
+          hoverEffect="lift"
+          className="shadow-md w-sm hover:shadow-xl"
+        >
+          <CardMedia
+            src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97"
+            aspectRatio="video"
+            className="rounded-none"
+          />
+          <CardHeader>
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+              Development
+            </span>
+            <CardTitle className="mt-1 line-clamp-2">
+              Mastering React Server Components in 2026
+            </CardTitle>
+            <CardDescription>Published 3 days ago • 5 min read</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-slate-600 line-clamp-3">
+              Dive deep into architecture paradigms mapping optimal data
+              fetching setups, streaming milestones, and client-side hydration
+              optimizations.
+            </p>
+          </CardContent>
+          <CardFooter className="justify-between border-t border-slate-100 pt-4">
+            <div className="flex items-center space-x-2">
+              <div className="w-7 h-7 rounded-full bg-slate-200 font-bold text-xs flex items-center justify-center text-slate-700">
+                BP
+              </div>
+              <span className="text-xs font-medium text-slate-700">
+                B. Panda
+              </span>
+            </div>
+            <CardAction className="h-8 text-xs px-3 bg-indigo-600 border-indigo-600 hover:bg-indigo-700">
+              Read Article
+            </CardAction>
+          </CardFooter>
+        </Card>
+
+        <Card
+          disabled
+          layout="horizontal"
+          size="md"
+          variant="bordered"
+          className="max-w-xl bg-slate-50 border-0 text-black"
+        >
+          <CardMedia
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+            aspectRatio="square"
+            className="w-45"
+          />
+          <div className="flex flex-col flex-1 min-w-0">
+            <CardHeader className="pb-2">
+              <div className="flex justify-between items-start">
+                <CardTitle className="truncate">Headphones</CardTitle>
+                <span className="text-xl font-bold text-slate-900">$299</span>
+              </div>
+              <CardDescription className="text-black">
+                Active Noise Cancelling • Studio Quality
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pb-4">
+              <p className="text-sm text-slate-600 line-clamp-2">
+                Experience hybrid ambient transparency processing paired with
+                high-fidelity custom acoustics engineering drivers.
+              </p>
+            </CardContent>
+            <CardFooter className="justify-end gap-2 border-t border-slate-200/60 pt-3">
+              <button className="text-xs font-semibold px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors">
+                Details
+              </button>
+              <CardAction className="bg-emerald-600 border-emerald-600 hover:bg-emerald-700 text-xs h-9">
+                Add to Bag
+              </CardAction>
+            </CardFooter>
+          </div>
+        </Card>
+
+        <Card
+          size="sm"
+          variant="bordered"
+          isPressable={true}
+          className="max-w-xs rounded-lg hover:border-slate-400 bg-white group transition-colors"
+        >
+          <CardHeader className="flex-row items-start space-x-3 space-y-0 p-3">
+            <div className="p-2.5 rounded-lg bg-amber-50 text-amber-600 font-bold text-lg border border-amber-200 group-hover:bg-amber-100 transition-colors">
+              📁
+            </div>
+            <div className="flex-1 min-w-0">
+              <CardTitle className="text-sm truncate">
+                System_Architecture_v2.pdf
+              </CardTitle>
+              <CardDescription className="text-[11px]">
+                Updated 2 hours ago • 14.2 MB
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="px-3 pb-3">
+            <div className="flex gap-1.5 flex-wrap">
+              <span className="text-[10px] bg-slate-100 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">
+                Design
+              </span>
+              <span className="text-[10px] bg-slate-100 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded">
+                RAG-AI
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card
+          size="md"
+          variant="ghost"
+          className="max-w-md bg-linear-to-b from-slate-50 to-slate-100/50 border border-slate-200/60 shadow-sm rounded-2xl"
+        >
+          <CardHeader className="pb-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center border-2 border-white shadow-sm">
+                  AM
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900 leading-snug">
+                    Adeel Mohammed
+                  </h4>
+                  <p className="text-xs text-slate-500">Lead QA Architect</p>
+                </div>
+              </div>
+              <span className="text-amber-500 text-sm font-bold tracking-tight">
+                ⭐⭐⭐⭐⭐
+              </span>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <blockquote className="text-slate-700 italic font-medium leading-relaxed before:content-['“'] after:content-['”'] before:text-slate-300 before:text-2xl before:font-serif before:leading-none">
+              The code reusability pattern on these layout variations saved our
+              frontend core modular sprint cycles over two weeks cleanly.
+              Absolute lifesaver.
+            </blockquote>
+          </CardContent>
+        </Card>
+
+        <Card
+          size="md"
+          hoverEffect="lift"
+          className="max-w-xs rounded-lg border-slate-200 bg-white"
+        >
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <span className="text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-full">
+                Module 4
+              </span>
+              <span className="text-xs text-slate-500 font-medium">
+                85% Completed
+              </span>
+            </div>
+            <CardTitle className="pt-2">
+              Compiler Grammars & LL(1) Parsers
+            </CardTitle>
+            <CardDescription>Advanced Theory & Automata</CardDescription>
+          </CardHeader>
+          <CardContent className="pb-3">
+            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div className="bg-purple-600 h-full w-[85%] rounded-full transition-all duration-500" />
+            </div>
+          </CardContent>
+          <CardMedia
+            src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3"
+            aspectRatio="video"
+            className="mt-2 rounded-none"
+          />
+        </Card>
+
+        <Card
+          layout="horizontal"
+          size="sm"
+          className="max-w-md rounded-lg bg-white border border-slate-200 shadow-sm hover:border-slate-300"
+        >
+          <CardMedia
+            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+            aspectRatio="square"
+            className="w-24 h-24 rounded-lg"
+          />
+          <div className="flex flex-col flex-1 min-w-0 pr-2">
+            <CardHeader className="p-2 pb-1">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">
+                Global Tech Network
+              </span>
+              <CardTitle className="text-sm font-bold truncate mt-0.5 text-slate-900">
+                Quantum Processing Reaches Layer 3 Optimization
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-2 pt-0 pb-1">
+              <p className="text-xs text-slate-500 line-clamp-1">
+                Engineers achieve physical packet verification layers securely
+                over ambient temperature constraints natively.
+              </p>
+            </CardContent>
+            <CardFooter className="p-2 pt-0 justify-between items-center">
+              <span className="text-[10px] text-slate-400 font-medium">
+                10m ago
+              </span>
+              <button className="text-[11px] font-semibold text-slate-900 hover:text-slate-700 transition-colors">
+                Read →
+              </button>
+            </CardFooter>
+          </div>
+        </Card>
+      </div>
     ),
   },
 
