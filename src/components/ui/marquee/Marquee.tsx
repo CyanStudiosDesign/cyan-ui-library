@@ -45,24 +45,33 @@ export default function Marquee({
   className,
   style,
 }: MarqueeProps) {
+  const bandRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const unitRef = useRef<HTMLDivElement>(null);
 
   const [copies, setCopies] = useState(minCopies);
   const [ready, setReady] = useState(false);
+  const [reservedHeight, setReservedHeight] = useState(0);
 
-  // Animation state lives in refs so the loop never causes re-renders.
   const offset = useRef(0);
-  const setWidth = useRef(0); // width of one "set" of copies = the loop distance
-  const scrollSign = useRef(1); // +1 scrolling down / idle, -1 scrolling up
+  const setWidth = useRef(0);
+  const scrollSign = useRef(1);
   const paused = useRef(false);
 
   const baseSign = direction === "left" ? -1 : 1;
+  const angled = angle !== 0;
+  const rad = (Math.abs(angle) * Math.PI) / 180;
 
-  // 1. Measure: figure out how many copies are needed to fill the container,
-  //    and the width of a single set (so we know when to loop seamlessly).
+  // Width the band needs so the tilt still spans the full width edge-to-edge.
+  // A diagonal of slope θ must be 1/cos(θ) longer than the flat width, plus a
+  // small buffer for the corners. This is what grows with the angle.
+  const bandWidth = angled
+    ? `${(100 / Math.cos(rad) + 6).toFixed(2)}%`
+    : "100%";
+
   const measure = useCallback(() => {
+    const band = bandRef.current;
     const container = containerRef.current;
     const unit = unitRef.current;
     if (!container || !unit) return;
@@ -77,8 +86,21 @@ export default function Marquee({
     );
     setCopies(needed);
     setWidth.current = needed * (unitWidth + gap);
+
+    // Reserve the band's true height once rotated: |w·sinθ| + |h·cosθ|.
+    // Uses the actual (already widened) band width, so it stays correct.
+    if (band && angle !== 0) {
+      const w = band.offsetWidth;
+      const h = band.offsetHeight;
+      setReservedHeight(
+        Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad)),
+      );
+    } else {
+      setReservedHeight(0);
+    }
+
     setReady(true);
-  }, [gap, minCopies]);
+  }, [gap, minCopies, angle, rad]);
 
   useEffect(() => {
     measure();
@@ -86,14 +108,12 @@ export default function Marquee({
     return () => window.removeEventListener("resize", measure);
   }, [measure, children]);
 
-  // Keep the loop distance in sync if copies or gap change.
   useEffect(() => {
     const unit = unitRef.current;
     if (!unit) return;
     setWidth.current = copies * (unit.offsetWidth + gap);
   }, [copies, gap]);
 
-  // 2. Watch the page scroll direction (only when asked).
   useEffect(() => {
     if (!reverseOnScroll) {
       scrollSign.current = 1;
@@ -110,27 +130,21 @@ export default function Marquee({
     return () => window.removeEventListener("scroll", onScroll);
   }, [reverseOnScroll]);
 
-  // 3. The animation loop.
   useEffect(() => {
     if (
       respectReducedMotion &&
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      return; // leave it static, accessibility-friendly
+      return;
     }
-
     let raf = 0;
     const tick = () => {
       if (!paused.current && setWidth.current > 0 && trackRef.current) {
         offset.current += baseSign * scrollSign.current * speed;
-
-        // Wrap to keep offset in (-setWidth, 0]. Because the track holds two
-        // identical sets back-to-back, resetting by one set width is seamless.
         if (offset.current <= -setWidth.current)
           offset.current += setWidth.current;
         else if (offset.current > 0) offset.current -= setWidth.current;
-
         trackRef.current.style.transform = `translate3d(${offset.current}px, 0, 0)`;
       }
       raf = requestAnimationFrame(tick);
@@ -139,51 +153,65 @@ export default function Marquee({
     return () => cancelAnimationFrame(raf);
   }, [baseSign, speed, respectReducedMotion]);
 
-  const angled = angle !== 0;
-
   return (
     <div
-      className={className}
       style={{
-        transform: angled ? `rotate(${angle}deg)` : undefined,
-        ...style,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        ...(angled
+          ? {
+              height: reservedHeight ? `${reservedHeight}px` : undefined,
+              overflow: "hidden",
+            }
+          : {}),
       }}
     >
       <div
-        ref={containerRef}
+        ref={bandRef}
+        className={className}
         style={{
-          overflow: "hidden",
-          // Widen a touch when rotated so the corners don't reveal gaps.
-          width: angled ? "108%" : "100%",
-          marginLeft: angled ? "-4%" : undefined,
+          transform: angled ? `rotate(${angle}deg)` : undefined,
+          width: bandWidth,
+          ...style,
         }}
-        onMouseEnter={pauseOnHover ? () => (paused.current = true) : undefined}
-        onMouseLeave={pauseOnHover ? () => (paused.current = false) : undefined}
       >
         <div
-          ref={trackRef}
-          style={{
-            display: "flex",
-            width: "max-content",
-            gap: `${gap}px`,
-            willChange: "transform",
-            opacity: ready ? 1 : 0, // hide until measured to avoid a flash
-          }}
+          ref={containerRef}
+          style={{ overflow: "hidden", width: "100%" }}
+          onMouseEnter={
+            pauseOnHover ? () => (paused.current = true) : undefined
+          }
+          onMouseLeave={
+            pauseOnHover ? () => (paused.current = false) : undefined
+          }
         >
-          {Array.from({ length: copies * 2 }).map((_, i) => (
-            <div
-              key={i}
-              ref={i === 0 ? unitRef : undefined}
-              style={{
-                flex: "none",
-                display: "flex",
-                alignItems: "center",
-                gap: `${gap}px`, // space items inside a copy, same as between copies
-              }}
-            >
-              {children}
-            </div>
-          ))}
+          <div
+            ref={trackRef}
+            style={{
+              display: "flex",
+              width: "max-content",
+              gap: `${gap}px`,
+              willChange: "transform",
+              opacity: ready ? 1 : 0,
+            }}
+          >
+            {Array.from({ length: copies * 2 }).map((_, i) => (
+              <div
+                key={i}
+                ref={i === 0 ? unitRef : undefined}
+                style={{
+                  flex: "none",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: `${gap}px`,
+                }}
+              >
+                {children}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
