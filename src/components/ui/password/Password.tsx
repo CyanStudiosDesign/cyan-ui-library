@@ -39,7 +39,7 @@ const Password = ({ passwordLength = 6 }: PasswordProps) => {
   const score = passed.filter(Boolean).length;
 
   const barColor = (i: number) => {
-    if (!passed[i]) return "bg-[var(--color-subtle)]";
+    if (i >= score) return "bg-[var(--color-subtle)]";
     if (score <= 1) return "bg-[var(--color-danger)]";
     if (score === 2) return "bg-[var(--color-warning)]";
     if (score === 3) return "bg-yellow-400";
