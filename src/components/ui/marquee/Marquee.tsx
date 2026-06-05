@@ -22,7 +22,7 @@ export interface MarqueeProps {
   pauseOnHover?: boolean;
   /** Rotate the whole band, in degrees (e.g. -4 for a slanted marquee). Default 0. */
   angle?: number;
-  /** Space between repeated copies of the content, in pixels. Default 0. */
+  /** Space between items and between repeated copies, in pixels. Default 0. */
   gap?: number;
   /** Minimum number of copies to render (a floor; more are added if needed). Default 2. */
   minCopies?: number;
@@ -174,7 +174,12 @@ export default function Marquee({
             <div
               key={i}
               ref={i === 0 ? unitRef : undefined}
-              style={{ flex: "none", display: "flex", alignItems: "center" }}
+              style={{
+                flex: "none",
+                display: "flex",
+                alignItems: "center",
+                gap: `${gap}px`, // space items inside a copy, same as between copies
+              }}
             >
               {children}
             </div>
@@ -184,28 +189,3 @@ export default function Marquee({
     </div>
   );
 }
-
-/* ----------------------------------------------------------------------------
-USAGE
-
-// Classic left-scrolling text band
-<Marquee speed={1.5} gap={48} className="bg-zinc-200 py-6">
-  <h2 className="text-5xl font-bold uppercase">Web Developer</h2>
-  <img src="/star.svg" alt="" className="w-6" />
-  <h2 className="text-5xl font-bold uppercase">UI Designer</h2>
-  <img src="/star.svg" alt="" className="w-6" />
-  <h2 className="text-5xl font-bold uppercase">Engineer</h2>
-  <img src="/star.svg" alt="" className="w-6" />
-</Marquee>
-
-// Reverses with the page's scroll direction, slanted, pauses on hover
-<Marquee reverseOnScroll angle={-4} speed={2} pauseOnHover gap={64} className="bg-blue-600 text-white py-6">
-  <span className="text-4xl font-medium">Available for work</span>
-</Marquee>
-
-// Logo strip scrolling right
-<Marquee direction="right" speed={0.8} gap={80}>
-  <img src="/logo1.svg" alt="" className="h-10" />
-  <img src="/logo2.svg" alt="" className="h-10" />
-</Marquee>
----------------------------------------------------------------------------- */
