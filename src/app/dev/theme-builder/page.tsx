@@ -1,14 +1,198 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
-// ─── Tailwind color palette → oklch values ───────────────────────────────────
-// Each palette has: [50,100,200,300,400,500,600,700,800,900,950] stops
-// oklch values derived from Tailwind v4 source
+// theme-builder.types.ts
 
-const PALETTES = {
+// ─── Palette stops ─────────────────────────────────────────────────────────────
+// All stops present in both BRAND and BASE palettes
+export type PaletteStop =
+  | 50
+  | 100
+  | 200
+  | 300
+  | 400
+  | 500
+  | 600
+  | 700
+  | 800
+  | 900
+  | 950;
+
+export type PaletteStops = Record<PaletteStop, string>;
+
+// ─── BRAND ────────────────────────────────────────────────────────────────────
+export type BrandKey =
+  | "Red"
+  | "Orange"
+  | "Amber"
+  | "Yellow"
+  | "Lime"
+  | "Green"
+  | "Emerald"
+  | "Teal"
+  | "Cyan"
+  | "Sky"
+  | "Blue"
+  | "Indigo"
+  | "Violet"
+  | "Purple"
+  | "Fuchsia"
+  | "Pink"
+  | "Rose";
+
+export interface BrandPalette {
+  stops: PaletteStops;
+}
+
+export type BrandMap = Record<BrandKey, BrandPalette>;
+
+// ─── BASE ─────────────────────────────────────────────────────────────────────
+export type BaseKey = "Slate" | "Gray" | "Zinc" | "Neutral" | "Stone";
+
+export interface BasePalette {
+  desc: string;
+  stops: PaletteStops;
+}
+
+export type BaseMap = Record<BaseKey, BasePalette>;
+
+// ─── Derived base tokens (output of deriveBase()) ────────────────────────────
+export interface BaseTokenSet {
+  canvas: string;
+  surface: string;
+  subtle: string;
+  inverse: string;
+  disabled: string;
+  border: string;
+  borderDisabled: string;
+  fg: string;
+  fgMuted: string;
+  fgSubtle: string;
+  fgInverse: string;
+  skelBase: string;
+  skelShine: string;
+}
+
+export interface DerivedBaseTokens {
+  L: BaseTokenSet; // light mode
+  D: BaseTokenSet; // dark mode
+}
+
+// ─── Fonts ────────────────────────────────────────────────────────────────────
+export interface FontOption {
+  label: string;
+  value: string; // full CSS font-family string
+}
+
+// ─── Radius presets ───────────────────────────────────────────────────────────
+export type RadiusPresetLabel = "Sharp" | "Default" | "Soft" | "Rounded";
+
+export interface RadiusPreset {
+  label: RadiusPresetLabel;
+  sm: string;
+  md: string;
+  lg: string;
+  full: string;
+}
+
+// ─── Nav panels ───────────────────────────────────────────────────────────────
+export type PanelKey =
+  | "base"
+  | "primary"
+  | "secondary"
+  | "font"
+  | "mono"
+  | "radius";
+
+export type PreviewTab = "preview" | "code";
+
+export interface NavItem {
+  key: PanelKey;
+  icon: string;
+  label: string;
+}
+
+export interface PreviewTabItem {
+  key: PreviewTab;
+  label: string;
+}
+
+// ─── Top-level theme state ────────────────────────────────────────────────────
+// Matches the useState values in the main ThemeBuilder component
+export interface ThemeConfig {
+  base: BaseKey;
+  primary: BrandKey;
+  secondary: BrandKey;
+  font: string;
+  monoFont: string;
+  radius: RadiusPresetLabel;
+}
+
+// ─── CSS generator input (same shape as ThemeConfig) ─────────────────────────
+export type GenerateCSSParams = ThemeConfig;
+
+// ─── buildEditorVars input (subset — font not needed since it's applied separately) ──
+export type BuildEditorVarsParams = Omit<ThemeConfig, "font" | "monoFont">;
+
+// ─── Component props ──────────────────────────────────────────────────────────
+export interface BrandPickerProps {
+  value: BrandKey;
+  onChange: (key: BrandKey) => void;
+}
+
+export interface BasePickerProps {
+  value: BaseKey;
+  onChange: (key: BaseKey) => void;
+}
+
+export interface FontPickerProps {
+  options: FontOption[];
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export interface RadiusPickerProps {
+  value: RadiusPresetLabel;
+  onChange: (label: RadiusPresetLabel) => void;
+}
+
+export interface PreviewProps {
+  primary: BrandKey;
+  secondary: BrandKey;
+  base: BaseKey;
+  font: string;
+  radius: RadiusPresetLabel;
+}
+
+export interface CopyBtnProps {
+  text: string;
+}
+
+export interface DownloadBtnProps {
+  text: string;
+}
+
+export interface PickerRowProps {
+  label: string;
+  desc?: string;
+  selected: boolean;
+  accent: string;
+  onClick: () => void;
+  right?: ReactNode;
+}
+
+export interface StripProps {
+  stops: PaletteStops;
+}
+
+export interface LabelProps {
+  children: ReactNode;
+}
+
+// ─── Brand palettes (oklch, Tailwind v4) ──────────────────────────────────────
+const BRAND: BrandMap = {
   Red: {
-    label: "Red",
     stops: {
       50: "oklch(97.1% 0.013 17.38)",
       100: "oklch(93.6% 0.032 17.72)",
@@ -24,7 +208,6 @@ const PALETTES = {
     },
   },
   Orange: {
-    label: "Orange",
     stops: {
       50: "oklch(98.0% 0.016 73.68)",
       100: "oklch(95.4% 0.038 75.16)",
@@ -40,7 +223,6 @@ const PALETTES = {
     },
   },
   Amber: {
-    label: "Amber",
     stops: {
       50: "oklch(98.7% 0.022 95.28)",
       100: "oklch(96.3% 0.059 95.62)",
@@ -56,7 +238,6 @@ const PALETTES = {
     },
   },
   Yellow: {
-    label: "Yellow",
     stops: {
       50: "oklch(98.7% 0.026 102.21)",
       100: "oklch(97.3% 0.071 103.19)",
@@ -72,7 +253,6 @@ const PALETTES = {
     },
   },
   Lime: {
-    label: "Lime",
     stops: {
       50: "oklch(98.6% 0.031 120.76)",
       100: "oklch(96.7% 0.067 122.33)",
@@ -88,7 +268,6 @@ const PALETTES = {
     },
   },
   Green: {
-    label: "Green",
     stops: {
       50: "oklch(98.2% 0.018 155.83)",
       100: "oklch(96.2% 0.044 156.74)",
@@ -104,7 +283,6 @@ const PALETTES = {
     },
   },
   Emerald: {
-    label: "Emerald",
     stops: {
       50: "oklch(97.9% 0.021 166.11)",
       100: "oklch(95.0% 0.052 163.05)",
@@ -120,7 +298,6 @@ const PALETTES = {
     },
   },
   Teal: {
-    label: "Teal",
     stops: {
       50: "oklch(98.4% 0.014 180.72)",
       100: "oklch(95.3% 0.051 180.80)",
@@ -136,7 +313,6 @@ const PALETTES = {
     },
   },
   Cyan: {
-    label: "Cyan",
     stops: {
       50: "oklch(98.4% 0.019 200.87)",
       100: "oklch(95.6% 0.045 203.39)",
@@ -152,7 +328,6 @@ const PALETTES = {
     },
   },
   Sky: {
-    label: "Sky",
     stops: {
       50: "oklch(97.7% 0.013 236.62)",
       100: "oklch(95.1% 0.026 236.82)",
@@ -168,7 +343,6 @@ const PALETTES = {
     },
   },
   Blue: {
-    label: "Blue",
     stops: {
       50: "oklch(97.0% 0.014 254.60)",
       100: "oklch(93.2% 0.032 255.59)",
@@ -184,7 +358,6 @@ const PALETTES = {
     },
   },
   Indigo: {
-    label: "Indigo",
     stops: {
       50: "oklch(96.2% 0.018 272.31)",
       100: "oklch(93.0% 0.034 272.79)",
@@ -200,7 +373,6 @@ const PALETTES = {
     },
   },
   Violet: {
-    label: "Violet",
     stops: {
       50: "oklch(96.9% 0.016 293.76)",
       100: "oklch(94.3% 0.029 294.59)",
@@ -216,7 +388,6 @@ const PALETTES = {
     },
   },
   Purple: {
-    label: "Purple",
     stops: {
       50: "oklch(97.7% 0.014 308.30)",
       100: "oklch(94.6% 0.033 307.17)",
@@ -232,7 +403,6 @@ const PALETTES = {
     },
   },
   Fuchsia: {
-    label: "Fuchsia",
     stops: {
       50: "oklch(97.7% 0.017 320.06)",
       100: "oklch(95.2% 0.037 318.85)",
@@ -248,7 +418,6 @@ const PALETTES = {
     },
   },
   Pink: {
-    label: "Pink",
     stops: {
       50: "oklch(97.1% 0.014 343.20)",
       100: "oklch(94.8% 0.028 342.26)",
@@ -264,7 +433,6 @@ const PALETTES = {
     },
   },
   Rose: {
-    label: "Rose",
     stops: {
       50: "oklch(97.1% 0.013 17.38)",
       100: "oklch(94.1% 0.030 12.58)",
@@ -279,8 +447,14 @@ const PALETTES = {
       950: "oklch(27.1% 0.105 12.09)",
     },
   },
+};
+
+// ─── Base (neutral) palettes — drive ALL surface/border/fg tokens ─────────────
+// Light mapping:  canvas=50  surface=100  subtle=200  border=200  fg=900  fgMuted=500  fgSubtle=400
+// Dark mapping:   canvas=950 surface=900  subtle=800  border=800  fg=50   fgMuted=400  fgSubtle=600
+const BASE: BaseMap = {
   Slate: {
-    label: "Slate",
+    desc: "Cool blue-gray",
     stops: {
       50: "oklch(98.4% 0.003 247.86)",
       100: "oklch(96.8% 0.007 247.90)",
@@ -296,7 +470,7 @@ const PALETTES = {
     },
   },
   Gray: {
-    label: "Gray",
+    desc: "Neutral blue-tinted",
     stops: {
       50: "oklch(98.5% 0.002 247.84)",
       100: "oklch(96.7% 0.003 264.54)",
@@ -312,7 +486,7 @@ const PALETTES = {
     },
   },
   Zinc: {
-    label: "Zinc",
+    desc: "Warm gray",
     stops: {
       50: "oklch(98.5% 0.001 106.42)",
       100: "oklch(96.7% 0.001 106.42)",
@@ -328,7 +502,7 @@ const PALETTES = {
     },
   },
   Neutral: {
-    label: "Neutral",
+    desc: "Pure achromatic",
     stops: {
       50: "oklch(98.5% 0 0)",
       100: "oklch(97.0% 0 0)",
@@ -344,7 +518,7 @@ const PALETTES = {
     },
   },
   Stone: {
-    label: "Stone",
+    desc: "Warm beige-gray",
     stops: {
       50: "oklch(98.5% 0.001 106.42)",
       100: "oklch(97.0% 0.001 106.42)",
@@ -361,260 +535,291 @@ const PALETTES = {
   },
 };
 
-// ─── Font options ─────────────────────────────────────────────────────────────
-const FONTS = [
-  {
-    label: "Inter",
-    value: '"Inter", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-  },
-  {
-    label: "Geist",
-    value: '"Geist", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap",
-  },
-  {
-    label: "DM Sans",
-    value: '"DM Sans", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap",
-  },
+const FONTS: FontOption[] = [
+  { label: "Inter", value: '"Inter", system-ui, sans-serif' },
+  { label: "Geist", value: '"Geist", system-ui, sans-serif' },
+  { label: "DM Sans", value: '"DM Sans", system-ui, sans-serif' },
   {
     label: "Plus Jakarta",
     value: '"Plus Jakarta Sans", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
   },
-  {
-    label: "Nunito",
-    value: '"Nunito", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap",
-  },
-  {
-    label: "Outfit",
-    value: '"Outfit", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap",
-  },
-  {
-    label: "Sora",
-    value: '"Sora", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap",
-  },
-  {
-    label: "Raleway",
-    value: '"Raleway", system-ui, sans-serif',
-    url: "https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap",
-  },
+  { label: "Nunito", value: '"Nunito", system-ui, sans-serif' },
+  { label: "Outfit", value: '"Outfit", system-ui, sans-serif' },
+  { label: "Sora", value: '"Sora", system-ui, sans-serif' },
+  { label: "Raleway", value: '"Raleway", system-ui, sans-serif' },
 ];
 
-const MONO_FONTS = [
+const MONO_FONTS: FontOption[] = [
   {
     label: "JetBrains Mono",
     value: '"JetBrains Mono", ui-monospace, monospace',
-    url: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap",
   },
-  {
-    label: "Fira Code",
-    value: '"Fira Code", ui-monospace, monospace',
-    url: "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap",
-  },
-  {
-    label: "Geist Mono",
-    value: '"Geist Mono", ui-monospace, monospace',
-    url: "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap",
-  },
-  {
-    label: "IBM Plex Mono",
-    value: '"IBM Plex Mono", ui-monospace, monospace',
-    url: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap",
-  },
+  { label: "Fira Code", value: '"Fira Code", ui-monospace, monospace' },
+  { label: "Geist Mono", value: '"Geist Mono", ui-monospace, monospace' },
+  { label: "IBM Plex Mono", value: '"IBM Plex Mono", ui-monospace, monospace' },
 ];
 
-const RADIUS_PRESETS = [
-  {
-    label: "Sharp",
-    values: { sm: "2px", md: "4px", lg: "6px", full: "9999px" },
-  },
-  {
-    label: "Default",
-    values: { sm: "4px", md: "8px", lg: "12px", full: "9999px" },
-  },
-  {
-    label: "Soft",
-    values: { sm: "6px", md: "12px", lg: "18px", full: "9999px" },
-  },
-  {
-    label: "Rounded",
-    values: { sm: "8px", md: "16px", lg: "24px", full: "9999px" },
-  },
+const RADIUS_PRESETS: RadiusPreset[] = [
+  { label: "Sharp", sm: "2px", md: "4px", lg: "6px", full: "9999px" },
+  { label: "Default", sm: "4px", md: "8px", lg: "12px", full: "9999px" },
+  { label: "Soft", sm: "6px", md: "12px", lg: "18px", full: "9999px" },
+  { label: "Rounded", sm: "8px", md: "16px", lg: "24px", full: "9999px" },
 ];
 
-// ─── Helper: oklch stop swatch ────────────────────────────────────────────────
-function oklchToCSS(stop) {
-  return stop;
+// ─── Derive all surface/text/border tokens from chosen base palette ────────────
+function deriveBase(key: BaseKey) {
+  const b = BASE[key].stops;
+  return {
+    L: {
+      canvas: b[50],
+      surface: b[100],
+      subtle: b[200],
+      inverse: b[950],
+      disabled: b[100],
+      border: b[200],
+      borderDisabled: b[200],
+      fg: b[900],
+      fgMuted: b[500],
+      fgSubtle: b[400],
+      fgInverse: b[50],
+      skelBase: b[200],
+      skelShine: b[100],
+    },
+    D: {
+      canvas: b[950],
+      surface: b[900],
+      subtle: b[800],
+      inverse: b[100],
+      disabled: b[950],
+      border: b[800],
+      borderDisabled: b[800],
+      fg: b[50],
+      fgMuted: b[400],
+      fgSubtle: b[600],
+      fgInverse: b[900],
+      skelBase: b[800],
+      skelShine: b[700],
+    },
+  };
 }
 
-// ─── Generate the CSS output ─────────────────────────────────────────────────
-function generateCSS({ primary, secondary, font, monoFont, radius }) {
-  const p = PALETTES[primary];
-  const s = PALETTES[secondary];
+// ─── Build the CSS custom properties string injected into the editor DOM ───────
+// This is what makes the editor itself respond to your selections in real time.
+function buildEditorVars({
+  base,
+  primary,
+  secondary,
+  radius,
+}: BuildEditorVarsParams) {
+  const { L } = deriveBase(base);
+  const p = BRAND[primary].stops;
+  const s = BRAND[secondary].stops;
   const r = RADIUS_PRESETS.find((x) => x.label === radius);
+  return `
+    --color-canvas:   ${L.canvas};
+    --color-surface:  ${L.surface};
+    --color-subtle:   ${L.subtle};
+    --color-inverse:  ${L.inverse};
+    --color-disabled: ${L.disabled};
+    --color-fg:          ${L.fg};
+    --color-fg-muted:    ${L.fgMuted};
+    --color-fg-subtle:   ${L.fgSubtle};
+    --color-fg-inverse:  ${L.fgInverse};
+    --color-border:          ${L.border};
+    --color-border-strong:   ${s[600]};
+    --color-border-disabled: ${L.borderDisabled};
+    --color-primary:       ${p[600]};
+    --color-primary-hover: ${p[500]};
+    --color-primary-fg:    #ffffff;
+    --color-secondary:       ${s[600]};
+    --color-secondary-hover: ${s[500]};
+    --color-secondary-fg:    #ffffff;
+    --color-link:       ${s[600]};
+    --color-link-hover: ${s[700]};
+    --ring: ${s[600]};
+    --radius-sm:   ${r?.sm};
+    --radius-md:   ${r?.md};
+    --radius-lg:   ${r?.lg};
+    --radius-full: ${r?.full};
+  `;
+}
+
+// ─── Generate the full globals.css output ────────────────────────────────────
+function generateCSS({
+  base,
+  primary,
+  secondary,
+  font,
+  monoFont,
+  radius,
+}: ThemeConfig) {
+  const p = BRAND[primary].stops;
+  const s = BRAND[secondary].stops;
+  const r = RADIUS_PRESETS.find((x) => x.label === radius);
+  const { L, D } = deriveBase(base);
 
   return `@import "tailwindcss";
 
 @theme {
   /* ─────────────────────────────────────────
-     BACKGROUNDS
+     BACKGROUNDS  (base: ${base})
      bg-canvas        → page root background
      bg-surface        → cards, panels, sidebars
      bg-subtle         → hover tints, striped rows, divider fills
      bg-inverse        → dark sections, inverted hero blocks
      bg-disabled       → disabled input / button background
   ───────────────────────────────────────── */
-  --color-canvas: #ffffff;
-  --color-surface: #f9f9f9;
-  --color-subtle: #f1f1f1;
-  --color-inverse: #111111;
-  --color-disabled: #f3f4f6;
+  --color-canvas:   ${L.canvas};
+  --color-surface:  ${L.surface};
+  --color-subtle:   ${L.subtle};
+  --color-inverse:  ${L.inverse};
+  --color-disabled: ${L.disabled};
 
   /* ─────────────────────────────────────────
      OVERLAY / SCRIM
      bg-overlay        → modal backdrop, drawer scrim
      bg-overlay-subtle → image overlays, hover tints on media
   ───────────────────────────────────────── */
-  --color-overlay: rgb(0 0 0 / 0.5);
+  --color-overlay:        rgb(0 0 0 / 0.5);
   --color-overlay-subtle: rgb(0 0 0 / 0.2);
 
   /* ─────────────────────────────────────────
-     FOREGROUND (TEXT)
+     FOREGROUND (TEXT)  (base: ${base})
      text-fg           → primary body copy
      text-fg-muted     → secondary / helper text, captions
      text-fg-subtle    → disabled labels, placeholders, timestamps
      text-fg-inverse   → text on dark / inverse backgrounds
   ───────────────────────────────────────── */
-  --color-fg: #111111;
-  --color-fg-muted: #6b7280;
-  --color-fg-subtle: #9ca3af;
-  --color-fg-inverse: #ffffff;
+  --color-fg:         ${L.fg};
+  --color-fg-muted:   ${L.fgMuted};
+  --color-fg-subtle:  ${L.fgSubtle};
+  --color-fg-inverse: ${L.fgInverse};
 
   /* ─────────────────────────────────────────
-     BRAND — PRIMARY (${primary})
+     BRAND — PRIMARY  (${primary})
      bg-primary        → filled CTA buttons, active nav indicators
      bg-primary-hover  → hover state on filled primary buttons
      text-primary      → brand-colored text links
      border-primary    → active tab underlines, focus accents
      text-primary-fg   → text ON a filled primary background
   ───────────────────────────────────────── */
-  --color-primary: ${p.stops[600]};
-  --color-primary-hover: ${p.stops[500]};
-  --color-primary-fg: #ffffff;
+  --color-primary:       ${p[600]};
+  --color-primary-hover: ${p[500]};
+  --color-primary-fg:    #ffffff;
 
   /* ─────────────────────────────────────────
-     BRAND — SECONDARY (${secondary})
+     BRAND — SECONDARY  (${secondary})
      bg-secondary        → secondary buttons, badge fills, tag backgrounds
      bg-secondary-hover  → hover state on secondary buttons
      text-secondary-fg   → text ON a filled secondary background
   ───────────────────────────────────────── */
-  --color-secondary: ${s.stops[600]};
-  --color-secondary-hover: ${s.stops[500]};
-  --color-secondary-fg: #ffffff;
+  --color-secondary:       ${s[600]};
+  --color-secondary-hover: ${s[500]};
+  --color-secondary-fg:    #ffffff;
 
   /* ─────────────────────────────────────────
      LINKS
      text-link       → anchor tags, inline text links
      text-link-hover → hover state on text links
   ───────────────────────────────────────── */
-  --color-link: ${s.stops[600]};
-  --color-link-hover: ${s.stops[700]};
+  --color-link:       ${s[600]};
+  --color-link-hover: ${s[700]};
 
   /* ─────────────────────────────────────────
-     BORDERS
+     BORDERS  (base: ${base})
      border-base     → default input borders, card outlines, dividers
      border-strong   → focus rings, active input borders
      border-disabled → disabled input / select borders
   ───────────────────────────────────────── */
-  --color-border: #e5e7eb;
-  --color-border-strong: ${s.stops[600]};
-  --color-border-disabled: #e5e7eb;
+  --color-border:          ${L.border};
+  --color-border-strong:   ${s[600]};
+  --color-border-disabled: ${L.borderDisabled};
 
   /* ─────────────────────────────────────────
      SEMANTIC TRIPLETS
-       base   → icon color, border accent        e.g. text-success, border-success
+       base   → icon color, border accent        e.g. text-success  border-success
        subtle → soft background tint             e.g. bg-success-subtle
        strong → readable text on that tint       e.g. text-success-strong
   ───────────────────────────────────────── */
-  --color-success: #16a34a;
+  --color-success:        #16a34a;
   --color-success-subtle: #f0fdf4;
   --color-success-strong: #14532d;
 
-  --color-warning: #d97706;
+  --color-warning:        #d97706;
   --color-warning-subtle: #fffbeb;
   --color-warning-strong: #78350f;
 
-  --color-danger: #dc2626;
-  --color-danger-subtle: #fef2f2;
-  --color-danger-strong: #7f1d1d;
+  --color-danger:         #dc2626;
+  --color-danger-subtle:  #fef2f2;
+  --color-danger-strong:  #7f1d1d;
 
-  --color-info: #2563eb;
-  --color-info-subtle: #eff6ff;
-  --color-info-strong: #1e3a8a;
+  --color-info:           #2563eb;
+  --color-info-subtle:    #eff6ff;
+  --color-info-strong:    #1e3a8a;
 
   /* ─────────────────────────────────────────
-     SKELETON / LOADING
+     SKELETON / LOADING  (base: ${base})
      bg-skeleton-base  → base fill of skeleton placeholder blocks
      bg-skeleton-shine → shimmer highlight (use in CSS @keyframes)
+       <div className="bg-skeleton-base animate-pulse rounded-md" />
   ───────────────────────────────────────── */
-  --color-skeleton-base: #e5e7eb;
-  --color-skeleton-shine: #f3f4f6;
+  --color-skeleton-base:  ${L.skelBase};
+  --color-skeleton-shine: ${L.skelShine};
 
   /* ─────────────────────────────────────────
      FOCUS RING
      Applied via .focus-ring-visible on every interactive element
+       <button className="focus-ring-visible" />
+       <input  className="focus-ring-visible" />
+       <a      className="focus-ring-visible" />
   ───────────────────────────────────────── */
-  --ring: ${s.stops[600]};
+  --ring:        ${s[600]};
   --ring-offset: 2px;
 
   /* ─────────────────────────────────────────
      SPACING — 8pt grid
-     Use Tailwind spacing classes wherever possible.
-     Reference as var(--spacing-*) only in raw CSS / @layer components.
+     Use Tailwind spacing classes wherever possible (p-4, gap-6, mt-8).
+     Use var(--spacing-*) only inside @layer components or raw CSS.
+       4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 80 · 96 · 128
   ───────────────────────────────────────── */
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-6: 24px;
-  --spacing-8: 32px;
-  --spacing-12: 48px;
-  --spacing-16: 64px;
-  --spacing-20: 80px;
-  --spacing-24: 96px;
-  --spacing-32: 128px;
+  --spacing-1:  4px;    /* p-1  gap-1  mt-1  */
+  --spacing-2:  8px;    /* p-2  gap-2  mt-2  */
+  --spacing-3:  12px;   /* p-3  gap-3  mt-3  */
+  --spacing-4:  16px;   /* p-4  gap-4  mt-4  */
+  --spacing-6:  24px;   /* p-6  gap-6  mt-6  */
+  --spacing-8:  32px;   /* p-8  gap-8  mt-8  */
+  --spacing-12: 48px;   /* p-12 gap-12 mt-12 */
+  --spacing-16: 64px;   /* p-16 gap-16 mt-16 */
+  --spacing-20: 80px;   /* p-20 gap-20 mt-20 — section vertical padding */
+  --spacing-24: 96px;   /* p-24 gap-24 mt-24 — hero vertical padding    */
+  --spacing-32: 128px;  /* p-32 gap-32 mt-32 — full-bleed section gaps  */
 
   /* ─────────────────────────────────────────
      TYPOGRAPHY — FONT FAMILIES
-     font-sans  → all UI text (default)
-     font-mono  → code blocks, IDs, prices, data tables
+     font-sans → all UI text (default)
+     font-mono → code blocks, IDs, prices, data tables, input[type=number]
   ───────────────────────────────────────── */
   --font-sans: ${font};
   --font-mono: ${monoFont};
 
   /* ─────────────────────────────────────────
      TYPOGRAPHY — FONT SIZES
-     text-xs      → badges, labels, legal copy           (12px)
-     text-sm      → captions, table cells, helper text   (14px)
-     text-base    → body copy                            (16px)
-     text-lg      → card titles, subheadings             (20px)
-     text-xl      → section headings                     (24px)
-     text-2xl     → page titles, feature headings        (32px)
-     text-3xl     → large hero subheadings               (40px)
-     text-display → hero headlines, big marketing copy   (56px)
+     text-xs      → badges, labels, legal copy          (12px)
+     text-sm      → captions, table cells, helper text  (14px)
+     text-base    → body copy                           (16px)
+     text-lg      → card titles, subheadings            (20px)
+     text-xl      → section headings                    (24px)
+     text-2xl     → page titles, feature headings       (32px)
+     text-3xl     → large hero subheadings              (40px)
+     text-display → hero headlines, marketing copy      (56px)
   ───────────────────────────────────────── */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-3xl: 2.5rem;
+  --text-xs:      0.75rem;
+  --text-sm:      0.875rem;
+  --text-base:    1rem;
+  --text-lg:      1.25rem;
+  --text-xl:      1.5rem;
+  --text-2xl:     2rem;
+  --text-3xl:     2.5rem;
   --text-display: 3.5rem;
 
   /* ─────────────────────────────────────────
@@ -624,10 +829,10 @@ function generateCSS({ primary, secondary, font, monoFont, radius }) {
      font-semibold → subheadings, card titles
      font-bold     → display headings, price tags, CTAs
   ───────────────────────────────────────── */
-  --font-normal: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
+  --font-normal:   400;  /* font-normal   */
+  --font-medium:   500;  /* font-medium   */
+  --font-semibold: 600;  /* font-semibold */
+  --font-bold:     700;  /* font-bold     */
 
   /* ─────────────────────────────────────────
      TYPOGRAPHY — LINE HEIGHTS
@@ -637,23 +842,23 @@ function generateCSS({ primary, secondary, font, monoFont, radius }) {
      leading-normal  → body copy, descriptions
      leading-display → oversized hero headlines
   ───────────────────────────────────────── */
-  --leading-none: 1;
-  --leading-tight: 1.25;
-  --leading-snug: 1.4;
-  --leading-normal: 1.6;
+  --leading-none:    1;
+  --leading-tight:   1.25;
+  --leading-snug:    1.4;
+  --leading-normal:  1.6;
   --leading-display: 1.05;
 
   /* ─────────────────────────────────────────
-     BORDER RADIUS
+     BORDER RADIUS  (preset: ${radius})
      rounded-sm   → chips, tags, small badges
      rounded-md   → inputs, buttons, dropdowns
      rounded-lg   → cards, modals, panels
      rounded-full → pill buttons, avatars, status dots
   ───────────────────────────────────────── */
-  --radius-sm: ${r.values.sm};
-  --radius-md: ${r.values.md};
-  --radius-lg: ${r.values.lg};
-  --radius-full: ${r.values.full};
+  --radius-sm:   ${r?.sm};
+  --radius-md:   ${r?.md};
+  --radius-lg:   ${r?.lg};
+  --radius-full: ${r?.full};
 
   /* ─────────────────────────────────────────
      SHADOWS
@@ -663,76 +868,78 @@ function generateCSS({ primary, secondary, font, monoFont, radius }) {
      shadow-lg   → modals, drawers, command palettes
   ───────────────────────────────────────── */
   --shadow-none: none;
-  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08);
-  --shadow-md: 0 4px 16px 0 rgb(0 0 0 / 0.10);
-  --shadow-lg: 0 8px 32px 0 rgb(0 0 0 / 0.14), 0 2px 8px 0 rgb(0 0 0 / 0.08);
+  --shadow-sm:   0 1px 3px 0 rgb(0 0 0 / 0.08);
+  --shadow-md:   0 4px 16px 0 rgb(0 0 0 / 0.10);
+  --shadow-lg:   0 8px 32px 0 rgb(0 0 0 / 0.14), 0 2px 8px 0 rgb(0 0 0 / 0.08);
 
   /* ─────────────────────────────────────────
      Z-INDEX — semantic layers
      Always use these instead of raw numbers.
   ───────────────────────────────────────── */
-  --z-base: 0;
-  --z-sticky: 100;
-  --z-dropdown: 200;
-  --z-popover: 300;
-  --z-modal: 400;
-  --z-toast: 500;
+  --z-base:     0;    /* z-[var(--z-base)]     */
+  --z-sticky:   100;  /* z-[var(--z-sticky)]   */
+  --z-dropdown: 200;  /* z-[var(--z-dropdown)] */
+  --z-popover:  300;  /* z-[var(--z-popover)]  */
+  --z-modal:    400;  /* z-[var(--z-modal)]    */
+  --z-toast:    500;  /* z-[var(--z-toast)]    */
 }
 
 /* ─────────────────────────────────────────
-   DARK THEME
+   DARK THEME  (base: ${base})
    Apply by setting data-theme="dark" on <html>.
+   Only values that change in dark mode are listed.
+   Spacing, radius, z-index, font stacks are unchanged.
 ───────────────────────────────────────── */
 [data-theme="dark"] {
-  --color-canvas: #0a0a0a;
-  --color-surface: #151515;
-  --color-subtle: #262626;
-  --color-inverse: #e5e5e5;
-  --color-disabled: #1e1e24;
+  --color-canvas:          ${D.canvas};
+  --color-surface:         ${D.surface};
+  --color-subtle:          ${D.subtle};
+  --color-inverse:         ${D.inverse};
+  --color-disabled:        ${D.disabled};
 
-  --color-overlay: rgb(0 0 0 / 0.7);
-  --color-overlay-subtle: rgb(0 0 0 / 0.35);
+  --color-overlay:         rgb(0 0 0 / 0.7);
+  --color-overlay-subtle:  rgb(0 0 0 / 0.35);
 
-  --color-fg: #e5e5e5;
-  --color-fg-muted: #a7a7a7;
-  --color-fg-subtle: #4b5563;
-  --color-fg-inverse: #111111;
+  --color-fg:              ${D.fg};
+  --color-fg-muted:        ${D.fgMuted};
+  --color-fg-subtle:       ${D.fgSubtle};
+  --color-fg-inverse:      ${D.fgInverse};
 
-  --color-primary: ${p.stops[500]};
-  --color-primary-hover: ${p.stops[400]};
-  --color-primary-fg: #ffffff;
+  --color-primary:         ${p[500]};
+  --color-primary-hover:   ${p[400]};
+  --color-primary-fg:      #ffffff;
 
-  --color-secondary: ${s.stops[400]};
-  --color-secondary-hover: ${s.stops[300]};
-  --color-secondary-fg: #ffffff;
+  --color-secondary:       ${s[400]};
+  --color-secondary-hover: ${s[300]};
+  --color-secondary-fg:    #ffffff;
 
-  --color-link: ${s.stops[400]};
-  --color-link-hover: ${s.stops[300]};
+  --color-link:            ${s[400]};
+  --color-link-hover:      ${s[300]};
 
-  --color-border: #2e2e36;
-  --color-border-strong: ${s.stops[400]};
-  --color-border-disabled: #2e2e36;
+  --color-border:          ${D.border};
+  --color-border-strong:   ${s[400]};
+  --color-border-disabled: ${D.borderDisabled};
 
-  --color-success: #4ade80;
-  --color-success-subtle: #052e16;
-  --color-success-strong: #bbf7d0;
+  --color-success:         #4ade80;
+  --color-success-subtle:  #052e16;
+  --color-success-strong:  #bbf7d0;
 
-  --color-warning: #fbbf24;
-  --color-warning-subtle: #1c1200;
-  --color-warning-strong: #fef08a;
+  --color-warning:         #fbbf24;
+  --color-warning-subtle:  #1c1200;
+  --color-warning-strong:  #fef08a;
 
-  --color-danger: #f87171;
-  --color-danger-subtle: #1f0707;
-  --color-danger-strong: #fecaca;
+  --color-danger:          #f87171;
+  --color-danger-subtle:   #1f0707;
+  --color-danger-strong:   #fecaca;
 
-  --color-info: #60a5fa;
-  --color-info-subtle: #0a1628;
-  --color-info-strong: #bfdbfe;
+  --color-info:            #60a5fa;
+  --color-info-subtle:     #0a1628;
+  --color-info-strong:     #bfdbfe;
 
-  --color-skeleton-base: #1e1e24;
-  --color-skeleton-shine: #2e2e36;
+  --color-skeleton-base:   ${D.skelBase};
+  --color-skeleton-shine:  ${D.skelShine};
 
-  --ring: ${s.stops[400]};
+  --ring:                  ${s[400]};
 
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.30);
   --shadow-md: 0 4px 16px 0 rgb(0 0 0 / 0.40);
@@ -754,36 +961,38 @@ function generateCSS({ primary, secondary, font, monoFont, radius }) {
 `;
 }
 
-// ─── Swatch dot component ─────────────────────────────────────────────────────
-function Swatch({ color, size = 20 }) {
+// ─── Sidebar UI primitives — consume CSS vars so host theme applies ───────────
+
+function Label({ children }: LabelProps) {
   return (
-    <span
+    <p
       style={{
-        display: "inline-block",
-        width: size,
-        height: size,
-        borderRadius: "50%",
-        background: color,
-        border: "1.5px solid rgba(0,0,0,0.12)",
-        flexShrink: 0,
+        fontSize: 10,
+        fontWeight: 600,
+        letterSpacing: "0.08em",
+        textTransform: "uppercase",
+        color: "var(--color-fg-muted)",
+        margin: "0 0 8px 0",
       }}
-    />
+    >
+      {children}
+    </p>
   );
 }
 
-// ─── Palette row preview ──────────────────────────────────────────────────────
-function PalettePreview({ palette }) {
-  const stops = [100, 300, 500, 700, 900];
+function Strip({ stops }: StripProps) {
+  const previewStops: PaletteStop[] = [100, 300, 500, 700, 900];
+
   return (
-    <span style={{ display: "flex", gap: 3, alignItems: "center" }}>
-      {stops.map((s) => (
+    <span style={{ display: "flex", gap: 2 }}>
+      {previewStops.map((s) => (
         <span
           key={s}
           style={{
-            width: 14,
-            height: 14,
+            width: 12,
+            height: 12,
             borderRadius: 3,
-            background: palette.stops[s],
+            background: stops[s],
             border: "1px solid rgba(0,0,0,0.08)",
             display: "inline-block",
           }}
@@ -793,205 +1002,215 @@ function PalettePreview({ palette }) {
   );
 }
 
-// ─── Section heading ──────────────────────────────────────────────────────────
-function SectionLabel({ children }) {
+function PickerRow({
+  label,
+  desc,
+  selected,
+  accent,
+  onClick,
+  right,
+}: PickerRowProps) {
   return (
+    <button
+      onClick={onClick}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 8,
+        padding: "7px 10px",
+        borderRadius: 8,
+        width: "100%",
+        textAlign: "left",
+        cursor: "pointer",
+        marginBottom: 2,
+        transition: "all 100ms ease",
+        border: selected ? `1.5px solid ${accent}` : "1.5px solid transparent",
+        background: selected
+          ? `color-mix(in oklch, ${accent} 12%, var(--color-canvas))`
+          : "transparent",
+      }}
+    >
+      <span style={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <span
+          style={{
+            fontSize: 13,
+            fontWeight: selected ? 600 : 400,
+            color: "var(--color-fg)",
+          }}
+        >
+          {label}
+        </span>
+        {desc && (
+          <span style={{ fontSize: 11, color: "var(--color-fg-muted)" }}>
+            {desc}
+          </span>
+        )}
+      </span>
+      {right}
+    </button>
+  );
+}
+
+function BrandPicker({ value, onChange }: BrandPickerProps) {
+  return (Object.keys(BRAND) as BrandKey[]).map((key) => (
+    <PickerRow
+      key={key}
+      label={key}
+      selected={value === key}
+      accent={BRAND[key].stops[500]}
+      onClick={() => onChange(key)}
+      right={<Strip stops={BRAND[key].stops} />}
+    />
+  ));
+}
+
+function BasePicker({ value, onChange }: BasePickerProps) {
+  return (Object.keys(BASE) as BaseKey[]).map((key) => {
+    const pal = BASE[key];
+    const mid = pal.stops[500];
+    // Show full scale for base palettes
+    const allStops: PaletteStop[] = [50, 200, 400, 600, 800, 950];
+    return (
+      <PickerRow
+        key={key}
+        label={key}
+        desc={pal.desc}
+        selected={value === key}
+        accent={mid}
+        onClick={() => onChange(key)}
+        right={
+          <span style={{ display: "flex", gap: 2 }}>
+            {allStops.map((s) => (
+              <span
+                key={s}
+                style={{
+                  width: 11,
+                  height: 11,
+                  borderRadius: 2,
+                  background: pal.stops[s],
+                  border: "1px solid rgba(0,0,0,0.08)",
+                  display: "inline-block",
+                }}
+              />
+            ))}
+          </span>
+        }
+      />
+    );
+  });
+}
+
+function FontPicker({ options, value, onChange }: FontPickerProps) {
+  return options.map((f) => (
+    <PickerRow
+      key={f.label}
+      label={f.label}
+      selected={value === f.value}
+      accent="var(--color-secondary)"
+      onClick={() => onChange(f.value)}
+      right={
+        <span
+          style={{
+            fontSize: 13,
+            color: "var(--color-fg-muted)",
+            fontFamily: f.value,
+          }}
+        >
+          Aa
+        </span>
+      }
+    />
+  ));
+}
+
+function RadiusPicker({ value, onChange }: RadiusPickerProps) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+      {RADIUS_PRESETS.map((r) => {
+        const sel = value === r.label;
+        return (
+          <button
+            key={r.label}
+            onClick={() => onChange(r.label)}
+            style={{
+              padding: "12px 10px",
+              borderRadius: 10,
+              cursor: "pointer",
+              transition: "all 100ms ease",
+              border: sel
+                ? "1.5px solid var(--color-secondary)"
+                : "1.5px solid var(--color-border)",
+              background: sel
+                ? "color-mix(in oklch, var(--color-secondary) 10%, var(--color-canvas))"
+                : "var(--color-surface)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <span
+              style={{
+                width: 28,
+                height: 28,
+                display: "block",
+                transition: "all 100ms ease",
+                borderRadius: r.md,
+                background: sel
+                  ? "var(--color-secondary)"
+                  : "var(--color-subtle)",
+              }}
+            />
+            <span
+              style={{
+                fontSize: 12,
+                fontWeight: sel ? 600 : 400,
+                color: sel ? "var(--color-secondary)" : "var(--color-fg-muted)",
+              }}
+            >
+              {r.label}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── Preview panel ─────────────────────────────────────────────────────────────
+function Preview({ primary, secondary, base, font, radius }: PreviewProps) {
+  const p = BRAND[primary].stops;
+  const s = BRAND[secondary].stops;
+  const r = RADIUS_PRESETS.find((x) => x.label === radius);
+
+  const section = (title: string) => (
     <p
       style={{
         fontSize: 10,
         fontWeight: 600,
-        letterSpacing: "0.08em",
+        letterSpacing: "0.07em",
         textTransform: "uppercase",
-        color: "#9ca3af",
-        marginBottom: 8,
-        marginTop: 0,
+        color: "var(--color-fg-muted)",
+        margin: "0 0 10px 0",
       }}
     >
-      {children}
+      {title}
     </p>
   );
-}
-
-// ─── Palette picker ───────────────────────────────────────────────────────────
-function PalettePicker({ label, value, onChange }) {
-  return (
-    <div style={{ marginBottom: 20 }}>
-      <SectionLabel>{label}</SectionLabel>
-      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        {Object.entries(PALETTES).map(([key, pal]) => {
-          const selected = value === key;
-          return (
-            <button
-              key={key}
-              onClick={() => onChange(key)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "7px 10px",
-                borderRadius: 8,
-                border: selected
-                  ? `1.5px solid ${pal.stops[500]}`
-                  : "1.5px solid transparent",
-                background: selected ? `${pal.stops[50]}22` : "transparent",
-                cursor: "pointer",
-                transition: "all 120ms ease",
-                width: "100%",
-                textAlign: "left",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: 13,
-                  fontWeight: selected ? 600 : 400,
-                  color: selected ? "#111" : "#374151",
-                }}
-              >
-                {pal.label}
-              </span>
-              <PalettePreview palette={pal} />
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ─── Font picker ──────────────────────────────────────────────────────────────
-function FontPicker({ label, options, value, onChange }) {
-  return (
-    <div style={{ marginBottom: 20 }}>
-      <SectionLabel>{label}</SectionLabel>
-      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        {options.map((f) => {
-          const selected = value === f.value;
-          return (
-            <button
-              key={f.label}
-              onClick={() => onChange(f.value)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "7px 10px",
-                borderRadius: 8,
-                border: selected
-                  ? "1.5px solid #6366f1"
-                  : "1.5px solid transparent",
-                background: selected ? "#eef2ff" : "transparent",
-                cursor: "pointer",
-                transition: "all 120ms ease",
-                width: "100%",
-                textAlign: "left",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: 13,
-                  fontWeight: selected ? 600 : 400,
-                  color: selected ? "#3730a3" : "#374151",
-                  fontFamily: f.value,
-                }}
-              >
-                {f.label}
-              </span>
-              <span
-                style={{ fontSize: 12, color: "#9ca3af", fontFamily: f.value }}
-              >
-                Aa
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ─── Radius picker ────────────────────────────────────────────────────────────
-function RadiusPicker({ value, onChange }) {
-  return (
-    <div style={{ marginBottom: 20 }}>
-      <SectionLabel>Border Radius</SectionLabel>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
-        {RADIUS_PRESETS.map((r) => {
-          const selected = value === r.label;
-          return (
-            <button
-              key={r.label}
-              onClick={() => onChange(r.label)}
-              style={{
-                padding: "8px 10px",
-                borderRadius: 8,
-                border: selected
-                  ? "1.5px solid #6366f1"
-                  : "1.5px solid #e5e7eb",
-                background: selected ? "#eef2ff" : "#fff",
-                cursor: "pointer",
-                transition: "all 120ms ease",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <span
-                style={{
-                  width: 28,
-                  height: 28,
-                  background: selected ? "#6366f1" : "#e5e7eb",
-                  borderRadius: r.values.md,
-                  display: "block",
-                  transition: "all 120ms ease",
-                }}
-              />
-              <span
-                style={{
-                  fontSize: 11,
-                  fontWeight: selected ? 600 : 400,
-                  color: selected ? "#3730a3" : "#6b7280",
-                }}
-              >
-                {r.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ─── Preview panel ────────────────────────────────────────────────────────────
-function PreviewPanel({ primary, secondary, font, radius }) {
-  const p = PALETTES[primary];
-  const s = PALETTES[secondary];
-  const r = RADIUS_PRESETS.find((x) => x.label === radius);
 
   return (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: 16,
+        gap: 24,
         fontFamily: font,
       }}
     >
       {/* Buttons */}
       <div>
-        <p
-          style={{
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.07em",
-            textTransform: "uppercase",
-            color: "#9ca3af",
-            marginBottom: 10,
-          }}
-        >
-          Buttons
-        </p>
+        {section("Buttons")}
         <div
           style={{
             display: "flex",
@@ -1000,131 +1219,107 @@ function PreviewPanel({ primary, secondary, font, radius }) {
             alignItems: "center",
           }}
         >
-          <button
-            style={{
-              background: p.stops[600],
-              color: "#fff",
+          {[
+            { label: "Primary", bg: p[600], color: "#fff", border: "none" },
+            { label: "Secondary", bg: s[600], color: "#fff", border: "none" },
+            {
+              label: "Outline",
+              bg: "transparent",
+              color: p[600],
+              border: `1.5px solid ${p[600]}`,
+            },
+            {
+              label: "Ghost",
+              bg: "var(--color-subtle)",
+              color: "var(--color-fg)",
               border: "none",
-              borderRadius: r.values.md,
-              padding: "8px 18px",
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: "pointer",
-              fontFamily: font,
-            }}
-          >
-            Primary
-          </button>
-          <button
-            style={{
-              background: s.stops[600],
-              color: "#fff",
-              border: "none",
-              borderRadius: r.values.md,
-              padding: "8px 18px",
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: "pointer",
-              fontFamily: font,
-            }}
-          >
-            Secondary
-          </button>
-          <button
-            style={{
-              background: "transparent",
-              color: p.stops[600],
-              border: `1.5px solid ${p.stops[600]}`,
-              borderRadius: r.values.md,
-              padding: "8px 18px",
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: "pointer",
-              fontFamily: font,
-            }}
-          >
-            Outline
-          </button>
-          <button
-            style={{
-              background: "#f3f4f6",
-              color: "#374151",
-              border: "none",
-              borderRadius: r.values.md,
-              padding: "8px 18px",
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: "pointer",
-              fontFamily: font,
-            }}
-          >
-            Ghost
-          </button>
+            },
+            {
+              label: "Muted",
+              bg: "transparent",
+              color: "var(--color-fg-muted)",
+              border: `1px solid var(--color-border)`,
+            },
+          ].map((b) => (
+            <button
+              key={b.label}
+              style={{
+                background: b.bg,
+                color: b.color,
+                border: b.border,
+                borderRadius: r?.md,
+                padding: "8px 18px",
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: "pointer",
+                fontFamily: font,
+              }}
+            >
+              {b.label}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Badges */}
       <div>
-        <p
+        {section("Badges & chips")}
+        <div
           style={{
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.07em",
-            textTransform: "uppercase",
-            color: "#9ca3af",
-            marginBottom: 10,
+            display: "flex",
+            gap: 6,
+            flexWrap: "wrap",
+            alignItems: "center",
           }}
         >
-          Badges
-        </p>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {[
-            { bg: p.stops[100], color: p.stops[800], label: "Primary" },
-            { bg: s.stops[100], color: s.stops[800], label: "Secondary" },
-            { bg: "#f0fdf4", color: "#14532d", label: "Success" },
-            { bg: "#fffbeb", color: "#78350f", label: "Warning" },
-            { bg: "#fef2f2", color: "#7f1d1d", label: "Danger" },
-            { bg: "#eff6ff", color: "#1e3a8a", label: "Info" },
+            { label: "Primary", bg: p[100], color: p[800] },
+            { label: "Secondary", bg: s[100], color: s[800] },
+            { label: "Success", bg: "#f0fdf4", color: "#14532d" },
+            { label: "Warning", bg: "#fffbeb", color: "#78350f" },
+            { label: "Danger", bg: "#fef2f2", color: "#7f1d1d" },
+            { label: "Info", bg: "#eff6ff", color: "#1e3a8a" },
           ].map((b) => (
             <span
               key={b.label}
               style={{
                 background: b.bg,
                 color: b.color,
-                borderRadius: r.values.sm,
+                borderRadius: r?.sm,
                 padding: "3px 10px",
                 fontSize: 12,
                 fontWeight: 600,
-                fontFamily: font,
               }}
             >
               {b.label}
             </span>
           ))}
+          <span
+            style={{
+              background: "var(--color-subtle)",
+              color: "var(--color-fg-muted)",
+              borderRadius: r?.full,
+              padding: "3px 12px",
+              fontSize: 12,
+              fontWeight: 500,
+              border: "1px solid var(--color-border)",
+            }}
+          >
+            Pill
+          </span>
         </div>
       </div>
 
       {/* Card */}
       <div>
-        <p
-          style={{
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.07em",
-            textTransform: "uppercase",
-            color: "#9ca3af",
-            marginBottom: 10,
-          }}
-        >
-          Card
-        </p>
+        {section("Card")}
         <div
           style={{
-            background: "#fff",
-            border: "1px solid #e5e7eb",
-            borderRadius: r.values.lg,
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
+            borderRadius: r?.lg,
             padding: "16px 20px",
-            maxWidth: 340,
+            maxWidth: 360,
           }}
         >
           <div
@@ -1137,18 +1332,16 @@ function PreviewPanel({ primary, secondary, font, radius }) {
           >
             <div
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: r?.values.full,
-                background: p.stops[100],
+                width: 38,
+                height: 38,
+                borderRadius: r?.full,
+                background: p[100],
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <span
-                style={{ fontSize: 14, fontWeight: 700, color: p.stops[700] }}
-              >
+              <span style={{ fontSize: 13, fontWeight: 700, color: p[700] }}>
                 AJ
               </span>
             </div>
@@ -1158,8 +1351,7 @@ function PreviewPanel({ primary, secondary, font, radius }) {
                   margin: 0,
                   fontSize: 14,
                   fontWeight: 600,
-                  color: "#111",
-                  fontFamily: font,
+                  color: "var(--color-fg)",
                 }}
               >
                 Alex Johnson
@@ -1168,38 +1360,48 @@ function PreviewPanel({ primary, secondary, font, radius }) {
                 style={{
                   margin: 0,
                   fontSize: 12,
-                  color: "#9ca3af",
-                  fontFamily: font,
+                  color: "var(--color-fg-muted)",
                 }}
               >
                 Product Designer
               </p>
             </div>
+            <span
+              style={{
+                marginLeft: "auto",
+                background: p[100],
+                color: p[800],
+                borderRadius: r?.sm,
+                padding: "2px 8px",
+                fontSize: 11,
+                fontWeight: 600,
+              }}
+            >
+              Pro
+            </span>
           </div>
           <p
             style={{
               margin: "0 0 14px",
               fontSize: 13,
-              color: "#6b7280",
+              color: "var(--color-fg-muted)",
               lineHeight: 1.6,
-              fontFamily: font,
             }}
           >
-            Working on the new dashboard components. Theme looks great with this
+            Building the new dashboard components. Theme looks sharp with this
             palette.
           </p>
           <div style={{ display: "flex", gap: 8 }}>
             <button
               style={{
-                background: p.stops[600],
+                background: p[600],
                 color: "#fff",
                 border: "none",
-                borderRadius: r.values.md,
-                padding: "6px 14px",
+                borderRadius: r?.md,
+                padding: "7px 16px",
                 fontSize: 13,
                 fontWeight: 600,
                 cursor: "pointer",
-                fontFamily: font,
               }}
             >
               Follow
@@ -1207,14 +1409,13 @@ function PreviewPanel({ primary, secondary, font, radius }) {
             <button
               style={{
                 background: "transparent",
-                color: "#374151",
-                border: "1px solid #e5e7eb",
-                borderRadius: r.values.md,
-                padding: "6px 14px",
+                color: "var(--color-fg-muted)",
+                border: "1px solid var(--color-border)",
+                borderRadius: r?.md,
+                padding: "7px 16px",
                 fontSize: 13,
                 fontWeight: 500,
                 cursor: "pointer",
-                fontFamily: font,
               }}
             >
               Message
@@ -1223,129 +1424,86 @@ function PreviewPanel({ primary, secondary, font, radius }) {
         </div>
       </div>
 
-      {/* Input */}
+      {/* Form */}
       <div>
-        <p
-          style={{
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.07em",
-            textTransform: "uppercase",
-            color: "#9ca3af",
-            marginBottom: 10,
-          }}
-        >
-          Form
-        </p>
+        {section("Form")}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 10,
-            maxWidth: 340,
+            gap: 12,
+            maxWidth: 360,
           }}
         >
-          <div>
-            <label
-              style={{
-                display: "block",
-                fontSize: 13,
-                fontWeight: 500,
-                color: "#374151",
-                marginBottom: 5,
-                fontFamily: font,
-              }}
-            >
-              Email address
-            </label>
-            <input
-              readOnly
-              value="alex@example.com"
-              style={{
-                width: "100%",
-                padding: "8px 12px",
-                borderRadius: r.values.md,
-                border: "1.5px solid #e5e7eb",
-                fontSize: 14,
-                color: "#111",
-                fontFamily: font,
-                outline: "none",
-                boxSizing: "border-box",
-                background: "#fff",
-              }}
-            />
-          </div>
-          <div>
-            <label
-              style={{
-                display: "block",
-                fontSize: 13,
-                fontWeight: 500,
-                color: "#374151",
-                marginBottom: 5,
-                fontFamily: font,
-              }}
-            >
-              Role
-            </label>
-            <select
-              style={{
-                width: "100%",
-                padding: "8px 12px",
-                borderRadius: r.values.md,
-                border: "1.5px solid #e5e7eb",
-                fontSize: 14,
-                color: "#111",
-                fontFamily: font,
-                outline: "none",
-                background: "#fff",
-              }}
-            >
-              <option>Designer</option>
-            </select>
-          </div>
+          {[
+            {
+              label: "Email address",
+              placeholder: "alex@example.com",
+              type: "email",
+            },
+            { label: "Full name", placeholder: "Alex Johnson", type: "text" },
+          ].map((f) => (
+            <div key={f.label}>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  color: "var(--color-fg)",
+                  marginBottom: 5,
+                }}
+              >
+                {f.label}
+              </label>
+              <input
+                readOnly
+                placeholder={f.placeholder}
+                type={f.type}
+                style={{
+                  width: "100%",
+                  padding: "8px 12px",
+                  borderRadius: r?.md,
+                  boxSizing: "border-box",
+                  border: `1.5px solid var(--color-border)`,
+                  fontSize: 14,
+                  color: "var(--color-fg)",
+                  background: "var(--color-canvas)",
+                  outline: "none",
+                  fontFamily: font,
+                }}
+              />
+            </div>
+          ))}
           <button
             style={{
-              background: p.stops[600],
+              background: p[600],
               color: "#fff",
               border: "none",
-              borderRadius: r.values.md,
+              borderRadius: r?.md,
               padding: "9px 0",
               fontSize: 14,
               fontWeight: 600,
               cursor: "pointer",
-              fontFamily: font,
               width: "100%",
+              fontFamily: font,
             }}
           >
-            Save Changes
+            Save changes
           </button>
         </div>
       </div>
 
       {/* Typography */}
       <div>
-        <p
-          style={{
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.07em",
-            textTransform: "uppercase",
-            color: "#9ca3af",
-            marginBottom: 10,
-          }}
-        >
-          Typography
-        </p>
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        {section("Typography")}
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <p
             style={{
               margin: 0,
-              fontSize: 36,
+              fontSize: 40,
               fontWeight: 700,
-              color: "#111",
+              color: "var(--color-fg)",
               lineHeight: 1.1,
-              fontFamily: font,
             }}
           >
             Display heading
@@ -1353,10 +1511,9 @@ function PreviewPanel({ primary, secondary, font, radius }) {
           <p
             style={{
               margin: 0,
-              fontSize: 20,
+              fontSize: 22,
               fontWeight: 600,
-              color: "#374151",
-              fontFamily: font,
+              color: "var(--color-fg)",
             }}
           >
             Section heading
@@ -1365,10 +1522,8 @@ function PreviewPanel({ primary, secondary, font, radius }) {
             style={{
               margin: 0,
               fontSize: 16,
-              fontWeight: 400,
-              color: "#6b7280",
+              color: "var(--color-fg-muted)",
               lineHeight: 1.6,
-              fontFamily: font,
             }}
           >
             Body copy. The quick brown fox jumps over the lazy dog.
@@ -1377,125 +1532,204 @@ function PreviewPanel({ primary, secondary, font, radius }) {
             style={{
               margin: 0,
               fontSize: 12,
+              color: "var(--color-fg-subtle)",
+              fontFamily: "monospace",
+            }}
+          >
+            Mono · user_id: 8f3a9c2d · $1,249.00
+          </p>
+          <a
+            href="#"
+            style={{
+              fontSize: 14,
+              color: s[600],
+              textDecoration: "none",
               fontWeight: 500,
-              color: p.stops[600],
-              fontFamily: font,
             }}
           >
             Text link →
-          </p>
+          </a>
+        </div>
+      </div>
+
+      {/* Surfaces */}
+      <div>
+        {section("Surfaces  (base: " + base + ")")}
+        <div style={{ display: "flex", gap: 8 }}>
+          {[
+            {
+              label: "canvas",
+              bg: "var(--color-canvas)",
+              border: "1px solid var(--color-border)",
+            },
+            {
+              label: "surface",
+              bg: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+            },
+            { label: "subtle", bg: "var(--color-subtle)", border: "none" },
+            { label: "inverse", bg: "var(--color-inverse)", border: "none" },
+          ].map((x) => (
+            <div
+              key={x.label}
+              style={{
+                flex: 1,
+                borderRadius: r?.md,
+                padding: "10px 8px",
+                background: x.bg,
+                border: x.border,
+                textAlign: "center",
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 500,
+                  color:
+                    x.label === "inverse"
+                      ? "var(--color-fg-inverse)"
+                      : "var(--color-fg-muted)",
+                }}
+              >
+                {x.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   );
 }
 
-// ─── Copy button ──────────────────────────────────────────────────────────────
-function CopyButton({ text }) {
+// ─── Action buttons ───────────────────────────────────────────────────────────
+function CopyBtn({ text }: CopyBtnProps) {
   const [copied, setCopied] = useState(false);
-  const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [text]);
-
   return (
     <button
-      onClick={handleCopy}
+      onClick={async () => {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }}
       style={{
-        padding: "8px 16px",
+        padding: "7px 14px",
         borderRadius: 8,
-        border: copied ? "1.5px solid #16a34a" : "1.5px solid #e5e7eb",
-        background: copied ? "#f0fdf4" : "#fff",
-        color: copied ? "#14532d" : "#374151",
         fontSize: 13,
         fontWeight: 600,
         cursor: "pointer",
         transition: "all 150ms ease",
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
+        border: copied
+          ? "1.5px solid var(--color-success)"
+          : "1.5px solid var(--color-border)",
+        background: copied
+          ? "var(--color-success-subtle)"
+          : "var(--color-surface)",
+        color: copied ? "var(--color-success-strong)" : "var(--color-fg-muted)",
       }}
     >
-      {copied ? "✓ Copied!" : "Copy CSS"}
+      {copied ? "✓ Copied" : "Copy CSS"}
     </button>
   );
 }
 
-// ─── Download button ──────────────────────────────────────────────────────────
-function DownloadButton({ text }) {
-  const handleDownload = useCallback(() => {
-    const blob = new Blob([text], { type: "text/css" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "globals.css";
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [text]);
-
+function DownloadBtn({ text }: { text: string }) {
   return (
     <button
-      onClick={handleDownload}
+      onClick={() => {
+        const a = Object.assign(document.createElement("a"), {
+          href: URL.createObjectURL(new Blob([text], { type: "text/css" })),
+          download: "globals.css",
+        });
+        a.click();
+      }}
       style={{
-        padding: "8px 16px",
+        padding: "7px 14px",
         borderRadius: 8,
-        border: "1.5px solid #6366f1",
-        background: "#6366f1",
-        color: "#fff",
         fontSize: 13,
         fontWeight: 600,
         cursor: "pointer",
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
+        border: "none",
+        background: "var(--color-primary)",
+        color: "var(--color-primary-fg)",
       }}
     >
-      ↓ Download globals.css
+      ↓ Download
     </button>
   );
 }
 
-// ─── Main component ───────────────────────────────────────────────────────────
+// ─── Main ─────────────────────────────────────────────────────────────────────
 export default function ThemeBuilder() {
-  const [primary, setPrimary] = useState("Rose");
-  const [secondary, setSecondary] = useState("Indigo");
+  const [base, setBase] = useState<BaseKey>("Zinc");
+  const [primary, setPrimary] = useState<BrandKey>("Rose");
+  const [secondary, setSecondary] = useState<BrandKey>("Indigo");
   const [font, setFont] = useState('"Inter", system-ui, sans-serif');
   const [monoFont, setMonoFont] = useState(
     '"JetBrains Mono", ui-monospace, monospace'
   );
-  const [radius, setRadius] = useState("Default");
-  const [activeTab, setActiveTab] = useState("primary");
-  const [previewTab, setPreviewTab] = useState("preview");
+  const [radius, setRadius] = useState<RadiusPresetLabel>("Default");
+  const [panel, setPanel] = useState<PanelKey>("base");
+  const [tab, setTab] = useState<PreviewTab>("preview");
 
-  const css = useMemo(
-    () => generateCSS({ primary, secondary, font, monoFont, radius }),
-    [primary, secondary, font, monoFont, radius]
+  // Inject CSS custom properties into the editor's root element so every
+  // var(--color-*) reference in this component reacts live to selections.
+  const editorVars = useMemo(
+    () => buildEditorVars({ base, primary, secondary, radius }),
+    [base, primary, secondary, radius]
   );
 
-  const sidebarTabs = [
-    { key: "primary", label: "Primary Color" },
-    { key: "secondary", label: "Secondary Color" },
-    { key: "font", label: "Sans Font" },
-    { key: "mono", label: "Mono Font" },
-    { key: "radius", label: "Border Radius" },
+  const cssOutput = useMemo(
+    () => generateCSS({ base, primary, secondary, font, monoFont, radius }),
+    [base, primary, secondary, font, monoFont, radius]
+  );
+
+  const navItems: NavItem[] = [
+    { key: "base", icon: "◑", label: "Base color" },
+    { key: "primary", icon: "●", label: "Primary color" },
+    { key: "secondary", icon: "◆", label: "Secondary color" },
+    { key: "font", icon: "Aa", label: "Sans font" },
+    { key: "mono", icon: "</>", label: "Mono font" },
+    { key: "radius", icon: "▢", label: "Border radius" },
   ];
+  const previewTabs: PreviewTabItem[] = [
+    { key: "preview", label: "Preview" },
+    { key: "code", label: "globals.css" },
+  ];
+  const baseChipStops: PaletteStop[] = [100, 400, 700];
+
+  // Active palette chips for topbar
+  const pb = BRAND[primary].stops;
+  const sb = BRAND[secondary].stops;
+  const bb = BASE[base].stops;
 
   return (
+    // This root div carries the live CSS vars — every child that reads
+    // var(--color-canvas) etc. will update immediately on selection change.
     <div
       style={{
         display: "flex",
         height: "100vh",
-        fontFamily: '"Inter", system-ui, sans-serif',
-        background: "#f8f8f8",
         overflow: "hidden",
+        ...Object.fromEntries(
+          editorVars
+            .trim()
+            .split(";")
+            .filter(Boolean)
+            .map((line) => {
+              const [k, ...v] = line.trim().split(":");
+              return [k.trim(), v.join(":").trim()];
+            })
+        ),
+        background: "var(--color-canvas)",
+        color: "var(--color-fg)",
+        fontFamily: font,
       }}
     >
-      {/* ── Left nav tabs ── */}
-      <div
+      {/* ── Nav rail ── */}
+      <nav
         style={{
           width: 52,
-          background: "#111",
+          background: "var(--color-inverse)",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -1504,45 +1738,39 @@ export default function ThemeBuilder() {
           flexShrink: 0,
         }}
       >
-        {sidebarTabs.map((t) => (
+        {navItems.map((item) => (
           <button
-            key={t.key}
-            onClick={() => setActiveTab(t.key)}
-            title={t.label}
+            key={item.key}
+            onClick={() => setPanel(item.key)}
+            title={item.label}
             style={{
               width: 36,
               height: 36,
               borderRadius: 8,
               border: "none",
-              background: activeTab === t.key ? "#333" : "transparent",
               cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: activeTab === t.key ? "#fff" : "#888",
-              fontSize: 15,
-              transition: "all 120ms ease",
+              fontSize: item.icon.length > 2 ? 10 : 14,
+              fontWeight: 700,
+              transition: "all 100ms ease",
+              background:
+                panel === item.key ? "rgba(255,255,255,0.15)" : "transparent",
+              color:
+                panel === item.key
+                  ? "var(--color-fg-inverse)"
+                  : "rgba(255,255,255,0.35)",
             }}
           >
-            {
-              {
-                primary: "🎨",
-                secondary: "✦",
-                font: "Aa",
-                mono: "</>",
-                radius: "▢",
-              }[t.key]
-            }
+            {item.icon}
           </button>
         ))}
-      </div>
+      </nav>
 
-      {/* ── Sidebar panel ── */}
-      <div
+      {/* ── Sidebar ── */}
+      <aside
         style={{
-          width: 240,
-          background: "#fff",
-          borderRight: "1px solid #e5e7eb",
+          width: 256,
+          background: "var(--color-surface)",
+          borderRight: "1px solid var(--color-border)",
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -1551,8 +1779,8 @@ export default function ThemeBuilder() {
       >
         <div
           style={{
-            padding: "14px 14px 8px",
-            borderBottom: "1px solid #f3f4f6",
+            padding: "12px 14px 10px",
+            borderBottom: "1px solid var(--color-border)",
           }}
         >
           <p
@@ -1560,132 +1788,220 @@ export default function ThemeBuilder() {
               margin: 0,
               fontSize: 12,
               fontWeight: 700,
-              color: "#111",
+              color: "var(--color-fg)",
               letterSpacing: "-0.01em",
             }}
           >
-            {sidebarTabs.find((t) => t.key === activeTab)?.label}
+            {navItems.find((i) => i.key === panel)?.label}
           </p>
         </div>
-        <div style={{ flex: 1, overflowY: "auto", padding: "12px 10px" }}>
-          {activeTab === "primary" && (
-            <PalettePicker
-              label="Primary Color"
-              value={primary}
-              onChange={setPrimary}
-            />
+        <div style={{ flex: 1, overflowY: "auto", padding: "10px 8px" }}>
+          {panel === "base" && (
+            <>
+              <Label>Neutral scale for surfaces, borders &amp; text</Label>
+              <BasePicker value={base} onChange={setBase} />
+            </>
           )}
-          {activeTab === "secondary" && (
-            <PalettePicker
-              label="Secondary Color"
-              value={secondary}
-              onChange={setSecondary}
-            />
+          {panel === "primary" && (
+            <>
+              <Label>Primary brand color</Label>
+              <BrandPicker value={primary} onChange={setPrimary} />
+            </>
           )}
-          {activeTab === "font" && (
-            <FontPicker
-              label="Sans Font"
-              options={FONTS}
-              value={font}
-              onChange={setFont}
-            />
+          {panel === "secondary" && (
+            <>
+              <Label>Secondary / accent color</Label>
+              <BrandPicker value={secondary} onChange={setSecondary} />
+            </>
           )}
-          {activeTab === "mono" && (
-            <FontPicker
-              label="Mono Font"
-              options={MONO_FONTS}
-              value={monoFont}
-              onChange={setMonoFont}
-            />
+          {panel === "font" && (
+            <>
+              <Label>Sans-serif font</Label>
+              <FontPicker options={FONTS} value={font} onChange={setFont} />
+            </>
           )}
-          {activeTab === "radius" && (
-            <RadiusPicker value={radius} onChange={setRadius} />
+          {panel === "mono" && (
+            <>
+              <Label>Monospace font</Label>
+              <FontPicker
+                options={MONO_FONTS}
+                value={monoFont}
+                onChange={setMonoFont}
+              />
+            </>
+          )}
+          {panel === "radius" && (
+            <>
+              <Label>Border radius preset</Label>
+              <RadiusPicker value={radius} onChange={setRadius} />
+            </>
           )}
         </div>
-      </div>
+      </aside>
 
       {/* ── Main area ── */}
-      <div
+      <main
         style={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
+          background: "var(--color-canvas)",
         }}
       >
         {/* Topbar */}
         <div
           style={{
             height: 48,
-            background: "#fff",
-            borderBottom: "1px solid #e5e7eb",
+            background: "var(--color-surface)",
+            borderBottom: "1px solid var(--color-border)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 20px",
+            padding: "0 16px",
             flexShrink: 0,
+            gap: 12,
           }}
         >
-          <div style={{ display: "flex", gap: 2 }}>
-            {[
-              { key: "preview", label: "Preview" },
-              { key: "code", label: "globals.css" },
-            ].map((t) => (
+          {/* Tab switcher */}
+          <div
+            style={{
+              display: "flex",
+              gap: 2,
+              background: "var(--color-subtle)",
+              borderRadius: 8,
+              padding: 3,
+            }}
+          >
+            {previewTabs.map((t) => (
               <button
                 key={t.key}
-                onClick={() => setPreviewTab(t.key)}
+                onClick={() => setTab(t.key)}
                 style={{
-                  padding: "5px 14px",
+                  padding: "4px 14px",
                   borderRadius: 6,
                   border: "none",
-                  background: previewTab === t.key ? "#f3f4f6" : "transparent",
-                  color: previewTab === t.key ? "#111" : "#9ca3af",
-                  fontSize: 13,
-                  fontWeight: previewTab === t.key ? 600 : 400,
                   cursor: "pointer",
-                  transition: "all 120ms ease",
+                  fontSize: 13,
+                  fontWeight: t.key === tab ? 600 : 400,
+                  transition: "all 100ms ease",
+                  background:
+                    t.key === tab ? "var(--color-canvas)" : "transparent",
+                  color:
+                    t.key === tab ? "var(--color-fg)" : "var(--color-fg-muted)",
+                  boxShadow:
+                    t.key === tab ? "0 1px 3px rgba(0,0,0,0.08)" : "none",
                 }}
               >
                 {t.label}
               </button>
             ))}
           </div>
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            {/* Active palette chips */}
+
+          {/* Active tokens chip strip */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              flex: 1,
+              overflow: "hidden",
+            }}
+          >
+            {/* Base scale mini-strip */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 6,
-                marginRight: 8,
+                gap: 4,
+                background: "var(--color-subtle)",
+                borderRadius: 6,
+                padding: "3px 8px",
               }}
             >
-              <Swatch color={PALETTES[primary].stops[500]} size={16} />
-              <span style={{ fontSize: 12, color: "#6b7280" }}>{primary}</span>
-              <span style={{ color: "#d1d5db", fontSize: 12 }}>·</span>
-              <Swatch color={PALETTES[secondary].stops[500]} size={16} />
-              <span style={{ fontSize: 12, color: "#6b7280" }}>
+              {baseChipStops.map((s) => (
+                <span
+                  key={s}
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 2,
+                    background: bb[s],
+                    border: "1px solid rgba(0,0,0,0.1)",
+                  }}
+                />
+              ))}
+              <span
+                style={{
+                  fontSize: 11,
+                  color: "var(--color-fg-muted)",
+                  marginLeft: 2,
+                }}
+              >
+                {base}
+              </span>
+            </div>
+            <span style={{ color: "var(--color-border)", fontSize: 14 }}>
+              ·
+            </span>
+            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              <span
+                style={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: "50%",
+                  background: pb[500],
+                  border: "1.5px solid rgba(0,0,0,0.1)",
+                  display: "inline-block",
+                }}
+              />
+              <span style={{ fontSize: 11, color: "var(--color-fg-muted)" }}>
+                {primary}
+              </span>
+            </div>
+            <span style={{ color: "var(--color-border)", fontSize: 14 }}>
+              ·
+            </span>
+            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              <span
+                style={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: "50%",
+                  background: sb[500],
+                  border: "1.5px solid rgba(0,0,0,0.1)",
+                  display: "inline-block",
+                }}
+              />
+              <span style={{ fontSize: 11, color: "var(--color-fg-muted)" }}>
                 {secondary}
               </span>
             </div>
-            <CopyButton text={css} />
-            <DownloadButton text={css} />
+          </div>
+
+          {/* Actions */}
+          <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+            <CopyBtn text={cssOutput} />
+            <DownloadBtn text={cssOutput} />
           </div>
         </div>
 
-        {/* Content */}
+        {/* Content area */}
         <div
           style={{
             flex: 1,
             overflowY: "auto",
-            padding: previewTab === "preview" ? 24 : 0,
+            background:
+              tab === "code" ? "var(--color-subtle)" : "var(--color-canvas)",
+            padding: tab === "code" ? 0 : 28,
           }}
         >
-          {previewTab === "preview" ? (
+          {tab === "preview" ? (
             <div style={{ maxWidth: 680, margin: "0 auto" }}>
-              <PreviewPanel
+              <Preview
                 primary={primary}
                 secondary={secondary}
+                base={base}
                 font={font}
                 radius={radius}
               />
@@ -1694,21 +2010,21 @@ export default function ThemeBuilder() {
             <pre
               style={{
                 margin: 0,
-                padding: "20px 24px",
+                padding: "20px 28px",
                 fontSize: 12,
-                lineHeight: 1.7,
-                color: "#374151",
-                background: "#fafafa",
+                lineHeight: 1.75,
+                color: "var(--color-fg)",
+                background: "var(--color-subtle)",
                 fontFamily: '"JetBrains Mono", ui-monospace, monospace',
                 whiteSpace: "pre",
                 minHeight: "100%",
               }}
             >
-              {css}
+              {cssOutput}
             </pre>
           )}
         </div>
-      </div>
+      </main>
     </div>
   );
 }
