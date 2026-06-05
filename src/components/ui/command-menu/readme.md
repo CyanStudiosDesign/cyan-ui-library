@@ -2,25 +2,27 @@
 
 A fully composable, searchable, and accessible Command Palette component built with React, TypeScript, Tailwind CSS, and Lucide React.
 
-Inspired by modern command menus such as Raycast, VS Code Command Palette, and Spotlight Search, this component provides a powerful keyboard-driven interface for navigation, actions, and quick search experiences.
+Inspired by modern command interfaces such as Raycast, VS Code Command Palette, Spotlight Search, and Linear, this component provides a keyboard-first experience for navigation, actions, search, and productivity workflows.
 
 ---
 
 # Features
 
 * Compound Component Architecture
-* Command Palette Modal
-* Search Functionality
-* Keyboard Shortcut Support (Ctrl/Cmd + K)
+* Searchable Command Palette
+* Keyword-Based Search
+* Ctrl / Cmd + K Support
 * Click Outside Detection
 * Escape Key Support
-* Search Filtering
-* Empty State Support
+* Body Scroll Lock
+* Empty State Handling
 * Grouped Commands
+* Disabled Commands
 * Keyboard Shortcut Display
-* Disabled Items Support
-* Controlled & Uncontrolled Modes
+* Controlled Mode Support
+* Uncontrolled Mode Support
 * Accessibility Support
+* Context-Based State Management
 
 ---
 
@@ -52,35 +54,59 @@ import {
 
 ---
 
-# Basic Usage
+# Uncontrolled Usage
+
+The simplest way to use the command palette.
 
 ```tsx
 <Command>
 
   <CommandTrigger>
-    Open Command Menu
+    Open Search
   </CommandTrigger>
 
   <CommandInput />
 
   <CommandList>
 
-    <CommandGroup heading="General">
+    <CommandItem>
+      Dashboard
+    </CommandItem>
 
-      <CommandItem>
-        Dashboard
-      </CommandItem>
-
-      <CommandItem>
-        Settings
-      </CommandItem>
-
-    </CommandGroup>
+    <CommandItem>
+      Settings
+    </CommandItem>
 
   </CommandList>
 
 </Command>
 ```
+
+In this mode the component manages its own open state internally.
+
+---
+
+# Controlled Usage
+
+Useful when the parent component needs full control.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Command
+  open={open}
+  onOpenChange={setOpen}
+>
+  ...
+</Command>
+```
+
+Use controlled mode when:
+
+* Opening from a navbar search button
+* Opening from a sidebar action
+* Programmatic control is required
+* Global application search is implemented
 
 ---
 
@@ -151,28 +177,30 @@ import {
 
 The command palette can be opened globally using:
 
-```txt
+```text
 Ctrl + K
 ```
 
 or
 
-```txt
+```text
 ⌘ + K
 ```
 
 Implementation:
 
 ```tsx
-if (e.key.toLowerCase() === "k" &&
-   (e.metaKey || e.ctrlKey))
+if (
+  e.key.toLowerCase() === "k" &&
+  (e.metaKey || e.ctrlKey)
+)
 ```
 
 Benefits:
 
 * Faster navigation
-* Improved productivity
-* Familiar UX pattern
+* Better productivity
+* Familiar user experience
 
 ---
 
@@ -184,9 +212,7 @@ Search is built directly into the component.
 <CommandInput />
 ```
 
-Every item automatically participates in filtering.
-
-Example:
+Each command can provide additional search keywords.
 
 ```tsx
 <CommandItem
@@ -200,19 +226,38 @@ Example:
 </CommandItem>
 ```
 
-Searching:
+Searching for:
 
-```txt
+```text
 home
 ```
 
 or
 
-```txt
+```text
 analytics
 ```
 
 will still match Dashboard.
+
+---
+
+# Body Scroll Lock
+
+When the command palette opens:
+
+```tsx
+document.body.style.overflow = "hidden";
+```
+
+Benefits:
+
+* Prevents background scrolling
+* Better modal behavior
+* Improved mobile experience
+* Cleaner user interaction
+
+When the command palette closes, the original overflow state is restored automatically.
 
 ---
 
@@ -226,29 +271,23 @@ Responsibilities:
 
 * Open state management
 * Search state management
-* Keyboard shortcuts
+* Keyboard shortcut handling
 * Overlay rendering
 * Context distribution
+* Body scroll locking
 
 Supports:
 
 ```tsx
-open?: boolean
-onOpenChange?: (open) => void
+open?: boolean;
+onOpenChange?: (open: boolean) => void;
 ```
-
-This allows both:
-
-* Controlled mode
-* Uncontrolled mode
 
 ---
 
 ## CommandTrigger
 
 Opens the command palette.
-
-Example:
 
 ```tsx
 <CommandTrigger>
@@ -265,10 +304,8 @@ Search field component.
 Features:
 
 * Live filtering
-* Search state synchronization
+* Search synchronization
 * Built-in search icon
-
-Example:
 
 ```tsx
 <CommandInput
@@ -282,7 +319,11 @@ Example:
 
 Container for command items.
 
-Example:
+Features:
+
+* Scrollable content
+* Maximum height handling
+* Listbox semantics
 
 ```tsx
 <CommandList>
@@ -290,19 +331,11 @@ Example:
 </CommandList>
 ```
 
-Features:
-
-* Scroll support
-* Maximum height control
-* Listbox semantics
-
 ---
 
 ## CommandGroup
 
-Used to organize commands.
-
-Example:
+Organizes commands into sections.
 
 ```tsx
 <CommandGroup heading="Navigation">
@@ -312,8 +345,8 @@ Example:
 
 Behavior:
 
-* Heading disappears while searching
-* Cleaner search results
+* Group headings hide during search
+* Cleaner filtered results
 
 ---
 
@@ -343,7 +376,13 @@ Example:
 
 ## CommandEmpty
 
-Displays when no results match.
+Appears when:
+
+```text
+Search Query Exists
+AND
+No Matching Commands Exist
+```
 
 Example:
 
@@ -353,23 +392,11 @@ Example:
 </CommandEmpty>
 ```
 
-Behavior:
-
-Appears only when:
-
-```txt
-Search Exists
-AND
-No Visible Items Exist
-```
-
 ---
 
 ## CommandShortcut
 
 Displays keyboard shortcuts.
-
-Example:
 
 ```tsx
 <CommandShortcut>
@@ -379,7 +406,7 @@ Example:
 
 Output:
 
-```txt
+```text
 Search                    ⌘K
 ```
 
@@ -387,25 +414,19 @@ Search                    ⌘K
 
 ## CommandSeparator
 
-Visual divider.
-
-Example:
+Visual divider between command groups.
 
 ```tsx
 <CommandSeparator />
 ```
 
-Behavior:
-
-Automatically hides while searching.
-
-This reduces visual clutter.
+Automatically hides during search.
 
 ---
 
-# Disabled Items
+# Disabled Commands
 
-Items support disabled state.
+Commands can be disabled.
 
 ```tsx
 <CommandItem disabled>
@@ -416,14 +437,13 @@ Items support disabled state.
 Disabled behavior:
 
 * Cannot be clicked
-* Cannot be selected
-* Cannot trigger actions
+* Cannot execute actions
 * Reduced opacity
 * Cursor disabled
 
-Applied styling:
+Applied styles:
 
-```txt
+```text
 opacity-50
 cursor-not-allowed
 pointer-events-none
@@ -435,45 +455,19 @@ pointer-events-none
 
 The component automatically tracks visible commands.
 
-When:
-
-```txt
-Search Query Exists
-AND
-Visible Item Count = 0
-```
-
-The empty state appears.
-
-Example:
-
-```tsx
-<CommandEmpty>
-  No results found.
-</CommandEmpty>
-```
-
----
-
-# Search Architecture
-
-Every command registers itself with the provider.
+Each command registers itself through the provider.
 
 ```tsx
 registerItem(...)
 ```
 
-and removes itself when destroyed.
+and unregisters itself when removed.
 
 ```tsx
 unregisterItem(...)
 ```
 
-Benefits:
-
-* Accurate result tracking
-* Reliable empty states
-* Efficient filtering
+This enables accurate empty-state detection.
 
 ---
 
@@ -484,27 +478,21 @@ The command menu renders as a modal overlay.
 Features:
 
 * Fixed positioning
+* Centered layout
 * Backdrop blur
-* Dark overlay
-* Centered content
+* Darkened background
 
 ```tsx
 fixed inset-0
-```
-
-```tsx
 bg-black/50
-```
-
-```tsx
 backdrop-blur-sm
 ```
 
 Benefits:
 
-* Focused user experience
-* Professional appearance
-* Prevents background distractions
+* Better focus
+* Cleaner UI
+* Professional modal experience
 
 ---
 
@@ -514,13 +502,7 @@ Includes:
 
 ```tsx
 role="listbox"
-```
-
-```tsx
 role="group"
-```
-
-```tsx
 role="option"
 ```
 
@@ -543,14 +525,3 @@ visibleItemsCount
 registerItem
 unregisterItem
 ```
-
-Benefits:
-
-* No prop drilling
-* Cleaner APIs
-* Easier scalability
-* Better maintainability
-
----
-
-
