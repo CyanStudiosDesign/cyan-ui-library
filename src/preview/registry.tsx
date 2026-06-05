@@ -1564,7 +1564,7 @@ export const registry: ComponentEntry[] = [
           angle={-4}
           speed={2}
           gap={64}
-          className="bg-blue-600 py-6 text-white"
+          className="bg-blue-600 py-6 text-white "
         >
           <>
             <span className="text-4xl font-medium uppercase">
