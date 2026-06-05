@@ -65,6 +65,9 @@ import {
   CommandShortcut,
   CommandSeparator,
 } from "@/components/ui/command-menu/CommandMenu";
+
+import { Calendar } from "@/components/ui/calendar/Calendar";
+
 import {
   User,
   Plus,
@@ -674,7 +677,55 @@ export const registry: ComponentEntry[] = [
     ),
   },
 
+  //------------------------------Calendar-----------------------------
+  {
+    id: "Calendar",
+    name: "Calendar",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-4 text-center">
+        <Calendar
+          mode="single"
+          weekStartsOn={1}
+          className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+        />
+        <span className="bg-surface text-fg rounded-xl p-4">
+          Default mode: mode="single" <br />
+          Users can select one date at a time.
+        </span>
+      </div>
+
+      <div className="flex items-center gap-4 text-center">
+        <Calendar
+          mode="range"
+          weekStartsOn={1}
+          className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+        />
+        <span className="bg-surface text-fg rounded-xl p-4">
+          Range Mode: mode="range" <br />
+          Users can select: Start Date → End Date
+        </span>
+      </div>
+
+      <div className="flex items-center gap-4 text-center">
+        <Calendar
+          mode="multiple"
+          weekStartsOn={1}
+          className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+        />
+        <span className="bg-surface text-fg rounded-xl p-4">
+          Multiple Mode: mode="multiple"
+          <br />
+          Users can select multiple dates.
+        </span>
+      </div>
+    </div>
+    )
+  },
+  
   //-------------------------------Badge-------------------------------
+
   {
     id: "Badge",
     name: "Badge",
