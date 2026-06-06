@@ -56,6 +56,10 @@ import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
 import TabsDemo from "@/components/blocks/tabs/TabsDemo";
+import Pagination from "@/components/ui/pagination/Pagination";
+import PaginationDemo from "@/components/ui/pagination/PaginationDemo";
+import Timeline from "@/components/ui/timeline/Timeline";
+import TimelineItem from "@/components/ui/timeline/TimelineItem";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -607,4 +611,31 @@ export const registry: ComponentEntry[] = [
   category: "blocks",
   preview: <TabsDemo />,
 },
+{
+  id: "pagination",
+  name: "Pagination",
+  category: "UI",
+  preview: <PaginationDemo />,
+
+},
+
+{
+  id: "timeline",
+  name: "Timeline",
+  category: "UI",
+  preview: (
+    <Timeline>
+      <TimelineItem
+        title="Started Internship"
+        date="Jan 2025"
+        description="Joined company"
+      />
+      <TimelineItem
+        title="Built Tabs"
+        date="Feb 2025"
+        description="Reusable tabs component"
+      />
+    </Timeline>
+  ),
+}
 ];
