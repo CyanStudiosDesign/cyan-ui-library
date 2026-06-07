@@ -166,6 +166,10 @@ import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 import { ProgressDemo } from "@/components/ui/progress/ProgressDemo";
 import TableDemo from "@/components/blocks/table/TableDemo";
 
+import { AspectRatio } from "@/components/ui/aspect-ratio/AspectRatio";
+import { Rating } from "@/components/ui/rating";
+import { InputNumber } from "@/components/ui/input-number/InputNumber";
+
 // ── Import your components here ──
 // import { Button } from "@/components/ui/Button/Button"
 // import { Badge }  from "@/components/ui/Badge/Badge"
@@ -1901,6 +1905,104 @@ export const registry: ComponentEntry[] = [
         />
       </div>
     ),
+  },
+
+  {
+    id: "rating",
+    name: "Rating",
+    category: "UI",
+    preview: (() => {
+      const Preview = () => {
+        const [value, setValue] = React.useState(3);
+
+        return (
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-2">
+              <span className="text-sm text-gray-500">
+                Interactive Full Rating
+              </span>
+
+              <Rating.Full value={value} onChange={setValue} />
+
+              <span className="text-xs text-gray-400">{value} / 5</span>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="text-sm text-gray-500">Static Half Rating</span>
+
+              <Rating.Half value={4.5} />
+
+              <span className="text-xs text-gray-400">4.5 / 5</span>
+            </div>
+          </div>
+        );
+      };
+
+      return <Preview />;
+    })(),
+  },
+
+  {
+    id: "aspect-ratio",
+    name: "Aspect Ratio",
+    category: "UI",
+    preview: (
+      <div className="flex flex-col gap-6 w-full max-w-xl">
+        <div className="flex flex-col gap-2">
+          <span className="text-xl text-gray-500">16:9</span>
+
+          <div className="relative">
+            <AspectRatio>
+              <img
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                alt="16:9 landscape"
+                className="h-full w-full rounded-md object-cover"
+              />
+            </AspectRatio>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <span className="text-xl text-gray-500">4:3</span>
+
+          <div className="relative">
+            <AspectRatio ratio={4 / 3}>
+              <img
+                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80"
+                alt="4:3 landscape"
+                className="h-full w-full rounded-md object-cover"
+              />
+            </AspectRatio>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+
+  {
+    id: "input-number",
+    name: "Input Number",
+    category: "UI",
+    preview: (() => {
+      const Preview = () => {
+        const [value, setValue] = React.useState(2);
+
+        return (
+          <div className="flex items-center gap-4">
+            <InputNumber
+              value={value}
+              min={0}
+              max={100}
+              step={1}
+              type="horizontal"
+              onChange={setValue}
+            />
+          </div>
+        );
+      };
+
+      return <Preview />;
+    })(),
   },
 
   // ── Blocks ───────────────────────────────────────────────────
