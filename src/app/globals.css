@@ -171,10 +171,10 @@
      font-semibold → subheadings, card titles    font-semibold
      font-bold     → display headings, price tags, CTAs  font-bold
   ───────────────────────────────────────── */
-  --font-normal: 400; /* font-normal   */
-  --font-medium: 500; /* font-medium   */
-  --font-semibold: 600; /* font-semibold */
-  --font-bold: 700; /* font-bold     */
+  --font-weight-normal: 400; /* font-normal   */
+  --font-weight-medium: 500; /* font-medium   */
+  --font-weight-semibold: 600; /* font-semibold */
+  --font-weight-bold: 700; /* font-bold     */
 
   /* ─────────────────────────────────────────
      TYPOGRAPHY — LINE HEIGHTS
@@ -310,9 +310,64 @@
    <input  className="focus-ring-visible" />
    <a      className="focus-ring-visible" />
 ───────────────────────────────────────── */
+
+
+/* these css is for tree view  */
 @layer utilities {
   .focus-ring-visible:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: var(--ring-offset);
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+@layer components {
+  .tree-view {
+    --tree-line-color: color-mix(
+      in oklch,
+      var(--color-fg-subtle) 70%,
+      var(--color-border)
+    );
+  }
+
+  .tree-view-branch {
+    position: relative;
+  }
+
+  .tree-view-branch::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 12px;
+    width: 1px;
+    background: var(--tree-line-color);
+  }
+
+  .tree-view-row {
+    position: relative;
+  }
+
+  .tree-view-row[data-level="0"]::before {
+    display: none;
+  }
+
+  .tree-view-row[data-level]:not([data-level="0"])::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 16px;
+    height: 1px;
+    background: var(--tree-line-color);
   }
 }

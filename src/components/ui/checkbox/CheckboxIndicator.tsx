@@ -22,13 +22,13 @@ export function CheckboxIndicator({
     <div
       onClick={() => !disabled && onChange(!checked)}
       className={cn(
-        "flex shrink-0 h-5 w-5 sm:h-6 sm:w-6 items-center justify-center border-2 border-border rounded-md transition-all",
+        "flex shrink-0 h-4 w-4 sm:h-6 sm:w-6 items-center justify-center border-2 border-border rounded-md transition-all",
         disabled ? "opacity-50 cursor-not-allowed bg-muted" : "cursor-pointer",
         checked && !disabled && "bg-primary border-primary text-fg-inverse",
         !checked && "bg-surface",
       )}
     >
-      {checked && !disabled && <Check className={cn("h-5 w-5")} />}
+      {checked && !disabled && <Check className={cn("h-4 w-4")} />}
     </div>
   );
 }
