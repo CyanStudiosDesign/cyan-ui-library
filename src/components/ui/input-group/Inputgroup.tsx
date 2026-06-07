@@ -23,7 +23,7 @@ export function Inputgroup({
         type="text"
         placeholder={placeholder}
         className={cn(
-          "w-full h-8 pl-10 md:pl-12 pr-4 bg-surface border border-border rounded-md text-sm md:text-base outline-none focus:ring-2 focus:ring-ring focus:border-transparent placeholder:text-fg-subtle text-fg transition-all",
+          "w-full h-8 pl-10 md:pl-12 pr-4 bg-canvas border border-border rounded-md text-sm md:text-base outline-none focus:ring-2 focus:ring-ring focus:border-transparent placeholder:text-fg-subtle text-fg transition-all",
           className,
         )}
       />

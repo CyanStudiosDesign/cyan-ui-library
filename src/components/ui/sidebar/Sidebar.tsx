@@ -35,7 +35,7 @@ export default function Sidebar() {
     <div className="flex min-h-screen bg-canvas">
       <div
         className={cn(
-          "bg-surface border-r border-border transition-all duration-200",
+          "bg-canvas border-r border-border transition-all duration-200",
           collapsed ? "w-16" : "w-56 sm:w-64 md:w-80",
         )}
       >
@@ -51,7 +51,7 @@ export default function Sidebar() {
                 "p-2",
                 "rounded-md",
                 "border border-border",
-                "bg-surface",
+                "bg-canvas",
                 "hover:bg-subtle",
                 "focus-ring-visible",
               )}
