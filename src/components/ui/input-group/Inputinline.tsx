@@ -17,7 +17,7 @@ export function Inputinline({
         type="password"
         placeholder={placeholder}
         className={cn(
-          "w-full h-8 pl-4 pr-10 md:pr-12 bg-surface border border-border rounded-md text-sm md:text-base outline-none focus:ring-2 focus:ring-ring focus:border-transparent placeholder:text-fg-subtle text-fg transition-all",
+          "w-full h-8 pl-4 pr-10 md:pr-12 bg-canvas border border-border rounded-md text-sm md:text-base outline-none focus:ring-2 focus:ring-ring focus:border-transparent placeholder:text-fg-subtle text-fg transition-all",
           className,
         )}
       />

@@ -157,10 +157,9 @@ import {
   CheckboxLabel,
 } from "@/components/ui/checkbox";
 
-import Drawer from "@/components/ui/drawer/Drawer";
 import { Textarea } from "@/components/ui/text-area/Textarea";
 import { Inputgroup } from "@/components/ui/input-group/Inputgroup";
-import { Label } from "@/components/ui/label/Label";
+import { FieldLabel } from "@/components/ui/field-label/Fieldlabel";
 import { Inputinline } from "@/components/ui/input-group/Inputinline";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
@@ -185,6 +184,10 @@ import Alert from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
 import { Sheet } from "@/components/ui/sheet/sheet";
 import TabsDemo from "@/components/blocks/tabs/TabsDemo";
+import Pagination from "@/components/ui/pagination/Pagination";
+import PaginationDemo from "@/components/ui/pagination/PaginationDemo";
+import Timeline from "@/components/ui/timeline/Timeline";
+import TimelineItem from "@/components/ui/timeline/TimelineItem";
 import { Button } from "@/components/ui/buttons/Buttons";
 import NavigationMenu from "@/components/ui/navigationMenu/NavigationMenu";
 import Marquee from "@/components/ui/marquee/Marquee";
@@ -192,6 +195,16 @@ import TreeView, {
   TreeFolder,
   TreeItem,
 } from "@/components/ui/tree-view/TreeView";
+import {
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuContent,
+} from "@/components/ui/contextmenu";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -204,6 +217,8 @@ import Toggle from "@/components/ui/toggle/Toggle";
 import { Bookmark, Star, Circle, Apple } from "lucide-react";
 import Switch from "@/components/ui/switch/Switch";
 import Password from "@/components/ui/password/Password";
+import { cn } from "@/lib/utils";
+import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
 
@@ -952,44 +967,44 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-4 text-center">
-        <Calendar
-          mode="single"
-          weekStartsOn={1}
-          className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
-        />
-        <span className="bg-surface text-fg rounded-xl p-4">
-          Default mode: mode="single" <br />
-          Users can select one date at a time.
-        </span>
-      </div>
+        <div className="flex items-center gap-4 text-center">
+          <Calendar
+            mode="single"
+            weekStartsOn={1}
+            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+          />
+          <span className="bg-surface text-fg rounded-xl p-4">
+            Default mode: mode="single" <br />
+            Users can select one date at a time.
+          </span>
+        </div>
 
-      <div className="flex items-center gap-4 text-center">
-        <Calendar
-          mode="range"
-          weekStartsOn={1}
-          className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
-        />
-        <span className="bg-surface text-fg rounded-xl p-4">
-          Range Mode: mode="range" <br />
-          Users can select: Start Date → End Date
-        </span>
-      </div>
+        <div className="flex items-center gap-4 text-center">
+          <Calendar
+            mode="range"
+            weekStartsOn={1}
+            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+          />
+          <span className="bg-surface text-fg rounded-xl p-4">
+            Range Mode: mode="range" <br />
+            Users can select: Start Date → End Date
+          </span>
+        </div>
 
-      <div className="flex items-center gap-4 text-center">
-        <Calendar
-          mode="multiple"
-          weekStartsOn={1}
-          className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
-        />
-        <span className="bg-surface text-fg rounded-xl p-4">
-          Multiple Mode: mode="multiple"
-          <br />
-          Users can select multiple dates.
-        </span>
+        <div className="flex items-center gap-4 text-center">
+          <Calendar
+            mode="multiple"
+            weekStartsOn={1}
+            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+          />
+          <span className="bg-surface text-fg rounded-xl p-4">
+            Multiple Mode: mode="multiple"
+            <br />
+            Users can select multiple dates.
+          </span>
+        </div>
       </div>
-    </div>
-    )
+    ),
   },
   
   //-------------------------------Chart-------------------------------
@@ -1016,6 +1031,7 @@ export const registry: ComponentEntry[] = [
           </div>
     )
   },
+
   //-------------------------------Badge-------------------------------
 
   {
@@ -1732,20 +1748,32 @@ export const registry: ComponentEntry[] = [
     name: "Drawer",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <Drawer
-          trigger={
-            <button className="border border-border rounded-md px-4 py-2 text-sm font-medium text-fg bg-canvas hover:bg-subtle transition-colors duration-fast focus-ring-visible">
+      <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+        <Drawer>
+          <DrawerTrigger>
+            <button className="rounded-md border border-border bg-surface px-4 py-2 text-fg">
               Open Drawer
             </button>
-          }
-        >
-          <p>Drawer content goes here</p>
+          </DrawerTrigger>
+
+          <DrawerContent>
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold">Drawer Title</h3>
+
+              <p className="text-muted-fg">
+                This is a reusable drawer component built with React and
+                Tailwind CSS.
+              </p>
+
+              <div className="rounded-lg border border-border p-4">
+                Drawer content goes here.
+              </div>
+            </div>
+          </DrawerContent>
         </Drawer>
       </div>
     ),
   },
-
   {
     id: "text-area",
     name: "Text-Area",
@@ -1770,18 +1798,6 @@ export const registry: ComponentEntry[] = [
   },
 
   {
-    id: "label",
-    name: "Label",
-    category: "UI",
-    preview: (
-      <div className="flex min-h-screen items-center justify-center p-4 bg-gray-100">
-        <Label>
-          <CheckboxIndicator></CheckboxIndicator>Accept terms and conditons
-        </Label>
-      </div>
-    ),
-  },
-  {
     id: "sidebar",
     name: "Sidebar",
     category: "UI",
@@ -1793,6 +1809,100 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+  {
+    id: "contextmenu",
+    name: "ContextMenu",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+        <ContextMenu>
+          <div className="flex h-full w-full max-w-md items-center justify-center rounded-lg border border-border bg-surface text-fg">
+            Right click here
+          </div>
+
+          <ContextMenuContent>
+            <ContextMenuItem>Back</ContextMenuItem>
+            <ContextMenuItem>Forward</ContextMenuItem>
+            <ContextMenuItem>Reload</ContextMenuItem>
+
+            <ContextMenuItem separator />
+
+            <ContextMenuItem>Show Bookmarks ✓</ContextMenuItem>
+
+            <ContextMenuItem>Show Full URLs</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </div>
+    ),
+  },
+  {
+    id: "collapsible",
+    name: "Collapsible",
+    category: "UI",
+    preview: (
+      <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+        <div className="w-full max-w-md px-4 py-6">
+          <Collapsible>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold">Order #4189</h2>
+              <CollapsibleTrigger />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <CollapsibleContent alwaysVisible>
+                <div className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3">
+                  <span className="text-sm text-gray-400">Status</span>
+                  <span className="text-sm font-semibold">Shipped</span>
+                </div>
+              </CollapsibleContent>
+
+              <CollapsibleContent>
+                <div className="rounded-xl border border-border bg-surface px-4 py-3">
+                  <p className="text-sm font-semibold mb-0.5">
+                    Shipping address
+                  </p>
+                  <p className="text-sm text-gray-400">
+                    100 Market St, San Francisco
+                  </p>
+                </div>
+              </CollapsibleContent>
+
+              <CollapsibleContent>
+                <div className="rounded-xl border border-border bg-surface px-4 py-3">
+                  <p className="text-sm font-semibold mb-1">Items</p>
+                  <p className="text-sm text-gray-400">2x Studio Headphones</p>
+                </div>
+              </CollapsibleContent>
+            </div>
+          </Collapsible>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "field-label",
+    name: "Field Label",
+    category: "UI",
+    preview: (
+      <div className="w-full sm:max-w-xs flex flex-col p-4">
+        <FieldLabel htmlFor="card-name" className="font-medium text-sm mb-1">
+          Name
+        </FieldLabel>
+
+        <input
+          id="card-name"
+          type="text"
+          placeholder="Write your name here..."
+          className={cn(
+            "w-full rounded-lg border border-border bg-transparent px-3 py-2",
+            "text-fg placeholder-muted-foreground text-sm transition-colors",
+            "focus:outline-none focus:border-ring focus:ring-0",
+          )}
+        />
+      </div>
+    ),
+  },
+
   // ── Blocks ───────────────────────────────────────────────────
   {
     id: "card",
@@ -1874,17 +1984,44 @@ export const registry: ComponentEntry[] = [
     preview: <Container length={5} />,
   },
   {
-    id: "table",
-    name: "Table",
-    category: "blocks",
-    preview: <TableDemo />,
-  },
-  {
-    id: "tabs",
-    name: "Tabs",
-    category: "blocks",
-    preview: <TabsDemo />,
-  },
+  id: "table",
+  name: "Table",
+  category: "blocks",
+  preview: <TableDemo />,
+},
+{
+  id: "tabs",
+  name: "Tabs",
+  category: "blocks",
+  preview: <TabsDemo />,
+},
+{
+  id: "pagination",
+  name: "Pagination",
+  category: "UI",
+  preview: <PaginationDemo />,
+
+},
+
+{
+  id: "timeline",
+  name: "Timeline",
+  category: "UI",
+  preview: (
+    <Timeline>
+      <TimelineItem
+        title="Started Internship"
+        date="Jan 2025"
+        description="Joined company"
+      />
+      <TimelineItem
+        title="Built Tabs"
+        date="Feb 2025"
+        description="Reusable tabs component"
+      />
+    </Timeline>
+  ),
+
   {
     id: "marquee",
     name: "Marquee",
