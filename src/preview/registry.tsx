@@ -79,6 +79,36 @@ import {
 } from "@/components/ui/card/Card";
 import { Calendar } from "@/components/ui/calendar/Calendar";
 
+// Chart Component
+import {
+  ChartContainer,
+  BarChart,
+  Bar,
+  ChartTooltip,
+} from "@/components/ui/chart/Chart"; 
+
+// Chart Data
+const chartData = [
+  { label: "January", desktop: 186, mobile: 80 },
+  { label: "February", desktop: 305, mobile: 200 },
+  { label: "March", desktop: 237, mobile: 120 },
+  { label: "April", desktop: 73, mobile: 190 },
+  { label: "May", desktop: 209, mobile: 130 },
+];
+
+const chart1Data = [
+  { label: "Jan", sales: 4500 },
+  { label: "Feb", sales: 5900 },
+  { label: "Mar", sales: 7100 },
+  { label: "Apr", sales: 3200 },
+  { label: "May", sales: 8400 },
+  { label: "May", sales: 3000 },
+  { label: "May", sales: 9000 },
+  { label: "May", sales: 7800 },
+  { label: "May", sales: 7100 },
+  { label: "May", sales: 5500 },
+]
+
 import {
   User,
   Plus,
@@ -975,6 +1005,31 @@ export const registry: ComponentEntry[] = [
         </div>
       </div>
     ),
+  },
+  
+  //-------------------------------Chart-------------------------------
+  {
+    id: "Chart",
+    name: "Chart",
+    category: "UI",
+    preview: (
+      <div className="w-lg flex flex-col gap-4">
+            <ChartContainer data={chartData}>
+              <BarChart>
+                <Bar dataKey="desktop" color="fill-blue-600" />
+                <Bar dataKey="mobile" color="fill-blue-400" />
+                <ChartTooltip position="right" />
+              </BarChart>
+            </ChartContainer>
+      
+            <ChartContainer data={chart1Data}>
+              <BarChart>
+                <Bar dataKey="sales" color="fill-blue-600" />
+                <ChartTooltip position="right" />
+              </BarChart>
+            </ChartContainer>
+          </div>
+    )
   },
 
   //-------------------------------Badge-------------------------------
