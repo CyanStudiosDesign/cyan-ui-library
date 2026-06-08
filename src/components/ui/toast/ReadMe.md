@@ -1,108 +1,89 @@
-# Toast
+# ToastManager
 
-A simple toast notification system made up of two components. `ToastUi` renders the visible notification, and `ToastVisibility` manages when it appears and disappears.
+A stacked toast notification component with enter/exit animations, auto-dismiss, and an Undo button. Multiple toasts stack visually with a layered depth effect — each new toast appears at the front while older ones scale back behind it.
 
 ## Import
 
 ```tsx
-import ToastUi from "@/components/ui/toast/ToastUi";
-import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+import ToastManager from "@/components/ui/toast/ToastManager";
 ```
 
 ## Basic Usage
 
-Use `ToastVisibility` when you want a self-contained demo with a trigger button already included.
+`ToastManager` is self-contained. Drop it in and click the trigger button to fire toasts.
 
 ```tsx
-<ToastVisibility />
+<ToastManager />
 ```
 
-Use `ToastUi` directly when you want to control visibility yourself.
+## How It Works
+
+Each click on the Show Toast button adds a new toast to the stack. Toasts auto-dismiss after **4 seconds**. The stack shows a maximum of **3 toasts** at a time — older toasts behind the limit are hidden but still tracked.
 
 ```tsx
-{
-  showToast && <ToastUi toastMessage="Profile updated successfully!" />;
-}
-```
-
-## Controlled Usage
-
-If you need to trigger the toast from outside the component, manage `showToast` state yourself and conditionally render `ToastUi`.
-
-```tsx
-const [showToast, setShowToast] = useState(false);
-
-const handleSave = () => {
-  // do something
-  setShowToast(true);
-  setTimeout(() => setShowToast(false), 3000);
-};
-
-return (
-  <>
-    <button onClick={handleSave}>Save</button>
-    {showToast && <ToastUi toastMessage="Changes saved!" />}
-  </>
-);
+const MAX_VISIBLE = 3; // maximum toasts shown at once
+const Y_STEP = 8; // vertical offset (px) per level in the stack
+const SCALE_STEP = 0.05; // scale reduction per level in the stack
 ```
 
 ## Props
 
-## ToastUi
+## ToastManager
 
-| Prop           | Type     | Default  | Description                                  |
-| -------------- | -------- | -------- | -------------------------------------------- |
-| `toastMessage` | `string` | Required | The message text displayed inside the toast. |
+`ToastManager` takes no props. Toast content, stack behavior, and dismiss timing are all handled internally.
 
-## ToastVisibility
+## Stack Behavior
 
-`ToastVisibility` takes no props. It manages its own internal state and includes a trigger button for demonstration purposes.
-
-## Auto-dismiss Behavior
-
-The toast dismisses itself automatically after **3 seconds**. This is handled inside `ToastVisibility` using `useEffect` and `setTimeout`. The timer is also cleaned up correctly if the component unmounts before the timeout fires.
+Toasts stack from the bottom right of the viewport. The frontmost toast is fully interactive. Toasts behind it are scaled down and offset upward to create a layered depth effect.
 
 ```tsx
-useEffect(() => {
-  if (!showToast) return;
-
-  const timerId = setTimeout(() => {
-    setShowToast(false);
-  }, 3000);
-
-  return () => clearTimeout(timerId);
-}, [showToast]);
+// Front toast  — full opacity, full scale, pointer events on
+// Second toast — slightly scaled back, offset upward
+// Third toast  — more scaled, offset further, opacity 0.6
+// Beyond third — hidden (opacity 0), pointer events off
 ```
+
+## Dismiss Behavior
+
+Each toast can be dismissed in two ways — automatically after 4 seconds, or manually via the Undo button.
+
+```tsx
+// Auto-dismiss after 4000ms
+const timer = setTimeout(() => dismiss(id), 4000);
+
+// Manual dismiss via Undo button
+<button onClick={() => dismiss(toast.id)}>Undo</button>;
+```
+
+Dismissing a toast triggers a 300ms exit animation before it is removed from the DOM. The auto-dismiss timer is also cleared if the toast is manually dismissed before it fires.
 
 ## Styling
 
-The components use design tokens from `globals.css`, such as:
+The component uses a mix of design tokens from `globals.css` and hardcoded Tailwind classes for the toast card itself.
+
+Design tokens used:
 
 - `--color-inverse`
-- `--color-border`
-- `--color-primary`
 - `--color-fg-inverse`
-- `--color-canvas`
 - `--radius-lg`, `--radius-md`
-- `--shadow-md`, `--shadow-sm`
-- `--spacing-4`, `--spacing-8`
-- `--text-sm`
-- `--font-medium`
+- `--shadow-lg`
+- `--spacing-1`, `--spacing-3`, `--spacing-4`, `--spacing-8`
+- `--text-sm`, `--text-xs`
+- `--duration-fast`
 
-The toast is always fixed to the **top-right corner** of the viewport (`top-20 right-5 z-50`). To change its position, update the positioning classes directly in `ToastUi`.
+Hardcoded toast card styles:
 
-```tsx
-// Default position — top right
-<div className="fixed top-20 right-5 z-50 ...">
+- `bg-zinc-900` — toast background
+- `border border-white/10` — subtle border
+- `text-white` / `text-zinc-300` — title and description colors
 
-// Example: bottom right
-<div className="fixed bottom-5 right-5 z-50 ...">
-```
+The toast stack is always fixed to the **bottom-right** of the viewport (`fixed bottom-5 right-5`) and is **360px wide**. To change position or width, update those values directly in the component.
 
 ## Notes
 
-- `ToastUi` is a purely presentational component. It has no internal state or side effects.
-- `ToastVisibility` is a `"use client"` component and must run in the browser.
-- The auto-dismiss duration is hardcoded to `3000ms` in `ToastVisibility`. Extract it to a prop or constant if you need it to be configurable.
-- `ToastUi` must be conditionally rendered by the parent — it has no built-in show/hide logic.
-- `ToastVisibility` must be placed inside a `"use client"` boundary.
+- `ToastManager` is a `"use client"` component and must run in the browser.
+- Toast IDs are generated using a module-level counter (`toastCount`). They are unique per session but reset on page reload.
+- All active timers are cleared on unmount via the `useEffect` cleanup.
+- Toast content (title and description) is hardcoded. Extend `addToast` to accept parameters if you need dynamic content.
+- Only the frontmost toast receives pointer events. Toasts behind it have `pointerEvents: "none"` to prevent accidental interaction.
+- The enter animation uses a `10ms` delay after adding the toast to state to trigger the CSS transition correctly.
