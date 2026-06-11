@@ -58,7 +58,7 @@ export const accordionDoc: ComponentDoc = {
     "Displays vertically stacked sections that users can expand and collapse.",
 
   installation: {
-    command: "npx zenvital-ui add accordion",
+    command: "npx cyan add accordion",
     manual: [
       "Copy the accordion component files into your UI directory.",
       "Import the accordion components from the accordion index file.",

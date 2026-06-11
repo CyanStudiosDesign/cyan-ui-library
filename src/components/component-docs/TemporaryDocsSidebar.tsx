@@ -16,11 +16,13 @@ const sectionLinks = [
 const componentLinks = [
   { title: "Accordion", href: "/components/accordion" },
   { title: "Alert", href: "/components/alert" },
-  { title: "Alert Dialog", href: "/components/alert-dialog" },
   { title: "Aspect Ratio", href: "/components/aspect-ratio" },
   { title: "Avatar", href: "/components/avatar" },
   { title: "Badge", href: "/components/badge" },
   { title: "Button", href: "/components/button" },
+  { title: "Calendar", href: "/components/calendar" },
+  { title: "Card", href: "/components/card" },
+  { title: "Carousel", href: "/components/carousel" },
 ];
 
 export function TemporaryDocsSidebar() {
