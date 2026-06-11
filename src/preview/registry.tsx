@@ -2191,7 +2191,7 @@ export const registry: ComponentEntry[] = [
       />
     </Timeline>
   ),
-
+},
   {
     id: "marquee",
     name: "Marquee",

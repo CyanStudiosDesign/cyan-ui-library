@@ -1,6 +1,6 @@
 /* Scoped to so it doesn't leak into your sidebar or app UI */
 
-h2 {
+.doc-content h2 {
   font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   font-size: 1.6rem;
   font-weight: 600;
@@ -10,7 +10,7 @@ h2 {
   border-top: 1px solid #e2ded6;
 }
 
-h3 {
+.doc-content h3 {
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 11px;
   font-weight: 500;
@@ -20,17 +20,17 @@ h3 {
   margin-bottom: 0.5rem;
 }
 
-p {
+.doc-content p {
   font-size: 15px;
   line-height: 1.625;
   margin-bottom: 1rem;
 }
 
-strong {
+.doc-content strong {
   font-weight: 600;
 }
 
-code {
+.doc-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12.5px;
   border: 1px solid #e2ded6;
@@ -41,7 +41,7 @@ code {
 }
 
 /* Code Blocks */
-pre {
+.doc-content pre {
   background-color: #1a1814;
   border-radius: 0.75rem;
   padding: 1.25rem;
@@ -49,7 +49,7 @@ pre {
   overflow-x: auto;
 }
 
-pre code {
+.doc-content pre code {
   color: #e8e3da;
   font-size: 13px;
   border: none;
@@ -58,7 +58,7 @@ pre code {
 }
 
 /* Callouts */
-.callout {
+.doc-content .callout {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
@@ -70,24 +70,24 @@ pre code {
   border-radius: 0.125rem 0.5rem 0.5rem 0.125rem;
 }
 
-.callout p {
+.doc-content .callout p {
   margin: 0;
   font-size: 14px;
 }
 
-.callout .icon {
+.doc-content .callout .icon {
   font-size: 1rem;
   margin-top: 1px;
   flex-shrink: 0;
 }
 
-.callout-info {
+.doc-content .callout-info {
   background-color: #eff6ff;
   color: #1e3a8a;
   border-left-color: #2563eb;
 }
 
-.callout-success {
+.doc-content .callout-success {
   background-color: #f0fdf4;
   color: #14532d;
   border-left-color: #16a34a;
