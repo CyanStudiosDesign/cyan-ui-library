@@ -22,6 +22,29 @@ import { inputNumberDoc } from "./components/input-number";
 import { otpInputDoc } from "./components/input-otp";
 import { marqueeDoc } from "./components/marquee";
 import { navigationMenuDoc } from "./components/navigation-menu";
+import { paginationDoc } from "./components/pagination";
+import { passwordDoc } from "./components/password";
+import { progressDoc } from "./components/progress";
+import { rangeSliderDoc } from "./components/range-slider";
+import { ratingDoc } from "./components/rating";
+import { resizableDoc } from "./components/resizable";
+import { scrollAreaDoc } from "./components/scroll-area";
+import { selectDoc } from "./components/select";
+import { separatorDoc } from "./components/separator";
+import { sheetDoc } from "./components/sheet";
+import { sidebarDoc } from "./components/sidebar";
+import { skeletonDoc } from "./components/skeleton";
+import { spinnerDoc } from "./components/spinner";
+import { switchDoc } from "./components/switch";
+import { textareaDoc } from "./components/text-area";
+import { themeToggleDoc } from "./components/theme";
+import { timelineDoc } from "./components/timeline";
+import { toastDoc } from "./components/toast";
+import { toggleChipDoc } from "./components/toggle";
+import { tooltipDoc } from "./components/tooltip";
+import { treeViewDoc } from "./components/tree-view";
+import { typographyDoc } from "./components/typography";
+import { sidebarProviderDoc } from "./components/provider";
 
 export const componentDocs: ComponentDoc[] = [
   accordionDoc,
@@ -46,7 +69,30 @@ export const componentDocs: ComponentDoc[] = [
   inputNumberDoc,
   otpInputDoc,
   marqueeDoc,
-  navigationMenuDoc
+  navigationMenuDoc,
+  paginationDoc,
+  passwordDoc,
+  progressDoc,
+  sidebarProviderDoc,
+  rangeSliderDoc,
+  ratingDoc,
+  resizableDoc,
+  scrollAreaDoc,
+  selectDoc,
+  separatorDoc,
+  sheetDoc,
+  sidebarDoc,
+  skeletonDoc,
+  spinnerDoc,
+  switchDoc,
+  textareaDoc,
+  themeToggleDoc,
+  timelineDoc,
+  toastDoc,
+  toggleChipDoc,
+  tooltipDoc,
+  treeViewDoc,
+  typographyDoc
 ];
 
 export function getComponentDoc(
