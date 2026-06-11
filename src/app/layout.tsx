@@ -19,9 +19,12 @@ export default function RootLayout({
     <html lang="en">
       <ThemeProvider>
         <body className="min-h-full bg-canvas">
-          <nav className="w-full h-12 flex px-8 items-center justify-end gap-4 bg-surface">
+          <nav className="sticky top-0 w-full h-12 flex px-8 items-center justify-end gap-4 bg-surface">
             <Link className="text-fg-muted text-sm" href="/">
               Home
+            </Link>
+            <Link className="text-fg-muted text-sm" href="/components/alert">
+              Components
             </Link>
             <Link className="text-fg-muted text-sm" href="/dev/sandbox">
               Sandbox
