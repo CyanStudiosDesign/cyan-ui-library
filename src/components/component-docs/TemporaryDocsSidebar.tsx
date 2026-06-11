@@ -23,6 +23,21 @@ const componentLinks = [
   { title: "Calendar", href: "/components/calendar" },
   { title: "Card", href: "/components/card" },
   { title: "Carousel", href: "/components/carousel" },
+  { title: "Chart", href: "/components/chart" },
+  { title: "Check Box", href: "/components/checkbox" },
+  { title: "Collapsible", href: "/components/collapsible" },
+  { title: "Command Menu", href: "/components/command-menu" },
+  { title: "Context Menu", href: "/components/context-menu" },
+  { title: "Dialog", href: "/components/dialog" },
+  { title: "Drawer", href: "/components/drawer" },
+  { title: "Drop Down Menu", href: "/components/dropdown-menu" },
+  { title: "Field Label", href: "/components/field-label" },
+  { title: "Input Group", href: "/components/input-group" },
+  { title: "Input Number", href: "/components/input-number" },
+  { title: "Input OTP", href: "/components/input-otp" },
+  { title: "Marquee", href: "/components/marquee" },
+  { title: "Navigation Menu", href: "/components/navigation-menu" },
+
 ];
 
 export function TemporaryDocsSidebar() {

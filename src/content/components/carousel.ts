@@ -56,7 +56,7 @@ export const carouselDoc: ComponentDoc = {
     "A smooth, hardware-accelerated slider engine powered by custom Linear Interpolation (LERP) physics, built to handle fluid multi-item touch and mouse dragging gestures natively.",
 
   installation: {
-    command: "npx cyan add carousel",
+    command: "cyan add carousel",
     manual: [
       "Copy the carousel component file into your components/ui directory.",
       "Ensure lucide-react is installed for rendering control arrows.",

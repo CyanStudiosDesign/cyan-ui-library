@@ -19,7 +19,7 @@ export const avatarProfileDoc: ComponentDoc = {
     "A circular user profile image component that seamlessly switches to a styled text fallback upon media loading failures.",
 
   installation: {
-    command: "npx cyan add avatar-profile",
+    command: "cyan add avatar-profile",
     manual: [
       "Copy the avatar-profile component file into your components/ui directory.",
       "Ensure you use Next.js with Next/Image configuration and have declared the corresponding CSS global variable tokens.",

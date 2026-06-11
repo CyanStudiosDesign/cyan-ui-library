@@ -61,7 +61,7 @@ export const cardDoc: ComponentDoc = {
     "A highly composable content container built with a compound component pattern to display structured imagery, typography, and actions.",
 
   installation: {
-    command: "npx cyan add card",
+    command: "cyan add card",
     manual: [
       "Copy the card component file into your components/ui directory.",
       "Ensure you have configured your core background, surface, and border design tokens in your global CSS.",

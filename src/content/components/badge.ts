@@ -61,7 +61,7 @@ export const badgeDoc: ComponentDoc = {
     "A highly composable, variant-driven inline label component used to flag statuses, categorize elements, or display icon-supported structural metadata tags.",
 
   installation: {
-    command: "npx cyan add badge",
+    command: "cyan add badge",
     manual: [
       "Copy the badge component file into your components/ui directory.",
       "Ensure your utility theme system exports the semantic token matrices (e.g., bg-success-subtle, text-danger-strong).",
