@@ -77,23 +77,46 @@ export const accordionDoc: ComponentDoc = {
   },
 
   examples: [
-    {
-      id: "default",
-      title: "Single",
-      description:
-        "Only one accordion item can remain open at a time.",
-      previewKey: "accordion-default",
-      code: defaultExampleCode,
-    },
-    {
-      id: "multiple",
-      title: "Multiple",
-      description:
-        "Multiple accordion items can remain open together.",
-      previewKey: "accordion-multiple",
-      code: multipleExampleCode,
-    },
-  ],
+  {
+    id: "default",
+    title: "Single",
+    description: "Only one item can remain open at a time.",
+    previewKey: "accordion-default",
+    code: defaultExampleCode,
+  },
+  {
+    id: "multiple",
+    title: "Multiple",
+    description: "Multiple items can remain open together.",
+    previewKey: "accordion-multiple",
+    code: multipleExampleCode,
+  },
+  {
+    id: "collapsed",
+    title: "Collapsed",
+    description: "The accordion can begin with every item closed.",
+    previewKey: "accordion-collapsed",
+    code: `<Accordion type="single">
+  {/* Accordion items */}
+</Accordion>`,
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    description: "Individual triggers can be disabled.",
+    previewKey: "accordion-disabled",
+    code: `<Accordion type="single">
+  <AccordionItem value="disabled">
+    <AccordionTrigger disabled>
+      This section is disabled
+    </AccordionTrigger>
+    <AccordionContent>
+      This content cannot be opened.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+  },
+],
 
   props: [
     {

@@ -54,7 +54,7 @@ export default function Accordion({
     <AccordionContext.Provider value={{ type, openItems, toggleItem }}>
       <div
         className={cn(
-          "w-full rounded-lg border border-border bg-surface",
+          "w-full overflow-hidden rounded-lg border border-border bg-surface",
           className
         )}
       >
