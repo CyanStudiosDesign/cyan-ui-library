@@ -22,7 +22,7 @@ export const buttonDoc: ComponentDoc = {
     "A foundational button component for triggering actions, supporting multiple visual variants, sizes, and states.",
 
   installation: {
-    command: "npx cyan add button",
+    command: "cyan add button",
     manual: [
       "Copy the button component file into your components/ui directory.",
       "Ensure your global CSS includes your design system utility tokens (e.g., focus-ring-visible, bg-primary).",

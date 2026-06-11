@@ -6,7 +6,7 @@ export const alertDoc: ComponentDoc = {
   description: "Displays an important message that requires user attention.",
 
   installation: {
-    command: "npx cyan add alert",
+    command: "cyan add alert",
     manual: ["Install lucide-react.", "Copy Alert.tsx into your UI folder."],
   },
 

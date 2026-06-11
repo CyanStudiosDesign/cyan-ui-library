@@ -8,6 +8,20 @@ import { avatarProfileDoc } from "./components/avatar";
 import { badgeDoc } from "./components/badge";
 import { calendarDoc } from "./components/calendar";
 import { carouselDoc } from "./components/carousel";
+import { chartDoc } from "./components/chart";
+import { checkboxDoc } from "./components/checkbox";
+import { collapsibleDoc } from "./components/collapsible";
+import { commandMenuDoc } from "./components/command-menu";
+import { contextMenuDoc } from "./components/context-menu";
+import { dialogDoc } from "./components/dialog";
+import { drawerDoc } from "./components/drawer";
+import { dropdownMenuDoc } from "./components/dropdown-menu";
+import { fieldLabelDoc } from "./components/field-label";
+import { inputGroupDoc } from "./components/input-group";
+import { inputNumberDoc } from "./components/input-number";
+import { otpInputDoc } from "./components/input-otp";
+import { marqueeDoc } from "./components/marquee";
+import { navigationMenuDoc } from "./components/navigation-menu";
 
 export const componentDocs: ComponentDoc[] = [
   accordionDoc,
@@ -19,6 +33,20 @@ export const componentDocs: ComponentDoc[] = [
   calendarDoc,
   cardDoc,
   carouselDoc,
+  chartDoc,
+  checkboxDoc,
+  collapsibleDoc,
+  commandMenuDoc,
+  contextMenuDoc,
+  dialogDoc,
+  drawerDoc,
+  dropdownMenuDoc,
+  fieldLabelDoc,
+  inputGroupDoc,
+  inputNumberDoc,
+  otpInputDoc,
+  marqueeDoc,
+  navigationMenuDoc
 ];
 
 export function getComponentDoc(

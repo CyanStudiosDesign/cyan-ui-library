@@ -34,7 +34,7 @@ export const calendarDoc: ComponentDoc = {
     "A fully featured date selection component supporting single, multiple, and range configurations alongside interactive drop-down navigation overrides.",
 
   installation: {
-    command: "npx cyan add calendar",
+    command: "cyan add calendar",
     manual: [
       "Copy the calendar component file into your components/ui directory.",
       "Ensure the core lucide-react icon pack and your compound DropdownMenu systems are available and exported correctly.",

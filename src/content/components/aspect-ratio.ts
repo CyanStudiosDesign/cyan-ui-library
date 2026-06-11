@@ -39,7 +39,7 @@ export const aspectRatioDoc: ComponentDoc = {
     "A lightweight wrapper component that constrains its children to a fixed aspect ratio.",
 
   installation: {
-    command: "npx cyan add aspect-ratio",
+    command: "cyan add aspect-ratio",
     manual: [
       "Copy the aspect-ratio component file into your components/ui directory.",
       "Ensure you have the cn utility configured in your project.",
