@@ -5,7 +5,7 @@ import { TemporaryOnThisPage } from "@/components/component-docs/TemporaryOnThis
 import {
   componentDocs,
   getComponentDoc,
-} from "@/content/components";
+} from "@/content";
 
 interface ComponentRouteProps {
   params: Promise<{
@@ -42,7 +42,7 @@ return (
     <TemporaryDocsSidebar />
 
     <main className="min-w-0 px-6 py-12 md:px-8 lg:px-12">
-      <div className="mx-auto w-full max-w-4xl">
+      <div className="mx-auto w-full max-w-3xl">
         <ComponentPage doc={doc} />
       </div>
     </main>

@@ -10,10 +10,10 @@ interface ComponentPageProps {
 export function ComponentPage({ doc }: ComponentPageProps) {
   return (
     <article className="min-w-0">
-      <header className="mb-8">
+      <header className="mb-6">
         <Text variant="h1">{doc.title}</Text>
 
-        <Text variant="lead" className="mt-3 max-w-2xl">
+        <Text variant="para" className="mt-3">
           {doc.description}
         </Text>
       </header>
