@@ -23,7 +23,7 @@ export default function RootLayout({
             <Link className="text-fg-muted text-sm" href="/">
               Home
             </Link>
-            <Link className="text-fg-muted text-sm" href="/components/alert">
+            <Link className="text-fg-muted text-sm" href="/components/accordion">
               Components
             </Link>
             <Link className="text-fg-muted text-sm" href="/dev/sandbox">
