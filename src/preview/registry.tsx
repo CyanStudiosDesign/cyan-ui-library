@@ -1820,7 +1820,7 @@ export const registry: ComponentEntry[] = [
     name: "Drawer",
     category: "UI",
     preview: (
-      <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+      <div className="flex min-h-75 w-full items-center justify-center p-4">
         <Drawer>
           <DrawerTrigger>
             <button className="rounded-md border border-border bg-surface px-4 py-2 text-fg">
@@ -1886,7 +1886,7 @@ export const registry: ComponentEntry[] = [
     name: "ContextMenu",
     category: "UI",
     preview: (
-      <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+      <div className="flex min-h-75 w-full items-center justify-center p-4">
         <ContextMenu>
           <div className="flex h-full w-full max-w-md items-center justify-center rounded-lg border border-border bg-surface text-fg">
             Right click here
@@ -1912,7 +1912,7 @@ export const registry: ComponentEntry[] = [
     name: "Collapsible",
     category: "UI",
     preview: (
-      <div className="flex min-h-[300px] w-full items-center justify-center p-4">
+      <div className="flex min-h-75 w-full items-center justify-center p-4">
         <div className="w-full max-w-md px-4 py-6">
           <Collapsible>
             <div className="flex items-center justify-between mb-4">

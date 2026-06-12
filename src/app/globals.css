@@ -312,6 +312,16 @@
 ───────────────────────────────────────── */
 
 
+@layer base {
+  h1 {
+    font-family: var(--font-heading-one), system-ui, sans-serif;
+  }
+
+  p {
+    font-family: var(--font-paragraph), Georgia, serif;
+  }
+}
+
 /* these css is for tree view  */
 @layer utilities {
   .focus-ring-visible:focus-visible {

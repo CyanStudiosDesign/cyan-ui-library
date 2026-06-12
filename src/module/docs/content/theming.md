@@ -538,7 +538,7 @@ Available layers include:
 Example:
 
 ```tsx
-<nav className="sticky top-0 z-[var(--z-sticky)]">
+<nav className="sticky top-0 z-(--z-sticky)">
   Navigation
 </nav>
 ```
