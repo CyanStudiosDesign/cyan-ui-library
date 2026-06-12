@@ -38,7 +38,7 @@ export const dropdownMenuDoc: ComponentDoc = {
     "A modular, compound dropdown ecosystem managed by context parameters, featuring support for cascading submenus, shortcut overlays, and native Next.js routing integrations.",
 
   installation: {
-    command: "cyan add dropdown",
+    command: "cyan add dropdown-menu",
     manual: [
       "Copy the dropdown primitive sub-files into your components/ui directory.",
       "Ensure lucide-react is installed to support right-facing directional indicators.",

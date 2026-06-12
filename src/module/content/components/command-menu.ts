@@ -69,7 +69,7 @@ export const commandMenuDoc: ComponentDoc = {
     "A keyboard-first, highly responsive compound command palette modal layout with integrated keyword-filtering and instant global shortcut accessibility.",
 
   installation: {
-    command: "cyan add command",
+    command: "cyan add command-menu",
     manual: [
       "Copy the command tracking files into your components/ui directory.",
       "Ensure lucide-react is configured in your project dependencies to supply standard search glass assets.",

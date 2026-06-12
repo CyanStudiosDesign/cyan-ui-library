@@ -15,7 +15,7 @@ export const otpInputDoc: ComponentDoc = {
     "A split-field numeric token validation row with automated focus shifting, retrogressive backspace tracking, and standalone state registration filters.",
 
   installation: {
-    command: "cyan add otp-input",
+    command: "cyan add input-otp",
     manual: [
       "Copy the OTP container component file into your components/ui directory.",
       "Ensure your core design-system tokens for scale spacing, metrics, and text colors are exposed correctly inside your global sheets.",

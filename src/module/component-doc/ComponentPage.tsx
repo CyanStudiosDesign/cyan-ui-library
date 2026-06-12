@@ -8,43 +8,46 @@ interface ComponentPageProps {
 }
 
 export function ComponentPage({ doc }: ComponentPageProps) {
-  return (
-    <article className="min-w-0">
-      <header className="mb-6">
-        <Text variant="h1">{doc.title}</Text>
+  const primaryExample = doc.examples[0];
 
-        <Text variant="para" className="mt-3">
-          {doc.description}
-        </Text>
+  return (
+    <article className="flex min-w-0 flex-col gap-12">
+      <header className="flex flex-col gap-3">
+        <Text variant="h1">{doc.title}</Text>
+        <Text variant="para">{doc.description}</Text>
       </header>
 
-      <section id="preview" className="scroll-mt-20">
-        <ComponentPreview
-          previewKey={doc.examples[0].previewKey}
-          className="rounded-b-none"
-        />
+      {primaryExample ? (
+        <div id="preview" className="scroll-mt-20">
+          <ComponentPreview
+            previewKey={primaryExample.previewKey}
+            className="rounded-b-none"
+          />
+
+          <CodeBlock
+            code={primaryExample.code}
+            language="tsx"
+            className="-mt-px rounded-t-none"
+          />
+        </div>
+      ) : null}
+
+      <div
+        id="installation"
+        className="flex scroll-mt-20 flex-col gap-4"
+      >
+        <Text variant="h2">Installation</Text>
 
         <CodeBlock
-          code={doc.examples[0].code}
-          language="tsx"
-          className="-mt-px rounded-t-none"
+          code={doc.installation.command}
+          language="terminal"
         />
-      </section>
-
-      <section id="installation" className="scroll-mt-20 pt-12">
-        <Text variant="h2" className="mb-4">
-          Installation
-        </Text>
-
-        <CodeBlock code={doc.installation.command} language="terminal" />
 
         {doc.installation.manual?.length ? (
-          <div className="mt-6">
-            <Text variant="h3" className="mb-3">
-              Manual setup
-            </Text>
+          <div className="flex flex-col gap-3">
+            <Text variant="h3">Manual setup</Text>
 
-            <ol className="list-decimal space-y-2 pl-6">
+            <ol className="flex list-decimal flex-col gap-2 pl-6">
               {doc.installation.manual.map((step) => (
                 <li key={step} className="text-fg-muted">
                   <Text variant="muted">{step}</Text>
@@ -53,39 +56,47 @@ export function ComponentPage({ doc }: ComponentPageProps) {
             </ol>
           </div>
         ) : null}
-      </section>
+      </div>
 
-      <section id="usage" className="scroll-mt-20 pt-12">
-        <Text variant="h2" className="mb-4">
-          Usage
-        </Text>
+      <div
+        id="usage"
+        className="flex scroll-mt-20 flex-col gap-4"
+      >
+        <Text variant="h2">Usage</Text>
 
-        <div className="space-y-4">
-          <CodeBlock code={doc.usage.importCode} language="tsx" />
+        <CodeBlock
+          code={doc.usage.importCode}
+          language="tsx"
+        />
 
-          <CodeBlock code={doc.usage.exampleCode} language="tsx" />
-        </div>
-      </section>
+        <CodeBlock
+          code={doc.usage.exampleCode}
+          language="tsx"
+        />
+      </div>
 
-      <section id="examples" className="scroll-mt-20 pt-12">
-        <Text variant="h2" className="mb-6">
-          Examples
-        </Text>
+      <div
+        id="examples"
+        className="flex scroll-mt-20 flex-col gap-6"
+      >
+        <Text variant="h2">Examples</Text>
 
-        <div className="space-y-12">
+        <div className="flex flex-col gap-12">
           {doc.examples.map((example) => (
-            <section
+            <div
               key={example.id}
               id={`example-${example.id}`}
-              className="scroll-mt-20"
+              className="flex scroll-mt-20 flex-col gap-4"
             >
-              <Text variant="h3">{example.title}</Text>
+              <div className="flex flex-col gap-2">
+                <Text variant="h3">{example.title}</Text>
 
-              {example.description ? (
-                <Text variant="muted" className="mt-2 mb-4">
-                  {example.description}
-                </Text>
-              ) : null}
+                {example.description ? (
+                  <Text variant="muted">
+                    {example.description}
+                  </Text>
+                ) : null}
+              </div>
 
               <div>
                 <ComponentPreview
@@ -99,15 +110,16 @@ export function ComponentPage({ doc }: ComponentPageProps) {
                   className="-mt-px rounded-t-none"
                 />
               </div>
-            </section>
+            </div>
           ))}
         </div>
-      </section>
+      </div>
 
-      <section id="api-reference" className="scroll-mt-20 pt-12">
-        <Text variant="h2" className="mb-4">
-          API Reference
-        </Text>
+      <div
+        id="api-reference"
+        className="flex scroll-mt-20 flex-col gap-4"
+      >
+        <Text variant="h2">API Reference</Text>
 
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full border-collapse text-left">
@@ -116,12 +128,15 @@ export function ComponentPage({ doc }: ComponentPageProps) {
                 <th className="px-4 py-3">
                   <Text variant="label">Prop</Text>
                 </th>
+
                 <th className="px-4 py-3">
                   <Text variant="label">Type</Text>
                 </th>
+
                 <th className="px-4 py-3">
                   <Text variant="label">Default</Text>
                 </th>
+
                 <th className="px-4 py-3">
                   <Text variant="label">Description</Text>
                 </th>
@@ -143,18 +158,22 @@ export function ComponentPage({ doc }: ComponentPageProps) {
                   </td>
 
                   <td className="px-4 py-3 align-top">
-                    <Text variant="small">{prop.defaultValue ?? "-"}</Text>
+                    <Text variant="small">
+                      {prop.defaultValue ?? "-"}
+                    </Text>
                   </td>
 
                   <td className="px-4 py-3 align-top">
-                    <Text variant="muted">{prop.description}</Text>
+                    <Text variant="muted">
+                      {prop.description}
+                    </Text>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </article>
   );
 }
