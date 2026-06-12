@@ -35,21 +35,29 @@ For one-time usage or environments where the executable is not installed, use:
 npx cyan-ui-library
 ```
 
-## Command overview
+## Install the CLI
 
-The primary commands are:
+Install the latest published version globally:
 
-```text
-cyan init
-cyan list
-cyan add <name>
-cyan --help
-cyan --version
+```bash
+npm install -g cyan-ui-library@latest
+```
+
+After installation, use the shorter executable:
+
+```bash
+cyan
+```
+
+For a one-time command without global installation:
+
+```bash
+npx cyan-ui-library@latest <command>
 ```
 
 ## Help
 
-Display the command reference:
+Check the installation and display the complete command reference:
 
 ```bash
 cyan --help
@@ -58,10 +66,31 @@ cyan --help
 NPX form:
 
 ```bash
-npx cyan-ui-library --help
+npx cyan-ui-library@latest --help
 ```
 
 The help output includes initialization, listing, individual component installation, category installation, and complete registry installation examples.
+
+## Command overview
+
+Use the CLI in this order when setting up a project:
+
+```text
+1. cyan --help
+2. cyan init
+3. cyan list ui
+4. cyan add <component>
+```
+
+The primary reference commands are:
+
+```text
+cyan --help
+cyan --version
+cyan init
+cyan list
+cyan add <name>
+```
 
 ## Version
 

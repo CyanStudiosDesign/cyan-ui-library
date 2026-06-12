@@ -62,7 +62,7 @@ export function TemporaryOnThisPage({
   }
 
   return (
-    <aside className="sticky top-12 hidden h-[calc(100vh-3rem)] overflow-y-auto xl:block">
+    <aside className="sticky top-12 hidden h-[calc(100vh-3rem)] overflow-y-auto xl:block no-scrollbar">
       <nav
         className="w-56 px-6 py-12"
         aria-label="On this page"
