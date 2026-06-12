@@ -68,3 +68,5 @@ export function ContextMenu({ children }: ContextMenuProps) {
     </div>
   );
 }
+
+export { ContextMenuContent };
