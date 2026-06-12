@@ -27,6 +27,49 @@ import { ToggleChipControlledPreview, ToggleChipDefaultPreview } from "./toggle-
 import { TooltipDefaultPreview, TooltipPositionsPreview } from "./tool-tip/ToolTipPreview";
 import { TreeViewDefaultPreview } from "./tree-view/TreeViewPreview";
 import { TextDefaultPreview } from "./typography/TypographyPreview";
+import { AvatarDefaultPreview, AvatarFallbackPreview} from "./avatar/AvatarPreview";
+import { BadgeDefaultPreview,  BadgeVariantsPreview,BadgeSeveritiesPreview, BadgeIconsPreview, BadgeCustomLoadingPreview,} from "./badge/BadgePreview";
+import { ButtonDangerPreview, ButtonDefaultPreview, ButtonOutlinePreview, ButtonSizesPreview, ButtonDisabledPreview } from "./button/ButtonPreview";
+import { CalendarCustomConfigPreview, CalendarDefaultPreview, CalendarMinMaxPreview, CalendarRangePreview } from "./calendar/CalenderPreview";
+import { CardDefaultPreview, CardGlassPreview, CardHorizontalPreview, CardInteractivePreview } from "./card/CardPreview";
+import {
+  CarouselAutoplayPreview,
+  CarouselDefaultPreview,
+  CarouselGalleryPreview,
+  CarouselMultiItemPreview,
+} from "./carousel/CarouselPreview";
+import { ChartDefaultPreview, ChartSidebarPreview } from "./chart/ChartPreview";
+import {
+  CheckboxCardDefaultPreview,
+  CheckboxDisabledPreview,
+  CheckboxWithDescriptionPreview,
+} from "./checkbox/CheckboxPreview"; 
+import { CollapsibleDefaultPreview, CollapsibleStandardPreview } from "./collapsible/CollapsiblePreview";
+import {
+  CommandActionsHubPreview,
+  CommandDefaultPreview,
+  CommandControlledPreview,
+} from "./command-menu/CommandmenuPreview";
+import { ContextMenuDefaultPreview, ContextMenuRowsPreview } from "./contextmenu/ContextmenuPreview";
+import {
+  DialogControlledPreview,
+  DialogUncontrolledPreview,
+} from "./dialog/DialogPreview";
+import { DrawerDefaultPreview } from "./drawer/DrawerPreview";
+import {
+  DropdownDefaultPreview,
+  DropdownStandardPreview,
+} from "./dropdown-menu/DropdownMenuPreview";
+import { FieldLabelDefaultPreview } from "./field-label/FieldlabelPreview";
+import { InputGroupDefaultPreview } from "./input-group/InputGroupPreview";
+import { InputNumberHorizontalPreview, InputNumberVariantsPreview } from "./input-number/InputNumberPreview";
+import {
+  ContainerDefaultPreview,
+  ContainerVerificationPreview,
+} from "./opt-input/OtpInputPreview";
+import { MarqueeAngledPreview, MarqueeDefaultPreview } from "./marquee/MarqueePreview";
+
+
 
 export const previewMap: Record<string, ComponentType> = {
   "alert-default": AlertDefaultPreview,
@@ -47,9 +90,7 @@ export const previewMap: Record<string, ComponentType> = {
 "password-basic": PasswordDefaultPreview,
 
 //Provider
-"sidebar-provider-basic": SidebarProviderDefaultPreview,
-
-//Rating
+"sidebar-provider-basic": SidebarProviderDefaultPreview,//Rating
 "rating-interactive": RatingInteractivePreview,
 "rating-static":RatingReadOnlyPreview,
 
@@ -102,4 +143,93 @@ export const previewMap: Record<string, ComponentType> = {
 
 //Typography
 "typography-basic":TextDefaultPreview,
+
+//--------Avatar Previews----------------
+  "avatar-default": AvatarDefaultPreview,
+  "avatar-fallback": AvatarFallbackPreview,
+
+  //--------------Badge Previews----------------
+  "badge-default": BadgeDefaultPreview,
+  "badge-semantic": BadgeVariantsPreview,
+  "badge-severities": BadgeSeveritiesPreview,
+  "badge-icons": BadgeIconsPreview,
+  "badge-spinner": BadgeCustomLoadingPreview,
+
+  "button-default": ButtonDefaultPreview,
+  "button-outline": ButtonOutlinePreview,
+  "button-danger": ButtonDangerPreview,
+  "button-sizes": ButtonSizesPreview,
+  "button-disabled": ButtonDisabledPreview,
+
+
+ // Calendar
+  "calendar-single": CalendarDefaultPreview,
+  "calendar-international": CalendarCustomConfigPreview,
+  "calendar-constrained": CalendarMinMaxPreview,
+  "calendar-range": CalendarRangePreview,
+
+  // Card
+  "card-default": CardDefaultPreview,
+  "card-horizontal": CardHorizontalPreview,
+  "card-glass": CardGlassPreview,
+  "card-pressable": CardInteractivePreview,
+
+  
+  // Carousel
+  "carousel-default": CarouselDefaultPreview,
+  "carousel-grid": CarouselMultiItemPreview,
+  "carousel-gallery": CarouselGalleryPreview,
+  "carousel-autoplay": CarouselAutoplayPreview,
+
+  
+  // Chart
+  "chart-single": ChartDefaultPreview,
+  "chart-multi": ChartSidebarPreview,
+  "chart-tooltip-right": ChartDefaultPreview, 
+
+  // Checkbox
+  // Checkbox
+  "checkbox-basic": CheckboxWithDescriptionPreview,
+  "checkbox-disabled": CheckboxDisabledPreview,
+  "checkbox-card": CheckboxCardDefaultPreview,
+
+  // Collapsible
+  "collapsible-basic": CollapsibleStandardPreview,
+  "collapsible-visible": CollapsibleDefaultPreview,
+
+  // Command
+  "command-uncontrolled": CommandDefaultPreview,
+  "command-actions": CommandActionsHubPreview,
+  "command-controlled": CommandControlledPreview,
+
+  // Context Menu
+  // Context Menu
+  "context-menu-basic": ContextMenuDefaultPreview,
+  "context-menu-table": ContextMenuRowsPreview,
+
+  // Dialog
+  "dialog-uncontrolled": DialogUncontrolledPreview,
+  "dialog-controlled": DialogControlledPreview,
+
+// Drawer
+  "drawer-basic": DrawerDefaultPreview,
+// Dropdown Menu
+  "dropdown-basic": DropdownDefaultPreview,
+  "dropdown-complete": DropdownStandardPreview,
+
+//field label
+"field-label-basic": FieldLabelDefaultPreview,
+
+// Input Group
+  "input-variants": InputGroupDefaultPreview,
+// Input Number
+  "input-number-horizontal": InputNumberHorizontalPreview,
+  "input-number-variants": InputNumberVariantsPreview,
+
+  // Input OTP
+  "otp-four-digit": ContainerDefaultPreview,
+  "otp-six-digit": ContainerVerificationPreview,
+// Marquee
+  "marquee-basic": MarqueeDefaultPreview,
+  "marquee-angled": MarqueeAngledPreview,
 };
