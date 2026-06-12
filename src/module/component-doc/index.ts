@@ -1,6 +1,6 @@
 export const sectionLinks = [
-  { title: "Introduction", href: "/docs" },
-  { title: "Components", href: "/components/alert" },
+  { title: "Introduction", href: "/docs/introduction" },
+  { title: "Components", href: "/components/accordion" },
   { title: "Installation", href: "/docs/installation" },
   { title: "Theming", href: "/docs/theming" },
   { title: "CLI", href: "/docs/cli" },
