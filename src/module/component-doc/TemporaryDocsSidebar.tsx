@@ -2,12 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { Text } from "@/components/ui/typography/Typography";
 import { cn } from "@/lib/utils";
 import { componentLinks, sectionLinks } from "@/module/component-doc/index";
 
+const SIDEBAR_SCROLL_KEY = "cyan-docs-sidebar-scroll";
+
 export function TemporaryDocsSidebar() {
   const pathname = usePathname();
+  const sidebarRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const savedScrollPosition = sessionStorage.getItem(SIDEBAR_SCROLL_KEY);
+
+    if (sidebarRef.current && savedScrollPosition) {
+      sidebarRef.current.scrollTop = Number(savedScrollPosition);
+    }
+  }, []);
+
+  function saveScrollPosition() {
+    if (!sidebarRef.current) {
+      return;
+    }
+
+    sessionStorage.setItem(
+      SIDEBAR_SCROLL_KEY,
+      String(sidebarRef.current.scrollTop),
+    );
+  }
 
   function renderLinks(
     links: Array<{ title: string; href: string }>,
@@ -39,7 +62,11 @@ export function TemporaryDocsSidebar() {
   }
 
   return (
-    <aside className="no-scrollbar sticky top-12 hidden h-[calc(100vh-3rem)] overflow-y-auto border-r border-border bg-canvas lg:block">
+    <aside
+      ref={sidebarRef}
+      onScroll={saveScrollPosition}
+      className="no-scrollbar sticky top-12 hidden h-[calc(100vh-3rem)] overflow-y-auto border-r border-border bg-canvas lg:block"
+    >
       <nav
         className="w-60 px-4 py-8"
         aria-label="Documentation navigation"

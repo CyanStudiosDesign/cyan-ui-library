@@ -15,7 +15,7 @@ export const inputGroupDoc: ComponentDoc = {
     "A collection of specialized form input components providing pre-styled layouts for leading-icon searches and trailing-icon obscured data entries.",
 
   installation: {
-    command: "cyan add input",
+    command: "cyan add input-group",
     manual: [
       "Copy the inputgroup and inputinline components into your components/ui directory.",
       "Ensure lucide-react is installed to support the vector generation of Search and EyeOff icons.",

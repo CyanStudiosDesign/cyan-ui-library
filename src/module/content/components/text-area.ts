@@ -9,7 +9,7 @@ export const textareaDoc: ComponentDoc = {
     "A responsive multiline text entry component displaying a stacked layout configuration of enabled interactive forms and disabled placeholder states.",
 
   installation: {
-    command: "cyan add textarea",
+    command: "cyan add text-area",
     manual: [
       "Copy the textarea component primitive file into your components/ui directory.",
       "Verify that your design system colors define the border, bg-canvas, and text-fg-muted tokens cleanly.",
