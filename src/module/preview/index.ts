@@ -1,12 +1,6 @@
 import type { ComponentType } from "react";
 import { AlertDefaultPreview } from "./alert/AlertDefaultPreview";
-import {
-  AccordionCollapsedPreview,
-  AccordionDefaultPreview,
-  AccordionDisabledPreview,
-  AccordionMultiplePreview,
-} from "./accordion/AccordionPreviews";
-
+import {AccordionCollapsedPreview,AccordionDefaultPreview,AccordionDisabledPreview,AccordionMultiplePreview,} from "./accordion/AccordionPreviews";
 import { AspectRatioLandscapePreview, AspectRatioSquarePreview, AspectRatioStandardPreview, AspectRatioVideoPreview } from "./aspect-ratio/AspectRatioPreview";
 import { PaginationDefaultPreview } from "./pagination/PaginationPreview";
 import { PasswordDefaultPreview } from "./password/PasswordPreview";
@@ -32,52 +26,39 @@ import { BadgeDefaultPreview,  BadgeVariantsPreview,BadgeSeveritiesPreview, Badg
 import { ButtonDangerPreview, ButtonDefaultPreview, ButtonOutlinePreview, ButtonSizesPreview, ButtonDisabledPreview } from "./button/ButtonPreview";
 import { CalendarCustomConfigPreview, CalendarDefaultPreview, CalendarMinMaxPreview, CalendarRangePreview } from "./calendar/CalenderPreview";
 import { CardDefaultPreview, CardGlassPreview, CardHorizontalPreview, CardInteractivePreview } from "./card/CardPreview";
-import {
-  CarouselAutoplayPreview,
-  CarouselDefaultPreview,
-  CarouselGalleryPreview,
-  CarouselMultiItemPreview,
-} from "./carousel/CarouselPreview";
+import {CarouselAutoplayPreview,CarouselDefaultPreview,CarouselGalleryPreview,CarouselMultiItemPreview} from "./carousel/CarouselPreview";
 import { ChartDefaultPreview, ChartSidebarPreview } from "./chart/ChartPreview";
-import {
-  CheckboxCardDefaultPreview,
-  CheckboxDisabledPreview,
-  CheckboxWithDescriptionPreview,
-} from "./checkbox/CheckboxPreview"; 
+import {CheckboxCardDefaultPreview,CheckboxDisabledPreview,CheckboxWithDescriptionPreview,} from "./checkbox/CheckboxPreview"; 
 import { CollapsibleDefaultPreview, CollapsibleStandardPreview } from "./collapsible/CollapsiblePreview";
-import {
-  CommandActionsHubPreview,
-  CommandDefaultPreview,
-  CommandControlledPreview,
-} from "./command-menu/CommandmenuPreview";
+import {CommandActionsHubPreview,CommandDefaultPreview,CommandControlledPreview,} from "./command-menu/CommandmenuPreview";
 import { ContextMenuDefaultPreview, ContextMenuRowsPreview } from "./contextmenu/ContextmenuPreview";
-import {
-  DialogControlledPreview,
-  DialogUncontrolledPreview,
-} from "./dialog/DialogPreview";
+import {DialogControlledPreview,DialogUncontrolledPreview,} from "./dialog/DialogPreview";
 import { DrawerDefaultPreview } from "./drawer/DrawerPreview";
-import {
-  DropdownDefaultPreview,
-  DropdownStandardPreview,
-} from "./dropdown-menu/DropdownMenuPreview";
+import {DropdownDefaultPreview,DropdownStandardPreview,} from "./dropdown-menu/DropdownMenuPreview";
 import { FieldLabelDefaultPreview } from "./field-label/FieldlabelPreview";
 import { InputGroupDefaultPreview } from "./input-group/InputGroupPreview";
 import { InputNumberHorizontalPreview, InputNumberVariantsPreview } from "./input-number/InputNumberPreview";
-import {
-  ContainerDefaultPreview,
-  ContainerVerificationPreview,
-} from "./opt-input/OtpInputPreview";
+import {ContainerDefaultPreview,ContainerVerificationPreview,} from "./opt-input/OtpInputPreview";
 import { MarqueeAngledPreview, MarqueeDefaultPreview } from "./marquee/MarqueePreview";
+import {ProgressAnimatedPreview,ProgressDefaultPreview,} from "./progress/ProgressPreview";
+import {RangeSliderControlledPreview,RangeSliderDualPreview,RangeSliderSinglePreview,} from "./range-slider/RangeSliderPreview";
+import { TextareaDefaultPreview } from "./text-area/TextAreaPreview";
+import {ToastControlledPreview,ToastUncontrolledPreview,} from "./toast/ToastPreview";
 
 
 
 export const previewMap: Record<string, ComponentType> = {
+
+  //Alert
   "alert-default": AlertDefaultPreview,
+
+  //Accordion
   "accordion-default": AccordionDefaultPreview,
   "accordion-multiple": AccordionMultiplePreview,
   "accordion-collapsed": AccordionCollapsedPreview,
   "accordion-disabled": AccordionDisabledPreview,
 
+  //Aspect Ratio
   "aspect-ratio-square": AspectRatioSquarePreview,
   "aspect-ratio-video": AspectRatioVideoPreview,
   "aspect-ratio-default": AspectRatioLandscapePreview,
@@ -90,7 +71,9 @@ export const previewMap: Record<string, ComponentType> = {
 "password-basic": PasswordDefaultPreview,
 
 //Provider
-"sidebar-provider-basic": SidebarProviderDefaultPreview,//Rating
+"sidebar-provider-basic": SidebarProviderDefaultPreview,
+
+//Rating
 "rating-interactive": RatingInteractivePreview,
 "rating-static":RatingReadOnlyPreview,
 
@@ -144,17 +127,18 @@ export const previewMap: Record<string, ComponentType> = {
 //Typography
 "typography-basic":TextDefaultPreview,
 
-//--------Avatar Previews----------------
+//Avatar Previews
   "avatar-default": AvatarDefaultPreview,
   "avatar-fallback": AvatarFallbackPreview,
 
-  //--------------Badge Previews----------------
+  //Badge Previews
   "badge-default": BadgeDefaultPreview,
   "badge-semantic": BadgeVariantsPreview,
   "badge-severities": BadgeSeveritiesPreview,
   "badge-icons": BadgeIconsPreview,
   "badge-spinner": BadgeCustomLoadingPreview,
 
+  //Button Previews
   "button-default": ButtonDefaultPreview,
   "button-outline": ButtonOutlinePreview,
   "button-danger": ButtonDangerPreview,
@@ -187,7 +171,6 @@ export const previewMap: Record<string, ComponentType> = {
   "chart-multi": ChartSidebarPreview,
   "chart-tooltip-right": ChartDefaultPreview, 
 
-  // Checkbox
   // Checkbox
   "checkbox-basic": CheckboxWithDescriptionPreview,
   "checkbox-disabled": CheckboxDisabledPreview,
@@ -232,4 +215,20 @@ export const previewMap: Record<string, ComponentType> = {
 // Marquee
   "marquee-basic": MarqueeDefaultPreview,
   "marquee-angled": MarqueeAngledPreview,
+
+  // Progress
+"progress-basic": ProgressDefaultPreview,
+"progress-animated": ProgressAnimatedPreview,
+
+// Range Slider
+"slider-single": RangeSliderSinglePreview,
+"slider-dual": RangeSliderDualPreview,
+"slider-controlled": RangeSliderControlledPreview,
+
+// Text Area
+"textarea-basic": TextareaDefaultPreview,
+
+// Toast
+"toast-uncontrolled": ToastUncontrolledPreview,
+"toast-controlled": ToastControlledPreview,
 };

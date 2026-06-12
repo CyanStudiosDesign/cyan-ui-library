@@ -19,15 +19,22 @@ interface RangeSliderContextType {
   disabled: boolean;
   trackRef: React.RefObject<HTMLDivElement | null>;
   getPercentage: (value: number) => number;
-  handleThumbStart: (index: number) => (e: React.MouseEvent | React.TouchEvent) => void;
+  handleThumbStart: (
+    index: number,
+  ) => (e: React.MouseEvent | React.TouchEvent) => void;
   handleTrackClick: (clientX: number) => void;
 }
 
-const RangeSliderContext = createContext<RangeSliderContextType | undefined>(undefined);
+const RangeSliderContext = createContext<RangeSliderContextType | undefined>(
+  undefined,
+);
 
 const useRangeSlider = () => {
   const context = useContext(RangeSliderContext);
-  if (!context) throw new Error("RangeSlider sub-components must be used within a <RangeSlider />");
+  if (!context)
+    throw new Error(
+      "RangeSlider sub-components must be used within a <RangeSlider />",
+    );
   return context;
 };
 
@@ -37,7 +44,7 @@ interface RangeSliderProps {
   max?: number;
   step?: number;
   defaultValue?: number[];
-  colorScheme?: string; 
+  colorScheme?: string;
   disabled?: boolean;
   onChange?: (values: number[]) => void;
   children: React.ReactNode;
@@ -48,8 +55,8 @@ export function RangeSlider({
   max = 100,
   step = 1,
   defaultValue = [20, 80],
-  colorScheme = "var(--color-primary)", 
-  disabled = false, 
+  colorScheme = "var(--color-primary)",
+  disabled = false,
   onChange,
   children,
 }: RangeSliderProps) {
@@ -59,40 +66,56 @@ export function RangeSlider({
 
   const getPercentage = useCallback(
     (val: number) => ((val - min) / (max - min)) * 100,
-    [min, max]
+    [min, max],
   );
 
-  const updateValueFromCoordinate = useCallback((clientX: number, targetIndex?: number) => {
-    if (!trackRef.current || disabled) return; 
-    
-    const idx = targetIndex !== undefined ? targetIndex : activeThumbIndex.current;
-    if (idx === null) return;
+  const updateValueFromCoordinate = useCallback(
+    (clientX: number, targetIndex?: number) => {
+      if (!trackRef.current || disabled) return;
 
-    const rect = trackRef.current.getBoundingClientRect();
-    const trackWidth = rect.width;
-    const clickRatio = Math.max(0, Math.min(1, (clientX - rect.left) / trackWidth));
-    
-    let newValue = min + clickRatio * (max - min);
-    newValue = Math.round(newValue / step) * step;
+      const idx =
+        targetIndex !== undefined ? targetIndex : activeThumbIndex.current;
+      if (idx === null) return;
 
-    setValues((prevValues) => {
-      const nextValues = [...prevValues];
+      const rect = trackRef.current.getBoundingClientRect();
+      const trackWidth = rect.width;
+      const clickRatio = Math.max(
+        0,
+        Math.min(1, (clientX - rect.left) / trackWidth),
+      );
 
-      if (nextValues.length === 2) {
-        if (idx === 0 && newValue >= nextValues[1]) newValue = nextValues[1] - step;
-        if (idx === 1 && newValue <= nextValues[0]) newValue = nextValues[0] + step;
-      }
+      let newValue = min + clickRatio * (max - min);
+      newValue = Math.round(newValue / step) * step;
 
-      nextValues[idx] = newValue;
-      if (onChange) onChange(nextValues);
-      return nextValues;
-    });
-  }, [min, max, step, disabled, onChange]);
+      setValues((prevValues) => {
+        const nextValues = [...prevValues];
 
-  const handleMove = useCallback((e: MouseEvent | TouchEvent) => {
-    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
-    updateValueFromCoordinate(clientX);
-  }, [updateValueFromCoordinate]);
+        if (nextValues.length === 2) {
+          if (idx === 0 && newValue >= nextValues[1])
+            newValue = nextValues[1] - step;
+          if (idx === 1 && newValue <= nextValues[0])
+            newValue = nextValues[0] + step;
+        }
+
+        nextValues[idx] = newValue;
+        return nextValues;
+        return nextValues;
+      });
+    },
+    [min, max, step, disabled, onChange],
+  );
+
+  const handleMove = useCallback(
+    (e: MouseEvent | TouchEvent) => {
+      const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+      updateValueFromCoordinate(clientX);
+    },
+    [updateValueFromCoordinate],
+  );
+
+  useEffect(() => {
+    onChange?.(values);
+  }, [values, onChange]);
 
   const handleEnd = useCallback(() => {
     activeThumbIndex.current = null;
@@ -102,51 +125,81 @@ export function RangeSlider({
     window.removeEventListener("touchend", handleEnd);
   }, [handleMove]);
 
-  const handleTrackClick = useCallback((clientX: number) => {
-    if (!trackRef.current || disabled) return; 
+  const handleTrackClick = useCallback(
+    (clientX: number) => {
+      if (!trackRef.current || disabled) return;
 
-    const rect = trackRef.current.getBoundingClientRect();
-    const trackWidth = rect.width;
-    const clickRatio = Math.max(0, Math.min(1, (clientX - rect.left) / trackWidth));
-    const targetValue = min + clickRatio * (max - min);
+      const rect = trackRef.current.getBoundingClientRect();
+      const trackWidth = rect.width;
+      const clickRatio = Math.max(
+        0,
+        Math.min(1, (clientX - rect.left) / trackWidth),
+      );
+      const targetValue = min + clickRatio * (max - min);
 
-    let closestIndex = 0;
-    if (values.length === 2) {
-      const distToMin = Math.abs(values[0] - targetValue);
-      const distToMax = Math.abs(values[1] - targetValue);
-      if (distToMax < distToMin) {
-        closestIndex = 1;
+      let closestIndex = 0;
+      if (values.length === 2) {
+        const distToMin = Math.abs(values[0] - targetValue);
+        const distToMax = Math.abs(values[1] - targetValue);
+        if (distToMax < distToMin) {
+          closestIndex = 1;
+        }
       }
-    }
 
-    activeThumbIndex.current = closestIndex;
-    updateValueFromCoordinate(clientX, closestIndex);
+      activeThumbIndex.current = closestIndex;
+      updateValueFromCoordinate(clientX, closestIndex);
 
-    window.addEventListener("mousemove", handleMove);
-    window.addEventListener("mouseup", handleEnd);
-    window.addEventListener("touchmove", handleMove, { passive: false });
-    window.addEventListener("touchend", handleEnd);
-  }, [min, max, values, disabled, updateValueFromCoordinate, handleMove, handleEnd]);
+      window.addEventListener("mousemove", handleMove);
+      window.addEventListener("mouseup", handleEnd);
+      window.addEventListener("touchmove", handleMove, { passive: false });
+      window.addEventListener("touchend", handleEnd);
+    },
+    [
+      min,
+      max,
+      values,
+      disabled,
+      updateValueFromCoordinate,
+      handleMove,
+      handleEnd,
+    ],
+  );
 
-  const handleThumbStart = (index: number) => (e: React.MouseEvent | React.TouchEvent) => {
-    if (disabled) return; 
-    e.preventDefault();
-    e.stopPropagation(); 
-    activeThumbIndex.current = index;
-    
-    window.addEventListener("mousemove", handleMove);
-    window.addEventListener("mouseup", handleEnd);
-    window.addEventListener("touchmove", handleMove, { passive: false });
-    window.addEventListener("touchend", handleEnd);
-  };
+  const handleThumbStart =
+    (index: number) => (e: React.MouseEvent | React.TouchEvent) => {
+      if (disabled) return;
+      e.preventDefault();
+      e.stopPropagation();
+      activeThumbIndex.current = index;
+
+      window.addEventListener("mousemove", handleMove);
+      window.addEventListener("mouseup", handleEnd);
+      window.addEventListener("touchmove", handleMove, { passive: false });
+      window.addEventListener("touchend", handleEnd);
+    };
 
   useEffect(() => {
     return () => handleEnd();
   }, [handleEnd]);
 
   return (
-    <RangeSliderContext.Provider value={{ min, max, step, values, colorScheme, disabled, trackRef, getPercentage, handleThumbStart, handleTrackClick }}>
-      <div className={`relative w-full py-4 select-none touch-none ${disabled ? "opacity-50 pointer-events-none" : ""}`}>
+    <RangeSliderContext.Provider
+      value={{
+        min,
+        max,
+        step,
+        values,
+        colorScheme,
+        disabled,
+        trackRef,
+        getPercentage,
+        handleThumbStart,
+        handleTrackClick,
+      }}
+    >
+      <div
+        className={`relative w-full py-4 select-none touch-none ${disabled ? "opacity-50 pointer-events-none" : ""}`}
+      >
         {children}
       </div>
     </RangeSliderContext.Provider>
@@ -158,14 +211,23 @@ interface RangeSliderContentProps {
   className?: string;
 }
 
-export function RangeSliderContent({ 
-  className = "h-2 w-full bg-border rounded-full" 
+export function RangeSliderContent({
+  className = "h-2 w-full bg-border rounded-full",
 }: RangeSliderContentProps) {
-  const { values, getPercentage, colorScheme, disabled, trackRef, handleTrackClick } = useRangeSlider();
+  const {
+    values,
+    getPercentage,
+    colorScheme,
+    disabled,
+    trackRef,
+    handleTrackClick,
+  } = useRangeSlider();
 
   const isRange = values.length === 2;
   const leftPercent = isRange ? getPercentage(values[0]) : 0;
-  const rightPercent = isRange ? getPercentage(values[1]) : getPercentage(values[0]);
+  const rightPercent = isRange
+    ? getPercentage(values[1])
+    : getPercentage(values[0]);
   const widthPercent = rightPercent - leftPercent;
 
   const onTrackDown = (e: React.MouseEvent | React.TouchEvent) => {
@@ -175,8 +237,8 @@ export function RangeSliderContent({
   };
 
   return (
-    <div 
-      ref={trackRef} 
+    <div
+      ref={trackRef}
       onMouseDown={onTrackDown}
       onTouchStart={onTrackDown}
       className={`relative ${className} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
@@ -186,7 +248,9 @@ export function RangeSliderContent({
         style={{
           left: `${leftPercent}%`,
           width: `${widthPercent}%`,
-          backgroundColor: disabled ? "var(--color-muted, #94a3b8)" : colorScheme, 
+          backgroundColor: disabled
+            ? "var(--color-muted, #94a3b8)"
+            : colorScheme,
         }}
       />
     </div>
@@ -199,11 +263,12 @@ interface RangeSliderThumbProps {
   className?: string;
 }
 
-export function RangeSliderThumb({ 
-  index, 
-  className = "h-5 w-5 bg-surface border-2 rounded-full shadow-sm hover:scale-110 transition-transform focus-ring-visible" 
+export function RangeSliderThumb({
+  index,
+  className = "h-5 w-5 bg-surface border-2 rounded-full shadow-sm hover:scale-110 transition-transform focus-ring-visible",
 }: RangeSliderThumbProps) {
-  const { values, getPercentage, colorScheme, disabled, handleThumbStart } = useRangeSlider();
+  const { values, getPercentage, colorScheme, disabled, handleThumbStart } =
+    useRangeSlider();
 
   if (index === 1 && values.length < 2) return null;
 
@@ -213,17 +278,19 @@ export function RangeSliderThumb({
     <div
       role="slider"
       aria-valuenow={values[index]}
-      aria-disabled={disabled} 
-      tabIndex={disabled ? -1 : 0} 
+      aria-disabled={disabled}
+      tabIndex={disabled ? -1 : 0}
       onMouseDown={handleThumbStart(index)}
       onTouchStart={handleThumbStart(index)}
       className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 ${className} ${
-        disabled ? "cursor-not-allowed active:scale-100" : "cursor-grab active:cursor-grabbing"
+        disabled
+          ? "cursor-not-allowed active:scale-100"
+          : "cursor-grab active:cursor-grabbing"
       }`}
-      style={{ 
-        left: `${positionPercent}%`, 
+      style={{
+        left: `${positionPercent}%`,
         zIndex: index === 0 ? "var(--z-base)" : "calc(var(--z-base) + 1)",
-        borderColor: disabled ? "var(--color-muted, #94a3b8)" : colorScheme, 
+        borderColor: disabled ? "var(--color-muted, #94a3b8)" : colorScheme,
       }}
     />
   );
