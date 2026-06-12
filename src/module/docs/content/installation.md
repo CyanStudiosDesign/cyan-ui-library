@@ -33,6 +33,76 @@ When the binary is not installed or is not available in your current shell, use 
 npx cyan-ui-library add button
 ```
 
+## Quick start
+
+Follow these steps in order from the root of your React or Next.js project.
+
+### 1. Install the Cyan UI CLI
+
+Install the latest published version globally:
+
+```bash
+npm install -g cyan-ui-library@latest
+```
+
+This makes the shorter `cyan` command available in your terminal.
+
+### 2. Check the available commands
+
+Confirm that the CLI is installed and display its command reference:
+
+```bash
+cyan --help
+```
+
+If the global command is unavailable, use:
+
+```bash
+npx cyan-ui-library@latest --help
+```
+
+### 3. Initialize Cyan UI
+
+Run the command from the project root:
+
+```bash
+cyan init
+```
+
+This creates `cyan.config.json` and prepares the default import alias.
+
+### 4. View available components
+
+```bash
+cyan list ui
+```
+
+### 5. Add the component you need
+
+For example, install Button:
+
+```bash
+cyan add button
+```
+
+Replace `button` with any public component name shown by `cyan list ui`.
+
+### 6. Import and use the component
+
+Open the component documentation page and use the import path shown there.
+
+For example:
+
+```tsx
+import { Button } from "@/components/ui/buttons/Buttons";
+```
+
+The complete setup order is:
+
+```text
+Install CLI → View help → Initialize → List components → Add component → Import component
+```
+
 ## Prerequisites
 
 Before using the CLI, your project should have:
