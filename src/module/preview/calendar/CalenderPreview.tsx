@@ -2,28 +2,16 @@
 
 import { Calendar } from "@/components/ui/calendar/Calendar";
 
-// --- Helper Functions for Date Logic ---
-const getToday = () => new Date();
 
-const getFutureDate = (daysAhead: number) => {
-  const date = new Date();
-  date.setDate(date.getDate() + daysAhead);
-  return date;
-};
-
-const getFutureMonth = (monthsAhead: number) => {
-  const date = new Date();
-  date.setMonth(date.getMonth() + monthsAhead);
-  return date;
-};
 
 // --- Variant 1: Default (Single Mode) ---
 export function CalendarDefaultPreview() {
   return (
-    <div className="flex justify-center items-center p-4">
-      <Calendar 
-        mode="single" 
-        defaultValue={getToday()} 
+    <div className="flex items-center gap-4 text-center">
+      <Calendar
+        mode="single"
+        weekStartsOn={1}
+        className="w-2xs shadow-xl border border-border/80 bg-surface rounded-3xl"
       />
     </div>
   );
@@ -32,12 +20,13 @@ export function CalendarDefaultPreview() {
 // --- Variant 2: Custom Configuration (Mon Start & Hidden Outside Days) ---
 export function CalendarCustomConfigPreview() {
   return (
-    <div className="flex justify-center items-center p-4">
+    <div className="flex items-center gap-4 text-center">
       <Calendar
         mode="single"
-        weekStartsOn={1} // Week starts on Monday
-        showOutsideDays={false} // Hides days from previous/next months
-        defaultValue={getToday()}
+        weekStartsOn={1}
+        className="w-xs shadow-xl border border-border/80 bg-surface rounded-3xl"
+        showOutsideDays={false}
+        defaultValue={new Date()}
       />
     </div>
   );
@@ -47,12 +36,16 @@ export function CalendarCustomConfigPreview() {
 export function CalendarMinMaxPreview() {
   return (
     <div className="flex justify-center items-center p-4">
-      <Calendar
-        mode="single"
-        minDate={getToday()} // Cannot select past dates
-        maxDate={getFutureMonth(2)} // Limits selection to 2 months out
-        defaultValue={getToday()}
-      />
+      <div className="flex items-center gap-4 text-center">
+        <Calendar
+          mode="single"
+          weekStartsOn={1}
+          className="w-2xs shadow-xl border border-border/80 bg-surface rounded-3xl"
+          minDate={new Date()}
+          maxDate={new Date(new Date().setMonth(new Date().getMonth() + 2))}
+          defaultValue={new Date()}
+        />
+      </div>
     </div>
   );
 }
@@ -60,13 +53,11 @@ export function CalendarMinMaxPreview() {
 // --- Variant 4: Range Selection ---
 export function CalendarRangePreview() {
   return (
-    <div className="flex justify-center items-center p-4">
+    <div className="flex items-center gap-4 text-center">
       <Calendar
         mode="range"
-        defaultValue={{
-          from: getToday(),
-          to: getFutureDate(5), // Pre-selects a 5-day range
-        }}
+        weekStartsOn={1}
+        className="w-2xs shadow-xl border border-border/80 bg-surface rounded-3xl"
       />
     </div>
   );

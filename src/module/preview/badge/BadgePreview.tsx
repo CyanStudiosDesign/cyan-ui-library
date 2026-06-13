@@ -24,8 +24,6 @@ function StandardBadgeList() {
   );
 }
 
-// 2. Component Previews & Variants
-
 export function BadgeDefaultPreview() {
   return <StandardBadgeList />;
 }

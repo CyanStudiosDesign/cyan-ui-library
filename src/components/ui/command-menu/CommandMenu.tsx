@@ -25,6 +25,7 @@ interface CommandProps {
   children: ReactNode;
   open?: boolean; 
   onOpenChange?: (open: boolean) => void; 
+  enableGlobalShortcut?: boolean; // <-- NEW PROP ADDED HERE
 }
 interface TriggerProps {
   children: ReactNode;
@@ -75,14 +76,17 @@ export const useCommand = () => {
   return context;
 };
 
-export function Command({ children, open, onOpenChange }: CommandProps) {
+// Added default value `enableGlobalShortcut = false` to avoid unexpected popups elsewhere
+export function Command({ 
+  children, 
+  open, 
+  onOpenChange, 
+  enableGlobalShortcut = false 
+}: CommandProps) {
 
   const [internalOpen, setInternalOpen] = useState(false);
-  
   const [searchQuery, setSearchQuery] = useState("");
-  const [visibleItemsMap, setVisibleItemsMap] = useState<
-    Record<string, boolean>
-  >({});
+  const [visibleItemsMap, setVisibleItemsMap] = useState<Record<string, boolean>>({});
   const containerRef = useRef<HTMLDivElement>(null);
  
   const isOpen = open !== undefined ? open : internalOpen;
@@ -96,8 +100,7 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
     }
   };
 
-  const visibleItemsCount =
-    Object.values(visibleItemsMap).filter(Boolean).length;
+  const visibleItemsCount = Object.values(visibleItemsMap).filter(Boolean).length;
 
   const registerItem = (id: string, isVisible: boolean) => {
     setVisibleItemsMap((prev) => {
@@ -125,7 +128,10 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
     }
   }, [isOpen]);
 
+  // Global Hotkey setup tied to our new prop flag configuration
   useEffect(() => {
+    if (!enableGlobalShortcut) return; // <-- Short-circuit if the prop is false
+
     const down = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
@@ -134,8 +140,7 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
     };
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [isOpen]); 
-
+  }, [isOpen, enableGlobalShortcut]); // <-- Hook dependencies updated
  
   useEffect(() => {
     if (!isOpen) {
@@ -143,7 +148,6 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
       setVisibleItemsMap({});
     }
   }, [isOpen]);
-
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -172,7 +176,6 @@ export function Command({ children, open, onOpenChange }: CommandProps) {
   const triggerChild = childrenArray.find(
     (child) => React.isValidElement(child) && child.type === CommandTrigger,
   );
-
   
   const modalContentChildren = childrenArray.filter(
     (child) => !(React.isValidElement(child) && child.type === CommandTrigger),

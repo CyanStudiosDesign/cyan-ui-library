@@ -39,9 +39,9 @@ function DeploymentRows() {
 
 export function ContextMenuDefaultPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="max-w-xl">
       <ContextMenu>
-        <div className="flex w-full h-48 items-center justify-center rounded-xl bg-subtle/30 border border-dashed border-border text-xs text-fg-muted">
+        <div className="flex p-4 w-full h-48 items-center justify-center rounded-xl bg-subtle/30 border border-dashed border-border text-xs text-fg-muted">
           Right-click inside this canvas to trigger workspace file metrics.
         </div>
 
@@ -62,7 +62,7 @@ export function ContextMenuDefaultPreview() {
 
 export function ContextMenuRowsPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="max-w-xl">
       <div className="border border-border rounded-xl overflow-hidden bg-surface shadow-sm">
         <div className="p-4 border-b border-border bg-subtle/40 text-xs font-semibold text-fg">
           Active Deployments

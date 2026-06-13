@@ -6,7 +6,7 @@ import ModalUi from "@/components/ui/dialog/ModalUi";
 
 export function DialogUncontrolledPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="max-w-xl">
       <DialogUi />
     </div>
   );

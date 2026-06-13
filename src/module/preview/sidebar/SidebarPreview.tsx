@@ -6,7 +6,7 @@ import Sidebar from "@/components/ui/sidebar/Sidebar";
 export function SidebarDefaultPreview() {
   return (
     <div className="w-full">
-      <div className="flex min-h-125 w-full border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
+      <div className="flex  w-full border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
         <SidebarProvider>
           <Sidebar />
 

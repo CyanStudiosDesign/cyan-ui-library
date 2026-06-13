@@ -36,8 +36,18 @@ export interface CalendarProps {
 }
 
 const MONTH_NAMES = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 const BASE_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -193,9 +203,11 @@ export const Calendar = ({
     }
 
     if (!showOutsideDays && calendarDays.length === 42) {
-      const sixthRowOnlyOutside = calendarDays.slice(35, 42).every(d => !d.isCurrentMonth);
+      const sixthRowOnlyOutside = calendarDays
+        .slice(35, 42)
+        .every((d) => !d.isCurrentMonth);
       if (sixthRowOnlyOutside) {
-        return calendarDays.slice(0, 35); 
+        return calendarDays.slice(0, 35);
       }
     }
 
@@ -269,78 +281,81 @@ export const Calendar = ({
   return (
     <div
       className={cn(
-        "w-full max-w-sm p-4 sm:p-5 bg-surface rounded-2xl shadow-md border border-border select-none overflow-hidden flex flex-col",
+        "w-full max-w-sm p-4 sm:p-5 bg-surface rounded-2xl shadow-md border border-border select-none overflow-visible flex flex-col",
         className,
       )}
     >
       {/* Header Controls */}
       <div
         className={cn(
-          "flex items-center justify-between mb-1 sm:mb-2",
+          "flex items-center justify-between mb-1 sm:mb-2 relative",
           classNames?.month_caption,
         )}
       >
         <button
           type="button"
           onClick={prevMonthNav}
-          className="p-1 rounded-md text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0"
+          className="p-1 rounded-md text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0 z-10"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
 
-        {/* --- Interactive Dropdown Hub --- */}
-        <div className="flex items-center min-w-0 gap-0.5">
-          {/* Month Menu Dropdown */}
-          <Dropdown>
-            <DropdownTrigger className="w-18 sm:w-20 justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-md transition-colors p-0 shadow-none focus-ring-visible hover:underline truncate">
-              {MONTH_NAMES[month]}
-            </DropdownTrigger>
-            <DropdownContent className="w-28 max-h-60 overflow-y-auto no-scrollbar z-10 left-0 origin-top-left mt-1 border border-border bg-surface shadow-lg rounded-lg">
-              {MONTH_NAMES.map((name, index) => (
-                <DropdownItem
-                  key={name}
-                  onClick={() => handleMonthSelect(index)}
-                  className={cn(
-                    "hover:bg-subtle text-fg-muted text-xs sm:text-sm",
-                    month === index &&
-                      "bg-subtle font-semibold text-primary hover:bg-subtle",
-                  )}
-                >
-                  {name}
-                </DropdownItem>
-              ))}
-            </DropdownContent>
-          </Dropdown>
+        <div className="inset-0 flex items-center justify-center gap-1 pointer-events-none">
+          <div className="flex items-center pointer-events-auto min-w-0">
+            {/* Month Menu Dropdown */}
+            <Dropdown>
+              <DropdownTrigger className="inline-flex items-center justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-md transition-colors pl-3 pr-1 py-0 shadow-none focus-ring-visible hover:underline truncate cursor-pointer">
+                {MONTH_NAMES[month]}
+              </DropdownTrigger>
 
-          {/* Year Menu Dropdown */}
-          <Dropdown>
-            <DropdownTrigger className="w-12 sm:w-14 justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-md transition-colors p-0 shadow-none tabular-nums focus-ring-visible hover:underline">
-              {year}
-            </DropdownTrigger>
-            <DropdownContent className="w-20 max-h-60 overflow-y-auto no-scrollbar z-10 left-0 origin-top-left mt-1 border border-border bg-surface shadow-lg rounded-lg">
-              {yearsList.map((y) => (
-                <DropdownItem
-                  key={y}
-                  onClick={() => handleYearSelect(y)}
-                  className={cn(
-                    "hover:bg-subtle text-fg-muted tabular-nums text-xs sm:text-sm",
-                    year === y &&
-                      "bg-subtle font-semibold text-primary hover:bg-subtle",
-                  )}
-                >
-                  {y}
-                </DropdownItem>
-              ))}
-            </DropdownContent>
-          </Dropdown>
+              <DropdownContent className="absolute top-full mt-1 w-28 max-h-50 overflow-y-auto no-scrollbar z-50 border border-border bg-surface shadow-lg rounded-lg origin-top">
+                {MONTH_NAMES.map((name, index) => (
+                  <DropdownItem
+                    key={name}
+                    onClick={() => handleMonthSelect(index)}
+                    className={cn(
+                      "hover:bg-subtle text-fg-muted text-xs sm:text-sm cursor-pointer",
+                      month === index &&
+                        "bg-subtle font-semibold text-primary hover:bg-subtle",
+                    )}
+                  >
+                    {name}
+                  </DropdownItem>
+                ))}
+              </DropdownContent>
+            </Dropdown>
+
+            {/* Year Menu Dropdown */}
+            <Dropdown>
+              <DropdownTrigger className="inline-flex items-center justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-md transition-colors pl-1 pr-3 py-0 shadow-none tabular-nums focus-ring-visible hover:underline cursor-pointer shrink-0">
+                {year}
+              </DropdownTrigger>
+
+              <DropdownContent className="absolute top-full mt-1 w-20 max-h-50 overflow-y-auto no-scrollbar z-50 border border-border bg-surface shadow-lg rounded-lg origin-top">
+                {yearsList.map((y) => (
+                  <DropdownItem
+                    key={y}
+                    onClick={() => handleYearSelect(y)}
+                    className={cn(
+                      "hover:bg-subtle text-fg-muted tabular-nums text-xs sm:text-sm cursor-pointer",
+                      year === y &&
+                        "bg-subtle font-semibold text-primary hover:bg-subtle",
+                    )}
+                  >
+                    {y}
+                  </DropdownItem>
+                ))}
+              </DropdownContent>
+            </Dropdown>
+          </div>
         </div>
 
         <button
           type="button"
           onClick={nextMonthNav}
-          className="p-1 rounded-md text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0"
+          className="p-1 rounded-md text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0 z-10"
         >
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-5 w-5" />{" "}
         </button>
       </div>
 

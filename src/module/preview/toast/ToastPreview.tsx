@@ -22,7 +22,7 @@ export function ToastControlledPreview() {
   }, [showToast]);
 
   return (
-    <div className="flex w-full max-w-sm flex-col items-center gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm">
+    <div className="flex max-w-sm flex-col items-center gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm">
       <p className="text-center text-xs text-fg-muted">
         Trigger a toast programmatically.
       </p>
