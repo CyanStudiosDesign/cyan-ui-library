@@ -7,18 +7,12 @@ export function PaginationDefaultPreview() {
   const [currentPage, setCurrentPage] = React.useState(1);
 
   return (
-    <div className="w-full max-w-md">
-      <div className="flex flex-col items-center gap-3 p-4 bg-surface border border-border rounded-xl shadow-sm">
-        <span className="text-xs text-fg-muted font-medium">
-          Viewing dataset batch {currentPage} of 10
-        </span>
-
-        <Pagination
-          currentPage={currentPage}
-          totalPages={10}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+    <div className="">
+      <Pagination
+        currentPage={currentPage}
+        totalPages={10}
+        onPageChange={setCurrentPage}
+      />
     </div>
   );
 }

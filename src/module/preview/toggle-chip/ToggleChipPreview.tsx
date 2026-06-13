@@ -5,7 +5,7 @@ import * as React from "react";
 
 export function ToggleChipDefaultPreview() {
   return (
-    <div className="w-full max-w-md">
+    <div className="max-w-lg">
       <div className="flex flex-wrap gap-3 p-6 bg-surface border border-border rounded-xl shadow-sm">
         <ToggleChip
           ariaLabel="Filter Technology"
@@ -35,9 +35,9 @@ export function ToggleChipControlledPreview() {
   };
 
   return (
-    <div className="w-full max-w-md">
-      <div className="flex flex-col gap-3 p-6 bg-surface border border-border rounded-xl shadow-sm">
-        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider">
+    <div className="max-w-md">
+      <div className="flex flex-col justify gap-3 p-6 bg-surface border border-border rounded-xl shadow-sm">
+        <span className="text-xs text-center font-semibold text-fg-muted uppercase tracking-wider">
           Active Categories
         </span>
 
@@ -70,7 +70,7 @@ export function ToggleChipControlledPreview() {
 
 export function ToggleChipStatusPreview() {
   return (
-    <div className="w-full max-w-md">
+    <div className="max-w-md">
       <div className="flex flex-wrap gap-3 p-6 bg-surface border border-border rounded-xl shadow-sm">
         <ToggleChip ariaLabel="Status Active" label="Active" defaultChecked />
 

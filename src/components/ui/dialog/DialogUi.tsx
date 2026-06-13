@@ -14,7 +14,7 @@ const DialogUi = () => {
   };
 
   return (
-    <div className="flex items-center justify-center h-screen bg-canvas">
+    <div className="flex items-center">
       <button
         className="
           rounded-md

@@ -5,7 +5,7 @@ import Container from "@/components/ui/input-otp/Container";
 
 export function ContainerDefaultPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full ">
       <Container length={4} />
     </div>
   );

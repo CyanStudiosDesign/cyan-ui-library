@@ -10,7 +10,7 @@ import {
 // --- Variant 1: Default Preview (Card Style) ---
 export function CheckboxCardDefaultPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-md">
       <CheckboxCard>
         <CheckboxLabel>
           <CheckboxIndicator />
@@ -28,7 +28,7 @@ export function CheckboxCardDefaultPreview() {
 // --- Variant 2: Disabled State ---
 export function CheckboxDisabledPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="max-w-md">
       <CheckboxLabel>
         <CheckboxIndicator disabled />
         <span className="opacity-50">Subscribe to weekly newsletter</span>
@@ -40,7 +40,7 @@ export function CheckboxDisabledPreview() {
 // --- Variant 3: Standard Field Layout with Description ---
 export function CheckboxWithDescriptionPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="max-w-md">
       <div className="flex flex-col gap-1">
         <CheckboxLabel>
           <CheckboxIndicator />

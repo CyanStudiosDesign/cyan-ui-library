@@ -40,12 +40,11 @@ const Container = ({ length = 4 }: ContainerProps) => {
     <div className="flex flex-col items-center justify-center w-full bg-[var(--color-canvas)]">
       <h1
         className="
-          font-[var(--font-medium)]
-          text-5xl
+          font-semibold
+          text-2xl
           leading-[var(--leading-tight)]
           tracking-tight
-          mt-[var(--spacing-12)]
-          mb-[var(--spacing-12)]
+          mb-2
           text-[var(--color-fg)]
         "
       >
@@ -61,9 +60,9 @@ const Container = ({ length = 4 }: ContainerProps) => {
             key={index}
             className="
               border border-[var(--color-border)]
-              h-20 w-20
+              h-12 w-12
               rounded-[var(--radius-md)]
-              text-5xl
+              text-xl
               p-[var(--spacing-1)]
               font-[var(--font-medium)]
               m-[var(--spacing-3)]

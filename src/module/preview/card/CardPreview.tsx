@@ -72,7 +72,7 @@ export function CardGlassPreview() {
 // --- Variant 4: Horizontal Layout (Bordered) ---
 export function CardHorizontalPreview() {
   return (
-    <div className="w-full max-w-2xl">
+    <div className="max-w-2xl">
       <Card size="lg" layout="horizontal" variant="bordered">
         <CardMedia 
           src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&auto=format&fit=crop&q=60" 

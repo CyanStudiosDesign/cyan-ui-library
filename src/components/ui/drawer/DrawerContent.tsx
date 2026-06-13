@@ -9,96 +9,155 @@ interface DrawerContentProps {
 }
 
 export function DrawerContent({ children }: DrawerContentProps) {
-  const { open, setOpen, isDragging, setIsDragging, currentY, setCurrentY } =
-    useDrawer();
+  const { 
+    open, 
+    setOpen, 
+    isDragging, 
+    setIsDragging, 
+    currentOffset, 
+    setCurrentOffset, 
+    side 
+  } = useDrawer();
 
   const [mounted, setMounted] = useState(false);
-  const [startY, setStartY] = useState(0);
+  const [animateIn, setAnimateIn] = useState(false);
+  const [startPos, setStartPos] = useState(0);
   const drawerRef = useRef<HTMLDivElement>(null);
 
+  // Synchronized lifecycle manager for entry and exit animations
   useEffect(() => {
     if (open) {
       setMounted(true);
+      // Small frame delay ensures the DOM layer exists before triggering the transition
+      const raf = requestAnimationFrame(() => {
+        setAnimateIn(true);
+      });
       document.body.style.overflow = "hidden";
+      return () => cancelAnimationFrame(raf);
     } else {
+      setAnimateIn(false);
       document.body.style.overflow = "";
+      
+      // Delay unmounting until the 400ms glide-out transition completely finishes
       const timeout = setTimeout(() => {
         setMounted(false);
-      }, 300);
+      }, 400); 
 
       return () => clearTimeout(timeout);
     }
   }, [open]);
 
-  // Drag Handlers
-  const handleStart = (clientY: number) => {
+  const handleStart = (clientCoord: number) => {
     setIsDragging(true);
-    setStartY(clientY);
+    setStartPos(clientCoord);
   };
 
-  const handleMove = (clientY: number) => {
+  const handleMove = (clientCoord: number) => {
     if (!isDragging) return;
-    const deltaY = clientY - startY;
-    if (deltaY > 0) {
-      setCurrentY(deltaY);
-    }
+    const delta = clientCoord - startPos;
+    
+    if (side === "bottom" && delta > 0) setCurrentOffset(delta);
+    if (side === "top" && delta < 0) setCurrentOffset(delta);
+    if (side === "right" && delta > 0) setCurrentOffset(delta);
+    if (side === "left" && delta < 0) setCurrentOffset(delta);
   };
 
   const handleEnd = () => {
-    if (currentY > 100) {
+    const absOffset = Math.abs(currentOffset);
+    if (absOffset > 100) {
       setOpen(false);
     }
     setIsDragging(false);
-    setCurrentY(0);
+    setCurrentOffset(0);
   };
 
-  if (!mounted && !open) {
-    return null;
-  }
+  if (!mounted) return null;
+
+  const sideConfig = {
+    bottom: {
+      flexContext: "items-end justify-center",
+      panelStyles: "w-full max-h-[85vh] rounded-t-3xl border-t border-border",
+      handleWrapper: "flex justify-center py-4 cursor-grab active:cursor-grabbing",
+      handleBar: "h-1.5 w-16 rounded-full bg-subtle/80",
+      closedTransform: "translateY(100%)",
+      draggingTransform: `translateY(${currentOffset}px)`,
+      getCoord: (e: React.MouseEvent | React.TouchEvent) => 'touches' in e ? e.touches[0].clientY : e.clientY
+    },
+    top: {
+      flexContext: "items-start justify-center",
+      panelStyles: "w-full max-h-[85vh] rounded-b-3xl border-b border-border",
+      handleWrapper: "flex justify-center py-4 cursor-grab active:cursor-grabbing order-last",
+      handleBar: "h-1.5 w-16 rounded-full bg-subtle/80",
+      closedTransform: "translateY(-100%)",
+      draggingTransform: `translateY(${currentOffset}px)`,
+      getCoord: (e: React.MouseEvent | React.TouchEvent) => 'touches' in e ? e.touches[0].clientY : e.clientY
+    },
+    right: {
+      flexContext: "items-center justify-end",
+      panelStyles: "h-full w-full sm:w-96 border-l border-border",
+      handleWrapper: "flex items-center px-4 cursor-grab active:cursor-grabbing h-full",
+      handleBar: "w-1.5 h-16 rounded-full bg-subtle/80",
+      closedTransform: "translateX(100%)",
+      draggingTransform: `translateX(${currentOffset}px)`,
+      getCoord: (e: React.MouseEvent | React.TouchEvent) => 'touches' in e ? e.touches[0].clientX : e.clientX
+    },
+    left: {
+      flexContext: "items-center justify-start",
+      panelStyles: "h-full w-full sm:w-96 border-r border-border",
+      handleWrapper: "flex items-center px-4 cursor-grab active:cursor-grabbing h-full order-last",
+      handleBar: "w-1.5 h-16 rounded-full bg-subtle/80",
+      closedTransform: "translateX(-100%)",
+      draggingTransform: `translateX(${currentOffset}px)`,
+      getCoord: (e: React.MouseEvent | React.TouchEvent) => 'touches' in e ? e.touches[0].clientX : e.clientX
+    }
+  };
+
+  const config = sideConfig[side];
 
   return (
-    <div className="fixed inset-0 z-modal flex items-end">
+    <div className={cn("fixed inset-0 z-modal flex", config.flexContext)}>
       {/* Backdrop */}
       <div
         onClick={() => setOpen(false)}
         className={cn(
-          "absolute inset-0 bg-inverse/50 backdrop-blur-sm",
-          "transition-opacity duration-300",
-          open ? "opacity-100" : "opacity-0",
+          "absolute inset-0 bg-inverse/40 backdrop-blur-sm",
+          "transition-opacity duration-400 ease-[cubic-bezier(0.32,0.94,0.6,1)]",
+          animateIn ? "opacity-100" : "opacity-0"
         )}
       />
 
-      {/* Panel */}
+      {/* Panel Container */}
       <div
         ref={drawerRef}
         className={cn(
-          "relative w-full max-h-[85vh] rounded-t-3xl border-t border-border bg-surface shadow-lg flex flex-col",
-          !isDragging && "transition-transform duration-300 ease-out",
+          "relative bg-surface shadow-2xl flex will-change-transform",
+          side === "left" || side === "right" ? "flex-row" : "flex-col",
+          config.panelStyles,
+          !isDragging && "transition-transform duration-400"
         )}
         style={{
-          transform: !open
-            ? "translateY(100%)"
-            : isDragging
-              ? `translateY(${currentY}px)`
-              : "translateY(0px)",
-          transition: isDragging
+          transform: isDragging
+            ? config.draggingTransform
+            : animateIn
+              ? "translate(0px, 0px)"
+              : config.closedTransform,
+          transitionTimingFunction: isDragging
             ? "none"
-            : "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+            : "cubic-bezier(0.32, 0.94, 0.6, 1)",
         }}
       >
+        {/* Drag Handle Track */}
         <div
-          className="flex justify-center py-4 cursor-grab active:cursor-grabbing select-none"
-          // Mouse Events
-          onMouseDown={(e) => handleStart(e.clientY)}
-          onMouseMove={(e) => handleMove(e.clientY)}
+          className={cn("select-none shrink-0", config.handleWrapper)}
+          onMouseDown={(e) => handleStart(config.getCoord(e))}
+          onMouseMove={(e) => handleMove(config.getCoord(e))}
           onMouseUp={handleEnd}
           onMouseLeave={handleEnd}
-          // Touch Events
-          onTouchStart={(e) => handleStart(e.touches[0].clientY)}
-          onTouchMove={(e) => handleMove(e.touches[0].clientY)}
+          onTouchStart={(e) => handleStart(config.getCoord(e))}
+          onTouchMove={(e) => handleMove(config.getCoord(e))}
           onTouchEnd={handleEnd}
         >
-          <div className="h-1.5 w-16 rounded-full bg-subtle" />
+          <div className={config.handleBar} />
         </div>
 
         <div className="flex-1 overflow-y-auto p-6">{children}</div>

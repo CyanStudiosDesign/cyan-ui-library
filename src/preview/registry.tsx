@@ -85,7 +85,7 @@ import {
   BarChart,
   Bar,
   ChartTooltip,
-} from "@/components/ui/chart/Chart"; 
+} from "@/components/ui/chart/Chart";
 
 // Chart Data
 const chartData = [
@@ -107,7 +107,7 @@ const chart1Data = [
   { label: "May", sales: 7800 },
   { label: "May", sales: 7100 },
   { label: "May", sales: 5500 },
-]
+];
 
 import {
   User,
@@ -130,50 +130,101 @@ import {
 } from "lucide-react";
 
 // Carousel Component
-import { Carousel } from "@/components/ui/carousel/Carousel" 
+import { Carousel } from "@/components/ui/carousel/Carousel";
 
-// Carousel Data 
+// Carousel Data
 const profiles = [
-    { name: "Adeel Mohammed", role: "Lead QA Architect", init: "AM", quote: "Saved our modular sprint cycles over two weeks cleanly." },
-    { name: "Sarah Jenkins", role: "Product Designer", init: "SJ", quote: "The absolute clean layout speeded up our asset prototyping." },
-    { name: "Chen Wei", role: "Fullstack Engineer", init: "CW", quote: "Zero dependencies means our bundle size dropped significantly." },
-    { name: "Elena Rostova", role: "DevOps Engineer", init: "ER", quote: "Hydration matches and client side transitions are rock solid." },
-    { name: "Marcus Vance", role: "UI/UX Consultant", init: "MV", quote: "The LERP spring physics feels incredibly premium on mobile." },
-    { name: "Aisha Rahman", role: "Frontend Developer", init: "AR", quote: "Custom stride configuration solved our grid scroll roadblocks." },
-    { name: "Liam O'Connor", role: "Engineering VP", init: "LO", quote: "Drastically simplified our internal dashboard components library." },
-    { name: "Clara Tanaka", role: "Scrum Master", init: "CT", quote: "Sprint velocities spiked once we componentized this layout." },
-    { name: "David Miller", role: "Security Engineer", init: "DM", quote: "Clean internal props architecture with completely zero vulnerabilities." },
-    { name: "Sofia Bianchi", role: "Creative Director", init: "SB", quote: "Adapts beautiful padding controls to fit asymmetrical designs." },
-  ]
+  {
+    name: "Adeel Mohammed",
+    role: "Lead QA Architect",
+    init: "AM",
+    quote: "Saved our modular sprint cycles over two weeks cleanly.",
+  },
+  {
+    name: "Sarah Jenkins",
+    role: "Product Designer",
+    init: "SJ",
+    quote: "The absolute clean layout speeded up our asset prototyping.",
+  },
+  {
+    name: "Chen Wei",
+    role: "Fullstack Engineer",
+    init: "CW",
+    quote: "Zero dependencies means our bundle size dropped significantly.",
+  },
+  {
+    name: "Elena Rostova",
+    role: "DevOps Engineer",
+    init: "ER",
+    quote: "Hydration matches and client side transitions are rock solid.",
+  },
+  {
+    name: "Marcus Vance",
+    role: "UI/UX Consultant",
+    init: "MV",
+    quote: "The LERP spring physics feels incredibly premium on mobile.",
+  },
+  {
+    name: "Aisha Rahman",
+    role: "Frontend Developer",
+    init: "AR",
+    quote: "Custom stride configuration solved our grid scroll roadblocks.",
+  },
+  {
+    name: "Liam O'Connor",
+    role: "Engineering VP",
+    init: "LO",
+    quote: "Drastically simplified our internal dashboard components library.",
+  },
+  {
+    name: "Clara Tanaka",
+    role: "Scrum Master",
+    init: "CT",
+    quote: "Sprint velocities spiked once we componentized this layout.",
+  },
+  {
+    name: "David Miller",
+    role: "Security Engineer",
+    init: "DM",
+    quote:
+      "Clean internal props architecture with completely zero vulnerabilities.",
+  },
+  {
+    name: "Sofia Bianchi",
+    role: "Creative Director",
+    init: "SB",
+    quote: "Adapts beautiful padding controls to fit asymmetrical designs.",
+  },
+];
 
-  const dummySlides = profiles.map((user, index) => (
-    <Card
-      key={index}
-      size="md"
-      variant="ghost"
-      className="bg-linear-to-b from-slate-50 to-slate-100/50 border border-slate-200/60 shadow-sm rounded-2xl h-full flex flex-col justify-between"
-    >
-      <CardHeader className="pb-2">
-        <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center text-xs border border-slate-200 shadow-sm shrink-0">
-            {user.init}
-          </div>
-          <div className="min-w-0">
-            <h4 className="text-sm font-bold text-slate-900 truncate leading-tight">
-              {user.name}
-            </h4>
-            <p className="text-[11px] text-slate-500 truncate">{user.role}</p>
-          </div>
+const dummySlides = profiles.map((user, index) => (
+  <Card
+    key={index}
+    size="md"
+    variant="ghost"
+    className="bg-linear-to-b from-slate-50 to-slate-100/50 border border-slate-200/60 shadow-sm rounded-2xl h-full flex flex-col justify-between"
+  >
+    <CardHeader className="pb-2">
+      <div className="flex items-center space-x-3">
+        <div className="w-9 h-9 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center text-xs border border-slate-200 shadow-sm shrink-0">
+          {user.init}
         </div>
-      </CardHeader>
-      
-      <CardContent className="pt-1">
-        <blockquote className="text-xs text-slate-700 italic font-medium leading-relaxed before:content-['“'] after:content-['”'] before:text-slate-300 before:font-serif">
-          {user.quote}
-        </blockquote>
-      </CardContent>
-    </Card>
-  ))
+        <div className="min-w-0">
+          <h4 className="text-sm font-bold text-slate-900 truncate leading-tight">
+            {user.name}
+          </h4>
+          <p className="text-[11px] text-slate-500 truncate">{user.role}</p>
+        </div>
+      </div>
+    </CardHeader>
+
+    <CardContent className="pt-1">
+      <blockquote className="text-xs text-slate-700 italic font-medium leading-relaxed before:content-['“'] after:content-['”'] before:text-slate-300 before:font-serif">
+        {user.quote}
+      </blockquote>
+    </CardContent>
+  </Card>
+));
 
 // Range Slider Component
 import {
@@ -230,9 +281,21 @@ const fruits = [
   "Grapes",
   "Watermelon",
 ];
-import Alert from "@/components/ui/alert/Alert";
+import Alert, {
+  AlertAction,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
-import { Sheet } from "@/components/ui/sheet/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet/sheet";
 import TabsDemo from "@/components/blocks/tabs/TabsDemo";
 import Pagination from "@/components/ui/pagination/Pagination";
 import PaginationDemo from "@/components/ui/pagination/PaginationDemo";
@@ -558,7 +621,7 @@ export const registry: ComponentEntry[] = [
     name: "Tooltip",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+      <div className="flex pt-5 justify-center">
         <div className="flex gap-10">
           <Tooltip tooltipText="Tooltip on Left" position="left">
             <button className="rounded bg-purple-500 px-4 py-2 text-white">
@@ -1009,7 +1072,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  
+
   //------------------------------Carousel-----------------------------
   {
     id: "Carousel",
@@ -1017,20 +1080,20 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="max-w-2xl mx-auto">
-            <div className="w-full">
-              <Carousel 
-                slides={dummySlides} 
-                perView={3}
-                scrollBy={3}
-                gap={16}
-                navStyle="outside" 
-                indicator="dots"          
-                interval={3000}
-                className="text-sm"
-              />
-            </div>
-          </div>
-    )
+        <div className="w-full">
+          <Carousel
+            slides={dummySlides}
+            perView={3}
+            scrollBy={3}
+            gap={16}
+            navStyle="outside"
+            indicator="dots"
+            interval={3000}
+            className="text-sm"
+          />
+        </div>
+      </div>
+    ),
   },
   //------------------------------Calendar-----------------------------
   {
@@ -1043,7 +1106,7 @@ export const registry: ComponentEntry[] = [
           <Calendar
             mode="single"
             weekStartsOn={1}
-            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+            className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
             Default mode: mode="single" <br />
@@ -1055,7 +1118,7 @@ export const registry: ComponentEntry[] = [
           <Calendar
             mode="range"
             weekStartsOn={1}
-            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+            className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
             Range Mode: mode="range" <br />
@@ -1067,7 +1130,7 @@ export const registry: ComponentEntry[] = [
           <Calendar
             mode="multiple"
             weekStartsOn={1}
-            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+            className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
             Multiple Mode: mode="multiple"
@@ -1078,7 +1141,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  
+
   //-------------------------------Chart-------------------------------
   {
     id: "Chart",
@@ -1086,22 +1149,22 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="w-lg flex flex-col gap-4">
-            <ChartContainer data={chartData}>
-              <BarChart>
-                <Bar dataKey="desktop" color="fill-blue-600" />
-                <Bar dataKey="mobile" color="fill-blue-400" />
-                <ChartTooltip position="right" />
-              </BarChart>
-            </ChartContainer>
-      
-            <ChartContainer data={chart1Data}>
-              <BarChart>
-                <Bar dataKey="sales" color="fill-blue-600" />
-                <ChartTooltip position="right" />
-              </BarChart>
-            </ChartContainer>
-          </div>
-    )
+        <ChartContainer data={chartData}>
+          <BarChart>
+            <Bar dataKey="desktop" color="fill-blue-600" />
+            <Bar dataKey="mobile" color="fill-blue-400" />
+            <ChartTooltip position="right" />
+          </BarChart>
+        </ChartContainer>
+
+        <ChartContainer data={chart1Data}>
+          <BarChart>
+            <Bar dataKey="sales" color="fill-blue-600" />
+            <ChartTooltip position="right" />
+          </BarChart>
+        </ChartContainer>
+      </div>
+    ),
   },
 
   //-------------------------------Badge-------------------------------
@@ -1303,13 +1366,51 @@ export const registry: ComponentEntry[] = [
     name: "Sheet",
     category: "UI",
     preview: (
-      <Sheet>
-        <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-medium text-fg">Sheet Component</h2>
+      <div className="flex gap-4">
+        {/* Bottom Sheet */}
+        <Sheet side="bottom">
+          <SheetTrigger>Open Bottom</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
 
-          <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
-        </div>
-      </Sheet>
+        {/* Right Sheet */}
+        <Sheet side="right">
+          <SheetTrigger>Open Right</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+
+        {/* Top Sheet */}
+        <Sheet side="top">
+          <SheetTrigger>Open Top</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+
+        {/* Left Sheet */}
+        <Sheet side="left">
+          <SheetTrigger>Open Left</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+      </div>
     ),
   },
   //----------------------------Select-----------------------------
@@ -1362,46 +1463,59 @@ export const registry: ComponentEntry[] = [
           [key]: false,
         }));
       };
+
       return (
         <div className="flex flex-col gap-4 w-full">
           {visibleAlerts.error && (
-            <Alert
-              severity="error"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("error")}
-            />
+            <Alert severity="error" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("error")} />
+            </Alert>
           )}
 
           {visibleAlerts.info && (
-            <Alert
-              severity="info"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("info")}
-            />
+            <Alert severity="info" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("info")} />
+            </Alert>
           )}
 
           {visibleAlerts.success && (
-            <Alert
-              severity="success"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("success")}
-            />
+            <Alert severity="success" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("success")} />
+            </Alert>
           )}
 
           {visibleAlerts.warning && (
-            <Alert
-              severity="warning"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("warning")}
-            />
+            <Alert severity="warning" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("warning")} />
+            </Alert>
           )}
         </div>
       );
@@ -1821,7 +1935,7 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex min-h-75 w-full items-center justify-center p-4">
-        <Drawer>
+        <Drawer side="top">
           <DrawerTrigger>
             <button className="rounded-md border border-border bg-surface px-4 py-2 text-fg">
               Open Drawer
@@ -1851,8 +1965,9 @@ export const registry: ComponentEntry[] = [
     name: "Text-Area",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <Textarea />
+      <div className="flex flex-col gap-4">
+        <Textarea className="" />
+        <Textarea disabled />
       </div>
     ),
   },
@@ -1862,7 +1977,7 @@ export const registry: ComponentEntry[] = [
     name: "Input Group",
     category: "UI",
     preview: (
-      <div className="flex flex-col gap-4 min-h-screen items-center justify-center bg-gray-100">
+      <div className="flex flex-col gap-4">
         <Inputgroup />
         <Inputinline />
       </div>
@@ -1874,7 +1989,7 @@ export const registry: ComponentEntry[] = [
     name: "Sidebar",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen  p-4 bg-gray-100">
+      <div className="flex p-4 bg-border">
         <SidebarProvider>
           <Sidebar />
         </SidebarProvider>
@@ -2110,6 +2225,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  // ------------------------- Dialog -------------------------
   {
     id: "dialog",
     name: "Dialog",
@@ -2154,44 +2271,43 @@ export const registry: ComponentEntry[] = [
     preview: <Container length={5} />,
   },
   {
-  id: "table",
-  name: "Table",
-  category: "blocks",
-  preview: <TableDemo />,
-},
-{
-  id: "tabs",
-  name: "Tabs",
-  category: "blocks",
-  preview: <TabsDemo />,
-},
-{
-  id: "pagination",
-  name: "Pagination",
-  category: "UI",
-  preview: <PaginationDemo />,
+    id: "table",
+    name: "Table",
+    category: "blocks",
+    preview: <TableDemo />,
+  },
+  {
+    id: "tabs",
+    name: "Tabs",
+    category: "blocks",
+    preview: <TabsDemo />,
+  },
+  {
+    id: "pagination",
+    name: "Pagination",
+    category: "UI",
+    preview: <PaginationDemo />,
+  },
 
-},
-
-{
-  id: "timeline",
-  name: "Timeline",
-  category: "UI",
-  preview: (
-    <Timeline>
-      <TimelineItem
-        title="Started Internship"
-        date="Jan 2025"
-        description="Joined company"
-      />
-      <TimelineItem
-        title="Built Tabs"
-        date="Feb 2025"
-        description="Reusable tabs component"
-      />
-    </Timeline>
-  ),
-},
+  {
+    id: "timeline",
+    name: "Timeline",
+    category: "UI",
+    preview: (
+      <Timeline>
+        <TimelineItem
+          title="Started Internship"
+          date="Jan 2025"
+          description="Joined company"
+        />
+        <TimelineItem
+          title="Built Tabs"
+          date="Feb 2025"
+          description="Reusable tabs component"
+        />
+      </Timeline>
+    ),
+  },
   {
     id: "marquee",
     name: "Marquee",

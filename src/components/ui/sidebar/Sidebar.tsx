@@ -32,7 +32,7 @@ export default function Sidebar() {
   } = useSidebar();
 
   return (
-    <div className="flex min-h-screen bg-canvas">
+    <div className="flex bg-canvas pb-2">
       <div
         className={cn(
           "bg-canvas border-r border-border transition-all duration-200",

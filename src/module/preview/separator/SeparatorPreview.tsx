@@ -16,7 +16,7 @@ export function SeparatorDefaultPreview() {
 
         <Separator variant="horizontal" />
 
-        <div className="flex h-5 items-center gap-4 text-xs font-mono text-fg-subtle">
+        <div className="flex h-5 justify-center items-center gap-4 text-xs font-mono text-fg-subtle">
           <span>Docs</span>
           <Separator variant="vertical" />
           <span>Source Logs</span>

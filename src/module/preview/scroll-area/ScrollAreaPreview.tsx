@@ -4,7 +4,7 @@ import ScrollArea from "@/components/ui/scrollArea/ScrollArea";
 
 export function ScrollAreaDefaultPreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="">
       <ScrollArea
         title="Tags"
         items={[
@@ -23,7 +23,7 @@ export function ScrollAreaDefaultPreview() {
 
 export function ScrollAreaReleasesPreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="">
       <ScrollArea
         title="Release History"
         items={[
@@ -44,7 +44,7 @@ export function ScrollAreaReleasesPreview() {
 
 export function ScrollAreaDependenciesPreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="">
       <ScrollArea
         title="Dependencies"
         items={[

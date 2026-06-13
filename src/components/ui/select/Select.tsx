@@ -71,7 +71,7 @@ export function Select({ title, children }: SelectProps) {
             "text-fg-muted",
             "transition-transform",
             "duration-base",
-            { "rotate-180": open },
+            // { "rotate-180": open },
           )}
         />
       </button>
@@ -79,12 +79,14 @@ export function Select({ title, children }: SelectProps) {
       {open && (
         <div
           className={cn(
-            "absolute top-full mt-2 z-dropdown",
-            "w-full max-h-60 overflow-auto",
-            "rounded-md",
-            "border-border",
+            "absolute -top-10 mt-2",
+            "w-full max-h-60",
+            "rounded-lg",
+            "overflow-y-auto no-scrollbar",
+            "border-0 ",
             "bg-surface",
             "shadow-md",
+            "z-50",
           )}
         >
           {React.Children.map(children, (child: any) => {
