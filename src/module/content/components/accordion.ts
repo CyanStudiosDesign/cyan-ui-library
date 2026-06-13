@@ -76,36 +76,50 @@ export const accordionDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  // 👇 Added Composition Tree Structure Here
+  composition: {
+    name: "Accordion",
+    children: [
+      {
+        name: "AccordionItem",
+        children: [
+          { name: "AccordionTrigger" },
+          { name: "AccordionContent" },
+        ],
+      },
+    ],
+  },
+
   examples: [
-  {
-    id: "default",
-    title: "Single",
-    description: "Only one item can remain open at a time.",
-    previewKey: "accordion-default",
-    code: defaultExampleCode,
-  },
-  {
-    id: "multiple",
-    title: "Multiple",
-    description: "Multiple items can remain open together.",
-    previewKey: "accordion-multiple",
-    code: multipleExampleCode,
-  },
-  {
-    id: "collapsed",
-    title: "Collapsed",
-    description: "The accordion can begin with every item closed.",
-    previewKey: "accordion-collapsed",
-    code: `<Accordion type="single">
+    {
+      id: "default",
+      title: "Single",
+      description: "Only one item can remain open at a time.",
+      previewKey: "accordion-default",
+      code: defaultExampleCode,
+    },
+    {
+      id: "multiple",
+      title: "Multiple",
+      description: "Multiple items can remain open together.",
+      previewKey: "accordion-multiple",
+      code: multipleExampleCode,
+    },
+    {
+      id: "collapsed",
+      title: "Collapsed",
+      description: "The accordion can begin with every item closed.",
+      previewKey: "accordion-collapsed",
+      code: `<Accordion type="single">
   {/* Accordion items */}
 </Accordion>`,
-  },
-  {
-    id: "disabled",
-    title: "Disabled",
-    description: "Individual triggers can be disabled.",
-    previewKey: "accordion-disabled",
-    code: `<Accordion type="single">
+    },
+    {
+      id: "disabled",
+      title: "Disabled",
+      description: "Individual triggers can be disabled.",
+      previewKey: "accordion-disabled",
+      code: `<Accordion type="single">
   <AccordionItem value="disabled">
     <AccordionTrigger disabled>
       This section is disabled
@@ -115,8 +129,8 @@ export const accordionDoc: ComponentDoc = {
     </AccordionContent>
   </AccordionItem>
 </Accordion>`,
-  },
-],
+    },
+  ],
 
   props: [
     {
