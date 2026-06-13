@@ -103,6 +103,7 @@ export default function Alert({
       {onClose && (
         <div className="shrink-0 flex items-center justify-center">
           <button
+            type="button"
             onClick={onClose}
             className="transition-all p-1 focus-ring-visible rounded-md opacity-70 hover:opacity-100 cursor-pointer"
             aria-label="Close alert"

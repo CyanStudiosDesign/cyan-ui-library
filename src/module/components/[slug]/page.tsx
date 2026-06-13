@@ -38,10 +38,10 @@ export default async function ComponentRoute({
   }
 
 return (
-  <div className="grid min-h-[calc(100vh-3rem)] grid-cols-1 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_14rem]">
+  <div className="grid h-[calc(100vh-3rem)] min-h-0 grid-cols-1 overflow-hidden lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_14rem]">
     <TemporaryDocsSidebar />
 
-    <main className="min-w-0 px-6 py-12 md:px-8 lg:px-12">
+    <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
       <div className="mx-auto w-full max-w-3xl">
         <ComponentPage doc={doc} />
       </div>

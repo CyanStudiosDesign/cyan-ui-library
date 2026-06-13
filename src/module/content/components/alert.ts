@@ -13,10 +13,10 @@ export const alertDoc: ComponentDoc = {
   usage: {
     importCode: `import Alert from "@/components/ui/alert/Alert";`,
     exampleCode: `<Alert
-  severity="success"
-  variant="subtle"
-  title="Payment successful"
-  description="Your payment has been processed."
+  severity="info"
+  variant="outline"
+  title="New feature available"
+  description="Dark mode is now available in your account settings."
 />`,
   },
 
@@ -31,6 +31,7 @@ export const alertDoc: ComponentDoc = {
   variant="subtle"
   title="Payment successful"
   description="Your payment has been processed."
+  onClose={() => console.log("Alert dismissed")}
 />`,
     },
   ],
@@ -47,6 +48,22 @@ export const alertDoc: ComponentDoc = {
       type: '"subtle" | "solid" | "outline"',
       defaultValue: '"subtle"',
       description: "Controls the visual appearance.",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "The primary message displayed by the alert.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Supporting information displayed below the title.",
+    },
+    {
+      name: "onClose",
+      type: "() => void",
+      description:
+        "Displays the close button and runs when the user dismisses the alert.",
     },
   ],
 };
