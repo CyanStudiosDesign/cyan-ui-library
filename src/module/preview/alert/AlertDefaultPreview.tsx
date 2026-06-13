@@ -10,6 +10,7 @@ export function AlertDefaultPreview() {
         variant="subtle"
         title="Payment successful"
         description="Your payment has been processed successfully."
+        onClose={() => undefined}
       />
     </div>
   );

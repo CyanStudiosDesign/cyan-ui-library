@@ -48,7 +48,7 @@ export function CodeBlock({
         </button>
       </div>
 
-      <pre className={`${maxHeight} overflow-auto p-4`}>
+      <pre className={`no-scrollbar ${maxHeight} overflow-auto p-4`}>
         <code className="font-mono text-sm leading-normal text-fg">{code}</code>
       </pre>
     </div>
