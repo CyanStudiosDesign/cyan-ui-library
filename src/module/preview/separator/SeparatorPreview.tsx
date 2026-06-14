@@ -16,7 +16,7 @@ export function SeparatorDefaultPreview() {
 
         <Separator variant="horizontal" />
 
-        <div className="flex h-5 justify-center items-center gap-4 text-xs font-mono text-fg-subtle">
+        <div className="flex h-5 justify-around items-center gap-4 text-xs font-mono text-fg-subtle">
           <span>Docs</span>
           <Separator variant="vertical" />
           <span>Source Logs</span>
@@ -36,7 +36,7 @@ export function SeparatorNavigationPreview() {
 
         <Separator variant="horizontal" />
 
-        <div className="flex h-5 items-center gap-4 text-xs font-mono text-fg-subtle">
+        <div className="flex h-5 justify-around items-center gap-4 text-xs font-mono text-fg-subtle">
           <span>Home</span>
           <Separator variant="vertical" />
           <span>Products</span>
@@ -64,7 +64,7 @@ export function SeparatorProfilePreview() {
 
         <Separator variant="horizontal" />
 
-        <div className="flex h-5 items-center gap-4 text-xs font-mono text-fg-subtle">
+        <div className="flex h-5 justify-around items-center gap-4 text-xs font-mono text-fg-subtle">
           <span>GitHub</span>
           <Separator variant="vertical" />
           <span>Portfolio</span>

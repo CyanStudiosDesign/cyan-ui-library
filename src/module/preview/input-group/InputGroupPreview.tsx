@@ -1,18 +1,20 @@
 "use client";
 
-import { Inputgroup } from "@/components/ui/input-group/Inputgroup";
-import { Inputinline } from "@/components/ui/input-group/Inputinline";
+import React, { useState } from "react";
+import { Search } from "lucide-react";
+import { Input } from "@/components/ui/input-group/Inputgroup";
 
 export function InputGroupDefaultPreview() {
+  const [searchValue, setSearchValue] = useState("");
+
   return (
-    <div className="w-full max-w-xl justify-center flex">
-      <div className="flex flex-col gap-4">
-        {/* Leading Icon Search Layout */}
-        <Inputgroup placeholder="Search active deployments..." />
-        
-        {/* Trailing Icon Password Layout */}
-        <Inputinline placeholder="Enter configuration key" />
-      </div>
+    <div className="w-full max-w-md p-4 flex items-center justify-center">
+      <Input 
+        icon={Search} 
+        value={searchValue}
+        onChange={(e) => setSearchValue(e.target.value)}
+        placeholder="Search active deployments..." 
+      />
     </div>
   );
 }

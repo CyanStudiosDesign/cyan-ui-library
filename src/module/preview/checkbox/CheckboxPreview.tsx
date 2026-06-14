@@ -1,27 +1,14 @@
 "use client";
 
-import {
-  CheckboxCard,
-  CheckboxLabel,
-  CheckboxIndicator,
-  CheckboxDescription,
-} from "@/components/ui/checkbox";
+import { Checkbox } from "@/components/ui/checkbox/CheckBox";
 
 // --- Variant 1: Default Preview (Card Style) ---
 export function CheckboxCardDefaultPreview() {
   return (
-    <div className="w-full max-w-md">
-      <CheckboxCard>
-        <CheckboxLabel>
-          <CheckboxIndicator />
-          Enable notifications
-        </CheckboxLabel>
-        <CheckboxDescription>
-          Automatically sync and push immediate system updates directly onto
-          your user desktop dashboard environment.
-        </CheckboxDescription>
-      </CheckboxCard>
-    </div>
+    <label className="flex items-center gap-3 p-4 max-w-sm bg-surface border border-border rounded-lg cursor-pointer select-none hover:bg-subtle/50 transition-colors duration-200">
+      <Checkbox id="card-default" />
+      <span className="text-base font-medium text-fg">Default Action</span>
+    </label>
   );
 }
 
@@ -29,10 +16,11 @@ export function CheckboxCardDefaultPreview() {
 export function CheckboxDisabledPreview() {
   return (
     <div className="max-w-md">
-      <CheckboxLabel>
-        <CheckboxIndicator disabled />
-        <span className="opacity-50">Subscribe to weekly newsletter</span>
-      </CheckboxLabel>
+      <label className="flex items-center gap-3 cursor-not-allowed select-none opacity-60">
+        {/* Passing the disabled prop explicitly to the component */}
+        <Checkbox id="disabled-state" disabled defaultChecked />
+        <span className="text-sm font-medium text-fg">Disabled option state</span>
+      </label>
     </div>
   );
 }
@@ -41,15 +29,18 @@ export function CheckboxDisabledPreview() {
 export function CheckboxWithDescriptionPreview() {
   return (
     <div className="max-w-md">
-      <div className="flex flex-col gap-1">
-        <CheckboxLabel>
-          <CheckboxIndicator />
-          Accept terms and conditions
-        </CheckboxLabel>
-        <CheckboxDescription>
-          By checking this box, you agree to our centralized terms of service
-          and privacy rules.
-        </CheckboxDescription>
+      <div className="flex items-start gap-3">
+        <Checkbox id="with-desc" />
+        
+        <label 
+          htmlFor="with-desc" 
+          className="flex flex-col gap-1 cursor-pointer select-none"
+        >
+          <span className="text-base font-medium text-fg leading-none">Enable Notifications</span>
+          <span className="text-sm text-fg-muted font-normal">
+            Receive real-time push alerts regarding automated software updates and system infrastructure events.
+          </span>
+        </label>
       </div>
     </div>
   );

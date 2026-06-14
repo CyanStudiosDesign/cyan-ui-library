@@ -14,20 +14,23 @@ export function SelectGroup({
   title,
   children,
   onSelect,
-  showDivider = true,
+  showDivider = false,
 }: SelectGroupProps) {
   return (
-    <div
-      className={cn("px-4", "py-2", { "border-b border-border": showDivider })}
-    >
-      <p className={cn("text-sm font-medium text-fg-muted")}>{title}</p>
-      <div className={cn("mt-1")}>
+    <div className="flex flex-col py-1.5">
+      <p className="px-2 pb-1.5 pt-1 text-xs font-bold tracking-wider text-fg-muted uppercase">
+        {title}
+      </p>
+      
+      <div className="flex flex-col gap-1">
         {React.Children.map(children, (child: any) =>
           React.cloneElement(child, {
             onSelect,
-          }),
+          })
         )}
       </div>
+
+      {showDivider && <hr className="-mx-4 my-1 border-t border-border/80" />}
     </div>
   );
 }

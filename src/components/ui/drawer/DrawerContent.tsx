@@ -24,21 +24,18 @@ export function DrawerContent({ children }: DrawerContentProps) {
   const [startPos, setStartPos] = useState(0);
   const drawerRef = useRef<HTMLDivElement>(null);
 
-  // Synchronized lifecycle manager for entry and exit animations
   useEffect(() => {
     if (open) {
       setMounted(true);
-      // Small frame delay ensures the DOM layer exists before triggering the transition
-      const raf = requestAnimationFrame(() => {
+      const timer = setTimeout(() => {
         setAnimateIn(true);
-      });
+      }, 16);
       document.body.style.overflow = "hidden";
-      return () => cancelAnimationFrame(raf);
+      return () => clearTimeout(timer);
     } else {
       setAnimateIn(false);
       document.body.style.overflow = "";
       
-      // Delay unmounting until the 400ms glide-out transition completely finishes
       const timeout = setTimeout(() => {
         setMounted(false);
       }, 400); 
@@ -115,22 +112,22 @@ export function DrawerContent({ children }: DrawerContentProps) {
   const config = sideConfig[side];
 
   return (
-    <div className={cn("fixed inset-0 z-modal flex", config.flexContext)}>
-      {/* Backdrop */}
+    <div className={cn("fixed inset-0 z-999 flex", config.flexContext)}>
+      {/* Backdrop Backdrop with dynamic fade timing */}
       <div
         onClick={() => setOpen(false)}
         className={cn(
-          "absolute inset-0 bg-inverse/40 backdrop-blur-sm",
+          "absolute inset-0 bg-black/40 backdrop-blur-xs",
           "transition-opacity duration-400 ease-[cubic-bezier(0.32,0.94,0.6,1)]",
           animateIn ? "opacity-100" : "opacity-0"
         )}
       />
 
-      {/* Panel Container */}
+      {/* Drawer Sheet Panel */}
       <div
         ref={drawerRef}
         className={cn(
-          "relative bg-surface shadow-2xl flex will-change-transform",
+          "relative bg-surface shadow-2xl flex will-change-transform z-10",
           side === "left" || side === "right" ? "flex-row" : "flex-col",
           config.panelStyles,
           !isDragging && "transition-transform duration-400"
@@ -146,7 +143,7 @@ export function DrawerContent({ children }: DrawerContentProps) {
             : "cubic-bezier(0.32, 0.94, 0.6, 1)",
         }}
       >
-        {/* Drag Handle Track */}
+        {/* Drag Handle Track Zone */}
         <div
           className={cn("select-none shrink-0", config.handleWrapper)}
           onMouseDown={(e) => handleStart(config.getCoord(e))}
@@ -160,6 +157,7 @@ export function DrawerContent({ children }: DrawerContentProps) {
           <div className={config.handleBar} />
         </div>
 
+        {/* Content Container Padding */}
         <div className="flex-1 overflow-y-auto p-6">{children}</div>
       </div>
     </div>

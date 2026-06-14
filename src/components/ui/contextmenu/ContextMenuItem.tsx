@@ -14,23 +14,27 @@ export function ContextMenuItem({
   disabled,
 }: ContextMenuItemProps) {
   if (separator) {
-    return <div className="my-1 border-t border-border" />;
+    
+    return <hr className="-mx-4 my-1 border-t border-border/80" />;
   }
 
   return (
     <button
+      type="button"
       disabled={disabled}
       className={cn(
-        "w-full rounded-md",
-        "px-3 py-2 sm:px-4 sm:py-3",
-        "text-left text-sm sm:text-base",
+        "flex w-full items-center justify-between rounded-3xl", 
+        "px-3 py-2",         
+        "text-left text-sm",  
         "transition-colors",
         disabled
-          ? "cursor-not-allowed bg-disabled text-fg-subtle"
-          : "text-fg hover:bg-subtle",
+          ? "opacity-50 cursor-not-allowed pointer-events-none"
+          : "text-fg hover:bg-subtle focus:bg-subtle focus:outline-none",
       )}
     >
-      {children}
+      <div className="flex w-full items-center gap-2">
+        {children}
+      </div>
     </button>
   );
 }
