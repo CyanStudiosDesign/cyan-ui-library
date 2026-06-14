@@ -9,7 +9,7 @@ interface DrawerContextType {
   setOpen: (open: boolean) => void;
   isDragging: boolean;
   setIsDragging: (dragging: boolean) => void;
-  currentOffset: number; // Renamed from currentY to remain vector-agnostic (X or Y axis)
+  currentOffset: number;
   setCurrentOffset: (offset: number) => void;
   side: DrawerSide;
 }

@@ -41,9 +41,16 @@ export const sheetDoc: ComponentDoc = {
   examples: [
     {
       id: "side-drawer",
-      title: "Right Side Sheet",
+      title: "Default Side Sheet",
       description: "An isolated presentational side drawer layout triggered via standard internal state hooks, featuring an integrated overlay backdrop filter layer.",
       previewKey: "sheet-basic",
+      code: defaultExampleCode,
+    },
+    {
+      id: "side-right-drawer",
+      title: "Right Side Sheet",
+      description: "An isolated presentational side drawer layout triggered via standard internal state hooks, featuring an integrated overlay backdrop filter layer.",
+      previewKey: "sheet-right-side",
       code: defaultExampleCode,
     },
   ],

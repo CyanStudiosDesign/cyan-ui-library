@@ -58,8 +58,10 @@ export function CommandDefaultPreview() {
           <span>Click Me</span>
         </CommandTrigger>
         <CommandInput placeholder="Type a command or search settings..." />
-
+     
         <CommandList>
+          <CommandSeparator alwaysVisible />
+
           <CommandEmpty>No actions or pages found...</CommandEmpty>
 
           <CommandGroup heading="Quick Actions">
@@ -204,6 +206,8 @@ export function CommandActionsHubPreview() {
         <CommandInput placeholder="Filter productivity pipelines..." />
 
         <CommandList>
+          <CommandSeparator alwaysVisible />
+
           <CommandEmpty>No analytical automated actions available.</CommandEmpty>
           
           <CommandGroup heading="Data Exports">
@@ -259,6 +263,8 @@ export function CommandControlledPreview() {
         <CommandInput placeholder="Search developer overrides..." />
         
         <CommandList>
+          <CommandSeparator alwaysVisible />
+
           <CommandEmpty>No advanced toggles discovered.</CommandEmpty>
           
           <CommandGroup heading="Feature Flag Testing Configuration">

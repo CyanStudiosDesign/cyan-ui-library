@@ -27,7 +27,7 @@ import {
 import { ScrollAreaDefaultPreview } from "./scroll-area/ScrollAreaPreview";
 import { SelectDefaultPreview } from "./select/SelectPreview";
 import { SeparatorDefaultPreview } from "./separator/SeparatorPreview";
-import { SheetDefaultPreview } from "./sheet/SheetPreview";
+import { SheetDefaultPreview, SheetProfilePreview } from "./sheet/SheetPreview";
 import { SidebarDefaultPreview } from "./sidebar/SidebarPreview";
 import { SkeletonDefaultPreview } from "./skeleton/SkeletonPreview";
 import {
@@ -189,6 +189,7 @@ export const previewMap: Record<string, ComponentType> = {
 
   //Sheet
   "sheet-basic": SheetDefaultPreview,
+  "sheet-right-side": SheetProfilePreview,
 
   //Sidebar
   "sidebar-interactive": SidebarDefaultPreview,

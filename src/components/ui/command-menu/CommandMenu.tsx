@@ -76,7 +76,6 @@ export const useCommand = () => {
   return context;
 };
 
-// Added default value `enableGlobalShortcut = false` to avoid unexpected popups elsewhere
 export function Command({ 
   children, 
   open, 
@@ -128,9 +127,8 @@ export function Command({
     }
   }, [isOpen]);
 
-  // Global Hotkey setup tied to our new prop flag configuration
   useEffect(() => {
-    if (!enableGlobalShortcut) return; // <-- Short-circuit if the prop is false
+    if (!enableGlobalShortcut) return; 
 
     const down = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
@@ -140,8 +138,7 @@ export function Command({
     };
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [isOpen, enableGlobalShortcut]); // <-- Hook dependencies updated
- 
+  }, [isOpen, enableGlobalShortcut]); 
   useEffect(() => {
     if (!isOpen) {
       setSearchQuery("");
@@ -199,7 +196,7 @@ export function Command({
         <div className="fixed inset-0 z-999 bg-black/50 backdrop-blur-sm flex items-center justify-center">
           <div
             ref={containerRef}
-            className="w-xs flex flex-col origin-top rounded-4xl bg-surface border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-100 p-4"
+            className="w-xs flex flex-col origin-top rounded-3xl bg-surface border-2 border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-100 p-4"
           >
             {modalContentChildren}
           </div>
@@ -243,8 +240,8 @@ export function CommandInput({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 bg-fg/5 rounded-4xl px-3 py-2.5",
-        isSearching ? "mb-4" : "mb-1",
+        "flex items-center gap-2 rounded-4xl px-2 pb-2.5",
+        isSearching ? "mb-0" : "mb-0",
       )}
     >
       <Search className="h-4 w-4 shrink-0 text-fg-subtle opacity-70" />
@@ -371,7 +368,7 @@ export function CommandEmpty({ children, className = "" }: EmptyProps) {
   if (!searchQuery.trim() || visibleItemsCount > 0) return null;
 
   return (
-    <div className={cn("text-center text-sm text-fg-muted", className)}>
+    <div className={cn("text-center pt-3 text-sm text-fg-muted", className)}>
       {children}
     </div>
   );
@@ -394,10 +391,11 @@ export function CommandShortcut({ children, className = "" }: ShortcutProps) {
 }
 
 // ==========================================
-// 9. Command Separator
+// 9. Command Separator (UPDATED)
 // ==========================================
-export function CommandSeparator({ className = "" }: SeparatorProps) {
+export function CommandSeparator({ className = "", alwaysVisible = false }: SeparatorProps & { alwaysVisible?: boolean }) {
   const { searchQuery } = useCommand();
-  if (searchQuery.trim()) return null;
-  return <hr className={cn("-mx-2 my-1 border-t border-border", className)} />;
+  if (searchQuery.trim() && !alwaysVisible) return null;
+  
+  return <hr className={cn("-mx-4 my-1 border-t border-border/80", className)} />;
 }

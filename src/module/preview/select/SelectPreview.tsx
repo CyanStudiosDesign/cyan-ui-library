@@ -6,13 +6,14 @@ export function SelectDefaultPreview() {
   return (
     <div className="w-full max-w-sm">
       <Select title="Select your favorite snack">
-        <SelectGroup title="Fruits">
+        <SelectGroup title="Fruits" showDivider={true}>
           <SelectItem>Apple</SelectItem>
           <SelectItem>Mango</SelectItem>
           <SelectItem>Banana</SelectItem>
         </SelectGroup>
 
         <SelectGroup title="Veggies" showDivider={false}>
+          
           <SelectItem>Carrot</SelectItem>
           <SelectItem>Broccoli</SelectItem>
         </SelectGroup>
@@ -25,7 +26,7 @@ export function SelectCountriesPreview() {
   return (
     <div className="w-full max-w-sm">
       <Select title="Select a country">
-        <SelectGroup title="Asia">
+        <SelectGroup title="Asia" showDivider={true}>
           <SelectItem>India</SelectItem>
           <SelectItem>Japan</SelectItem>
           <SelectItem>Singapore</SelectItem>
@@ -45,7 +46,7 @@ export function SelectFrameworksPreview() {
   return (
     <div className="w-full max-w-sm">
       <Select title="Choose a framework">
-        <SelectGroup title="Frontend">
+        <SelectGroup title="Frontend" showDivider={true}>
           <SelectItem>React</SelectItem>
           <SelectItem>Vue</SelectItem>
           <SelectItem>Angular</SelectItem>

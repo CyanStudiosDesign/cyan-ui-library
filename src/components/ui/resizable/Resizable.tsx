@@ -19,8 +19,8 @@ export default function Resizable({
   leftPanel,
   rightPanel,
   defaultLeftWidth = 50,
-  minLeftWidth = 2,
-  maxLeftWidth = 98,
+  minLeftWidth = 0,
+  maxLeftWidth = 100,
   className,
   leftClassName,
   rightClassName,
@@ -34,7 +34,6 @@ export default function Resizable({
     if (!isDragging) return;
 
     const rect = event.currentTarget.getBoundingClientRect();
-
     const containerSize = direction === "horizontal" ? rect.width : rect.height;
 
     const mousePosition =
@@ -42,7 +41,10 @@ export default function Resizable({
         ? event.clientX - rect.left
         : event.clientY - rect.top;
 
-    const newLeftWidth = (mousePosition / containerSize) * 100;
+    let newLeftWidth = (mousePosition / containerSize) * 100;
+
+    if (newLeftWidth <= 1.5) newLeftWidth = 0;
+    if (newLeftWidth >= 98.5) newLeftWidth = 100;
 
     const clampedWidth = Math.min(
       Math.max(newLeftWidth, minLeftWidth),
@@ -55,11 +57,13 @@ export default function Resizable({
     setIsDragging(false);
   };
 
+  const isHorizontal = direction === "horizontal";
+
   return (
     <div
       className={cn(
-        "flex h-full w-full",
-        direction === "vertical" && "flex-col",
+        "flex h-full w-full select-none",
+        !isHorizontal && "flex-col",
         className,
       )}
       onMouseMove={handleMouseMove}
@@ -67,9 +71,14 @@ export default function Resizable({
       onMouseLeave={handleMouseUp}
     >
       <div
-        className={cn("h-full", leftClassName)}
+        className={cn(
+          "overflow-hidden p-0 m-0 border-none",
+          isHorizontal ? "h-full min-w-0" : "w-full min-h-0",
+          leftWidth === 0 && "hidden pointer-events-none w-0 h-0",
+          leftClassName
+        )}
         style={
-          direction === "horizontal"
+          isHorizontal
             ? { width: `${leftWidth}%` }
             : { height: `${leftWidth}%` }
         }
@@ -79,19 +88,24 @@ export default function Resizable({
 
       <div
         className={cn(
-          direction === "horizontal"
+          isHorizontal
             ? "h-full w-1 cursor-col-resize"
             : "h-1 w-full cursor-row-resize",
-          "bg-border hover:bg-fg-muted transition-colors",
+          "bg-border hover:bg-fg-muted transition-colors shrink-0 z-10",
           dividerClassName,
         )}
         onMouseDown={() => setIsDragging(true)}
       />
 
       <div
-        className={cn("h-full", rightClassName)}
+        className={cn(
+          "overflow-hidden p-0 m-0 border-none",
+          isHorizontal ? "h-full min-w-0" : "w-full min-h-0",
+          leftWidth === 100 && "hidden pointer-events-none w-0 h-0",
+          rightClassName
+        )}
         style={
-          direction === "horizontal"
+          isHorizontal
             ? { width: `${100 - leftWidth}%` }
             : { height: `${100 - leftWidth}%` }
         }

@@ -7,7 +7,7 @@ import { DrawerContent } from "@/components/ui/drawer/DrawerContent";
 export function DrawerDefaultPreview() {
   return (
     <div className="w-full max-w-xl justify-center flex">
-      <Drawer>
+      <Drawer side="top">
         <DrawerTrigger>
           <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
             View Application Metrics

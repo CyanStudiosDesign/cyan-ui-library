@@ -2,6 +2,19 @@
 
 import ToggleChip from "@/components/ui/toggle/Toggle";
 import * as React from "react";
+// Importing standard, clean icons from lucide-react
+import {
+  Cpu,
+  Briefcase,
+  HeartPulse,
+  GraduationCap,
+  Palette,
+  Megaphone,
+  CheckCircle2,
+  Clock,
+  Archive,
+  Ban,
+} from "lucide-react";
 
 export function ToggleChipDefaultPreview() {
   return (
@@ -10,14 +23,28 @@ export function ToggleChipDefaultPreview() {
         <ToggleChip
           ariaLabel="Filter Technology"
           label="Technology"
+          icon={<Cpu className="w-4 h-4" />}
           defaultChecked
         />
 
-        <ToggleChip ariaLabel="Filter Finance" label="Finance" />
+        <ToggleChip
+          ariaLabel="Filter Finance"
+          label="Finance"
+          icon={<Briefcase className="w-4 h-4" />}
+        />
 
-        <ToggleChip ariaLabel="Filter Healthcare" label="Healthcare" disabled />
+        <ToggleChip
+          ariaLabel="Filter Healthcare"
+          label="Healthcare"
+          icon={<HeartPulse className="w-4 h-4" />}
+          disabled
+        />
 
-        <ToggleChip ariaLabel="Filter Education" label="Education" />
+        <ToggleChip
+          ariaLabel="Filter Education"
+          label="Education"
+          icon={<GraduationCap className="w-4 h-4" />}
+        />
       </div>
     </div>
   );
@@ -44,21 +71,21 @@ export function ToggleChipControlledPreview() {
         <div className="flex flex-wrap gap-2">
           <ToggleChip
             ariaLabel="Technology Filter"
-            label="Tech"
+            icon={<Cpu className="w-4 h-4" />}
             defaultChecked={selectedFilters.includes("tech")}
             onChange={(checked) => handleChipChange("tech", checked)}
           />
 
           <ToggleChip
             ariaLabel="Design Filter"
-            label="Design"
+            icon={<Palette className="w-4 h-4" />}
             defaultChecked={selectedFilters.includes("design")}
             onChange={(checked) => handleChipChange("design", checked)}
           />
 
           <ToggleChip
             ariaLabel="Marketing Filter"
-            label="Marketing"
+            icon={<Megaphone className="w-4 h-4" />}
             defaultChecked={selectedFilters.includes("marketing")}
             onChange={(checked) => handleChipChange("marketing", checked)}
           />
@@ -72,13 +99,31 @@ export function ToggleChipStatusPreview() {
   return (
     <div className="max-w-md">
       <div className="flex flex-wrap gap-3 p-6 bg-surface border border-border rounded-xl shadow-sm">
-        <ToggleChip ariaLabel="Status Active" label="Active" defaultChecked />
+        <ToggleChip
+          ariaLabel="Status Active"
+          label="Active"
+          icon={<CheckCircle2 className="w-4 h-4" />}
+          defaultChecked
+        />
 
-        <ToggleChip ariaLabel="Status Pending" label="Pending" />
+        <ToggleChip
+          ariaLabel="Status Pending"
+          label="Pending"
+          icon={<Clock className="w-4 h-4" />}
+        />
 
-        <ToggleChip ariaLabel="Status Archived" label="Archived" />
+        <ToggleChip
+          ariaLabel="Status Archived"
+          label="Archived"
+          icon={<Archive className="w-4 h-4" />}
+        />
 
-        <ToggleChip ariaLabel="Status Disabled" label="Disabled" disabled />
+        <ToggleChip
+          ariaLabel="Status Disabled"
+          label="Disabled"
+          icon={<Ban className="w-4 h-4" />}
+          disabled
+        />
       </div>
     </div>
   );

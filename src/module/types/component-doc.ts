@@ -13,7 +13,13 @@ export interface ComponentProp {
   description: string;
 }
 
+export interface CompositionNode {
+  name: string;
+  children?: CompositionNode[];
+}
+
 export interface ComponentDoc {
+  composition: any;
   slug: string;
   title: string;
   description: string;
@@ -25,6 +31,7 @@ export interface ComponentDoc {
     importCode: string;
     exampleCode: string;
   };
+  compositon?: CompositionNode;
   examples: ComponentExample[];
   props: ComponentProp[];
 }

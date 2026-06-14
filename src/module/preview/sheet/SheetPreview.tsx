@@ -13,7 +13,7 @@ import {
 export function SheetDefaultPreview() {
   return (
     <div className="">
-      <Sheet side="bottom">
+      <Sheet side="left">
         <SheetTrigger className="flex gap-1 border border-primary/20 bg-primary/5 px-3 py-1.5 rounded-lg text-sm text-primary hover:bg-primary/10 transition-colors">
           <span>CLICK ME!</span>
         </SheetTrigger>
@@ -47,7 +47,7 @@ export function SheetDefaultPreview() {
 
 export function SheetSettingsPreview() {
   return (
-    <div className="w-full max-w-md">
+    <div className="">
       <Sheet>
         <SheetTrigger className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-xs font-medium">
           Open Settings
@@ -91,7 +91,7 @@ export function SheetSettingsPreview() {
 
 export function SheetProfilePreview() {
   return (
-    <div className="w-full max-w-md">
+    <div className="">
       <Sheet>
         <SheetTrigger className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-xs font-medium">
           Open Profile

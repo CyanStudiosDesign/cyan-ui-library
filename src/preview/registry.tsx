@@ -248,16 +248,12 @@ import {
 } from "lucide-react";
 
 import {
-  CheckboxCard,
-  CheckboxDescription,
-  CheckboxIndicator,
-  CheckboxLabel,
-} from "@/components/ui/checkbox";
+  Checkbox
+} from "@/components/ui/checkbox/CheckBox";
 
 import { Textarea } from "@/components/ui/text-area/Textarea";
-import { Inputgroup } from "@/components/ui/input-group/Inputgroup";
+import { Input} from "@/components/ui/input-group/Inputgroup";
 import { FieldLabel } from "@/components/ui/field-label/Fieldlabel";
-import { Inputinline } from "@/components/ui/input-group/Inputinline";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 import { ProgressDemo } from "@/components/ui/progress/ProgressDemo";
@@ -317,7 +313,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+} from "@/components/ui/collapsible/Collapsible";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -1596,35 +1592,24 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex flex-col gap-4 px-10 py-4 justify-center">
-        <CheckboxLabel>
-          <CheckboxIndicator />
-          Accept terms and conditions
-        </CheckboxLabel>
+        <Checkbox />
 
-        <div className="flex flex-col gap-1">
-          <CheckboxLabel>
-            <CheckboxIndicator />
-            Accept terms and conditions
-          </CheckboxLabel>
-          <CheckboxDescription>
-            By clicking this checkbox, you agree to the terms.
-          </CheckboxDescription>
-        </div>
-
-        <CheckboxLabel>
-          <CheckboxIndicator disabled />
-          Accept terms and conditions
-        </CheckboxLabel>
-
-        <CheckboxCard>
-          <CheckboxLabel>
-            <CheckboxIndicator />
-            Enable notifications
-          </CheckboxLabel>
-          <CheckboxDescription>
-            You can enable or disable notifications at any time.
-          </CheckboxDescription>
-        </CheckboxCard>
+        <div className="flex items-start gap-4 p-4 bg-surface border border-border rounded-lg max-w-md">
+      <Checkbox 
+        id="privacy-mode" 
+        defaultChecked={true} 
+      />
+      
+      <label 
+        htmlFor="privacy-mode" 
+        className="flex flex-col gap-1 cursor-pointer select-none"
+      >
+        <span className="text-base font-medium text-fg">Incognito Analytics</span>
+        <span className="text-sm text-fg-muted font-normal">
+          Anonymize telemetry data before syncing over network infrastructure.
+        </span>
+      </label>
+    </div>
       </div>
     ),
   },
@@ -1978,8 +1963,7 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex flex-col gap-4">
-        <Inputgroup />
-        <Inputinline />
+        <Input />
       </div>
     ),
   },
