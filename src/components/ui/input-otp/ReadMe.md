@@ -70,16 +70,15 @@ The component uses design tokens from `globals.css`, such as:
 - `--color-fg-muted`
 - `--radius-md`
 - `--shadow-sm`
-- `--spacing-1`, `--spacing-3`, `--spacing-12`
+- `--spacing-1`, `--spacing-3`
 - `--font-medium`
-- `--leading-tight`
 - `--duration-fast`
 
-Each input is `h-20 w-20` (80×80px) with `text-5xl` for large, readable digits. Spacing between fields is controlled by `m-[var(--spacing-3)]`.
+Each input is `h-12 w-12` (48×48px) with `text-xl`. Spacing between fields is controlled by `m-[var(--spacing-3)]`.
 
 ```tsx
 // To change field size, update the input className
-className = "h-16 w-16 text-4xl ...";
+className = "h-16 w-16 text-2xl ...";
 ```
 
 ## Notes
