@@ -31,6 +31,20 @@ export const selectDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "Select",
+  children: [
+    {
+      name: "SelectGroup",
+      children: [
+        { name: "SelectItem" },
+        { name: "SelectItem" },
+      ],
+    },
+    { name: "SelectItem" },
+  ],
+},
+
   examples: [
     {
       id: "grouped-options",

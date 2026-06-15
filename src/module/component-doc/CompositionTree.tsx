@@ -1,43 +1,95 @@
-import React from 'react';
+import React from "react";
 import type { CompositionNode } from "@/module/types/component-doc";
 
 interface TreeProps {
   node: CompositionNode;
-  isLast?: boolean;
   depth?: number;
+  isLast?: boolean;
+  parentLines?: boolean[];
 }
 
-export function CompositionTree({ node, isLast = true, depth = 0 }: TreeProps) {
-  const hasChildren = node.children && node.children.length > 0;
+export function CompositionTree({
+  node,
+  depth = 0,
+  isLast = true,
+  parentLines = [],
+}: TreeProps) {
+  const children = node.children ?? [];
+  const hasChildren = children.length > 0;
 
   return (
-    <div className="font-mono text-sm leading-none select-none flex flex-col">
+    <div className="font-mono text-sm select-none text-fg">
       {/* Node Row */}
-      <div className="flex items-center h-6">
-        {/* Render indentation guide lines */}
-        {depth > 0 && (
-          <span className="text-muted-foreground/40 font-light mr-1">
-            {isLast ? "└── " : "├── "}
-          </span>
-        )}
+      <div 
+        className="flex group h-8 focus-ring-visible rounded-md"
+        tabIndex={0}
+      >
         
-        {/* Component Name */}
-        <span className={`px-1.5 py-0.5 rounded text-sm ${depth === 0 ? "font-bold text-foreground" : "text-muted-foreground"}`}>
-          {node.name}
-        </span>
-      </div>
+        {/* Step 1: Render vertical lines for parents */}
+        {parentLines.map((hasLine, idx) => (
+          <div
+            key={idx}
+            className="w-6 flex justify-center relative shrink-0"
+          >
+            {hasLine && (
+              <div className="absolute top-0 bottom-0 left-1/2 w-px bg-fg" />
+            )}
+            
+          </div>
+        ))}
 
-      {/* Children Container */}
-      {hasChildren && (
-        <div className="flex flex-col relative pl-4 border-l border-muted-foreground/20 ml-[7px] my-0.5">
-          {node.children!.map((child, index) => (
-            <CompositionTree
-              key={child.name + index}
-              node={child}
-              depth={depth + 1}
-              isLast={index === node.children!.length - 1}
+        {/* Step 2: Render current node's branch connector */}
+        {depth > 0 && (
+          <div className="w-6 flex justify-center relative shrink-0">
+            {/* Top half vertical line */}
+            <div 
+              className={`absolute top-0 left-1/2 w-px bg-fg ${
+                isLast ? "h-4" : "h-full"
+              }`} 
             />
-          ))}
+            {/* Horizontal branch line */}
+            <div className="absolute top-4 left-1/2 right-0 h-px bg-fg" />
+          </div>
+        )}
+
+        {/* Step 3: Node Content Capsule */}
+        <div className="flex items-center pl-2 pr-3 py-0.5 my-auto rounded-md transition-colors duration-150 group-hover:bg-subtle max-w-full overflow-hidden">
+          <span
+            className={`truncate ${
+              depth === 0
+                ? "font-bold text-fg"
+                : "text-fg-muted group-hover:text-fg"
+            }`}
+          >
+            {node.name}
+          </span>
+         
+        </div>
+        
+      </div>
+      
+
+      {/* Children Recursion */}
+      {hasChildren && (
+        <div className="flex flex-col">
+          {children.map((child, index) => {
+            const isChildLast = index === children.length - 1;
+            
+            const nextParentLines = 
+              depth === 0 
+                ? [] 
+                : [...parentLines, !isLast];
+
+            return (
+              <CompositionTree
+                key={`${child.name}-${index}`}
+                node={child}
+                depth={depth + 1}
+                isLast={isChildLast}
+                parentLines={nextParentLines}
+              />
+            );
+          })}
         </div>
       )}
     </div>

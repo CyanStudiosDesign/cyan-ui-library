@@ -48,6 +48,15 @@ export const rangeSliderDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "RangeSlider",
+  children: [
+    { name: "RangeSliderContent" },
+    { name: "RangeSliderThumb" },
+    { name: "RangeSliderThumb" },
+  ],
+},
+
   examples: [
     {
       id: "single-thumb",

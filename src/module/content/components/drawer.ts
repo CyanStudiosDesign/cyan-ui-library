@@ -48,6 +48,14 @@ export const drawerDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "Drawer",
+  children: [
+    { name: "DrawerTrigger" },
+    { name: "DrawerContent" },
+  ],
+},
+
   examples: [
     {
       id: "gesture-bottom-sheet",

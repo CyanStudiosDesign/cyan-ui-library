@@ -38,6 +38,26 @@ export const sheetDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "Sheet",
+  children: [
+    { name: "SheetTrigger" },
+    {
+      name: "SheetContent",
+      children: [
+        {
+          name: "SheetHeader",
+          children: [
+            { name: "SheetTitle" },
+            { name: "SheetDescription" },
+          ],
+        },
+        { name: "SheetFooter" },
+      ],
+    },
+  ],
+},
+
   examples: [
     {
       id: "side-drawer",

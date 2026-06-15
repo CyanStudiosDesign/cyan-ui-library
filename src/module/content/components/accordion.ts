@@ -76,10 +76,16 @@ export const accordionDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
-  // 👇 Added Composition Tree Structure Here
   composition: {
     name: "Accordion",
     children: [
+      {
+        name: "AccordionItem",
+        children: [
+          { name: "AccordionTrigger" },
+          { name: "AccordionContent" },
+        ],
+      },
       {
         name: "AccordionItem",
         children: [

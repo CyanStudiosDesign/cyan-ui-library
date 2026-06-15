@@ -47,6 +47,15 @@ export const timelineDoc: ComponentDoc = {
     },
   ],
 
+  composition: {
+  name: "Timeline",
+  children: [
+    { name: "TimelineItem" },
+    { name: "TimelineItem" },
+    { name: "TimelineItem" },
+  ],
+},
+
   props: [
     {
       name: "Timeline.children",

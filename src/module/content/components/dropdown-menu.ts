@@ -59,6 +59,31 @@ export const dropdownMenuDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "Dropdown",
+  children: [
+    { name: "DropdownTrigger" },
+    {
+      name: "DropdownContent",
+      children: [
+        { name: "DropdownLabel" },
+        { name: "DropdownSeparator" },
+        {
+          name: "DropdownItem",
+          children: [{ name: "DropdownShortcut" }],
+        },
+        {
+          name: "DropdownSub",
+          children: [
+            { name: "DropdownItem" },
+            { name: "DropdownItem" },
+          ],
+        },
+      ],
+    },
+  ],
+},
+
   examples: [
     {
       id: "basic-usage",

@@ -68,6 +68,8 @@ export const carouselDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  
+
   examples: [
     {
       id: "default-slider",

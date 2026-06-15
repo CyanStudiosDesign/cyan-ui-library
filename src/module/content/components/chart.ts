@@ -58,6 +58,20 @@ export const chartDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "ChartContainer",
+  children: [
+    {
+      name: "BarChart",
+      children: [
+        { name: "ChartTooltip" },
+        { name: "Bar" },
+        { name: "Bar" },
+      ],
+    },
+  ],
+},
+
   examples: [
     {
       id: "single-series",

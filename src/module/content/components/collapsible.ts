@@ -58,6 +58,14 @@ export const collapsibleDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "Collapsible",
+  children: [
+    { name: "CollapsibleTrigger" },
+    { name: "CollapsibleContent" },
+  ],
+},
+
   examples: [
     {
       id: "basic-toggle",

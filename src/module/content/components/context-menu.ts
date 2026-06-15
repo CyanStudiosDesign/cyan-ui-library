@@ -58,7 +58,20 @@ export const contextMenuDoc: ComponentDoc = {
 } from "@/components/ui/context-menu";`,
     exampleCode: defaultExampleCode,
   },
-
+  
+  composition: {
+  name: "ContextMenu",
+  children: [
+    {
+      name: "ContextMenuContent",
+      children: [
+        { name: "ContextMenuItem" },
+        { name: "ContextMenuItem" },
+        { name: "ContextMenuItem" },
+      ],
+    },
+  ],
+},
   examples: [
     {
       id: "file-operations",

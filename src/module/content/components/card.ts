@@ -82,6 +82,25 @@ export const cardDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "Card",
+  children: [
+    { name: "CardMedia" },
+    {
+      name: "CardHeader",
+      children: [
+        { name: "CardTitle" },
+        { name: "CardDescription" },
+      ],
+    },
+    { name: "CardContent" },
+    {
+      name: "CardFooter",
+      children: [{ name: "CardAction" }],
+    },
+  ],
+},
+
   examples: [
     {
       id: "default",
