@@ -37,8 +37,8 @@ Pass any string as `switchText` to describe what the switch controls.
 The switch manages its own on/off state internally. The visual appearance changes based on the current state.
 
 ```tsx
-// Off state — filled track, light knob
-// On state  — outlined track, dark knob shifted to the right
+// Off state — subtle track with border, canvas knob on the left
+// On state  — primary track, primary-fg knob shifted to the right
 ```
 
 Both states use a `200ms ease-in-out` transition for the track color and knob position.
@@ -49,18 +49,21 @@ The component uses design tokens from `globals.css`, such as:
 
 - `--color-fg`
 - `--color-canvas`
+- `--color-subtle`
 - `--color-border`
+- `--color-primary`
+- `--color-primary-fg`
 
 The track is always `h-7 w-12` and the knob is `w-5 h-5`. Both are fully circular via `rounded-full`.
 
 ```tsx
-// Off — dark track, light knob on the left
-bg-[var(--color-fg)] // track
-bg-[var(--color-canvas)] left-1 // knob
+// Off — subtle track with border, canvas knob on the left
+bg-[var(--color-subtle)] border border-[var(--color-border)] // track
+bg-[var(--color-canvas)] left-1 shadow-sm // knob
 
-// On — outlined track, dark knob on the right
-bg-[var(--color-canvas)] border border-[var(--color-border)] // track
-bg-[var(--color-fg)] left-6 // knob
+// On — primary track, primary-fg knob on the right
+bg-[var(--color-primary)] // track
+bg-[var(--color-primary-fg)] left-6 // knob
 ```
 
 ## Notes
