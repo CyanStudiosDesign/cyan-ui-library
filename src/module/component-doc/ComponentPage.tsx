@@ -61,21 +61,20 @@ export function ComponentPage({ doc }: ComponentPageProps) {
         <CodeBlock code={doc.usage.exampleCode} language="tsx" />
       </div>
 
-      <div id="compositon" className="flex scroll-mt-20 flex-col gap-4">
-        <Text variant="h2">Composition</Text>
+      {doc.composition ? (
+        <div id="composition" className="flex scroll-mt-20 flex-col gap-4">
+          <Text variant="h2">Composition</Text>
 
-        <Text variant="muted">
-          Use this composition to build{" "}
-          <span className="font-semibold">{doc.title}</span>.
-        </Text>
+          <Text variant="muted">
+            Use this composition to build{" "}
+            <span className="font-semibold">{doc.title}</span>.
+          </Text>
 
-        {doc.composition ? (
           <div className="rounded-lg border border-border p-6 bg-surface bg-muted/20">
             <CompositionTree node={doc.composition} />
-            
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
         <Text variant="h2">Examples</Text>

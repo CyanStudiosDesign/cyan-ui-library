@@ -115,6 +115,31 @@ export const commandMenuDoc: ComponentDoc = {
     },
   ],
 
+  composition: {
+  name: "Command",
+  children: [
+    { name: "CommandTrigger" },
+    { name: "CommandInput" },
+    { name: "CommandSeparator" },
+    {
+      name: "CommandList",
+      children: [
+        { name: "CommandEmpty" },
+        {
+          name: "CommandGroup",
+          children: [
+            {
+              name: "CommandItem",
+              children: [{ name: "CommandShortcut" }],
+            },
+            { name: "CommandItem" },
+          ],
+        },
+      ],
+    },
+  ],
+},
+
   props: [
     {
       name: "open",

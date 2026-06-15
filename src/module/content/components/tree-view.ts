@@ -40,6 +40,20 @@ export const treeViewDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  composition: {
+  name: "TreeView",
+  children: [
+    {
+      name: "TreeFolder",
+      children: [
+        { name: "TreeFolder" },
+        { name: "TreeItem" },
+      ],
+    },
+    { name: "TreeItem" },
+  ],
+},
+
   examples: [
     {
       id: "file-system-nesting",

@@ -36,6 +36,18 @@ export const alertDoc: ComponentDoc = {
     },
   ],
 
+  composition: {
+  name: "Alert",
+  children: [
+    { name: "AlertIcon" },
+    {
+      name: "AlertTitle",
+      children: [{ name: "AlertDescription" }],
+    },
+    { name: "AlertAction" },
+  ],
+},
+
   props: [
     {
       name: "severity",

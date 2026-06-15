@@ -19,7 +19,6 @@ export interface CompositionNode {
 }
 
 export interface ComponentDoc {
-  composition: any;
   slug: string;
   title: string;
   description: string;
@@ -31,7 +30,7 @@ export interface ComponentDoc {
     importCode: string;
     exampleCode: string;
   };
-  compositon?: CompositionNode;
+  composition?: CompositionNode;
   examples: ComponentExample[];
   props: ComponentProp[];
 }
