@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import * as React from "react";
 import ToastUi from "@/components/ui/toast/ToastUi";
 import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 
 export function ToastUncontrolledPreview() {
-  return <ToastVisibility />;
+  return (
+    <div className="w-full flex justify-center mx-auto">
+      <ToastVisibility />
+    </div>
+  );
 }
 
 export function ToastControlledPreview() {
-  const [showToast, setShowToast] = useState(false);
+  const [showToast, setShowToast] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!showToast) return;
 
     const timeout = setTimeout(() => {
@@ -22,7 +26,7 @@ export function ToastControlledPreview() {
   }, [showToast]);
 
   return (
-    <div className="flex max-w-sm flex-col items-center gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm">
+    <div className="flex max-w-sm flex-col items-center gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm mx-auto">
       <p className="text-center text-xs text-fg-muted">
         Trigger a toast programmatically.
       </p>
@@ -38,6 +42,37 @@ export function ToastControlledPreview() {
       {showToast && (
         <ToastUi toastMessage="Environmental sync completed successfully!" />
       )}
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function ToastVariantsPreview() {
+  const [showToast, setShowToast] = React.useState(false);
+
+  return (
+    <div className="flex flex-col gap-6 items-center w-full max-w-xs mx-auto">
+      {/* Category 1: Standard Uncontrolled Self-Triggering Button */}
+      <div className="flex flex-col items-center gap-2 w-full p-4 bg-surface border border-border rounded-xl shadow-sm">
+        <span className="text-xs font-semibold text-fg-muted mb-1">Self-Contained Trigger</span>
+        <ToastVisibility />
+      </div>
+
+      {/* Category 2: Controlled Presentational Block Example */}
+      <div className="flex flex-col items-center gap-2 w-full p-4 bg-surface border border-border rounded-xl shadow-sm">
+        <span className="text-xs font-semibold text-fg-muted mb-1">Manual State Control</span>
+        <button 
+          type="button"
+          onClick={() => {
+            setShowToast(true);
+            setTimeout(() => setShowToast(false), 2000);
+          }}
+          className="px-4 py-2 bg-outline border border-border rounded-lg text-sm font-medium hover:bg-subtle transition-colors"
+        >
+          Fire Static Asset Banner
+        </button>
+        {showToast && <ToastUi toastMessage="Asset compilation completed." />}
+      </div>
     </div>
   );
 }

@@ -1,91 +1,264 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<Sheet>
-  <div className="space-y-4">
-    <div>
-      <h3 className="text-lg font-bold text-fg">Filter Configuration</h3>
-      <p className="text-xs text-fg-muted mt-1">Refine and scope the metrics workspace collection parameters currently displayed on your active layout cards.</p>
+const defaultExampleCode = `import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet/sheet";
+
+export default function SheetDemo() {
+  return (
+    <div className="w-full flex justify-center mx-auto">
+      <Sheet side="right">
+        <SheetTrigger className="flex gap-1 border border-primary/20 bg-primary/5 px-3 py-1.5 rounded-lg text-sm text-primary hover:bg-primary/10 transition-colors">
+          <span>Open Configuration</span>
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle className="text-lg font-bold text-fg">Filter Configuration</SheetTitle>
+            <SheetDescription className="text-xs text-fg-muted mt-1">
+              Refine and scope the metrics workspace collection parameters currently displayed on your active layout cards.
+            </SheetDescription>
+          </SheetHeader>
+          <div className="space-y-3 pt-4">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-fg block">Environment Scope</label>
+              <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
+                <option>Production Edge Clusters</option>
+                <option>Staging Core Sandboxes</option>
+              </select>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
-    
-    <div className="space-y-3 pt-2">
-      <div className="space-y-1">
-        <label className="text-xs font-medium text-fg block">Environment Scope</label>
-        <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
-          <option>Production Edge Clusters</option>
-          <option>Staging Core Sandboxes</option>
-        </select>
-      </div>
-    </div>
-  </div>
-</Sheet>`;
+  );
+}`;
 
 export const sheetDoc: ComponentDoc = {
   slug: "sheet",
   title: "Sheet",
   description:
-    "A side-anchored drawer container fixed to the viewport edge that transitions horizontally into view over an explicit backdrop masking sheet layer.",
+    "An overlay slide-out content drawer that emerges from any edge of the viewport screen, built with compound blocks to house secondary workflows, filters, or contextual menu actions.",
 
   installation: {
     command: "cyan add sheet",
     manual: [
-      "Copy the sheet component primitive file into your components/ui directory.",
-      "Ensure your global layout variable tokens expose your default z-indices and opacity transitions smoothly.",
+      "Copy the sheet component file directly into your local components/ui directory.",
+      "Ensure your global template variables expose your default z-indices and backdrop opacity rules smoothly.",
     ],
   },
 
   usage: {
-    importCode: `import { Sheet } from "@/components/ui/sheet";`,
+    importCode: `import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter
+} from "@/components/ui/sheet/sheet";`,
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION UNCHANGED */
   composition: {
-  name: "Sheet",
-  children: [
-    { name: "SheetTrigger" },
-    {
-      name: "SheetContent",
-      children: [
-        {
-          name: "SheetHeader",
-          children: [
-            { name: "SheetTitle" },
-            { name: "SheetDescription" },
-          ],
-        },
-        { name: "SheetFooter" },
-      ],
-    },
-  ],
-},
+    name: "Sheet",
+    children: [
+      { name: "SheetTrigger" },
+      {
+        name: "SheetContent",
+        children: [
+          {
+            name: "SheetHeader",
+            children: [
+              { name: "SheetTitle" },
+              { name: "SheetDescription" },
+            ],
+          },
+          { name: "SheetFooter" },
+        ],
+      },
+    ],
+  },
 
   examples: [
     {
-      id: "side-drawer",
-      title: "Default Side Sheet",
-      description: "An isolated presentational side drawer layout triggered via standard internal state hooks, featuring an integrated overlay backdrop filter layer.",
-      previewKey: "sheet-basic",
-      code: defaultExampleCode,
+      id: "sheet-default",
+      title: "Filter Configuration Layout",
+      description: "Standard configuration side drawer rendering drop-down parameter scopes.",
+      previewKey: "sheet-default",
+      code: `import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet/sheet";
+
+export default function SheetDefaultDemo() {
+  return (
+    <div className="w-full flex justify-center mx-auto">
+      <Sheet side="right">
+        <SheetTrigger className="flex gap-1 border border-primary/20 bg-primary/5 px-3 py-1.5 rounded-lg text-sm text-primary hover:bg-primary/10 transition-colors">
+          <span>Open Configuration</span>
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle className="text-lg font-bold text-fg">
+              Filter Configuration
+            </SheetTitle>
+            <SheetDescription className="text-xs text-fg-muted mt-1">
+              Refine and scope the metrics workspace collection parameters currently displayed on your active layout cards.
+            </SheetDescription>
+          </SheetHeader>
+
+          <div className="space-y-3 pt-4">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-fg block">
+                Environment Scope
+              </label>
+              <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
+                <option>Production Edge Clusters</option>
+                <option>Staging Core Sandboxes</option>
+              </select>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}`,
     },
     {
-      id: "side-right-drawer",
-      title: "Right Side Sheet",
-      description: "An isolated presentational side drawer layout triggered via standard internal state hooks, featuring an integrated overlay backdrop filter layer.",
-      previewKey: "sheet-right-side",
-      code: defaultExampleCode,
+      id: "sheet-settings",
+      title: "Workspace Preferences Side Panel",
+      description: "Demonstrates multiple preference selection fields organized cleanly inside a contextual layout drawer.",
+      previewKey: "sheet-settings",
+      code: `import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet/sheet";
+
+export default function SheetSettingsDemo() {
+  return (
+    <div className="w-full flex justify-center mx-auto">
+      <Sheet>
+        <SheetTrigger className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-xs font-medium">
+          Open Settings
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle className="text-lg font-bold text-fg">
+              Workspace Settings
+            </SheetTitle>
+            <SheetDescription className="text-xs text-fg-muted mt-1">
+              Configure editor behavior and workspace preferences.
+            </SheetDescription>
+          </SheetHeader>
+
+          <div className="space-y-3 pt-4">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-fg block">Theme</label>
+              <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
+                <option>System</option>
+                <option>Light</option>
+                <option>Dark</option>
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-fg block">
+                Font Size
+              </label>
+              <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
+                <option>Small</option>
+                <option>Medium</option>
+                <option>Large</option>
+              </select>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "sheet-profile",
+      title: "Account Profile Inspector",
+      description: "An isolated workflow drawer mapped to surface core user details and administrative clearance ranks.",
+      previewKey: "sheet-profile",
+      code: `import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet/sheet";
+
+export default function SheetProfileDemo() {
+  return (
+    <div className="w-full flex justify-center mx-auto">
+      <Sheet>
+        <SheetTrigger className="px-4 py-2 bg-primary text-primary-foreground rounded-md text-xs font-medium">
+          Open Profile
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle className="text-lg font-bold text-fg">
+              Account Profile
+            </SheetTitle>
+            <SheetDescription className="text-xs text-fg-muted mt-1">
+              Manage personal information associated with your workspace.
+            </SheetDescription>
+          </SheetHeader>
+
+          <div className="space-y-3 pt-4">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-fg block">Role</label>
+              <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
+                <option>Administrator</option>
+                <option>Editor</option>
+                <option>Viewer</option>
+              </select>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}`,
     },
   ],
 
   props: [
     {
+      name: "side",
+      type: '"top" | "bottom" | "left" | "right"',
+      defaultValue: '"right"',
+      description: "Controls which screen viewport edge boundary line the slide-out box emerges from.",
+    },
+    {
       name: "children",
       type: "React.ReactNode",
-      description: "The primary structural child node elements or layout forms populated inside the animated sliding side panel wrapper.",
+      description: "The structural collection array of trigger actions and content drawer components loaded inside this provider tree.",
     },
     {
       name: "className",
       type: "string",
       defaultValue: "undefined",
-      description: "Additional CSS class utility strings forwarded and merged onto the outermost panel frame box container via the cn() tool helper.",
+      description: "Custom style classes appended directly onto the underlying structural content sheet div layer using the standard cn() utility tool.",
     },
   ],
 };

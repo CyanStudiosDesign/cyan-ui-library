@@ -11,12 +11,12 @@ const ToastUi = ({ toastMessage }: ToastProps) => {
         p-[var(--spacing-4)]
         rounded-[var(--radius-lg)]
         shadow-[var(--shadow-md)]
-        bg-[var(--color-inverse)]
+        bg-canvas
         border border-[var(--color-border)]
         cursor-default
       "
     >
-      <div className="text-white text-[var(--text-sm)] font-[var(--font-medium)]">
+      <div className="text-fg font-[var(--font-medium)]">
         {toastMessage}
       </div>
     </div>

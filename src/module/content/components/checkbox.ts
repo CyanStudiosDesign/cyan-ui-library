@@ -1,99 +1,140 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<div className="flex flex-col gap-1">
-  <CheckboxLabel>
-    <CheckboxIndicator />
-    Accept terms and conditions
-  </CheckboxLabel>
-  <CheckboxDescription>
-    By checking this box, you agree to our centralized terms of service and privacy rules.
-  </CheckboxDescription>
-</div>`;
-
-const disabledExampleCode = `<CheckboxLabel>
-  <CheckboxIndicator disabled />
-  <span className="opacity-50">Subscribe to weekly newsletter</span>
-</CheckboxLabel>`;
-
-const cardWrapperExampleCode = `<CheckboxCard>
-  <CheckboxLabel>
-    <CheckboxIndicator />
-    Enable notifications
-  </CheckboxLabel>
-  <CheckboxDescription>
-    Automatically sync and push immediate system updates directly onto your user desktop dashboard environment.
-  </CheckboxDescription>
-</CheckboxCard>`;
+const defaultExampleCode = `export default function CheckboxDemo() {
+  return (
+    <div className="flex items-center gap-2">
+      <Checkbox id="terms" />
+      <label htmlFor="terms" className="text-sm font-medium">
+        Accept terms and conditions
+      </label>
+    </div>
+  );
+}`;
 
 export const checkboxDoc: ComponentDoc = {
   slug: "checkbox",
   title: "Checkbox",
   description:
-    "A modular, compound checkbox architecture that operates standalone or injects localized active states across surrounding parent card block elements using React Context.",
+    "A form selection control that allows users to toggle binary options on or off, standalone or paired with structural descriptive labels.",
 
   installation: {
     command: "cyan add checkbox",
     manual: [
-      "Copy the checkbox files into your components/ui/checkbox directory.",
-      "Verify that your global CSS configurations expose the required color tokens (e.g., bg-surface, text-fg-inverse).",
+      "Copy the checkbox component file into your local components/ui directory.",
+      "Ensure you have matching interactive focus-visible utilities configured in your global stylesheet layout.",
     ],
   },
 
   usage: {
-    importCode: `import { 
-  CheckboxCard, 
-  CheckboxIndicator, 
-  CheckboxLabel, 
-  CheckboxDescription 
-} from "@/components/ui/checkbox";`,
+    importCode: `import { Checkbox } from "@/components/ui/checkbox";`,
     exampleCode: defaultExampleCode,
   },
 
   examples: [
     {
-      id: "basic-description",
-      title: "Standard With Description",
-      description: "A foundational layout grouping the checkbox indicator, primary label element, and a aligned structural helper text line underneath.",
-      previewKey: "checkbox-basic",
-      code: defaultExampleCode,
+      id: "checkbox-card-default",
+      title: "Card Style Selector",
+      description: "An enclosed interactive card wrapper containing an aligned checkbox control block.",
+      previewKey: "checkbox-card-default",
+      code: `import { Checkbox } from "@/components/ui/checkbox";
+
+export default function CheckboxCardDefaultDemo() {
+  return (
+    <label className="flex items-center gap-3 p-4 max-w-sm bg-surface border border-border rounded-lg cursor-pointer select-none hover:bg-subtle/50 transition-colors duration-200">
+      <Checkbox id="card-default" />
+      <span className="text-base font-medium text-fg">Default Action</span>
+    </label>
+  );
+}`,
     },
     {
-      id: "disabled-state",
-      title: "Disabled State",
-      description: "Hhalts user pointer interaction listeners and fades the visual canvas to accurately mark an inactive interface point.",
+      id: "checkbox-disabled",
+      title: "Disabled Option State",
+      description: "Demonstrates a deactivated non-interactive checked layout utilizing cursor feedback constraints.",
       previewKey: "checkbox-disabled",
-      code: disabledExampleCode,
+      code: `import { Checkbox } from "@/components/ui/checkbox";
+
+export default function CheckboxDisabledDemo() {
+  return (
+    <div className="max-w-md">
+      <label className="flex items-center gap-3 cursor-not-allowed select-none opacity-60">
+        <Checkbox id="disabled-state" disabled defaultChecked />
+        <span className="text-sm font-medium text-fg">Disabled option state</span>
+      </label>
+    </div>
+  );
+}`,
     },
     {
-      id: "card-integration",
-      title: "Context-Driven Card Wrapper",
-      description: "Demonstrates the state-sharing pattern. Enclosing children inside a CheckboxCard allows the checkbox interaction to alter the structural card background dynamically.",
-      previewKey: "checkbox-card",
-      code: cardWrapperExampleCode,
+      id: "checkbox-with-description",
+      title: "Standard Layout with Description",
+      description: "A dual-layer typography block matching secondary helper labels neatly alongside a checkbox control target.",
+      previewKey: "checkbox-with-description",
+      code: `import { Checkbox } from "@/components/ui/checkbox";
+
+export default function CheckboxWithDescriptionDemo() {
+  return (
+    <div className="max-w-md">
+      <div className="flex items-start gap-3">
+        <Checkbox id="with-desc" />
+        
+        <label 
+          htmlFor="with-desc" 
+          className="flex flex-col gap-1 cursor-pointer select-none"
+        >
+          <span className="text-base font-medium text-fg leading-none">Enable Notifications</span>
+          <span className="text-sm text-fg-muted font-normal">
+            Receive real-time push alerts regarding automated software updates and system infrastructure events.
+          </span>
+        </label>
+      </div>
+    </div>
+  );
+}`,
     },
   ],
 
   props: [
     {
-      name: "CheckboxIndicator.disabled",
+      name: "id",
+      type: "string",
+      description:
+        "A unique text reference matching associated accessible HTML layout labels.",
+    },
+    {
+      name: "checked",
       type: "boolean",
       defaultValue: "false",
-      description: "Strips pointer events, applies styling overrides, and locks interaction switches completely.",
+      description:
+        "Controls the active visual toggled state of the internal check indicator icon.",
     },
     {
-      name: "CheckboxCard.children",
-      type: "React.ReactNode",
-      description: "Accepts compound structural child elements and initializes the unified context state provider layer.",
+      name: "onChange",
+      type: "(checked: boolean) => void",
+      defaultValue: "undefined",
+      description:
+        "Callback function fired when value updates, tracking changes to check parameters.",
     },
     {
-      name: "CheckboxLabel.children",
-      type: "React.ReactNode",
-      description: "Wraps target user selection copy alongside the CheckboxIndicator in a baseline flex alignment row.",
+      name: "defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "Sets the underlying default value parameter upon base initialization.",
     },
     {
-      name: "CheckboxDescription.children",
-      type: "React.ReactNode",
-      description: "Supplies secondary explanatory messaging strings positioned with left gutter alignment padding.",
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "Blocks user click streams, updating visual parameters to match deactivated layout states.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Custom styling token targets injected onto the container box outline wrapper.",
     },
   ],
 };

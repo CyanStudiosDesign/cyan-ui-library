@@ -42,7 +42,7 @@ return (
     <TemporaryDocsSidebar />
 
     <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
-      <div className="mx-auto w-full max-w-3xl">
+      <div className="mx-auto w-full max-w-2xl">
         <ComponentPage doc={doc} />
       </div>
     </main>

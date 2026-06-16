@@ -43,15 +43,14 @@ import {
   CommandSeparator,
 } from "@/components/ui/command-menu/CommandMenu";
 
-// Dummy Spinner element wrapper
 function Spinner({ size, thickness, color }: { size: string; thickness: string; color: string }) {
-  return <div className={`animate-spin rounded-full border-2 border-t-transparent border-${color}-400 h-4 w-4`} />;
+  return <div className="animate-spin rounded-full border-2 border-t-transparent border-gray-400 h-4 w-4" />;
 }
 
 // --- Variant 1: Default Master Command Menu (No Keyboard Listeners) ---
 export function CommandDefaultPreview() {
   return (
-    <div className="w-full max-w-xl justify-center flex">
+    <div className="w-full max-w-xl justify-center flex mx-auto">
       <Command enableGlobalShortcut>
         <CommandTrigger className="flex gap-1">
           <Spinner size="sm" thickness="lg" color="gray" />
@@ -197,7 +196,7 @@ export function CommandDefaultPreview() {
 // --- Variant 2: Productivity Actions Hub Menu (No Keyboard Listeners) ---
 export function CommandActionsHubPreview() {
   return (
-    <div className="w-full max-w-xl justify-center flex">
+    <div className="w-full max-w-xl justify-center flex mx-auto">
       <Command>
         <CommandTrigger className="flex gap-1 border border-primary/20 bg-primary/5 px-3 py-1.5 rounded-lg text-sm text-primary hover:bg-primary/10 transition-colors">
           <Sparkles className="h-4 w-4 text-primary" />
@@ -250,7 +249,7 @@ export function CommandControlledPreview() {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <div className="w-full max-w-xl flex flex-col items-center gap-4">
+    <div className="w-full max-w-xl flex flex-col items-center gap-4 mx-auto">
       <button
         onClick={() => setOpen(true)}
         className="px-4 py-2 bg-zinc-900 text-white dark:bg-white dark:text-black rounded-lg text-sm font-medium hover:opacity-90 transition-opacity flex items-center gap-2"
@@ -279,6 +278,53 @@ export function CommandControlledPreview() {
           </CommandGroup>
         </CommandList>
       </Command>
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function CommandLayoutsActionsPreview() {
+  return (
+    <div className="flex flex-col gap-8 w-full max-w-xl mx-auto">
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-semibold text-fg-muted">Global Search Box</span>
+        <Command enableGlobalShortcut={true}>
+          <CommandTrigger>Search Menu... (⌘K)</CommandTrigger>
+          <CommandInput placeholder="Type to filter rows..." />
+          <CommandList>
+            <CommandGroup heading="Quick Access">
+              <CommandItem keywords={["home", "main"]} onSelect={() => console.log("Home")}>
+                Go to Dashboard
+                <CommandShortcut>⌘D</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
+            <CommandEmpty>No matching answers found.</CommandEmpty>
+          </CommandList>
+        </Command>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-semibold text-fg-muted">Organized Action Categories</span>
+        <Command>
+          <CommandTrigger>Open Actions Hub</CommandTrigger>
+          <CommandInput placeholder="Filter productivity actions..." />
+          <CommandList>
+            <CommandGroup heading="System Commands">
+              <CommandItem keywords={["new", "create"]} onSelect={() => console.log("Create")}>
+                Create New Project
+                <CommandShortcut>⌘N</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading="Danger Zone">
+              <CommandItem disabled keywords={["delete", "purge"]}>
+                Purge Entire Workspace
+              </CommandItem>
+            </CommandGroup>
+            <CommandEmpty>No actions discovered.</CommandEmpty>
+          </CommandList>
+        </Command>
+      </div>
     </div>
   );
 }

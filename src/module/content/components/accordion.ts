@@ -1,61 +1,76 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<Accordion
-  type="single"
-  defaultValue="shipping"
->
-  <AccordionItem value="shipping">
-    <AccordionTrigger>
-      How does shipping work?
-    </AccordionTrigger>
+const defaultExampleCode = `export default function AccordionDemo() {
+  return (
+    <Accordion
+      type="single"
+      defaultValue="shipping"
+    >
+      <AccordionItem value="shipping">
+        <AccordionTrigger>
+          How does shipping work?
+        </AccordionTrigger>
 
-    <AccordionContent>
-      Orders are packed within 24 hours, and tracking details
-      are shared by email.
-    </AccordionContent>
-  </AccordionItem>
+        <AccordionContent>
+          Orders are packed within 24 hours, and tracking details
+          are shared by email.
+        </AccordionContent>
+      </AccordionItem>
 
-  <AccordionItem value="returns">
-    <AccordionTrigger>
-      Can I return my order?
-    </AccordionTrigger>
+      <AccordionItem value="returns">
+        <AccordionTrigger>
+          Can I return my order?
+        </AccordionTrigger>
 
-    <AccordionContent>
-      You can return unused items within 30 days of delivery.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`;
+        <AccordionContent>
+          You can return unused items within 30 days of delivery.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`;
 
-const multipleExampleCode = `<Accordion
-  type="multiple"
-  defaultValue={["shipping", "returns"]}
->
-  <AccordionItem value="shipping">
-    <AccordionTrigger>
-      Shipping information
-    </AccordionTrigger>
+const multipleExampleCode = `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
-    <AccordionContent>
-      Orders are normally shipped within one business day.
-    </AccordionContent>
-  </AccordionItem>
+export default function AccordionMultipleDemo() {
+  return (
+    <Accordion
+      type="multiple"
+      defaultValue={["shipping", "returns"]}
+    >
+      <AccordionItem value="shipping">
+        <AccordionTrigger>
+          Shipping information
+        </AccordionTrigger>
 
-  <AccordionItem value="returns">
-    <AccordionTrigger>
-      Return policy
-    </AccordionTrigger>
+        <AccordionContent>
+          Orders are normally shipped within one business day.
+        </AccordionContent>
+      </AccordionItem>
 
-    <AccordionContent>
-      Unused items can be returned within 30 days.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`;
+      <AccordionItem value="returns">
+        <AccordionTrigger>
+          Return policy
+        </AccordionTrigger>
+
+        <AccordionContent>
+          Unused items can be returned within 30 days.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`;
 
 export const accordionDoc: ComponentDoc = {
   slug: "accordion",
   title: "Accordion",
   description:
-    "Displays vertically stacked sections that users can expand and collapse.",
+    "A clean layout tool for creating collapsible menus. Perfect for FAQs, nested settings, or hiding long text areas to save space on your page.",
 
   installation: {
     command: "cyan add accordion",
@@ -76,6 +91,7 @@ export const accordionDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION UNCHANGED */
   composition: {
     name: "Accordion",
     children: [
@@ -99,42 +115,74 @@ export const accordionDoc: ComponentDoc = {
   examples: [
     {
       id: "default",
-      title: "Single",
-      description: "Only one item can remain open at a time.",
+      title: "Single Open Mode",
+      description: "Only one section can be open at a time. Opening a new one automatically shuts the previous one.",
       previewKey: "accordion-default",
-      code: defaultExampleCode,
+      code: `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+${defaultExampleCode}`,
     },
     {
       id: "multiple",
-      title: "Multiple",
-      description: "Multiple items can remain open together.",
+      title: "Multiple Open Mode",
+      description: "Allows users to expand as many rows as they want simultaneously.",
       previewKey: "accordion-multiple",
       code: multipleExampleCode,
     },
     {
       id: "collapsed",
-      title: "Collapsed",
-      description: "The accordion can begin with every item closed.",
+      title: "Completely Closed",
+      description: "Keeps everything cleanly tucked away and hidden when the page first loads.",
       previewKey: "accordion-collapsed",
-      code: `<Accordion type="single">
-  {/* Accordion items */}
-</Accordion>`,
+      code: `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+export default function AccordionClosedDemo() {
+  return (
+    <Accordion type="single">
+      <AccordionItem value="item-1">
+        <AccordionTrigger>Click to open</AccordionTrigger>
+        <AccordionContent>Surprise! Here is your content.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`,
     },
     {
       id: "disabled",
-      title: "Disabled",
-      description: "Individual triggers can be disabled.",
+      title: "Disabled Option",
+      description: "Locks a section completely so users cannot click or look inside it.",
       previewKey: "accordion-disabled",
-      code: `<Accordion type="single">
-  <AccordionItem value="disabled">
-    <AccordionTrigger disabled>
-      This section is disabled
-    </AccordionTrigger>
-    <AccordionContent>
-      This content cannot be opened.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+      code: `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+export default function AccordionDisabledDemo() {
+  return (
+    <Accordion type="single">
+      <AccordionItem value="disabled">
+        <AccordionTrigger disabled>
+          Locked Section
+        </AccordionTrigger>
+        <AccordionContent>
+          This text can never be revealed because the header is turned off.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`,
     },
   ],
 
@@ -144,40 +192,40 @@ export const accordionDoc: ComponentDoc = {
       type: '"single" | "multiple"',
       defaultValue: '"single"',
       description:
-        "Controls whether one or multiple items can be open.",
+        "Decides whether users can open just one section at a time or expand multiple sections simultaneously.",
     },
     {
       name: "defaultValue",
       type: "string | string[]",
       defaultValue: "undefined",
       description:
-        "Defines which accordion items are initially open.",
+        "Chooses which section(s) should start open on page load. Pass a single string ID for 'single' mode, or a list of IDs for 'multiple' mode.",
     },
     {
       name: "children",
       type: "React.ReactNode",
       description:
-        "The accordion items rendered inside the component.",
+        "The collection of AccordionItem structures wrapped up within this container.",
     },
     {
       name: "className",
       type: "string",
       defaultValue: "undefined",
       description:
-        "Adds custom classes to the accordion wrapper.",
+        "Custom CSS classes to style or change the outer borders, background colors, and alignment of the entire accordion container.",
     },
     {
       name: "AccordionItem.value",
       type: "string",
       description:
-        "A unique value identifying an accordion item.",
+        "A strict unique label or ID matching this specific section. Tells the layout controller which piece is open or closed.",
     },
     {
       name: "AccordionTrigger.disabled",
       type: "boolean",
       defaultValue: "false",
       description:
-        "Prevents the accordion trigger from being activated.",
+        "When switched on, it greys out the tab title and stops clicks from expanding or collapsing that box.",
     },
   ],
 };

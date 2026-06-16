@@ -1,34 +1,26 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<div className="flex items-center justify-center p-6 bg-surface border border-border rounded-xl shadow-sm w-full max-w-xs mx-auto">
-  <Spinner size="lg" label="Syncing database cores..." />
-</div>`;
+const defaultExampleCode = `import Spinner from "@/components/ui/spinner";
 
-const customIconExampleCode = `const CustomIconSpinnerExample = () => {
-  // Utilizing a custom Lucide icon context replacement frame
+export default function SpinnerDemo() {
   return (
-    <div className="flex flex-col items-center gap-4 p-6 bg-surface border border-border rounded-xl shadow-sm w-full max-w-xs mx-auto">
-      <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider">Custom Engine Core</span>
-      <Spinner 
-        size={40} 
-        speed="fast" 
-        icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>} 
-      />
+    <div className="flex items-center justify-center p-6 bg-surface border border-border rounded-xl shadow-sm w-full max-w-xs mx-auto">
+      <Spinner size="lg" label="Syncing database cores..." />
     </div>
   );
-};`;
+}`;
 
 export const spinnerDoc: ComponentDoc = {
   slug: "spinner",
   title: "Spinner",
   description:
-    "An intricate, hardware-accelerated SVG indicator system supporting independent stroke calculation steps, velocity scaling layers, and custom replacement nodes.",
+    "An animated loading indicator built with crisp vector SVGs. It supports text label pairs, variable rotation velocities, customizable stroke thicknesses, and custom icon overrides.",
 
   installation: {
     command: "cyan add spinner",
     manual: [
-      "Copy the spinner component primitive file into your components/ui directory.",
-      "Ensure your Tailwind layer presets support custom dynamic arbitrary transitions seamlessly.",
+      "Copy the spinner component file directly into your local components/ui directory.",
+      "Ensure your Tailwind layers preset configs support custom dynamic arbitrary animation utilities smoothly.",
     ],
   },
 
@@ -37,20 +29,59 @@ export const spinnerDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION MISSING - LEFT BLANK AS REQUESTED */
+
   examples: [
     {
-      id: "labeled-loader",
-      title: "Text Labeled Loader",
-      description: "The standard loading state mapping a high-contrast segmented SVG loop alongside an accessible, semantic status label string.",
-      previewKey: "spinner-basic",
-      code: defaultExampleCode,
+      id: "spinner-arrangements",
+      title: "Loading State Layouts",
+      description: "Bundled layouts displaying standard text-labeled loading lines beside a custom structural vector icon override.",
+      previewKey: "spinner-variants",
+      code: `import Spinner from "@/components/ui/spinner";
+
+export default function SpinnerVariantsGroup() {
+  return (
+    <div className="flex flex-wrap gap-8 items-center justify-center w-full">
+      {/* Category 1: Classic Progress Indicator accompanied by Text Label */}
+      <div className="flex flex-col items-center gap-2 p-4 bg-surface border border-border rounded-xl max-w-xs">
+        <span className="text-xs font-semibold text-fg-muted">Accessible Labeled Status</span>
+        <Spinner size="md" label="Loading dashboard assets..." />
+      </div>
+
+      {/* Category 2: Node Replacement utilizing a custom rotating SVG shape */}
+      <div className="flex flex-col items-center gap-2 p-4 bg-surface border border-border rounded-xl max-w-xs">
+        <span className="text-xs font-semibold text-fg-muted">Custom Vector Core Override</span>
+        <Spinner 
+          size={36} 
+          speed="fast" 
+          icon={
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+          } 
+        />
+      </div>
+    </div>
+  );
+}`,
     },
     {
-      id: "custom-icon",
-      title: "Custom Icon Rotation",
-      description: "Demonstrates node replacement architecture. Injecting a custom vector path completely overrides the default line ticks while perfectly inheriting size dimensions and rotational speed scales.",
-      previewKey: "spinner-custom-icon",
-      code: customIconExampleCode,
+      id: "spinner-scales",
+      title: "Sizing Scale Configurations",
+      description: "Examples of varied preset loading ring footprints collected together inside one group wrapper.",
+      previewKey: "spinner-scales",
+      code: `import Spinner from "@/components/ui/spinner";
+
+export default function SpinnerScalesGroup() {
+  return (
+    <div className="flex items-center gap-4 p-4 bg-surface border border-border rounded-xl w-max mx-auto">
+      <Spinner size="sm" />
+      <Spinner size="md" />
+      <Spinner size="lg" />
+      <Spinner size="xl" />
+    </div>
+  );
+}`,
     },
   ],
 
@@ -59,35 +90,35 @@ export const spinnerDoc: ComponentDoc = {
       name: "size",
       type: 'number | "sm" | "md" | "lg" | "xl"',
       defaultValue: '"md"',
-      description: "Dictates the absolute width and height footprint dimensions of the loader. Accepts layout system keys or explicit arbitrary pixel numbers.",
+      description: "Alters the spatial pixel height and width bounds of the loading circle. Accepts structured system presets or explicit numeric coordinates.",
     },
     {
       name: "thickness",
       type: 'number | "sm" | "md" | "lg" | "xl"',
       defaultValue: '"md"',
-      description: "Governs the stroke width profile of the rendered vector segments, empowering developers to create thin large rings or dense small dots.",
+      description: "Dictates the stroke width profile of the rendered graphic tracks, supporting ultra-fine lines or heavyweight indicators.",
     },
     {
       name: "speed",
       type: '"normal" | "medium" | "fast"',
       defaultValue: '"normal"',
-      description: "Alters the CSS animation duration cycles to step up or slow down rotational visual metrics.",
+      description: "Adjusts the underlying CSS rotation transition timeline framework to spin lines fast or keep a normal pace.",
     },
     {
       name: "label",
       type: "string",
-      description: "Supporting structural text readouts printed right beside the loading loop indicator, providing clear intent context.",
+      description: "An optional side info text string placed beside the progress track, announcing current actions to users explicitly.",
     },
     {
       name: "icon",
       type: "React.ReactNode",
-      description: "An optional custom react node node component passed to override default path layers while absorbing rotational transformations cleanly.",
+      description: "Pass a custom element or third-party vector node structure here to replace the default lines while seamlessly maintaining size and speed properties.",
     },
     {
       name: "color",
       type: "string",
       defaultValue: '"currentColor"',
-      description: "Determines vector stroke tint marks. Accepts hex configurations, literal names, or local design system custom theme properties.",
+      description: "Sets the vector path fill hex rule or literal name string, defaulting to absorb your wrapper layout theme colors safely.",
     },
   ],
 };
