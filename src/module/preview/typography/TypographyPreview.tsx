@@ -1,8 +1,10 @@
 "use client";
+
 import { Text } from "@/components/ui/typography/Typography";
+
 export function TextDefaultPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-xl mx-auto">
       <div className="space-y-4 p-6 bg-surface border border-border rounded-xl shadow-sm">
         <Text variant="overline">Platform Architecture Documentation</Text>
 
@@ -30,7 +32,7 @@ export function TextDefaultPreview() {
 
 export function TextArticlePreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-xl mx-auto">
       <div className="space-y-4 p-6 bg-surface border border-border rounded-xl shadow-sm">
         <Text variant="overline">Knowledge Base</Text>
 
@@ -57,7 +59,7 @@ export function TextArticlePreview() {
 
 export function TextDocumentationPreview() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-xl mx-auto">
       <div className="space-y-4 p-6 bg-surface border border-border rounded-xl shadow-sm">
         <Text variant="overline">API Reference</Text>
 
@@ -76,6 +78,37 @@ export function TextDocumentationPreview() {
         <Text variant="blockquote">
           "Good documentation reduces friction and accelerates adoption."
         </Text>
+      </div>
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function TypographyVariantsPreview() {
+  return (
+    <div className="flex flex-col gap-8 w-full max-w-xl mx-auto p-4 bg-surface border border-border rounded-xl shadow-sm">
+      {/* Category 1: Structural Headings Display */}
+      <div className="space-y-2">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1">Heading Scales</span>
+        <Text variant="h1">Main Title (h1)</Text>
+        <Text variant="h2">Section Header (h2)</Text>
+        <Text variant="h3">Sub-Section (h3)</Text>
+        <Text variant="h4">Small Component Label (h4)</Text>
+      </div>
+
+      {/* Category 2: Inline Text Customizations */}
+      <div className="space-y-2 pt-2 border-t border-border">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1">Inline Elements</span>
+        <Text variant="para">
+          Use the <Text variant="code">code block</Text> styling or keyboard shortcut <Text variant="kbd">Ctrl + P</Text> highlights embedded right inside standard body paragraphs.
+        </Text>
+      </div>
+
+      {/* Category 3: Alert & Status Responses */}
+      <div className="space-y-1 pt-2 border-t border-border">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1">Validation Statuses</span>
+        <Text variant="success">Task operation finalized successfully.</Text>
+        <Text variant="error">Connection parameter check failed.</Text>
       </div>
     </div>
   );

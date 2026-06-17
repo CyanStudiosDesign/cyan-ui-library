@@ -98,7 +98,7 @@ export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, Collapsibl
         {children || (
           <ChevronsUpDown
             className={cn(
-              "h-4 w-4 text-fg-muted transition-transform duration-200",
+              "h-4 w-4 text-fg-muted transition-transform duration-300",
               isOpen && "rotate-180"
             )}
           />
@@ -120,16 +120,28 @@ export const CollapsibleContent = React.forwardRef<HTMLDivElement, CollapsibleCo
   ({ children, className, alwaysVisible = false, ...props }, ref) => {
     const { isOpen } = useCollapsible();
 
-    if (!alwaysVisible && !isOpen) return null;
+    // If hard-unmounting is required and it's closed, bypass animations entirely
+    if (!alwaysVisible && !isOpen && className?.includes("no-animation")) {
+      return null;
+    }
 
     return (
       <div
         ref={ref}
         data-state={isOpen ? "open" : "closed"}
-        className={cn("w-full", className)}
+        className={cn(
+          "grid transition-all duration-300 ease-in-out",
+          isOpen 
+            ? "grid-rows-[1fr] opacity-100 visibility-visible" 
+            : "grid-rows-[0fr] opacity-0 invisible pointer-events-none",
+          className
+        )}
         {...props}
       >
-        {children}
+        {/* An inner wrapper with overflow-hidden is mandatory for CSS Grid transitions to work */}
+        <div className="overflow-hidden w-full">
+          {children}
+        </div>
       </div>
     );
   }

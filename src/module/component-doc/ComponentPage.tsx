@@ -12,13 +12,13 @@ export function ComponentPage({ doc }: ComponentPageProps) {
   const primaryExample = doc.examples[0];
 
   return (
-    <article className="flex min-w-0 flex-col gap-12">
+    <article className="flex min-w-0 flex-col gap-8">
       <header className="flex flex-col gap-3">
         <Text variant="h1">{doc.title}</Text>
-        <Text variant="para">{doc.description}</Text>
+        <Text variant="muted">{doc.description}</Text>
       </header>
-
-      {primaryExample ? (
+      <div className="flex flex-col gap-12">
+        {primaryExample ? (
         <div id="preview" className="scroll-mt-20">
           <ComponentPreview
             previewKey={primaryExample.previewKey}
@@ -163,6 +163,8 @@ export function ComponentPage({ doc }: ComponentPageProps) {
           </table>
         </div>
       </div>
+      </div>
+      
     </article>
   );
 }

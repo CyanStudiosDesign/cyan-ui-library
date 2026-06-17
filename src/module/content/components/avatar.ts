@@ -1,50 +1,100 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<AvatarProfile
-  imageUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
-  imageAlt="User Profile"
-  fallbackText="SP"
-/>`;
-
-const fallbackExampleCode = `<AvatarProfile
-  imageUrl="https://invalid-link-example.com/broken-image.jpg"
-  imageAlt="User Profile"
-  fallbackText="JD"
-/>`;
+const defaultExampleCode = `export default function AvatarDemo() {
+  return (
+    <div className="flex w-full justify-center">
+      <AvatarProfile
+        imageUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+        imageAlt="User Profile"
+        fallbackText="SP"
+      />
+    </div>
+  );
+}`;
 
 export const avatarProfileDoc: ComponentDoc = {
   slug: "avatar",
   title: "Avatar Profile",
   description:
-    "A circular user profile image component that seamlessly switches to a styled text fallback upon media loading failures.",
+    "A circular profile picture holder that handles user photos. If a photo fails to load or is missing, it instantly displays clean text initials instead so your layout never looks broken.",
 
   installation: {
     command: "cyan add avatar",
     manual: [
-      "Copy the avatar-profile component file into your components/ui directory.",
-      "Ensure you use Next.js with Next/Image configuration and have declared the corresponding CSS global variable tokens.",
+      "Copy the avatar-profile component file into your local components/ui directory.",
+      "Make sure you have Next.js image configurations enabled and global CSS tokens set up.",
     ],
   },
 
   usage: {
-    importCode: `import AvatarProfile from "@/components/ui/avatar-profile";`,
+    importCode: `import { AvatarProfile } from "@/components/ui/avatar-profile";`,
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION MISSING - LEFT BLANK AS REQUESTED */
+
   examples: [
     {
-      id: "default",
-      title: "Default Profile",
-      description: "Displays a fully circular responsive user profile image utilizing object-cover scaling metrics.",
+      id: "avatar-default",
+      title: "Default Profile View",
+      description: "The standard base rendering layout wrapper for displaying user profile elements cleanly.",
       previewKey: "avatar-default",
-      code: defaultExampleCode,
+      code: `import { AvatarProfile } from "@/components/ui/avatar-profile";
+
+export default function AvatarDefaultDemo() {
+  return (
+    <div className="flex w-full justify-center">
+      <AvatarProfile
+        imageUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+        imageAlt="User Profile"
+        fallbackText="SP"
+      />
+    </div>
+  );
+}`,
     },
     {
-      id: "fallback",
-      title: "Text Fallback",
-      description: "Automatically triggers a centered layout text block displaying user initials when a broken resource URL is encountered.",
-      previewKey: "avatar-fallback",
-      code: fallbackExampleCode,
+      id: "avatar-states",
+      title: "Profile Display States",
+      description: "A comprehensive view tracking side-by-side active images alongside triggered fallback states.",
+      previewKey: "avatar-display-states",
+      code: `import { AvatarProfile } from "@/components/ui/avatar-profile";
+
+export default function AvatarStatesGroup() {
+  return (
+    <div className="flex items-center justify-center gap-6 flex-wrap w-full">
+      {/* 1. Active Photo State */}
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-xs text-fg-muted">With Photo</span>
+        <AvatarProfile
+          imageUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+          imageAlt="User Profile"
+          fallbackText="SP"
+        />
+      </div>
+
+      {/* 2. Automatic Text Fallback State */}
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-xs text-fg-muted">Fallback Triggered</span>
+        <AvatarProfile
+          imageUrl="https://invalid-link-example.com/broken-image.jpg"
+          imageAlt="User Profile"
+          fallbackText="JD"
+        />
+      </div>
+
+      {/* 3. Empty String State */}
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-xs text-fg-muted">No Photo Provided</span>
+        <AvatarProfile
+          imageUrl=""
+          imageAlt="Guest User"
+          fallbackText="?"
+        />
+      </div>
+    </div>
+  );
+}`,
     },
   ],
 
@@ -52,17 +102,27 @@ export const avatarProfileDoc: ComponentDoc = {
     {
       name: "imageUrl",
       type: "string",
-      description: "The source path address or absolute link URL for the profile image layer.",
+      description:
+        "The web link or file path address pointing to the user's profile image.",
     },
     {
       name: "imageAlt",
       type: "string",
-      description: "Critical descriptive fallback text passed to the image tag for screen readers and accessibility optimization.",
+      description:
+        "Alternative text describing the picture. Crucial for screen readers and accessibility tools.",
     },
     {
       name: "fallbackText",
       type: "string",
-      description: "The explicit short string text character sequence (ideally 1-3 initials) rendered if loading triggers an error state.",
+      description:
+        "The letters or symbol (usually 1 to 3 initials) to show inside the circle if the photo breaks or isn't uploaded.",
+    },
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Custom style rules passed onto the outer element wrapper to override structural sizing parameters.",
     },
   ],
 };

@@ -73,7 +73,7 @@ export default function Sidebar() {
           {/* Navigation Action Container */}
           <div
             className={cn(
-              "flex-1 px-2 sm:px-3 mt-1",
+              "flex-1 p-2 pt-0 sm:p-3",
               collapsed && "flex flex-col items-center",
             )}
           >

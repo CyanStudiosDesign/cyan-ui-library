@@ -1,45 +1,43 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<Drawer>
-  <DrawerTrigger>
-    <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
-      View Application Metrics
-    </button>
-  </DrawerTrigger>
-
-  <DrawerContent>
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-lg font-bold text-fg">Workspace Profile Data</h3>
-        <p className="text-xs text-fg-muted mt-1">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>
-      </div>
-      
-      <div className="p-4 rounded-xl bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
-        <div className="flex justify-between"><span>Active Node:</span><span className="text-success-strong">edge-worker-asia</span></div>
-        <div className="flex justify-between"><span>SSL Matrix:</span><span className="text-fg font-medium">TLSv1.3 Certified</span></div>
-        <div className="flex justify-between"><span>Next Sync:</span><span>July 3, 2026</span></div>
-      </div>
-
-      <div className="pt-2">
-        <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
-          Acknowledge & Dismiss
+const defaultExampleCode = `export default function DrawerDemo() {
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger>
+        <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
+          View Application Metrics
         </button>
-      </div>
-    </div>
-  </DrawerContent>
-</Drawer>`;
+      </DrawerTrigger>
+
+      <DrawerContent>
+        <div className="space-y-4">
+          <div>
+            <h3 className="text-lg font-bold text-fg">Workspace Profile Data</h3>
+            <p className="text-xs text-fg-muted mt-1">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>
+          </div>
+          
+          <div className="p-4 rounded-xl bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
+            <div className="flex justify-between"><span>Active Node:</span><span className="text-success-strong">edge-worker-asia</span></div>
+            <div className="flex justify-between"><span>SSL Matrix:</span><span className="text-fg font-medium">TLSv1.3 Certified</span></div>
+            <div className="flex justify-between"><span>Next Sync:</span><span>July 3, 2026</span></div>
+          </div>
+        </div>
+      </DrawerContent>
+    </Drawer>
+  );
+}`;
 
 export const drawerDoc: ComponentDoc = {
   slug: "drawer",
   title: "Drawer",
   description:
-    "A mobile-first, tactile bottom sheet panel with native mouse and touch gesture interpolation loops, featuring custom threshold tracking for effortless drag-to-dismiss operations.",
+    "An overlay slide-out panel that can emerge from any edge of the viewport. Supports natural touch swiping and mouse dragging gestures so users can effortlessly drag them to dismiss.",
 
   installation: {
     command: "cyan add drawer",
     manual: [
-      "Copy the drawer, context, trigger, and content primitives into your components/ui directory.",
-      "Verify that your tailwind configuration contains the z-modal layers utility alongside your dynamic theme variables.",
+      "Copy the drawer, context, trigger, and content layout files directly into your components/ui directory.",
+      "Verify that your tailwind configuration contains the z-999 overlay layers utility alongside your dynamic design tokens.",
     ],
   },
 
@@ -48,39 +46,150 @@ export const drawerDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION UNCHANGED */
   composition: {
-  name: "Drawer",
-  children: [
-    { name: "DrawerTrigger" },
-    { name: "DrawerContent" },
-  ],
-},
+    name: "Drawer",
+    children: [
+      { name: "DrawerTrigger" },
+      { name: "DrawerContent" },
+    ],
+  },
 
   examples: [
     {
-      id: "gesture-bottom-sheet",
-      title: "Interactive Bottom Sheet",
-      description: "A comprehensive production mobile-first layout. Users can swipe down on the overhead grab handle or click the backdrop blur overlay to collapse the layout view.",
-      previewKey: "drawer-basic",
-      code: defaultExampleCode,
+      id: "drawer-default",
+      title: "Default Top Drawer Metrics View",
+      description: "Standard layout showing structural system profile logs collapsing cleanly from the top boundary track.",
+      previewKey: "drawer-default",
+      code: `import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
+
+export default function DrawerDefaultDemo() {
+  return (
+    <div className="w-full max-w-xl justify-center flex mx-auto">
+      <Drawer side="top">
+        <DrawerTrigger>
+          <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
+            View Application Metrics
+          </button>
+        </DrawerTrigger>
+
+        <DrawerContent>
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-lg font-bold text-fg">Workspace Profile Data</h3>
+              <p className="text-xs text-fg-muted mt-1">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>
+            </div>
+            
+            <div className="p-4 rounded-xl bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
+              <div className="flex justify-between"><span>Active Node:</span><span className="text-success-strong">edge-worker-asia</span></div>
+              <div className="flex justify-between"><span>SSL Matrix:</span><span className="text-fg font-medium">TLSv1.3 Certified</span></div>
+              <div className="flex justify-between"><span>Next Sync:</span><span>July 3, 2026</span></div>
+            </div>
+
+            <div className="pt-2">
+              <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
+                Acknowledge & Dismiss
+              </button>
+            </div>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "drawer-sides",
+      title: "Positional Entry Side Options",
+      description: "Demonstrates multiple distinct orientation modes across the screen view boundary, including bottom sheets, left shelves, and right sidebars.",
+      previewKey: "drawer-sides",
+      code: `import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
+
+export default function DrawerSidesDemo() {
+  return (
+    <div className="flex flex-wrap gap-4 items-center justify-center w-full max-w-2xl mx-auto">
+      {/* 1. Top Panel Overlay Layout */}
+      <Drawer side="top">
+        <DrawerTrigger>
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+            Open Top Drawer
+          </button>
+        </DrawerTrigger>
+        <DrawerContent>
+          <h3 className="text-base font-bold text-fg mb-2">Top Drawer</h3>
+          <p className="text-sm text-fg-muted">Drops down gracefully from the top boundary track. Excellent for temporary global metrics grids.</p>
+        </DrawerContent>
+      </Drawer>
+
+      {/* 2. Mobile-First Bottom Sheet Layout */}
+      <Drawer side="bottom">
+        <DrawerTrigger>
+          <button className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors">
+            Open Bottom Sheet
+          </button>
+        </DrawerTrigger>
+        <DrawerContent>
+          <h3 className="text-base font-bold text-fg mb-2">Bottom Drawer</h3>
+          <p className="text-sm text-fg-muted">Ideal for mobile dashboards and short settings panels. Swipe down on the handle bar to close.</p>
+        </DrawerContent>
+      </Drawer>
+
+      {/* 3. Right-Side Overlay Sidebar Panel */}
+      <Drawer side="right">
+        <DrawerTrigger>
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+            Open Right Drawer
+          </button>
+        </DrawerTrigger>
+        <DrawerContent>
+          <h3 className="text-base font-bold text-fg mb-2">Right Sidebar</h3>
+          <p className="text-sm text-fg-muted">Commonly utilized for desktop navigation overlays, filter menus, and file inspections.</p>
+        </DrawerContent>
+      </Drawer>
+
+      {/* 4. Left-Side Navigation Panel */}
+      <Drawer side="left">
+        <DrawerTrigger>
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+            Open Left Drawer
+          </button>
+        </DrawerTrigger>
+        <DrawerContent>
+          <h3 className="text-base font-bold text-fg mb-2">Left Sidebar Menu</h3>
+          <p className="text-sm text-fg-muted">Perfect configuration rule for supplementary collapsible navigation links or documentation indices.</p>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  );
+}`,
     },
   ],
 
   props: [
     {
+      name: "side",
+      type: '"top" | "bottom" | "left" | "right"',
+      defaultValue: '"bottom"',
+      description:
+        "Controls which side of the screen viewport boundary the sliding panel emerges from (top drops, bottom sheets, left shelves, or right sidebars).",
+    },
+    {
       name: "Drawer.children",
       type: "React.ReactNode",
-      description: "Accepts compound structural child instances and initiates the localized state provider context pipeline wrapper.",
+      description:
+        "Accepts your group of drawer trigger and layout content components, injecting the core interaction provider layer.",
     },
     {
       name: "DrawerTrigger.children",
       type: "React.ReactNode",
-      description: "The clickable interactive core element mapped to trigger the underlying state change opening handler.",
+      description:
+        "The clickable button or active wrapper element mapped to open the panel overlay layer.",
     },
     {
       name: "DrawerContent.children",
       type: "React.ReactNode",
-      description: "The layout items populated inside the scroll-locked sliding drawer container layer sheet.",
+      description:
+        "The custom inner items, forms, descriptions, or layouts to render inside the slide-locked presentation frame.",
     },
   ],
 };

@@ -1,12 +1,11 @@
 "use client";
 
 import Timeline from "@/components/ui/timeline/Timeline";
-
 import TimelineItem from "@/components/ui/timeline/TimelineItem";
 
 export function TimelineDefaultPreview() {
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full max-w-2xl mx-auto">
       <Timeline>
         <TimelineItem
           title="Milestone Initialization"
@@ -32,7 +31,7 @@ export function TimelineDefaultPreview() {
 
 export function TimelineProductPreview() {
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full max-w-2xl mx-auto">
       <Timeline>
         <TimelineItem
           title="Product Planning"
@@ -58,7 +57,7 @@ export function TimelineProductPreview() {
 
 export function TimelineEducationPreview() {
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full max-w-2xl mx-auto">
       <Timeline>
         <TimelineItem
           title="Foundations"
@@ -76,6 +75,27 @@ export function TimelineEducationPreview() {
           title="Advanced Topics"
           date="Month 3"
           description="Explored deeper concepts and completed a capstone project."
+        />
+      </Timeline>
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function TimelineVariantsPreview() {
+  return (
+    <div className="w-full max-w-md mx-auto p-4 bg-surface border border-border rounded-xl shadow-sm">
+      {/* Category 1: Standard Track Feed Status */}
+      <Timeline>
+        <TimelineItem
+          title="Internship Onboarding"
+          date="January 2025"
+          description="Joined the engineering group and initialized local sandbox terminal systems."
+        />
+        <TimelineItem
+          title="Component Delivery"
+          date="February 2025"
+          description="Designed and deployed modular compound layout collections into production repositories."
         />
       </Timeline>
     </div>

@@ -93,7 +93,7 @@ export default function Alert({
   return (
     <AlertContext.Provider value={{ severity, variant }}>
       <div 
-        className={`w-full sm:w-max max-w-full sm:max-w-100 flex items-center border p-3 gap-3 rounded-lg shadow-sm backdrop-blur-sm transition-all duration-200 ${combinedClasses} ${className}`}
+        className={`w-full max-w-full sm:max-w-100 flex items-center border p-3 gap-3 rounded-lg shadow-sm backdrop-blur-sm transition-all duration-200 ${combinedClasses} ${className}`}
         role="alert"
         {...props}
       >

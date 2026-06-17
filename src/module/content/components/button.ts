@@ -1,31 +1,22 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<Button>Save Changes</Button>`;
-
-const outlineExampleCode = `<Button variant="outline">Cancel</Button>`;
-
-const dangerExampleCode = `<Button variant="danger">Delete Account</Button>`;
-
-const sizesExampleCode = `<div className="flex items-center gap-4">
-  <Button size="sm">Small</Button>
-  <Button size="md">Medium</Button>
-  <Button size="lg">Large</Button>
-  <Button size="icon" aria-label="Add item">＋</Button>
-</div>`;
-
-const disabledExampleCode = `<Button disabled>Disabled Action</Button>`;
+const defaultExampleCode = `export default function ButtonDemo() {
+  return (
+    <Button>Save Changes</Button>
+  );
+}`;
 
 export const buttonDoc: ComponentDoc = {
   slug: "button",
   title: "Button",
   description:
-    "A foundational button component for triggering actions, supporting multiple visual variants, sizes, and states.",
+    "An interactive button used to submit forms, open dialogs, or trigger standalone operations across your application.",
 
   installation: {
     command: "cyan add button",
     manual: [
-      "Copy the button component file into your components/ui directory.",
-      "Ensure your global CSS includes your design system utility tokens (e.g., focus-ring-visible, bg-primary).",
+      "Copy the button component file into your local components/ui directory.",
+      "Ensure your global CSS file includes your design system tokens (e.g., focus-ring-visible, bg-primary).",
     ],
   },
 
@@ -34,41 +25,88 @@ export const buttonDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION MISSING - LEFT BLANK AS REQUESTED */
+
   examples: [
     {
-      id: "default",
-      title: "Primary",
-      description: "The default high-emphasis style used for the primary action on a page.",
-      previewKey: "button-default",
-      code: defaultExampleCode,
+      id: "core-variants",
+      title: "Core Style Variants",
+      description: "Bundled examples of common structural looks, including primary actions, bordered alternative selections, clean ghosts, and subtle secondary boxes.",
+      previewKey: "button-variants-core",
+      code: `import { Button } from "@/components/ui/button";
+
+export default function ButtonVariantsGroup() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {/* 1. Primary - Main action on a page */}
+      <Button variant="primary">Primary Action</Button>
+
+      {/* 2. Outline - Secondary neutral action */}
+      <Button variant="outline">Outline Choice</Button>
+
+      {/* 3. Ghost - Low-emphasis background-free option */}
+      <Button variant="ghost">Ghost Option</Button>
+
+      {/* 4. Subtle - Soft background accent */}
+      <Button variant="subtle">Subtle Box</Button>
+    </div>
+  );
+}`,
     },
     {
-      id: "outline",
-      title: "Outline",
-      description: "A secondary, neutral bordered button style designed for lower-emphasis actions.",
-      previewKey: "button-outline",
-      code: outlineExampleCode,
+      id: "semantic-variants",
+      title: "Status & Link Choices",
+      description: "A category covering system response buttons such as confirmation states, cautionary tones, info links, or destructive blocks.",
+      previewKey: "button-variants-semantic",
+      code: `import { Button } from "@/components/ui/button";
+
+export default function ButtonSemanticGroup() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {/* 1. Success - Confirm positive operations */}
+      <Button variant="success">Approve Progress</Button>
+
+      {/* 2. Warning - Cautionary actions */}
+      <Button variant="warning">Review Warnings</Button>
+
+      {/* 3. Info - Informational resources */}
+      <Button variant="info">Learn Details</Button>
+
+      {/* 4. Danger - Irreversible destructive commands */}
+      <Button variant="danger">Delete Account</Button>
+
+      {/* 5. Link - Minimal anchor style */}
+      <Button variant="link">Read Terms</Button>
+    </div>
+  );
+}`,
     },
     {
-      id: "danger",
-      title: "Destructive",
-      description: "Used specifically for high-risk or destructive actions, such as deleting data.",
-      previewKey: "button-danger",
-      code: dangerExampleCode,
-    },
-    {
-      id: "sizes",
-      title: "Sizes",
-      description: "Includes small, medium, large, and square icon-only scaling variants.",
-      previewKey: "button-sizes",
-      code: sizesExampleCode,
-    },
-    {
-      id: "disabled",
-      title: "Disabled State",
-      description: "Prevents interactions and shifts visual styling to clearly indicate an inactive state.",
-      previewKey: "button-disabled",
-      code: disabledExampleCode,
+      id: "sizes-and-states",
+      title: "Sizing Options & Disabled View",
+      description: "Bundled views displaying size proportions alongside a greyed-out deactivated layout.",
+      previewKey: "button-sizes-states",
+      code: `import { Button } from "@/components/ui/button";
+
+export default function ButtonSizesStatesGroup() {
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Category 1: Standard Heights & Icon Blocks */}
+      <div className="flex flex-wrap items-center gap-4">
+        <Button size="sm">Small (sm)</Button>
+        <Button size="md">Medium (md)</Button>
+        <Button size="lg">Large (lg)</Button>
+        <Button size="icon" aria-label="Add project">＋</Button>
+      </div>
+
+      {/* Category 2: Turned Off / Deactivated state */}
+      <div className="flex flex-wrap items-center gap-4">
+        <Button disabled variant="primary">Locked Main</Button>
+        <Button disabled variant="outline">Locked Outline</Button>
+      </div>
+    </div>
+  );
+}`,
     },
   ],
 
@@ -77,30 +115,35 @@ export const buttonDoc: ComponentDoc = {
       name: "variant",
       type: '"primary" | "outline" | "ghost" | "subtle" | "danger" | "link" | "info" | "success" | "warning"',
       defaultValue: '"primary"',
-      description: "Controls the background, border, and typography color layout tokens.",
+      description:
+        "Selects the background layout style, outer frame outline, and text accent color parameters.",
     },
     {
       name: "size",
       type: '"sm" | "md" | "lg" | "icon"',
       defaultValue: '"md"',
-      description: "Determines the sizing layout scale, target height, padding, and font metrics.",
+      description:
+        "Controls component proportions, shifting structural values between compact, default medium, large, or square icon paddings.",
     },
     {
       name: "children",
       type: "React.ReactNode",
-      description: "The component label, string content, or element layouts inside the button frame.",
+      description:
+        "The string content labels, icons, or custom layout elements placed inside the clickable frame.",
     },
     {
       name: "disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "When true, disables interactions and applies the native disabled DOM attributes.",
+      description:
+        "Stops all click interactions, blocks element focus tabs, and locks the visual presentation in an inactive state.",
     },
     {
       name: "className",
       type: "string",
       defaultValue: "undefined",
-      description: "Additional CSS class strings merged onto the button tag using the cn() utility.",
+      description:
+        "Custom style rules appended to the element wrapper layer using the standard cn() template utility.",
     },
   ],
 };

@@ -4,7 +4,7 @@ import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 
 export function SidebarProviderDefaultPreview() {
   return (
-    <div className="w-full">
+    <div className="w-full mx-auto">
       <SidebarProvider>
         <div className="flex h-112.5 w-full border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
           {/* Left Sidebar Frame Container */}
@@ -35,7 +35,7 @@ export function SidebarProviderDefaultPreview() {
 
 export function SidebarProviderNavigationPreview() {
   return (
-    <div className="w-full">
+    <div className="w-full mx-auto">
       <SidebarProvider>
         <div className="flex h-112.5 w-full border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
           <div className="w-64 bg-surface border-r border-border p-4">
@@ -71,7 +71,7 @@ export function SidebarProviderNavigationPreview() {
 
 export function SidebarProviderWorkspacePreview() {
   return (
-    <div className="w-full">
+    <div className="w-full mx-auto">
       <SidebarProvider>
         <div className="flex h-112.5 w-full border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
           <div className="w-64 bg-surface border-r border-border p-4">
@@ -103,4 +103,9 @@ export function SidebarProviderWorkspacePreview() {
       </SidebarProvider>
     </div>
   );
+}
+
+// Aliased layout hook for backwards document preview compatibility mapping
+export function SidebarProviderBasicPreview() {
+  return <SidebarProviderDefaultPreview />;
 }

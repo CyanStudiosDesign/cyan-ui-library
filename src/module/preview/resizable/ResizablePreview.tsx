@@ -4,7 +4,7 @@ import { Resizable } from "@/components/ui/resizable";
 
 export function ResizableHorizontalPreview() {
   return (
-    <div className="w-full">
+    <div className="w-full mx-auto">
       <Resizable
         className="h-96 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas"
         leftPanel={
@@ -24,7 +24,7 @@ export function ResizableHorizontalPreview() {
 
 export function ResizableVerticalPreview() {
   return (
-    <div className="w-full">
+    <div className="w-full mx-auto">
       <Resizable
         direction="vertical"
         className="h-96 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas"
@@ -45,7 +45,7 @@ export function ResizableVerticalPreview() {
 
 export function ResizableNestedPreview() {
   return (
-    <div className="w-full">
+    <div className="w-full mx-auto">
       <Resizable
         className="h-112.5 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas"
         leftPanel={
@@ -69,6 +69,34 @@ export function ResizableNestedPreview() {
           />
         }
       />
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function ResizableVariantsPreview() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full mx-auto">
+      {/* 1. Horizontal Split Layout */}
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-semibold text-fg-muted">Column Resizing (Horizontal)</span>
+        <Resizable
+          className="h-64 border border-border rounded-xl overflow-hidden bg-canvas"
+          leftPanel={<div className="h-full p-4 flex items-center justify-center bg-surface text-xs font-mono text-fg-muted">Left</div>}
+          rightPanel={<div className="h-full p-4 flex items-center justify-center bg-subtle/30 text-xs font-mono text-fg-muted">Right</div>}
+        />
+      </div>
+
+      {/* 2. Vertical Split Layout */}
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-semibold text-fg-muted">Row Resizing (Vertical)</span>
+        <Resizable
+          direction="vertical"
+          className="h-64 border border-border rounded-xl overflow-hidden bg-canvas"
+          leftPanel={<div className="w-full h-full p-4 flex items-center justify-center bg-surface text-xs font-mono text-fg-muted">Top</div>}
+          rightPanel={<div className="w-full h-full p-4 flex items-center justify-center bg-subtle/30 text-xs font-mono text-fg-muted">Bottom</div>}
+        />
+      </div>
     </div>
   );
 }

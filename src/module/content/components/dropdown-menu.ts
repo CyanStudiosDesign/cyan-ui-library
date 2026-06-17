@@ -1,47 +1,28 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<Dropdown>
-  <DropdownTrigger>Open Menu</DropdownTrigger>
-  <DropdownContent>
-    <DropdownItem>Profile</DropdownItem>
-    <DropdownItem>Settings</DropdownItem>
-  </DropdownContent>
-</Dropdown>`;
-
-const completeContextExampleCode = `<Dropdown>
-  <DropdownTrigger>Account Settings</DropdownTrigger>
-  <DropdownContent>
-    <DropdownLabel>My Account</DropdownLabel>
-    <DropdownItem href="/profile">Profile</DropdownItem>
-    <DropdownItem href="/settings">
-      Settings
-      <DropdownShortcut>⌘S</DropdownShortcut>
-    </DropdownItem>
-    
-    <DropdownSeparator />
-    
-    <DropdownSub label="Team Matrix">
-      <DropdownItem>Members</DropdownItem>
-      <DropdownItem>Permissions</DropdownItem>
-    </DropdownSub>
-    
-    <DropdownSeparator />
-    
-    <DropdownItem className="text-danger hover:bg-danger-subtle">Logout</DropdownItem>
-  </DropdownContent>
-</Dropdown>`;
+const defaultExampleCode = `export default function DropdownDemo() {
+  return (
+    <Dropdown>
+      <DropdownTrigger>Open Menu</DropdownTrigger>
+      <DropdownContent>
+        <DropdownItem>Profile</DropdownItem>
+        <DropdownItem>Settings</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}`;
 
 export const dropdownMenuDoc: ComponentDoc = {
   slug: "dropdown-menu",
-  title: "Dropdown",
+  title: "Dropdown Menu",
   description:
-    "A modular, compound dropdown ecosystem managed by context parameters, featuring support for cascading submenus, shortcut overlays, and native Next.js routing integrations.",
+    "An overlay menu list that pops down from a button click. It handles complex layout features like cascading multi-level submenus, keyboard shortcut labels, and native page navigation routing.",
 
   installation: {
     command: "cyan add dropdown-menu",
     manual: [
-      "Copy the dropdown primitive sub-files into your components/ui directory.",
-      "Ensure lucide-react is installed to support right-facing directional indicators.",
+      "Copy the dropdown primitive sub-files directly into your local components/ui directory.",
+      "Ensure lucide-react is installed in your setup to render the right-facing nested submenu arrow graphics.",
     ],
   },
 
@@ -55,49 +36,107 @@ export const dropdownMenuDoc: ComponentDoc = {
   DropdownShortcut, 
   DropdownSeparator, 
   DropdownSub 
-} from "@/components/ui/dropdown";`,
+} from "@/components/ui/dropdown-menu/DropDownMenu";`,
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION UNCHANGED */
   composition: {
-  name: "Dropdown",
-  children: [
-    { name: "DropdownTrigger" },
-    {
-      name: "DropdownContent",
-      children: [
-        { name: "DropdownLabel" },
-        { name: "DropdownSeparator" },
-        {
-          name: "DropdownItem",
-          children: [{ name: "DropdownShortcut" }],
-        },
-        {
-          name: "DropdownSub",
-          children: [
-            { name: "DropdownItem" },
-            { name: "DropdownItem" },
-          ],
-        },
-      ],
-    },
-  ],
-},
+    name: "Dropdown",
+    children: [
+      { name: "DropdownTrigger" },
+      {
+        name: "DropdownContent",
+        children: [
+          { name: "DropdownLabel" },
+          { name: "DropdownSeparator" },
+          {
+            name: "DropdownItem",
+            children: [{ name: "DropdownShortcut" }],
+          },
+          {
+            name: "DropdownSub",
+            children: [
+              { name: "DropdownItem" },
+              { name: "DropdownItem" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 
   examples: [
     {
-      id: "basic-usage",
-      title: "Basic Menu Configuration",
-      description: "A streamlined out-of-the-box dropdown menu containing structural conditional rendering sheets and standard text elements.",
-      previewKey: "dropdown-basic",
-      code: defaultExampleCode,
+      id: "dropdown-default",
+      title: "Default Basic Dropdown",
+      description: "A streamlined, lightweight popup overlay built for fast secondary actions.",
+      previewKey: "dropdown-default",
+      code: `import { 
+  Dropdown, 
+  DropdownTrigger, 
+  DropdownContent, 
+  DropdownItem 
+} from "@/components/ui/dropdown-menu/DropDownMenu";
+
+export default function DropdownDefaultDemo() {
+  return (
+    <div className="w-full max-w-xl flex justify-center mx-auto">
+      <Dropdown>
+        <DropdownTrigger>Open Menu</DropdownTrigger>
+        <DropdownContent>
+          <DropdownItem>Profile</DropdownItem>
+          <DropdownItem>Settings</DropdownItem>
+        </DropdownContent>
+      </Dropdown>
+    </div>
+  );
+}`,
     },
     {
-      id: "nested-submenus",
-      title: "Cascading Submenus & Shortcuts",
-      description: "Demonstrates complex structural compositions. Embeds isolated sub-context cascading trees and typographic shortcut labels inside organized option groups.",
-      previewKey: "dropdown-complete",
-      code: completeContextExampleCode,
+      id: "dropdown-standard",
+      title: "Standard Configured Dropdown",
+      description: "An advanced multi-tiered layout containing section text headers, horizontal division boundaries, hotkey shortcut blocks, and cascading side flyouts.",
+      previewKey: "dropdown-standard",
+      code: `import { 
+  Dropdown, 
+  DropdownTrigger, 
+  DropdownContent, 
+  DropdownLabel, 
+  DropdownItem, 
+  DropdownShortcut, 
+  DropdownSeparator, 
+  DropdownSub 
+} from "@/components/ui/dropdown-menu/DropDownMenu";
+
+export default function DropdownStandardDemo() {
+  return (
+    <div className="w-full max-w-xl flex justify-center mx-auto">
+      <Dropdown>
+        <DropdownTrigger>Account Settings</DropdownTrigger>
+        <DropdownContent>
+          <DropdownLabel>My Account</DropdownLabel>
+          <DropdownItem href="/profile">Profile</DropdownItem>
+          <DropdownItem href="/settings">
+            Settings
+            <DropdownShortcut>⌘S</DropdownShortcut>
+          </DropdownItem>
+          
+          <DropdownSeparator />
+          
+          <DropdownSub label="Team Matrix">
+            <DropdownItem>Members</DropdownItem>
+            <DropdownItem>Permissions</DropdownItem>
+          </DropdownSub>
+          
+          <DropdownSeparator />
+          
+          <DropdownItem className="text-danger hover:bg-danger-subtle">Logout</DropdownItem>
+        </DropdownContent>
+      </Dropdown>
+    </div>
+  );
+}`,
     },
   ],
 
@@ -105,29 +144,34 @@ export const dropdownMenuDoc: ComponentDoc = {
     {
       name: "DropdownItem.href",
       type: "string",
-      description: "Passing a routing target automatically renders a Next.js Link component wrapper to process immediate client-side route migrations.",
+      description:
+        "Passing a URL path or web destination address automatically converts the option row into an optimized Next.js navigation link.",
     },
     {
       name: "DropdownItem.onClick",
       type: "() => void",
-      description: "Action click interceptor execution routine fired right before resetting the root menu open parameter to false.",
+      description:
+        "The operations callback function executed right before the menu closes itself automatically.",
     },
     {
       name: "DropdownItem.disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "Locks component actions, strips pointer styles, and drops standard event propagation bubble trees.",
+      description:
+        "Locks down the row option selection, turning it translucent visually, changing the cursor look, and filtering out incoming click events.",
     },
     {
       name: "DropdownSub.label",
       type: "string",
-      description: "The text descriptor populated within the cascading cell item to mark the entrance vector of a sub-navigation frame.",
+      description:
+        "The row button text that acts as the entry hover point to pop out an accompanying side cascading submenu panel.",
     },
     {
       name: "DropdownTrigger.disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "Prevents dropdown presentation sheet tracking changes and dims button skin prominence.",
+      description:
+        "Deactivates the main launch button, preventing the menu block panel from dropping down or tracking visibility changes.",
     },
   ],
 };

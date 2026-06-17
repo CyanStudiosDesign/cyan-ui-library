@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   Accordion,
   AccordionContent,
@@ -7,41 +8,25 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const items = [
-  {
-    value: "shipping",
-    title: "How does shipping work?",
-    content:
-      "Orders are packed within 24 hours, and tracking details are shared by email.",
-  },
-  {
-    value: "returns",
-    title: "Can I return my order?",
-    content:
-      "You can return unused items within 30 days of delivery.",
-  },
-  {
-    value: "support",
-    title: "How do I contact support?",
-    content:
-      "Contact support through the help section in your account.",
-  },
-];
-
-function AccordionItems() {
-  return items.map((item) => (
-    <AccordionItem key={item.value} value={item.value}>
-      <AccordionTrigger>{item.title}</AccordionTrigger>
-      <AccordionContent>{item.content}</AccordionContent>
-    </AccordionItem>
-  ));
-}
+// --- Preview Components Mapping to component-doc Examples ---
 
 export function AccordionDefaultPreview() {
   return (
     <div className="w-full max-w-xl">
       <Accordion type="single" defaultValue="shipping">
-        <AccordionItems />
+        <AccordionItem value="shipping">
+          <AccordionTrigger>How does shipping work?</AccordionTrigger>
+          <AccordionContent>
+            Orders are packed within 24 hours, and tracking details are shared by email.
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="returns">
+          <AccordionTrigger>Can I return my order?</AccordionTrigger>
+          <AccordionContent>
+            You can return unused items within 30 days of delivery.
+          </AccordionContent>
+        </AccordionItem>
       </Accordion>
     </div>
   );
@@ -50,11 +35,20 @@ export function AccordionDefaultPreview() {
 export function AccordionMultiplePreview() {
   return (
     <div className="w-full max-w-xl">
-      <Accordion
-        type="multiple"
-        defaultValue={["shipping", "returns"]}
-      >
-        <AccordionItems />
+      <Accordion type="multiple" defaultValue={["shipping", "returns"]}>
+        <AccordionItem value="shipping">
+          <AccordionTrigger>Shipping information</AccordionTrigger>
+          <AccordionContent>
+            Orders are normally shipped within one business day.
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="returns">
+          <AccordionTrigger>Return policy</AccordionTrigger>
+          <AccordionContent>
+            Unused items can be returned within 30 days.
+          </AccordionContent>
+        </AccordionItem>
       </Accordion>
     </div>
   );
@@ -64,7 +58,10 @@ export function AccordionCollapsedPreview() {
   return (
     <div className="w-full max-w-xl">
       <Accordion type="single">
-        <AccordionItems />
+        <AccordionItem value="item-1">
+          <AccordionTrigger>Click to open</AccordionTrigger>
+          <AccordionContent>Surprise! Here is your content.</AccordionContent>
+        </AccordionItem>
       </Accordion>
     </div>
   );
@@ -75,22 +72,9 @@ export function AccordionDisabledPreview() {
     <div className="w-full max-w-xl">
       <Accordion type="single">
         <AccordionItem value="disabled">
-          <AccordionTrigger disabled>
-            This section is disabled
-          </AccordionTrigger>
-
+          <AccordionTrigger disabled>Locked Section</AccordionTrigger>
           <AccordionContent>
-            This content cannot be opened.
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="available">
-          <AccordionTrigger>
-            This section is available
-          </AccordionTrigger>
-
-          <AccordionContent>
-            This content can be opened normally.
+            This text can never be revealed because the header is turned off.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
