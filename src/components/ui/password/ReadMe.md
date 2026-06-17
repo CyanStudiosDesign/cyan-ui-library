@@ -34,16 +34,16 @@ Pass `passwordLength` to change the minimum character requirement enforced by th
 
 ## Strength Levels
 
-The strength score is calculated by counting how many of the 5 validation rules pass. Each level maps to a label and a bar color.
+The strength score is calculated by counting how many of the 5 validation rules pass. Bars fill left to right — the first `score` bars are colored, the rest stay muted.
 
-| Score | Level       | Bar Color        |
-| ----- | ----------- | ---------------- |
-| `0`   | Empty       | Muted (unfilled) |
-| `1`   | Weak        | Danger (red)     |
-| `2`   | Fair        | Warning (orange) |
-| `3`   | Good        | Yellow           |
-| `4`   | Strong      | Success (green)  |
-| `5`   | Very Strong | Success (green)  |
+| Score | Level       | Bar Color            |
+| ----- | ----------- | -------------------- |
+| `0`   | Empty       | Muted (all unfilled) |
+| `1`   | Weak        | Danger (red)         |
+| `2`   | Fair        | Warning (orange)     |
+| `3`   | Good        | Yellow               |
+| `4`   | Strong      | Success (green)      |
+| `5`   | Very Strong | Success (green)      |
 
 ## Validation Rules
 
@@ -74,11 +74,11 @@ The component uses design tokens from `globals.css`, such as:
 - `--color-warning`
 - `--color-success`
 
-The input is always `w-[400px]`. To make it fluid, replace that with `w-full` and wrap it in a sized container.
+The input container is always `w-100`. To make it fluid, replace that with `w-full` and wrap it in a sized container.
 
 ```tsx
 // Fixed width (default)
-<div className="w-[400px] ...">
+<div className="w-100 ...">
 
 // Full width
 <div className="w-full max-w-md ...">

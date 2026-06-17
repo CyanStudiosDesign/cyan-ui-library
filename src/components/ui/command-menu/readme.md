@@ -1,42 +1,8 @@
-# Command Component
+# Command Menu Component
 
-A fully composable, searchable, and accessible Command Palette component built with React, TypeScript, Tailwind CSS, and Lucide React.
+A compound command palette component with a modal overlay, live search filtering, grouped items, keyboard shortcuts, and an empty state. All sub-components share state via React context.
 
-Inspired by modern command interfaces such as Raycast, VS Code Command Palette, Spotlight Search, and Linear, this component provides a keyboard-first experience for navigation, actions, search, and productivity workflows.
-
----
-
-# Features
-
-* Compound Component Architecture
-* Searchable Command Palette
-* Keyword-Based Search
-* Ctrl / Cmd + K Support
-* Click Outside Detection
-* Escape Key Support
-* Body Scroll Lock
-* Empty State Handling
-* Grouped Commands
-* Disabled Commands
-* Keyboard Shortcut Display
-* Controlled Mode Support
-* Uncontrolled Mode Support
-* Accessibility Support
-* Context-Based State Management
-
----
-
-# Installation
-
-Required dependency:
-
-```bash
-npm install lucide-react
-```
-
----
-
-# Import
+## Import
 
 ```tsx
 import {
@@ -49,479 +15,196 @@ import {
   CommandEmpty,
   CommandShortcut,
   CommandSeparator,
-} from "@/components/ui/command";
+} from "@/components/ui/command/Command";
 ```
 
----
-
-# Uncontrolled Usage
-
-The simplest way to use the command palette.
+## Basic Usage
 
 ```tsx
 <Command>
-
-  <CommandTrigger>
-    Open Search
-  </CommandTrigger>
-
-  <CommandInput />
-
+  <CommandTrigger>Open Command Palette</CommandTrigger>
+  <CommandInput placeholder="Search..." />
   <CommandList>
-
-    <CommandItem>
-      Dashboard
-    </CommandItem>
-
-    <CommandItem>
-      Settings
-    </CommandItem>
-
+    <CommandGroup heading="Actions">
+      <CommandItem onSelect={() => console.log("New file")}>
+        New File
+      </CommandItem>
+      <CommandItem onSelect={() => console.log("Save")}>Save</CommandItem>
+    </CommandGroup>
+    <CommandEmpty>No results found.</CommandEmpty>
   </CommandList>
-
 </Command>
 ```
 
-In this mode the component manages its own open state internally.
+## With Shortcuts and Separator
 
----
+```tsx
+<Command>
+  <CommandTrigger>Search</CommandTrigger>
+  <CommandInput />
+  <CommandList>
+    <CommandGroup heading="Navigation">
+      <CommandItem onSelect={() => router.push("/dashboard")}>
+        Dashboard
+        <CommandShortcut>⌘D</CommandShortcut>
+      </CommandItem>
+      <CommandItem onSelect={() => router.push("/settings")}>
+        Settings
+        <CommandShortcut>⌘S</CommandShortcut>
+      </CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Account">
+      <CommandItem onSelect={() => signOut()}>Sign Out</CommandItem>
+    </CommandGroup>
+    <CommandEmpty>No results found.</CommandEmpty>
+  </CommandList>
+</Command>
+```
 
-# Controlled Usage
+## Controlled Usage
 
-Useful when the parent component needs full control.
+Manage open state from outside the component using `open` and `onOpenChange`.
 
 ```tsx
 const [open, setOpen] = useState(false);
 
-<Command
-  open={open}
-  onOpenChange={setOpen}
->
-  ...
-</Command>
-```
+<button onClick={() => setOpen(true)}>Open</button>
 
-Use controlled mode when:
-
-* Opening from a navbar search button
-* Opening from a sidebar action
-* Programmatic control is required
-* Global application search is implemented
-
----
-
-# Complete Example
-
-```tsx
-<Command>
-
-  <CommandTrigger>
-    Search Commands
-  </CommandTrigger>
-
+<Command open={open} onOpenChange={setOpen}>
   <CommandInput />
-
   <CommandList>
-
-    <CommandGroup heading="Navigation">
-
-      <CommandItem
-        keywords={["dashboard", "home"]}
-        onSelect={() => console.log("Dashboard")}
-      >
-        Dashboard
-
-        <CommandShortcut>
-          ⌘D
-        </CommandShortcut>
-      </CommandItem>
-
-      <CommandItem
-        keywords={["settings", "preferences"]}
-      >
-        Settings
-
-        <CommandShortcut>
-          ⌘S
-        </CommandShortcut>
-      </CommandItem>
-
-    </CommandGroup>
-
-    <CommandSeparator />
-
-    <CommandGroup heading="Actions">
-
-      <CommandItem>
-        Create Project
-      </CommandItem>
-
-      <CommandItem disabled>
-        Delete Workspace
-      </CommandItem>
-
-    </CommandGroup>
-
-    <CommandEmpty>
-      No results found.
-    </CommandEmpty>
-
+    <CommandItem onSelect={() => {}}>Option A</CommandItem>
   </CommandList>
-
 </Command>
 ```
 
----
+## Global Keyboard Shortcut
 
-# Keyboard Shortcuts
-
-The command palette can be opened globally using:
-
-```text
-Ctrl + K
-```
-
-or
-
-```text
-⌘ + K
-```
-
-Implementation:
+Enable `⌘K` / `Ctrl+K` to toggle the palette from anywhere on the page.
 
 ```tsx
-if (
-  e.key.toLowerCase() === "k" &&
-  (e.metaKey || e.ctrlKey)
-)
+<Command enableGlobalShortcut>
+  <CommandInput />
+  <CommandList>
+    <CommandItem onSelect={() => {}}>Option A</CommandItem>
+  </CommandList>
+</Command>
 ```
 
-Benefits:
-
-* Faster navigation
-* Better productivity
-* Familiar user experience
-
----
-
-# Search Functionality
-
-Search is built directly into the component.
-
-```tsx
-<CommandInput />
-```
-
-Each command can provide additional search keywords.
-
-```tsx
-<CommandItem
-  keywords={[
-    "dashboard",
-    "home",
-    "analytics"
-  ]}
->
-  Dashboard
-</CommandItem>
-```
-
-Searching for:
-
-```text
-home
-```
-
-or
-
-```text
-analytics
-```
-
-will still match Dashboard.
-
----
-
-# Body Scroll Lock
-
-When the command palette opens:
-
-```tsx
-document.body.style.overflow = "hidden";
-```
-
-Benefits:
-
-* Prevents background scrolling
-* Better modal behavior
-* Improved mobile experience
-* Cleaner user interaction
-
-When the command palette closes, the original overflow state is restored automatically.
-
----
-
-# Component Overview
+## Props
 
 ## Command
 
-Root provider component.
-
-Responsibilities:
-
-* Open state management
-* Search state management
-* Keyboard shortcut handling
-* Overlay rendering
-* Context distribution
-* Body scroll locking
-
-Supports:
-
-```tsx
-open?: boolean;
-onOpenChange?: (open: boolean) => void;
-```
-
----
+| Prop                   | Type                      | Default     | Description                                                          |
+| ---------------------- | ------------------------- | ----------- | -------------------------------------------------------------------- |
+| `children`             | `ReactNode`               | Required    | Sub-components to render inside the command palette.                 |
+| `open`                 | `boolean`                 | `undefined` | Controlled open state. Use with `onOpenChange` for controlled usage. |
+| `onOpenChange`         | `(open: boolean) => void` | `undefined` | Callback fired when the open state changes.                          |
+| `enableGlobalShortcut` | `boolean`                 | `false`     | Enables `⌘K` / `Ctrl+K` to toggle the palette globally.              |
 
 ## CommandTrigger
 
-Opens the command palette.
-
-```tsx
-<CommandTrigger>
-  Search
-</CommandTrigger>
-```
-
----
+| Prop        | Type        | Default     | Description                                |
+| ----------- | ----------- | ----------- | ------------------------------------------ |
+| `children`  | `ReactNode` | Required    | Content of the trigger button.             |
+| `className` | `string`    | `undefined` | Adds custom classes to the trigger button. |
 
 ## CommandInput
 
-Search field component.
+| Prop          | Type     | Default                         | Description                               |
+| ------------- | -------- | ------------------------------- | ----------------------------------------- |
+| `placeholder` | `string` | `"Type a command or search..."` | Placeholder text for the search input.    |
+| `className`   | `string` | `undefined`                     | Adds custom classes to the input element. |
 
-Features:
-
-* Live filtering
-* Search synchronization
-* Built-in search icon
-
-```tsx
-<CommandInput
-  placeholder="Search commands..."
-/>
-```
-
----
+`CommandInput` also accepts all standard `input` props.
 
 ## CommandList
 
-Container for command items.
-
-Features:
-
-* Scrollable content
-* Maximum height handling
-* Listbox semantics
-
-```tsx
-<CommandList>
-  ...
-</CommandList>
-```
-
----
+| Prop        | Type        | Default     | Description                                                   |
+| ----------- | ----------- | ----------- | ------------------------------------------------------------- |
+| `children`  | `ReactNode` | Required    | `CommandGroup`, `CommandItem`, and `CommandEmpty` components. |
+| `className` | `string`    | `undefined` | Adds custom classes to the list wrapper.                      |
 
 ## CommandGroup
 
-Organizes commands into sections.
-
-```tsx
-<CommandGroup heading="Navigation">
-  ...
-</CommandGroup>
-```
-
-Behavior:
-
-* Group headings hide during search
-* Cleaner filtered results
-
----
+| Prop        | Type        | Default     | Description                                                           |
+| ----------- | ----------- | ----------- | --------------------------------------------------------------------- |
+| `children`  | `ReactNode` | Required    | `CommandItem` components for this group.                              |
+| `heading`   | `string`    | `undefined` | Group label shown above the items. Hidden when the user is searching. |
+| `className` | `string`    | `undefined` | Adds custom classes to the group wrapper.                             |
 
 ## CommandItem
 
-Selectable command row.
-
-Supports:
-
-```tsx
-onSelect
-disabled
-keywords
-```
-
-Example:
-
-```tsx
-<CommandItem
-  keywords={["profile", "account"]}
->
-  Profile
-</CommandItem>
-```
-
----
+| Prop        | Type         | Default     | Description                                                                |
+| ----------- | ------------ | ----------- | -------------------------------------------------------------------------- |
+| `children`  | `ReactNode`  | Required    | Content of the item — text, icons, `CommandShortcut`.                      |
+| `onSelect`  | `() => void` | `undefined` | Callback fired when the item is clicked. The palette closes automatically. |
+| `disabled`  | `boolean`    | `false`     | Disables the item.                                                         |
+| `keywords`  | `string[]`   | `[]`        | Extra search terms to match against, in addition to the visible text.      |
+| `className` | `string`     | `undefined` | Adds custom classes to the item button.                                    |
 
 ## CommandEmpty
 
-Appears when:
-
-```text
-Search Query Exists
-AND
-No Matching Commands Exist
-```
-
-Example:
-
-```tsx
-<CommandEmpty>
-  No commands found.
-</CommandEmpty>
-```
-
----
+| Prop        | Type        | Default     | Description                                           |
+| ----------- | ----------- | ----------- | ----------------------------------------------------- |
+| `children`  | `ReactNode` | Required    | Message to show when no items match the search query. |
+| `className` | `string`    | `undefined` | Adds custom classes to the empty state wrapper.       |
 
 ## CommandShortcut
 
-Displays keyboard shortcuts.
-
-```tsx
-<CommandShortcut>
-  ⌘K
-</CommandShortcut>
-```
-
-Output:
-
-```text
-Search                    ⌘K
-```
-
----
+| Prop        | Type        | Default     | Description                                      |
+| ----------- | ----------- | ----------- | ------------------------------------------------ |
+| `children`  | `ReactNode` | Required    | Shortcut label to display (e.g. `⌘K`, `Ctrl+S`). |
+| `className` | `string`    | `undefined` | Adds custom classes to the shortcut span.        |
 
 ## CommandSeparator
 
-Visual divider between command groups.
+| Prop            | Type      | Default     | Description                                                                                      |
+| --------------- | --------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| `className`     | `string`  | `undefined` | Adds custom classes to the separator element.                                                    |
+| `alwaysVisible` | `boolean` | `false`     | Forces the separator to show even when the user is searching. By default it hides during search. |
+
+## Search Behavior
+
+`CommandInput` filters `CommandItem` components in real time. An item is visible if its text content or any of its `keywords` include the search query (case-insensitive). Use `keywords` to add hidden aliases.
 
 ```tsx
-<CommandSeparator />
+// Matches "new file", "create", and "add document"
+<CommandItem keywords={["create", "add document"]}>New File</CommandItem>
 ```
 
-Automatically hides during search.
+Group headings and `CommandSeparator` are hidden automatically while searching.
 
----
+## Styling
 
-# Disabled Commands
+The component uses design tokens from `globals.css`, such as:
 
-Commands can be disabled.
+- `--color-surface`
+- `--color-border`
+- `--color-fg`
+- `--color-fg-muted`
+- `--color-fg-subtle`
+- `--color-subtle`
+- `--shadow-2xl`
+- `focus-ring-visible`
+
+The modal panel is always `w-xs` and centered in the viewport. To change the width update the class directly on the inner container div.
 
 ```tsx
-<CommandItem disabled>
-  Delete Workspace
-</CommandItem>
+// Default
+<div className="w-xs ...">
+
+// Wider
+<div className="w-sm ...">
 ```
 
-Disabled behavior:
+## Notes
 
-* Cannot be clicked
-* Cannot execute actions
-* Reduced opacity
-* Cursor disabled
-
-Applied styles:
-
-```text
-opacity-50
-cursor-not-allowed
-pointer-events-none
-```
-
----
-
-# Empty State Handling
-
-The component automatically tracks visible commands.
-
-Each command registers itself through the provider.
-
-```tsx
-registerItem(...)
-```
-
-and unregisters itself when removed.
-
-```tsx
-unregisterItem(...)
-```
-
-This enables accurate empty-state detection.
-
----
-
-# Overlay Behavior
-
-The command menu renders as a modal overlay.
-
-Features:
-
-* Fixed positioning
-* Centered layout
-* Backdrop blur
-* Darkened background
-
-```tsx
-fixed inset-0
-bg-black/50
-backdrop-blur-sm
-```
-
-Benefits:
-
-* Better focus
-* Cleaner UI
-* Professional modal experience
-
----
-
-# Accessibility
-
-Includes:
-
-```tsx
-role="listbox"
-role="group"
-role="option"
-```
-
-Benefits:
-
-* Screen reader compatibility
-* Semantic structure
-* Improved accessibility
-
----
-
-# Context Architecture
-
-The component uses React Context to manage:
-
-```tsx
-isOpen
-searchQuery
-visibleItemsCount
-registerItem
-unregisterItem
-```
+- `Command` is a `"use client"` component and must run in the browser.
+- All sub-components must be rendered inside a `<Command>` wrapper — they read open state and search query via React context and will throw if used outside.
+- The palette closes automatically when an item is selected, when `Escape` is pressed, or when the user clicks outside the modal.
+- When the palette is open, `document.body` overflow is set to `hidden` to prevent background scrolling.
+- `CommandTrigger` must be a direct child of `Command` — it is extracted from children and rendered outside the modal overlay.
+- `CommandEmpty` only renders when the search query is non-empty and no items are visible.
+- `lucide-react` is required for the `Search` icon used in `CommandInput`.
