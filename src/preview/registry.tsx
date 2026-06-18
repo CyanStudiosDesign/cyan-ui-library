@@ -328,6 +328,7 @@ import Switch from "@/components/ui/switch/Switch";
 import Password from "@/components/ui/password/Password";
 import { cn } from "@/lib/utils";
 import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
+
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
 
