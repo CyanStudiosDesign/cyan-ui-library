@@ -2,6 +2,7 @@ import type { ComponentDoc } from "@/module/types/component-doc";
 import { Text } from "@/components/ui/typography/Typography";
 import { CodeBlock } from "./CodeBlock";
 import { ComponentPreview } from "./ComponentPreview";
+import { CompositionTree } from "./CompositionTree";
 
 interface ComponentPageProps {
   doc: ComponentDoc;
@@ -11,13 +12,13 @@ export function ComponentPage({ doc }: ComponentPageProps) {
   const primaryExample = doc.examples[0];
 
   return (
-    <article className="flex min-w-0 flex-col gap-12">
+    <article className="flex min-w-0 flex-col gap-8">
       <header className="flex flex-col gap-3">
         <Text variant="h1">{doc.title}</Text>
-        <Text variant="para">{doc.description}</Text>
+        <Text variant="muted">{doc.description}</Text>
       </header>
-
-      {primaryExample ? (
+      <div className="flex flex-col gap-12">
+        {primaryExample ? (
         <div id="preview" className="scroll-mt-20">
           <ComponentPreview
             previewKey={primaryExample.previewKey}
@@ -32,16 +33,10 @@ export function ComponentPage({ doc }: ComponentPageProps) {
         </div>
       ) : null}
 
-      <div
-        id="installation"
-        className="flex scroll-mt-20 flex-col gap-4"
-      >
+      <div id="installation" className="flex scroll-mt-20 flex-col gap-4">
         <Text variant="h2">Installation</Text>
 
-        <CodeBlock
-          code={doc.installation.command}
-          language="terminal"
-        />
+        <CodeBlock code={doc.installation.command} language="terminal" />
 
         {doc.installation.manual?.length ? (
           <div className="flex flex-col gap-3">
@@ -58,27 +53,30 @@ export function ComponentPage({ doc }: ComponentPageProps) {
         ) : null}
       </div>
 
-      <div
-        id="usage"
-        className="flex scroll-mt-20 flex-col gap-4"
-      >
+      <div id="usage" className="flex scroll-mt-20 flex-col gap-4">
         <Text variant="h2">Usage</Text>
 
-        <CodeBlock
-          code={doc.usage.importCode}
-          language="tsx"
-        />
+        <CodeBlock code={doc.usage.importCode} language="tsx" />
 
-        <CodeBlock
-          code={doc.usage.exampleCode}
-          language="tsx"
-        />
+        <CodeBlock code={doc.usage.exampleCode} language="tsx" />
       </div>
 
-      <div
-        id="examples"
-        className="flex scroll-mt-20 flex-col gap-6"
-      >
+      {doc.composition ? (
+        <div id="composition" className="flex scroll-mt-20 flex-col gap-4">
+          <Text variant="h2">Composition</Text>
+
+          <Text variant="muted">
+            Use this composition to build{" "}
+            <span className="font-semibold">{doc.title}</span>.
+          </Text>
+
+          <div className="rounded-lg border border-border p-6 bg-surface bg-muted/20">
+            <CompositionTree node={doc.composition} />
+          </div>
+        </div>
+      ) : null}
+
+      <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
         <Text variant="h2">Examples</Text>
 
         <div className="flex flex-col gap-12">
@@ -92,9 +90,7 @@ export function ComponentPage({ doc }: ComponentPageProps) {
                 <Text variant="h3">{example.title}</Text>
 
                 {example.description ? (
-                  <Text variant="muted">
-                    {example.description}
-                  </Text>
+                  <Text variant="muted">{example.description}</Text>
                 ) : null}
               </div>
 
@@ -115,10 +111,7 @@ export function ComponentPage({ doc }: ComponentPageProps) {
         </div>
       </div>
 
-      <div
-        id="api-reference"
-        className="flex scroll-mt-20 flex-col gap-4"
-      >
+      <div id="api-reference" className="flex scroll-mt-20 flex-col gap-4">
         <Text variant="h2">API Reference</Text>
 
         <div className="overflow-x-auto rounded-lg border border-border">
@@ -158,15 +151,11 @@ export function ComponentPage({ doc }: ComponentPageProps) {
                   </td>
 
                   <td className="px-4 py-3 align-top">
-                    <Text variant="small">
-                      {prop.defaultValue ?? "-"}
-                    </Text>
+                    <Text variant="small">{prop.defaultValue ?? "-"}</Text>
                   </td>
 
                   <td className="px-4 py-3 align-top">
-                    <Text variant="muted">
-                      {prop.description}
-                    </Text>
+                    <Text variant="muted">{prop.description}</Text>
                   </td>
                 </tr>
               ))}
@@ -174,6 +163,8 @@ export function ComponentPage({ doc }: ComponentPageProps) {
           </table>
         </div>
       </div>
+      </div>
+      
     </article>
   );
 }

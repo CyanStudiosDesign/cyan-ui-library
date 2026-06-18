@@ -6,31 +6,38 @@ interface ContextMenuItemProps {
   children?: React.ReactNode;
   separator?: boolean;
   disabled?: boolean;
+  className?: string;
 }
 
 export function ContextMenuItem({
   children,
   separator,
   disabled,
+  className
 }: ContextMenuItemProps) {
   if (separator) {
-    return <div className="my-1 border-t border-border" />;
+    return <hr 
+        // 3. Merge custom classNames onto the separator if needed
+        className={cn("-mx-4 my-1 border-t border-border/80", className)} 
+      />;
   }
 
   return (
     <button
+      type="button"
       disabled={disabled}
       className={cn(
-        "w-full rounded-md",
-        "px-3 py-2 sm:px-4 sm:py-3",
-        "text-left text-sm sm:text-base",
+        "flex w-full items-center justify-between rounded-3xl", 
+        "px-3 py-2",         
+        "text-left text-sm text-fg",  
         "transition-colors",
-        disabled
-          ? "cursor-not-allowed bg-disabled text-fg-subtle"
-          : "text-fg hover:bg-subtle",
+        "hover:bg-subtle focus:bg-subtle focus:outline-none",
+        "disabled:opacity-50 disabled:cursor-not-allowed"
       )}
     >
-      {children}
+      <div className="flex w-full items-center gap-2">
+        {children}
+      </div>
     </button>
   );
 }

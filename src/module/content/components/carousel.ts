@@ -1,65 +1,32 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<Carousel 
-  slides={[
-    <div className="h-64 bg-primary/10 text-primary flex items-center justify-center font-bold text-xl rounded-xl">Slide 1</div>,
-    <div className="h-64 bg-info/10 text-info flex items-center justify-center font-bold text-xl rounded-xl">Slide 2</div>,
-    <div className="h-64 bg-success/10 text-success flex items-center justify-center font-bold text-xl rounded-xl">Slide 3</div>
-  ]}
-  navStyle="outside"
-  indicator="dots"
-/>`;
+const defaultExampleCode = `export default function CarouselDemo() {
+  const slides = [
+    <div key="1" className="h-64 bg-primary/10 text-primary flex items-center justify-center font-bold text-xl rounded-xl">Slide 1</div>,
+    <div key="2" className="h-64 bg-info/10 text-info flex items-center justify-center font-bold text-xl rounded-xl">Slide 2</div>,
+    <div key="3" className="h-64 bg-success/10 text-success flex items-center justify-center font-bold text-xl rounded-xl">Slide 3</div>
+  ];
 
-const multiItemGridExampleCode = `<Carousel 
-  slides={[
-    <div className="p-6 bg-surface border border-border rounded-xl text-center shadow-sm">Product A</div>,
-    <div className="p-6 bg-surface border border-border rounded-xl text-center shadow-sm">Product B</div>,
-    <div className="p-6 bg-surface border border-border rounded-xl text-center shadow-sm">Product C</div>,
-    <div className="p-6 bg-surface border border-border rounded-xl text-center shadow-sm">Product D</div>,
-    <div className="p-6 bg-surface border border-border rounded-xl text-center shadow-sm">Product E</div>,
-    <div className="p-6 bg-surface border border-border rounded-xl text-center shadow-sm">Product F</div>
-  ]}
-  perView={3}
-  scrollBy={3}
-  gap={16}
-  navStyle="outside"
-  indicator="numbers"
-/>`;
-
-const insideNavigationExampleCode = `<Carousel 
-  slides={[
-    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=60" alt="Gallery 1" className="h-72 w-full object-cover rounded-lg" />,
-    <img src="https://images.unsplash.com/photo-1472214222541-d510753a4707?w=800&auto=format&fit=crop&q=60" alt="Gallery 2" className="h-72 w-full object-cover rounded-lg" />,
-    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&auto=format&fit=crop&q=60" alt="Gallery 3" className="h-72 w-full object-cover rounded-lg" />
-  ]}
-  navStyle="inside"
-  indicator="none"
-/>`;
-
-const autoplayProgressExampleCode = `<Carousel 
-  slides={[
-    <div className="h-48 bg-neutral-900 text-white flex items-center justify-center text-lg rounded-xl">Announcements Banner One</div>,
-    <div className="h-48 bg-neutral-900 text-white flex items-center justify-center text-lg rounded-xl">Announcements Banner Two</div>,
-    <div className="h-48 bg-neutral-900 text-white flex items-center justify-center text-lg rounded-xl">Announcements Banner Three</div>
-  ]}
-  autoplay
-  interval={3000}
-  speedFactor={0.06}
-  navStyle="none"
-  indicator="progress"
-/>`;
+  return (
+    <Carousel 
+      slides={slides}
+      navStyle="outside"
+      indicator="dots"
+    />
+  );
+}`;
 
 export const carouselDoc: ComponentDoc = {
   slug: "carousel",
   title: "Carousel",
   description:
-    "A smooth, hardware-accelerated slider engine powered by custom Linear Interpolation (LERP) physics, built to handle fluid multi-item touch and mouse dragging gestures natively.",
+    "A flexible slide presentation system that handles swipe and click translations, supporting variable items per view, custom indicators, and smooth autoplay cycling frames.",
 
   installation: {
     command: "cyan add carousel",
     manual: [
-      "Copy the carousel component file into your components/ui directory.",
-      "Ensure lucide-react is installed for rendering control arrows.",
+      "Copy the carousel component files directly into your local components/ui directory.",
+      "Ensure you have your layout utility configuration initialized for absolute tracker slide flows.",
     ],
   },
 
@@ -70,32 +37,113 @@ export const carouselDoc: ComponentDoc = {
 
   examples: [
     {
-      id: "default-slider",
-      title: "Default Configuration",
-      description: "A standard viewport layout showing one full-width slide block at a time paired with outside navigation links and structural tracking dots.",
+      id: "carousel-default",
+      title: "Default Outside Controls Layout",
+      description: "Standard slide rendering configuration featuring external navigation arrow sets paired with bottom status dots.",
       previewKey: "carousel-default",
-      code: defaultExampleCode,
+      code: `import { Carousel } from "@/components/ui/carousel";
+
+export default function CarouselDefaultDemo() {
+  const basicSlides = [
+    <div key="1" className="h-64 bg-primary/10 text-primary flex items-center justify-center font-bold text-xl rounded-xl">Slide 1</div>,
+    <div key="2" className="h-64 bg-info/10 text-info flex items-center justify-center font-bold text-xl rounded-xl">Slide 2</div>,
+    <div key="3" className="h-64 bg-success/10 text-success flex items-center justify-center font-bold text-xl rounded-xl">Slide 3</div>
+  ];
+
+  return (
+    <div className="w-full max-w-xl px-12 mx-auto">
+      <Carousel 
+        slides={basicSlides}
+        navStyle="outside"
+        indicator="dots"
+      />
+    </div>
+  );
+}`,
     },
     {
-      id: "multi-item-grid",
-      title: "Product Grid (Multi-Item)",
-      description: "Displays several column nodes at once using multi-view math calculations. Navigates in chunks using identical perView and scrollBy metrics.",
-      previewKey: "carousel-grid",
-      code: multiItemGridExampleCode,
+      id: "carousel-multi-item",
+      title: "Multi-Item Grid Track",
+      description: "Displays multiple slide cards inside the viewport tracks concurrently, advancing in custom batches.",
+      previewKey: "carousel-multi-item",
+      code: `import { Carousel } from "@/components/ui/carousel";
+
+export default function CarouselMultiItemDemo() {
+  const productSlides = [
+    <div key="A" className="p-6 bg-surface border border-border rounded-xl text-fg text-center shadow-sm font-medium">Product A</div>,
+    <div key="B" className="p-6 bg-surface border border-border rounded-xl text-fg text-center shadow-sm font-medium">Product B</div>,
+    <div key="C" className="p-6 bg-surface border border-border rounded-xl text-fg text-center shadow-sm font-medium">Product C</div>,
+    <div key="D" className="p-6 bg-surface border border-border rounded-xl text-fg text-center shadow-sm font-medium">Product D</div>,
+    <div key="E" className="p-6 bg-surface border border-border rounded-xl text-fg text-center shadow-sm font-medium">Product E</div>,
+    <div key="F" className="p-6 bg-surface border border-border rounded-xl text-fg text-center shadow-sm font-medium">Product F</div>
+  ];
+
+  return (
+    <div className="w-full max-w-4xl px-12 mx-auto">
+      <Carousel 
+        slides={productSlides}
+        perView={3}
+        scrollBy={3}
+        gap={16}
+        navStyle="outside"
+        indicator="numbers"
+      />
+    </div>
+  );
+}`,
     },
     {
-      id: "inside-gallery",
-      title: "Gallery Frame (Inside Navigation)",
-      description: "Positions clickable interaction buttons inside the relative bounding viewport overlay layer, an optimized layout framework for image galleries.",
+      id: "carousel-gallery",
+      title: "Inline Media Gallery",
+      description: "Overlays clean visual pointer overlays directly inside asset bounds while hiding bottom indicator tags.",
       previewKey: "carousel-gallery",
-      code: insideNavigationExampleCode,
+      code: `import { Carousel } from "@/components/ui/carousel";
+
+export default function CarouselGalleryDemo() {
+  const imageSlides = [
+    <img key="img1" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=60" alt="Gallery 1" className="h-72 w-full object-cover rounded-lg" />,
+    <img key="img2" src="https://images.unsplash.com/photo-1472214222541-d510753a4707?w=800&auto=format&fit=crop&q=60" alt="Gallery 2" className="h-72 w-full object-cover rounded-lg" />,
+    <img key="img3" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&auto=format&fit=crop&q=60" alt="Gallery 3" className="h-72 w-full object-cover rounded-lg" />
+  ];
+
+  return (
+    <div className="w-full max-w-2xl mx-auto">
+      <Carousel 
+        slides={imageSlides}
+        navStyle="inside"
+        indicator="none"
+      />
+    </div>
+  );
+}`,
     },
     {
-      id: "autoplay-progress",
-      title: "Autoplay Banner & Progress",
-      description: "Enables programmatic slide shifting loops backed by mouse hover tracking listeners and a continuous linear visual timing strip at the baseline.",
+      id: "carousel-autoplay",
+      title: "Autoplay Announcement Banner",
+      description: "Auto-cycling presentation block tracking without navigation elements, featuring a linear progress timeline bar.",
       previewKey: "carousel-autoplay",
-      code: autoplayProgressExampleCode,
+      code: `import { Carousel } from "@/components/ui/carousel";
+
+export default function CarouselAutoplayDemo() {
+  const bannerSlides = [
+    <div key="b1" className="h-48 bg-neutral-900 text-white flex items-center justify-center text-lg rounded-xl">Announcements Banner One</div>,
+    <div key="b2" className="h-48 bg-neutral-900 text-white flex items-center justify-center text-lg rounded-xl">Announcements Banner Two</div>,
+    <div key="b3" className="h-48 bg-neutral-900 text-white flex items-center justify-center text-lg rounded-xl">Announcements Banner Three</div>
+  ];
+
+  return (
+    <div className="w-full max-w-3xl mx-auto">
+      <Carousel 
+        slides={bannerSlides}
+        autoplay
+        interval={3000}
+        speedFactor={0.06}
+        navStyle="none"
+        indicator="progress"
+      />
+    </div>
+  );
+}`,
     },
   ],
 
@@ -103,56 +151,57 @@ export const carouselDoc: ComponentDoc = {
     {
       name: "slides",
       type: "React.ReactNode[]",
-      defaultValue: "[]",
-      description: "An array of custom template nodes or child components populated onto the internal sliding presentation layout.",
+      description:
+        "An array of elements or image nodes mapped directly onto individual container sliding tracks.",
     },
     {
       name: "perView",
       type: "number",
       defaultValue: "1",
-      description: "Controls the absolute density footprint slice allocated to calculate active card element flex-basis metrics.",
+      description:
+        "Configures how many slides display concurrently inside the primary window framework layout.",
     },
     {
       name: "scrollBy",
       type: "number",
       defaultValue: "1",
-      description: "Specifies the numerical index jump distance offset applied to the viewport when tracking shifts are executed.",
+      description:
+        "Controls the steps advanced upon trigger clicks (e.g., jump 3 elements forward at a time).",
     },
     {
       name: "gap",
       type: "number",
-      defaultValue: "16",
-      description: "Sets the row gutter separation spacing metric (in pixels) assigned to grid tracking layers and absolute slide frames.",
+      defaultValue: "0",
+      description:
+        "Sets the pixel gutter clearance space separating structural layout slide nodes.",
     },
     {
       name: "navStyle",
-      type: '"outside" | "inside" | "none"',
+      type: '"none" | "inside" | "outside"',
       defaultValue: '"outside"',
-      description: "Determines whether standard navigation chevron hooks map past slider bounds, float over active media content layers, or remain hidden.",
+      description:
+        "Changes where control arrows are placed. Use inside to float overlays, outside to pad borders, or none to deactivate.",
     },
     {
       name: "indicator",
-      type: '"dots" | "numbers" | "progress" | "none"',
-      defaultValue: '"none"',
-      description: "Switches the contextual footer feedback display format between active pagination bullets, fractional text numbers, or dynamic timing meters.",
+      type: '"none" | "dots" | "numbers" | "progress"',
+      defaultValue: '"dots"',
+      description:
+        "Sets the style of the index tracking nodes at the base of the carousel box frame.",
     },
     {
       name: "autoplay",
       type: "boolean",
       defaultValue: "false",
-      description: "When true, kicks off cyclic interval step increments that are temporarily halted when mouse pointer hover overrides register.",
+      description:
+        "When turned on, cyclically shifts active slider views forward automatically without user intervention.",
     },
     {
       name: "interval",
       type: "number",
-      defaultValue: "2500",
-      description: "The execution countdown tracking timer metric expressed in milliseconds used to advance active frame indexes during autoplay mode.",
-    },
-    {
-      name: "speedFactor",
-      type: "number",
-      defaultValue: "0.08",
-      description: "Alters the strict numerical LERP loop coefficient matrix. Lower parameters make the sliding momentum feel heavy and smooth; higher metrics generate snap responses.",
+      defaultValue: "3000",
+      description:
+        "The timeline millisecond buffer delay used between automated slide transition cycles.",
     },
   ],
 };

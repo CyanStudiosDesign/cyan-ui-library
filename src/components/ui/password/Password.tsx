@@ -48,8 +48,8 @@ const Password = ({ passwordLength = 6 }: PasswordProps) => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[var(--color-canvas)]">
-      <div className="w-[400px] space-y-3">
+    <div className="flex items-center">
+      <div className="w-100 space-y-3">
         {/* Input */}
         <div className="relative h-10">
           <input

@@ -5,12 +5,19 @@ import { CheckCircle2, AlertTriangle, XCircle, Info, X } from 'lucide-react';
 export type AlertSeverity = 'success' | 'info' | 'warning' | 'error';
 export type AlertVariant = 'subtle' | 'solid' | 'outline';
 
-interface AlertProps {
-  severity?: AlertSeverity;
-  variant?: AlertVariant;
-  title: string;
-  description: string;
-  onClose?: () => void;
+interface AlertContextProps {
+  severity: AlertSeverity;
+  variant: AlertVariant;
+}
+
+const AlertContext = React.createContext<AlertContextProps | undefined>(undefined);
+
+function useAlertContext() {
+  const context = React.useContext(AlertContext);
+  if (!context) {
+    throw new Error('Alert sub-components must be rendered within an <Alert /> provider');
+  }
+  return context;
 }
 
 // 1. Fixed Configuration Map: Maps directly to your exact CSS theme variables
@@ -65,52 +72,121 @@ const secondaryTextStyles: Record<AlertVariant, Record<AlertSeverity, string>> =
   },
 };
 
+/* ==========================================================================
+   Root Alert Component
+   ========================================================================== */
+interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
+  severity?: AlertSeverity;
+  variant?: AlertVariant;
+  children: React.ReactNode;
+}
+
 export default function Alert({
   severity = 'warning',
   variant = 'subtle',
-  title,
-  description,
-  onClose
+  className = '',
+  children,
+  ...props
 }: AlertProps) {
-  const { Icon, iconColor } = severityConfig[severity];
   const combinedClasses = variantStyles[variant][severity];
-  const secondaryColorClass = secondaryTextStyles[variant][severity];
 
+  return (
+    <AlertContext.Provider value={{ severity, variant }}>
+      <div 
+        className={`w-full max-w-full sm:max-w-100 flex items-center border p-3 gap-3 rounded-lg shadow-sm backdrop-blur-sm transition-all duration-200 ${combinedClasses} ${className}`}
+        role="alert"
+        {...props}
+      >
+        {children}
+      </div>
+    </AlertContext.Provider>
+  );
+}
+
+/* ==========================================================================
+   1. AlertIcon Component (Accepts optional custom icon override)
+   ========================================================================== */
+export interface AlertIconProps extends React.HTMLAttributes<HTMLDivElement> {
+  icon?: React.ComponentType<{ className?: string }>;
+}
+
+export function AlertIcon({ className = '', icon: CustomIcon, ...props }: AlertIconProps) {
+  const { severity, variant } = useAlertContext();
+  const { Icon: DefaultIcon, iconColor } = severityConfig[severity];
+  
+  // Use the passed custom icon if it exists, otherwise fall back to severity default
+  const Icon = CustomIcon || DefaultIcon;
+  
   // Dynamic Icon Color Rule: Force white icons on solid variant backgrounds
   const activeIconColor = variant === 'solid' ? 'text-fg-inverse' : iconColor;
 
   return (
+    <div className={`shrink-0 flex items-center justify-center ${className}`} {...props}>
+      <Icon className={`h-5 w-5 ${activeIconColor}`} />
+    </div>
+  );
+}
+
+/* ==========================================================================
+   2. AlertTitle Component
+   ========================================================================== */
+export interface AlertTitleProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
+
+export function AlertTitle({ className = '', children, ...props }: AlertTitleProps) {
+  return (
     <div 
-      className={`w-full sm:w-max max-w-full sm:max-w-100 flex items-center border p-3 gap-3 rounded-lg shadow-sm backdrop-blur-sm transition-all duration-200 ${combinedClasses}`}
-      role="alert"
+      className={`text-sm font-normal tracking-wide leading-tight wrap-break-words ${className}`}
+      {...props}
     >
-      {/* 1. Icon */}
-      <div className="shrink-0 flex items-center justify-center">
-        <Icon className={`h-5 w-5 ${activeIconColor}`} />
-      </div>
+      {children}
+    </div>
+  );
+}
 
-      {/* 2. Text Content */}
-      <div className="flex-1 min-w-0">
-        <div className="text-sm font-normal tracking-wide leading-tight wrap-break-words">
-          {title}
-        </div>
-        <div className={`text-xs mt-0.5 font-medium wrap-break-words ${secondaryColorClass}`}>
-          {description}
-        </div>
-      </div>
+/* ==========================================================================
+   3. AlertDescription Component
+   ========================================================================== */
+export interface AlertDescriptionProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
 
-      {/* 3. Close Button Cell */}
-      {onClose && (
-        <div className="shrink-0 flex items-center justify-center">
-          <button
-            onClick={onClose}
-            className="transition-all p-1 focus-ring-visible rounded-md opacity-70 hover:opacity-100 cursor-pointer"
-            aria-label="Close alert"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-      )}
+export function AlertDescription({ className = '', children, ...props }: AlertDescriptionProps) {
+  const { severity, variant } = useAlertContext();
+  const secondaryColorClass = secondaryTextStyles[variant][severity];
+
+  return (
+    <div 
+      className={`text-xs mt-0.5 font-medium wrap-break-words ${secondaryColorClass} ${className}`}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ==========================================================================
+   4. AlertAction Component
+   ========================================================================== */
+export interface AlertActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  onClose?: () => void;
+}
+
+export function AlertAction({ className = '', onClose, ...props }: AlertActionProps) {
+  if (!onClose) return null;
+
+  return (
+    <div className="shrink-0 flex items-center justify-center">
+      <button
+        type="button"
+        onClick={onClose}
+        className={`transition-all p-1 focus-ring-visible rounded-md opacity-70 hover:opacity-100 cursor-pointer ${className}`}
+        aria-label="Close alert"
+        {...props}
+      >
+        <X className="h-5 w-5" />
+      </button>
     </div>
   );
 }

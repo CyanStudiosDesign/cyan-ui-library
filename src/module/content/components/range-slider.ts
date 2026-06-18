@@ -1,45 +1,60 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<RangeSlider min={0} max={100} defaultValue={[40]}>
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-</RangeSlider>`;
+const defaultExampleCode = `import { RangeSlider, RangeSliderContent, RangeSliderThumb } from "@/components/ui/range-slider";
 
-const dualThumbExampleCode = `<RangeSlider min={0} max={1000} step={50} defaultValue={[250, 750]}>
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>`;
+export default function SliderDemo() {
+  return (
+    <RangeSlider min={0} max={100} defaultValue={[40]}>
+      <RangeSliderContent />
+      <RangeSliderThumb index={0} />
+    </RangeSlider>
+  );
+}`;
 
-const controlledExampleCode = `const ControlledRangeExample = () => {
-  const [range, setRange] = React.useState([20, 80]);
+const dynamicVariantsExampleCode = `import * as React from "react";
+import { RangeSlider, RangeSliderContent, RangeSliderThumb } from "@/components/ui/range-slider";
+
+export default function SliderVariantsGroup() {
+  const [range, setRange] = React.useState([250, 750]);
 
   return (
-    <div className="w-full max-w-sm p-6 bg-surface border border-border rounded-xl shadow-sm space-y-4 mx-auto">
-      <div className="flex justify-between text-xs font-mono text-fg-muted">
-        <span>Selected Bound Constraints:</span>
-        <span className="font-bold text-primary">[{range.join(" - ")}]</span>
+    <div className="flex flex-col gap-8 w-full max-w-sm mx-auto p-4 bg-surface border border-border rounded-xl shadow-sm">
+      {/* Category 1: Single Value Control Selector */}
+      <div className="space-y-1.5">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider">Volume Level (Single Thumb)</span>
+        <RangeSlider min={0} max={100} defaultValue={[40]}>
+          <RangeSliderContent />
+          <RangeSliderThumb index={0} />
+        </RangeSlider>
       </div>
-      <RangeSlider min={0} max={100} step={5} defaultValue={range} onChange={setRange}>
-        <RangeSliderContent />
-        <RangeSliderThumb index={0} />
-        <RangeSliderThumb index={1} />
-      </RangeSlider>
+
+      {/* Category 2: Dual Bound Interval Protection Filter */}
+      <div className="space-y-1.5">
+        <div className="flex justify-between items-center">
+          <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider">Price Bounds (Dual Thumb)</span>
+          <span className="text-xs font-mono font-bold text-primary">\${range[0]} - \${range[1]}</span>
+        </div>
+        <RangeSlider min={0} max={1000} step={50} defaultValue={range} onChange={setRange}>
+          <RangeSliderContent />
+          <RangeSliderThumb index={0} />
+          <RangeSliderThumb index={1} />
+        </RangeSlider>
+      </div>
     </div>
   );
-};`;
+}`;
 
 export const rangeSliderDoc: ComponentDoc = {
   slug: "range-slider",
   title: "Range Slider",
   description:
-    "A highly composable range slider supporting single value inputs or dual-thumb range boundaries, complete with step quantization, swipe gestures, and active collision containment.",
+    "An interactive track slider supporting single values or double-ended range boundaries. It features automated step snapping, mobile touch swipe support, and built-in handle overlap collision tracking.",
 
   installation: {
     command: "cyan add range-slider",
     manual: [
-      "Copy the range-slider files into your components/ui directory tree.",
-      "Verify that your design system colors include mapping setups for var(--color-primary) layers.",
+      "Copy the range-slider component file directly into your local components/ui directory.",
+      "Verify that your global CSS setup exposes your core color variables (such as var(--color-primary)) correctly.",
     ],
   },
 
@@ -48,27 +63,30 @@ export const rangeSliderDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION UNCHANGED */
+  composition: {
+    name: "RangeSlider",
+    children: [
+      { name: "RangeSliderContent" },
+      { name: "RangeSliderThumb" },
+      { name: "RangeSliderThumb" },
+    ],
+  },
+
   examples: [
     {
       id: "single-thumb",
-      title: "Single Value Control",
-      description: "A clean horizontal track containing a solitary control node, ideal for setting linear scalar variables like volume levels or asset ratings.",
+      title: "Single Handle Control",
+      description: "The classic horizontal track containing a single adjustment knob, ideal for general metrics like audio volume levels or lighting adjustments.",
       previewKey: "slider-single",
       code: defaultExampleCode,
     },
     {
-      id: "dual-thumb",
-      title: "Dual Bound Selection",
-      description: "Instantiates a pair of slider handles mapped to calculate interval distributions. Best utilized on budget forms, age brackets, or complex database search filters.",
-      previewKey: "slider-dual",
-      code: dualThumbExampleCode,
-    },
-    {
-      id: "controlled-state",
-      title: "State Integration Hub",
-      description: "Demonstrates controlled integration behavior. Syncs handle arrays into local state records to drive active text nodes or external layout graphs dynamically.",
-      previewKey: "slider-controlled",
-      code: controlledExampleCode,
+      id: "range-arrangements",
+      title: "Interval Bounds & Sliders",
+      description: "Bundled layouts displaying standard linear single-knob pickers alongside a double-ended price bracket selector configuration.",
+      previewKey: "slider-variants",
+      code: dynamicVariantsExampleCode,
     },
   ],
 
@@ -77,42 +95,49 @@ export const rangeSliderDoc: ComponentDoc = {
       name: "min",
       type: "number",
       defaultValue: "0",
-      description: "The baseline floor value threshold limit established at the absolute left edge coordinate of the slider viewport container structure.",
+      description:
+        "The absolute lowest value possible, matching the far left edge boundary of the slider track.",
     },
     {
       name: "max",
       type: "number",
       defaultValue: "100",
-      description: "The absolute ceiling variable boundary value locked to the terminal right margin node point.",
+      description:
+        "The highest possible threshold value, locking coordinates to the maximum rightmost point.",
     },
     {
       name: "step",
       type: "number",
       defaultValue: "1",
-      description: "The strict delta interval constraint used to clamp drag math results and round coordinate points to precise increments.",
+      description:
+        "The incremental numerical bracket snap constraint used to round cursor dragging coordinates to clean values.",
     },
     {
       name: "defaultValue",
       type: "number[]",
       defaultValue: "[20, 80]",
-      description: "An array parameter configuring track indices. Array lengths determine whether the instance is treated as a single handle or standard range bar.",
+      description:
+        "An array tracking starting points. Passing one index renders a single thumb slider, while a two-item array instantiates a range slider.",
     },
     {
       name: "colorScheme",
       type: "string",
       defaultValue: '"var(--color-primary)"',
-      description: "Determines the background inline color applied over active track highlight fill areas and thumb perimeter borders.",
+      description:
+        "The color rule applied across the active filled track area and the circular outline rings of the thumbs.",
     },
     {
       name: "disabled",
       type: "boolean",
       defaultValue: "false",
-      description: "Strips out pointer events, locks global click event captures, drops opacity layout depths, and removes nodes from focus chains.",
+      description:
+        "Locks down adjustments, ignores clicks, turns off hover feedback transitions, and dims the entire component with an opacity overlay mask.",
     },
     {
       name: "onChange",
       type: "(values: number[]) => void",
-      description: "State update interceptor fired with the updated collection array immediately after structural pointer mutations complete calculation checks.",
+      description:
+        "A callback function triggered immediately upon dragging or tracking adjustments, returning an updated array containing the fresh number parameters.",
     },
   ],
 };

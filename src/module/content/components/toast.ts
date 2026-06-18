@@ -1,46 +1,26 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `<ToastVisibility />`;
+const defaultExampleCode = `import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 
-const controlledExampleCode = `const ControlledToastExample = () => {
-  const [showToast, setShowToast] = React.useState(false);
-
-  const handleAction = () => {
-    setShowToast(true);
-    setTimeout(() => setShowToast(false), 3000);
-  };
-
+export default function ToastDemo() {
   return (
-    <div className="flex flex-col items-center gap-4 p-6 bg-surface border border-border rounded-xl shadow-sm max-w-sm mx-auto">
-      <p className="text-xs text-fg-muted text-center">
-        Drive floating global feedback banners programmatically from any background process hook layer.
-      </p>
-
-      <button
-        onClick={handleAction}
-        className="px-4 py-2 bg-primary text-fg-inverse rounded-md text-sm font-medium hover:bg-primary-hover transition-colors"
-      >
-        Trigger Custom Toast Banner
-      </button>
-
-      {showToast && (
-        <ToastUi toastMessage="Environmental sync completed successfully!" />
-      )}
+    <div className="w-full flex justify-center mx-auto">
+      <ToastVisibility />
     </div>
   );
-};`;
+}`;
 
 export const toastDoc: ComponentDoc = {
   slug: "toast",
   title: "Toast",
   description:
-    "A fleeting pop-up message alert box component designed to float high-priority application cycle feedback messages in a fixed window quadrant before auto-dismissing.",
+    "A temporary notification popup block used to float global feedback status messages near the edge of the window frame before fading away automatically.",
 
   installation: {
     command: "cyan add toast",
     manual: [
-      "Copy the toast and visibility primitive components into your components/ui/toast directory.",
-      "Ensure your design system tokens cover text inversions and high elevation shadows.",
+      "Copy the toast presentation and visibility control files directly into your local components/ui/toast directory.",
+      "Ensure your global design system variables define custom elevated overlay shadows and inverted text colors properly.",
     ],
   },
 
@@ -49,20 +29,65 @@ export const toastDoc: ComponentDoc = {
     exampleCode: defaultExampleCode,
   },
 
+  /* COMPOSITION SECTION MISSING - LEFT BLANK AS REQUESTED */
+
   examples: [
     {
-      id: "uncontrolled-toast",
-      title: "Self-Contained Trigger State",
-      description: "An uncontrolled example tracking its own dispatch state metrics alongside a standardized interaction click button.",
+      id: "toast-uncontrolled",
+      title: "Self-Contained Uncontrolled Trigger",
+      description: "A plug-and-play notification setup containing its own internal localized layout toggles and trigger button actions.",
       previewKey: "toast-uncontrolled",
-      code: defaultExampleCode,
+      code: `import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+
+export default function ToastUncontrolledDemo() {
+  return (
+    <div className="w-full flex justify-center mx-auto">
+      <ToastVisibility />
+    </div>
+  );
+}`,
     },
     {
-      id: "controlled-toast",
-      title: "Programmatic Visibility Control",
-      description: "Isolates the presentational notification tile frame entirely, managing appearance timings and trigger hooks from an external state layer.",
+      id: "toast-controlled",
+      title: "Programmatic Controlled Framework",
+      description: "Demonstrates how to manually track visibility timers and dispatch messages programmatically from state variables.",
       previewKey: "toast-controlled",
-      code: controlledExampleCode,
+      code: `import * as React from "react";
+import ToastUi from "@/components/ui/toast/ToastUi";
+
+export default function ToastControlledDemo() {
+  const [showToast, setShowToast] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!showToast) return;
+
+    const timeout = setTimeout(() => {
+      setShowToast(false);
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, [showToast]);
+
+  return (
+    <div className="flex max-w-sm flex-col items-center gap-4 rounded-xl border border-border bg-surface p-6 shadow-sm mx-auto">
+      <p className="text-center text-xs text-fg-muted">
+        Trigger a toast programmatically.
+      </p>
+
+      <button
+        type="button"
+        onClick={() => setShowToast(true)}
+        className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-fg-inverse transition-colors hover:bg-primary-hover"
+      >
+        Trigger Toast
+      </button>
+
+      {showToast && (
+        <ToastUi toastMessage="Environmental sync completed successfully!" />
+      )}
+    </div>
+  );
+}`,
     },
   ],
 
@@ -70,7 +95,7 @@ export const toastDoc: ComponentDoc = {
     {
       name: "ToastUi.toastMessage",
       type: "string",
-      description: "The primary informational text message string displayed prominently inside the floating overlay banner canvas.",
+      description: "The primary feedback text string displayed clearly inside the floating notification card frame track.",
     },
   ],
 };

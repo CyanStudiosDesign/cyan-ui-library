@@ -3,7 +3,7 @@ import { cloneElement, isValidElement } from "react";
 
 interface ToggleChipProps {
   ariaLabel: string;
-  label: string;
+  label?: string; 
   icon?: ReactElement<{ className?: string }>;
   size?: "sm" | "md" | "lg";
   variant?: "secondary" | "no_outline";
@@ -14,16 +14,18 @@ interface ToggleChipProps {
 
 const SIZE_STYLES = {
   sm: {
-    // Uses var(--spacing-*) scaling natively under the hood
     container: "px-3 py-1 text-xs rounded-sm gap-1.5",
+    iconOnly: "p-1.5 rounded-sm",
     iconSize: "w-3.5 h-3.5",
   },
   md: {
     container: "px-4 py-2 text-sm font-bold rounded-md gap-2",
+    iconOnly: "p-2 rounded-md",   
     iconSize: "w-4 h-4",
   },
   lg: {
     container: "px-5 py-2.5 text-base rounded-lg gap-2.5",
+    iconOnly: "p-2.5 rounded-lg", // 
     iconSize: "w-5 h-5",
   },
 };
@@ -41,7 +43,6 @@ const VARIANT_STYLES = {
       disabled: "text-fg-subtle fill-none",
     },
   },
-
   no_outline: {
     chip: {
       unchecked: "bg-transparent border-transparent text-fg font-semibold",
@@ -54,7 +55,6 @@ const VARIANT_STYLES = {
       disabled: "text-fg-subtle fill-none",
     },
   },
-
 };
 
 export default function ToggleChip({
@@ -71,11 +71,12 @@ export default function ToggleChip({
 
   const handleToggle = () => {
     if (disabled) return;
-
     const newState = !checked;
     setChecked(newState);
     onChange?.(newState);
   };
+
+  const isIconOnly = icon && !label;
 
   return (
     <label
@@ -99,8 +100,7 @@ export default function ToggleChip({
           border border-solid
           transition-all duration-200
           focus-ring-visible
-
-          ${SIZE_STYLES[size].container}
+          ${isIconOnly ? SIZE_STYLES[size].iconOnly : SIZE_STYLES[size].container}
 
           ${
             checked
@@ -129,7 +129,7 @@ export default function ToggleChip({
           </span>
         )}
 
-        <span className="font-bold">{label}</span>
+        {label && <span className="font-bold">{label}</span>}
       </div>
     </label>
   );

@@ -1,47 +1,8 @@
-# Chart Component
+# Chart
 
-A lightweight, composable, and fully customizable charting system built with React, TypeScript, SVG, and Tailwind CSS.
+A compound bar chart component built with SVG. Supports single and grouped bars, a hover tooltip with configurable position, dashed grid lines, and x-axis labels. All sub-components share data and state via React context.
 
-Unlike traditional chart libraries, this implementation uses a compound component architecture and React Context to provide complete control over rendering, styling, tooltips, and chart behavior while keeping the API simple and intuitive.
-
----
-
-# Features
-
-* Compound Component Architecture
-* SVG-Based Rendering
-* Bar Chart Support
-* Multiple Data Series
-* Interactive Tooltips
-* Hover States
-* Automatic Scaling
-* Responsive Layout
-* Context-Based State Management
-* Custom Colors
-* Design System Integration
-* Accessibility Friendly Structure
-
----
-
-# Installation
-
-No charting library is required.
-
-Required dependencies:
-
-```bash
-npm install react
-```
-
-Optional:
-
-```bash
-npm install lucide-react
-```
-
----
-
-# Import
+## Import
 
 ```tsx
 import {
@@ -52,566 +13,135 @@ import {
 } from "@/components/ui/chart/Chart";
 ```
 
----
+## Basic Usage
 
-# Basic Usage
-
-## Single Series Chart
+Single bar chart with a tooltip.
 
 ```tsx
 const data = [
-  { label: "Jan", sales: 4500 },
-  { label: "Feb", sales: 5900 },
-  { label: "Mar", sales: 7100 },
+  { label: "Jan", revenue: 400 },
+  { label: "Feb", revenue: 300 },
+  { label: "Mar", revenue: 500 },
+  { label: "Apr", revenue: 200 },
 ];
 
-<ChartContainer data={data}>
+<ChartContainer data={data} height={300}>
   <BarChart>
-    <Bar
-      dataKey="sales"
-      color="fill-blue-600"
-    />
-  </BarChart>
-</ChartContainer>
-```
-
----
-
-## Multi Series Chart
-
-```tsx
-const data = [
-  {
-    label: "January",
-    desktop: 186,
-    mobile: 80,
-  },
-  {
-    label: "February",
-    desktop: 305,
-    mobile: 200,
-  },
-];
-
-<ChartContainer data={data}>
-  <BarChart>
-    <Bar
-      dataKey="desktop"
-      color="fill-blue-600"
-    />
-
-    <Bar
-      dataKey="mobile"
-      color="fill-blue-400"
-    />
-  </BarChart>
-</ChartContainer>
-```
-
----
-
-# Tooltip Usage
-
-```tsx
-<ChartContainer data={data}>
-  <BarChart>
-
-    <Bar
-      dataKey="sales"
-      color="fill-blue-600"
-    />
-
     <ChartTooltip />
-
+    <Bar dataKey="revenue" />
   </BarChart>
-</ChartContainer>
+</ChartContainer>;
 ```
 
----
+## Grouped Bars
 
-# Tooltip Positions
-
-## Top
+Add multiple `Bar` components with different `dataKey` values to render grouped bars side by side.
 
 ```tsx
-<ChartTooltip position="top" />
-```
+const data = [
+  { label: "Jan", revenue: 400, expenses: 240 },
+  { label: "Feb", revenue: 300, expenses: 180 },
+  { label: "Mar", revenue: 500, expenses: 320 },
+];
 
----
-
-## Bottom
-
-```tsx
-<ChartTooltip position="bottom" />
-```
-
----
-
-## Left
-
-```tsx
-<ChartTooltip position="left" />
-```
-
----
-
-## Right
-
-```tsx
-<ChartTooltip position="right" />
-```
-
----
-
-# Example
-
-```tsx
-<ChartContainer data={chartData}>
+<ChartContainer data={data} height={300}>
   <BarChart>
+    <ChartTooltip />
+    <Bar dataKey="revenue" color="fill-primary" />
+    <Bar dataKey="expenses" color="fill-danger" />
+  </BarChart>
+</ChartContainer>;
+```
 
-    <Bar
-      dataKey="desktop"
-      color="fill-blue-600"
-    />
+## Tooltip Position
 
-    <Bar
-      dataKey="mobile"
-      color="fill-blue-400"
-    />
-
-    <ChartTooltip
-      position="right"
-    />
-
+```tsx
+<ChartContainer data={data}>
+  <BarChart>
+    <ChartTooltip position="bottom" />
+    <Bar dataKey="revenue" />
   </BarChart>
 </ChartContainer>
 ```
 
----
-
-# ChartContainer
-
-Root provider component.
-
-Responsibilities:
-
-* Data management
-* Layout calculations
-* Tooltip state
-* Scale calculations
-* Context distribution
-
-Example:
-
-```tsx
-<ChartContainer
-  data={chartData}
-  height={300}
->
-```
-
----
-
 ## Props
 
-```ts
-interface ChartContainerProps {
-  data: DataPoint[];
-  height?: number;
-}
-```
+## ChartContainer
 
----
+| Prop        | Type          | Default     | Description                                                                                 |
+| ----------- | ------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `data`      | `DataPoint[]` | Required    | Array of data objects. Each object must have a `label` string and one or more numeric keys. |
+| `height`    | `number`      | `300`       | Total SVG height in pixels.                                                                 |
+| `className` | `string`      | `undefined` | Adds custom classes to the outer container div.                                             |
 
-# Data Format
+`ChartContainer` also accepts all standard `div` props.
 
-The chart accepts any object structure as long as:
+## BarChart
 
-```tsx
-label
-```
+| Prop       | Type        | Default  | Description                                                     |
+| ---------- | ----------- | -------- | --------------------------------------------------------------- |
+| `children` | `ReactNode` | Required | `Bar` and `ChartTooltip` components to render inside the chart. |
 
-exists.
+## Bar
 
-Example:
+| Prop        | Type     | Default          | Description                                        |
+| ----------- | -------- | ---------------- | -------------------------------------------------- |
+| `dataKey`   | `string` | Required         | The key from each data object to read values from. |
+| `color`     | `string` | `"fill-primary"` | Tailwind fill class for the bar color.             |
+| `className` | `string` | `undefined`      | Adds custom classes to each bar rect element.      |
 
-```tsx
-[
-  {
-    label: "January",
-    desktop: 186,
-    mobile: 80,
-  }
-]
-```
+## ChartTooltip
 
----
+| Prop       | Type                                     | Default | Description                                                          |
+| ---------- | ---------------------------------------- | ------- | -------------------------------------------------------------------- |
+| `enabled`  | `boolean`                                | `true`  | Shows or hides the tooltip entirely.                                 |
+| `position` | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | Controls which side of the hovered bar group the tooltip appears on. |
 
-# BarChart
+## Data Format
 
-Chart wrapper component.
-
-Responsibilities:
-
-* SVG rendering
-* X-axis labels
-* Tooltip integration
-* Bar composition
-
-Example:
+Each item in `data` must have a `label` field (used for the x-axis) plus one or more numeric fields matching the `dataKey` values passed to `Bar`.
 
 ```tsx
-<BarChart>
-  ...
-</BarChart>
+// Single series
+{ label: "Jan", revenue: 400 }
+
+// Multiple series (grouped bars)
+{ label: "Jan", revenue: 400, expenses: 240, profit: 160 }
 ```
 
----
+## Styling
 
-# Bar Component
+The component uses design tokens from `globals.css`, such as:
 
-Represents an individual data series.
+- `--color-surface`
+- `--color-border`
+- `--color-fg`
+- `--color-fg-muted`
+- `--color-fg-subtle`
+- `--color-inverse`
+- `--color-fg-inverse`
+- `--color-primary`
+- `--z-popover`
+- `--radius-lg`, `--radius-md`
+- `--shadow-sm`, `--shadow-lg`
 
-Example:
+Bar colors are set via Tailwind fill classes on the `Bar` component. Use any `fill-*` utility class.
 
 ```tsx
-<Bar
-  dataKey="sales"
-  color="fill-blue-600"
-/>
+<Bar dataKey="revenue" color="fill-primary" />
+<Bar dataKey="expenses" color="fill-danger" />
+<Bar dataKey="profit" color="fill-success" />
 ```
 
----
-
-## Props
-
-```ts
-interface BarProps {
-  dataKey: string;
-  color?: string;
-  className?: string;
-}
-```
-
----
-
-# Multiple Bar Series
-
-The chart automatically detects all registered bars.
-
-Example:
-
-```tsx
-<Bar
-  dataKey="desktop"
-/>
-
-<Bar
-  dataKey="mobile"
-/>
-```
-
-Benefits:
-
-* Automatic grouping
-* Dynamic width calculation
-* Shared scaling
-
----
-
-# ChartTooltip
-
-Interactive tooltip component.
-
-Example:
-
-```tsx
-<ChartTooltip
-  position="top"
-/>
-```
-
----
-
-## Props
-
-```ts
-interface ChartTooltipProps {
-  enabled?: boolean;
-
-  position?:
-    | "top"
-    | "bottom"
-    | "left"
-    | "right";
-}
-```
-
----
-
-# Automatic Scaling
-
-Maximum value is automatically calculated.
-
-Example:
-
-```tsx
-[
-  { sales: 4500 },
-  { sales: 8400 },
-  { sales: 9000 }
-]
-```
-
-The chart automatically scales to:
-
-```text
-9000
-```
-
-Benefits:
-
-* No manual configuration
-* Better developer experience
-* Dynamic datasets
-
----
-
-# Hover Interaction
-
-Every data group receives an invisible hover zone.
-
-```tsx
-<rect
-  fill="transparent"
-/>
-```
-
-Benefits:
-
-* Larger hover area
-* Better UX
-* Easier tooltip triggering
-
----
-
-# Tooltip Content
-
-Tooltips automatically display:
-
-```text
-Label
-Series Name
-Value
-```
-
-Example:
-
-```text
-January
-
-Desktop: 186
-Mobile: 80
-```
-
-No manual configuration required.
-
----
-
-# Responsive Design
-
-SVG scales automatically.
-
-```tsx
-className="w-full h-auto"
-```
-
-Benefits:
-
-* Mobile support
-* Tablet support
-* Desktop support
-* Fluid resizing
-
----
-
-# Grid System
-
-The chart automatically generates:
-
-```text
-0%
-20%
-40%
-60%
-80%
-100%
-```
-
-grid intervals.
-
-Features:
-
-* Horizontal grid lines
-* Dynamic labels
-* Automatic scaling
-
----
-
-# Color Customization
-
-Bars accept Tailwind utility classes.
-
-Example:
-
-```tsx
-<Bar
-  dataKey="sales"
-  color="fill-emerald-500"
-/>
-```
-
-or
-
-```tsx
-<Bar
-  dataKey="sales"
-  color="fill-red-500"
-/>
-```
-
----
-
-# Context Architecture
-
-The component uses React Context to share:
-
-```tsx
-data
-chartWidth
-chartHeight
-maxVal
-groupWidth
-activeId
-registeredKeys
-```
-
-Benefits:
-
-* No prop drilling
-* Shared chart state
-* Cleaner APIs
-* Easier scaling
-
----
-
-# Internal Architecture
-
-The chart is divided into four layers.
-
-## Container Layer
-
-```tsx
-<ChartContainer />
-```
-
-Handles:
-
-* Data
-* Layout
-* Scaling
-* State
-
----
-
-## Layout Layer
-
-```tsx
-<SvgLayout />
-```
-
-Handles:
-
-* Grid rendering
-* Hover zones
-* Axes
-
----
-
-## Visualization Layer
-
-```tsx
-<Bar />
-```
-
-Handles:
-
-* Data rendering
-* Positioning
-* Animations
-
----
-
-## Interaction Layer
-
-```tsx
-<ChartTooltip />
-```
-
-Handles:
-
-* Hover states
-* Tooltip rendering
-* Active data display
-
----
-
-# Strengths
-
-1. Compound Component Architecture
-2. SVG-Based Rendering
-3. Multi-Series Support
-4. Interactive Tooltips
-5. Automatic Scaling
-6. Responsive Design
-7. Lightweight Implementation
-8. Context-Based State Management
-9. Design-System Friendly
-10. Production-Ready Foundation
-
----
-
-# Example Dashboard Usage
-
-```tsx
-<div className="flex flex-col gap-4">
-
-  <ChartContainer data={trafficData}>
-    <BarChart>
-      <Bar
-        dataKey="desktop"
-        color="fill-blue-600"
-      />
-      <Bar
-        dataKey="mobile"
-        color="fill-blue-400"
-      />
-      <ChartTooltip />
-    </BarChart>
-  </ChartContainer>
-
-  <ChartContainer data={salesData}>
-    <BarChart>
-      <Bar
-        dataKey="sales"
-        color="fill-emerald-600"
-      />
-      <ChartTooltip
-        position="right"
-      />
-    </BarChart>
-  </ChartContainer>
-
-</div>
-```
-
+The chart container is `w-full` and adapts to its parent width. Control the height via the `height` prop on `ChartContainer`.
+
+## Notes
+
+- `ChartContainer` is a `"use client"` component and must run in the browser.
+- `BarChart`, `Bar`, and `ChartTooltip` must all be rendered inside a `ChartContainer` — they read shared state via React context and will throw if used outside.
+- `Bar` components auto-register their `dataKey` values on mount. The grid's y-axis maximum is calculated from all registered keys across all data points.
+- Grouped bar widths are calculated automatically based on how many `Bar` components are registered.
+- The SVG viewBox is fixed at `600` units wide and scales responsively via `w-full h-auto`.
+- The y-axis renders 6 evenly spaced gridlines with dashed strokes. The scale is always `0` to `maxVal`.
+- Hover detection is handled by transparent `rect` hitboxes drawn over each group column, not on the bars themselves.
+- `ChartTooltip` is rendered outside the SVG as an absolutely positioned HTML element, so it supports full CSS styling.

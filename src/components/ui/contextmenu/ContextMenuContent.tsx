@@ -21,14 +21,14 @@ export function ContextMenuContent({
         top: y,
       }}
       className={cn(
-        "fixed z-50",
-        "w-[90vw]",
-        "max-w-xs",
-        "rounded-lg",
-        "border border-border",
-        "bg-canvas",
-        "p-1",
-        "shadow-md",
+        "fixed z-50 flex flex-col origin-top-left",
+        "", 
+        "rounded-3xl",  
+        "border-2 border-border", 
+        "bg-surface",    
+        "p-2",              
+        "shadow-2xl",  
+        "animate-in fade-in zoom-in-95 duration-100", 
       )}
     >
       {children}

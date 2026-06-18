@@ -248,16 +248,12 @@ import {
 } from "lucide-react";
 
 import {
-  CheckboxCard,
-  CheckboxDescription,
-  CheckboxIndicator,
-  CheckboxLabel,
-} from "@/components/ui/checkbox";
+  Checkbox
+} from "@/components/ui/checkbox/CheckBox";
 
 import { Textarea } from "@/components/ui/text-area/Textarea";
-import { Inputgroup } from "@/components/ui/input-group/Inputgroup";
+import { Input} from "@/components/ui/input-group/Inputgroup";
 import { FieldLabel } from "@/components/ui/field-label/Fieldlabel";
-import { Inputinline } from "@/components/ui/input-group/Inputinline";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 import { ProgressDemo } from "@/components/ui/progress/ProgressDemo";
@@ -281,9 +277,21 @@ const fruits = [
   "Grapes",
   "Watermelon",
 ];
-import Alert from "@/components/ui/alert/Alert";
+import Alert, {
+  AlertAction,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from "@/components/ui/alert/Alert";
 import { Skeleton } from "@/components/ui/skeleton/skeleton";
-import { Sheet } from "@/components/ui/sheet/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet/sheet";
 import TabsDemo from "@/components/blocks/tabs/TabsDemo";
 import Pagination from "@/components/ui/pagination/Pagination";
 import PaginationDemo from "@/components/ui/pagination/PaginationDemo";
@@ -305,7 +313,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+} from "@/components/ui/collapsible/Collapsible";
 
 export interface ComponentEntry {
   id: string; // unique slug, used in URL
@@ -610,7 +618,7 @@ export const registry: ComponentEntry[] = [
     name: "Tooltip",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
+      <div className="flex pt-5 justify-center">
         <div className="flex gap-10">
           <Tooltip tooltipText="Tooltip on Left" position="left">
             <button className="rounded bg-purple-500 px-4 py-2 text-white">
@@ -1095,7 +1103,7 @@ export const registry: ComponentEntry[] = [
           <Calendar
             mode="single"
             weekStartsOn={1}
-            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+            className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
             Default mode: mode="single" <br />
@@ -1107,7 +1115,7 @@ export const registry: ComponentEntry[] = [
           <Calendar
             mode="range"
             weekStartsOn={1}
-            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+            className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
             Range Mode: mode="range" <br />
@@ -1119,7 +1127,7 @@ export const registry: ComponentEntry[] = [
           <Calendar
             mode="multiple"
             weekStartsOn={1}
-            className="w-xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
+            className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
             Multiple Mode: mode="multiple"
@@ -1355,13 +1363,51 @@ export const registry: ComponentEntry[] = [
     name: "Sheet",
     category: "UI",
     preview: (
-      <Sheet>
-        <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-medium text-fg">Sheet Component</h2>
+      <div className="flex gap-4">
+        {/* Bottom Sheet */}
+        <Sheet side="bottom">
+          <SheetTrigger>Open Bottom</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
 
-          <p className="text-sm text-fg-muted">Sheet Content Displayed here.</p>
-        </div>
-      </Sheet>
+        {/* Right Sheet */}
+        <Sheet side="right">
+          <SheetTrigger>Open Right</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+
+        {/* Top Sheet */}
+        <Sheet side="top">
+          <SheetTrigger>Open Top</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+
+        {/* Left Sheet */}
+        <Sheet side="left">
+          <SheetTrigger>Open Left</SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Sheet Component</SheetTitle>
+              <SheetDescription>Sheet Content Displayed here.</SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+      </div>
     ),
   },
   //----------------------------Select-----------------------------
@@ -1414,46 +1460,59 @@ export const registry: ComponentEntry[] = [
           [key]: false,
         }));
       };
+
       return (
         <div className="flex flex-col gap-4 w-full">
           {visibleAlerts.error && (
-            <Alert
-              severity="error"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("error")}
-            />
+            <Alert severity="error" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("error")} />
+            </Alert>
           )}
 
           {visibleAlerts.info && (
-            <Alert
-              severity="info"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("info")}
-            />
+            <Alert severity="info" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("info")} />
+            </Alert>
           )}
 
           {visibleAlerts.success && (
-            <Alert
-              severity="success"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("success")}
-            />
+            <Alert severity="success" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("success")} />
+            </Alert>
           )}
 
           {visibleAlerts.warning && (
-            <Alert
-              severity="warning"
-              variant="subtle"
-              title="Storage Limit"
-              description="Your workspace is currently at 84% capacity limit."
-              onClose={() => handleClose("warning")}
-            />
+            <Alert severity="warning" variant="subtle">
+              <AlertIcon />
+              <div className="flex-1 min-w-0">
+                <AlertTitle>Storage Limit</AlertTitle>
+                <AlertDescription>
+                  Your workspace is currently at 84% capacity limit.
+                </AlertDescription>
+              </div>
+              <AlertAction onClose={() => handleClose("warning")} />
+            </Alert>
           )}
         </div>
       );
@@ -1534,35 +1593,24 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex flex-col gap-4 px-10 py-4 justify-center">
-        <CheckboxLabel>
-          <CheckboxIndicator />
-          Accept terms and conditions
-        </CheckboxLabel>
+        <Checkbox />
 
-        <div className="flex flex-col gap-1">
-          <CheckboxLabel>
-            <CheckboxIndicator />
-            Accept terms and conditions
-          </CheckboxLabel>
-          <CheckboxDescription>
-            By clicking this checkbox, you agree to the terms.
-          </CheckboxDescription>
-        </div>
-
-        <CheckboxLabel>
-          <CheckboxIndicator disabled />
-          Accept terms and conditions
-        </CheckboxLabel>
-
-        <CheckboxCard>
-          <CheckboxLabel>
-            <CheckboxIndicator />
-            Enable notifications
-          </CheckboxLabel>
-          <CheckboxDescription>
-            You can enable or disable notifications at any time.
-          </CheckboxDescription>
-        </CheckboxCard>
+        <div className="flex items-start gap-4 p-4 bg-surface border border-border rounded-lg max-w-md">
+      <Checkbox 
+        id="privacy-mode" 
+        defaultChecked={true} 
+      />
+      
+      <label 
+        htmlFor="privacy-mode" 
+        className="flex flex-col gap-1 cursor-pointer select-none"
+      >
+        <span className="text-base font-medium text-fg">Incognito Analytics</span>
+        <span className="text-sm text-fg-muted font-normal">
+          Anonymize telemetry data before syncing over network infrastructure.
+        </span>
+      </label>
+    </div>
       </div>
     ),
   },
@@ -1873,7 +1921,7 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="flex min-h-75 w-full items-center justify-center p-4">
-        <Drawer>
+        <Drawer side="top">
           <DrawerTrigger>
             <button className="rounded-md border border-border bg-surface px-4 py-2 text-fg">
               Open Drawer
@@ -1903,8 +1951,9 @@ export const registry: ComponentEntry[] = [
     name: "Text-Area",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen items-center justify-center bg-gray-100">
-        <Textarea />
+      <div className="flex flex-col gap-4">
+        <Textarea className="" />
+        <Textarea disabled />
       </div>
     ),
   },
@@ -1914,9 +1963,8 @@ export const registry: ComponentEntry[] = [
     name: "Input Group",
     category: "UI",
     preview: (
-      <div className="flex flex-col gap-4 min-h-screen items-center justify-center bg-gray-100">
-        <Inputgroup />
-        <Inputinline />
+      <div className="flex flex-col gap-4">
+        <Input />
       </div>
     ),
   },
@@ -1926,7 +1974,7 @@ export const registry: ComponentEntry[] = [
     name: "Sidebar",
     category: "UI",
     preview: (
-      <div className="flex min-h-screen  p-4 bg-gray-100">
+      <div className="flex p-4 bg-border">
         <SidebarProvider>
           <Sidebar />
         </SidebarProvider>
@@ -2162,6 +2210,8 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
+
+  // ------------------------- Dialog -------------------------
   {
     id: "dialog",
     name: "Dialog",

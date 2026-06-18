@@ -240,7 +240,7 @@ export const ChartTooltip = ({ enabled = true, position = "top" }: ChartTooltipP
   const placement: Record<string, { inline: React.CSSProperties; card: string; arrow: string }> = {
     top: {
       inline: { left: `${(midX / 600) * 100}%`, top: `${(topY / height) * 100}%` },
-      card: "-translate-x-1/2 -translate-y-full mb-2",
+      card: "-translate-x-1/2 -translate-y-full mb-4",
       arrow: "border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[5px] border-t-inverse bottom-0 left-1/2 -translate-x-1/2 translate-y-full",
     },
     bottom: {

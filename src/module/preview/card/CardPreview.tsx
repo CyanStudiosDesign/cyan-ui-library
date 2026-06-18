@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   Card,
   CardHeader,
@@ -14,7 +15,7 @@ import {
 // --- Variant 1: Default Card (Standard Content Showcase) ---
 export function CardDefaultPreview() {
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-sm mx-auto">
       <Card size="md" variant="default">
         <CardMedia 
           src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60" 
@@ -38,7 +39,7 @@ export function CardDefaultPreview() {
 // --- Variant 2: Interactive (Pressable with Lift Effect) ---
 export function CardInteractivePreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-sm mx-auto">
       <Card size="sm" isPressable hoverEffect="lift">
         <CardHeader>
           <CardTitle>Interactive Frame</CardTitle>
@@ -55,14 +56,14 @@ export function CardInteractivePreview() {
 // --- Variant 3: Glassmorphism Effect (Glow On Hover) ---
 export function CardGlassPreview() {
   return (
-    <div className="w-full max-w-md p-6 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-xl">
+    <div className="w-full max-w-md p-6 bg-linear-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-xl mx-auto">
       <Card size="md" variant="glass" hoverEffect="glow">
         <CardHeader>
-          <CardTitle>Glassmorphism Effect</CardTitle>
-          <CardDescription>A beautiful backdrop-blur style for premium overlay blocks.</CardDescription>
+          <CardTitle>Glass Effect</CardTitle>
+          <CardDescription>Backdrop blur panel styling.</CardDescription>
         </CardHeader>
         <CardContent>
-          Blends natively with colorful background environments using opacity-70 layers and subtle focus highlights.
+          Blends into vibrant color layers with ambient glowing outlines upon hovering indicators.
         </CardContent>
       </Card>
     </div>
@@ -72,7 +73,7 @@ export function CardGlassPreview() {
 // --- Variant 4: Horizontal Layout (Bordered) ---
 export function CardHorizontalPreview() {
   return (
-    <div className="w-full max-w-2xl">
+    <div className="max-w-2xl mx-auto">
       <Card size="lg" layout="horizontal" variant="bordered">
         <CardMedia 
           src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&auto=format&fit=crop&q=60" 
@@ -81,13 +82,71 @@ export function CardHorizontalPreview() {
         />
         <div className="flex flex-col flex-1">
           <CardHeader>
-            <CardTitle>System Architecture</CardTitle>
-            <CardDescription>Horizontal list-item card representation.</CardDescription>
+            <CardTitle>Feed View</CardTitle>
+            <CardDescription>Side-by-side content orientation.</CardDescription>
           </CardHeader>
           <CardContent>
-            Optimized layout structures built specifically for search lists, dashboards, and feed rows.
+            Optimized block composition built for search dashboard rows.
           </CardContent>
         </div>
+      </Card>
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function CardLayoutsPreview() {
+  return (
+    <div className="flex flex-col gap-8 w-full max-w-2xl mx-auto">
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-semibold text-fg-muted">Vertical Columns (sm size)</span>
+        <Card size="sm" variant="default">
+          <CardMedia src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60" />
+          <CardHeader>
+            <CardTitle>Standard Post</CardTitle>
+            <CardDescription>Stacked card block sample.</CardDescription>
+          </CardHeader>
+          <CardContent>Quick column content block layout details here.</CardContent>
+        </Card>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-xs font-semibold text-fg-muted">Horizontal Row (lg size)</span>
+        <Card size="lg" layout="horizontal" variant="bordered">
+          <CardMedia 
+            src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&auto=format&fit=crop&q=60" 
+            aspectRatio="square" 
+          />
+          <div className="flex flex-col flex-1">
+            <CardHeader>
+              <CardTitle>Feed View</CardTitle>
+              <CardDescription>Side-by-side content orientation.</CardDescription>
+            </CardHeader>
+            <CardContent>Optimized block composition built for search dashboard rows.</CardContent>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+export function CardStylesPreview() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl mx-auto">
+      <Card size="md" variant="glass" hoverEffect="glow">
+        <CardHeader>
+          <CardTitle>Glass Effect</CardTitle>
+          <CardDescription>Backdrop blur panel styling.</CardDescription>
+        </CardHeader>
+        <CardContent>Blends into vibrant color layers with ambient glowing outlines upon hovering indicators.</CardContent>
+      </Card>
+
+      <Card size="md" isPressable hoverEffect="lift">
+        <CardHeader>
+          <CardTitle>Pressable Target</CardTitle>
+          <CardDescription>Click or tap anywhere.</CardDescription>
+        </CardHeader>
+        <CardContent>Transforms your block into an organic button with press compression triggers and lift offsets.</CardContent>
       </Card>
     </div>
   );

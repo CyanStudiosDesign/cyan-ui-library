@@ -25,8 +25,8 @@ const ToastVisibility = () => {
   }, [showToast]);
 
   return (
-    <div className="bg-[var(--color-canvas)] h-screen w-full">
-      <div className="p-[var(--spacing-8)]">
+    <div className="bg-[var(--color-canvas)]">
+      <div className="">
         <button
           onClick={handleToast}
           className="

@@ -7,7 +7,7 @@ import TreeView, {
 
 export function TreeViewDefaultPreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-sm mx-auto">
       <TreeView
         label="workspace-root"
         defaultOpenIds={["workspace-root", "src", "components"]}
@@ -37,7 +37,7 @@ export function TreeViewDefaultPreview() {
 
 export function TreeViewProjectPreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-sm mx-auto">
       <TreeView
         label="project"
         defaultOpenIds={["project", "app", "pages"]}
@@ -68,7 +68,7 @@ export function TreeViewProjectPreview() {
 
 export function TreeViewDocumentationPreview() {
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-sm mx-auto">
       <TreeView
         label="docs"
         defaultOpenIds={["docs", "guides"]}
@@ -87,6 +87,25 @@ export function TreeViewDocumentationPreview() {
 
         <TreeItem label="changelog.mdx" />
       </TreeView>
+    </div>
+  );
+}
+
+// --- Add-on Section: Extra Combined Document Previews ---
+export function TreeViewVariantsPreview() {
+  return (
+    <div className="flex flex-col gap-6 w-full max-w-sm mx-auto p-4 bg-surface border border-border rounded-xl shadow-sm">
+      {/* Category 1: Minimal Tree Branch Configuration */}
+      <div className="space-y-1.5">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider block mb-1">Simple Module Layout</span>
+        <TreeView label="project-root" defaultOpenIds={["project-root"]}>
+          <TreeFolder label="public">
+            <TreeItem label="favicon.ico" />
+            <TreeItem label="logo.png" />
+          </TreeFolder>
+          <TreeItem label="tailwind.config.js" />
+        </TreeView>
+      </div>
     </div>
   );
 }
