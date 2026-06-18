@@ -85,7 +85,7 @@ import {
   BarChart,
   Bar,
   ChartTooltip,
-} from "@/components/ui/chart/Chart"; 
+} from "@/components/ui/chart/Chart";
 
 // Chart Data
 const chartData = [
@@ -107,7 +107,7 @@ const chart1Data = [
   { label: "May", sales: 7800 },
   { label: "May", sales: 7100 },
   { label: "May", sales: 5500 },
-]
+];
 
 import {
   User,
@@ -130,50 +130,101 @@ import {
 } from "lucide-react";
 
 // Carousel Component
-import { Carousel } from "@/components/ui/carousel/Carousel" 
+import { Carousel } from "@/components/ui/carousel/Carousel";
 
-// Carousel Data 
+// Carousel Data
 const profiles = [
-    { name: "Adeel Mohammed", role: "Lead QA Architect", init: "AM", quote: "Saved our modular sprint cycles over two weeks cleanly." },
-    { name: "Sarah Jenkins", role: "Product Designer", init: "SJ", quote: "The absolute clean layout speeded up our asset prototyping." },
-    { name: "Chen Wei", role: "Fullstack Engineer", init: "CW", quote: "Zero dependencies means our bundle size dropped significantly." },
-    { name: "Elena Rostova", role: "DevOps Engineer", init: "ER", quote: "Hydration matches and client side transitions are rock solid." },
-    { name: "Marcus Vance", role: "UI/UX Consultant", init: "MV", quote: "The LERP spring physics feels incredibly premium on mobile." },
-    { name: "Aisha Rahman", role: "Frontend Developer", init: "AR", quote: "Custom stride configuration solved our grid scroll roadblocks." },
-    { name: "Liam O'Connor", role: "Engineering VP", init: "LO", quote: "Drastically simplified our internal dashboard components library." },
-    { name: "Clara Tanaka", role: "Scrum Master", init: "CT", quote: "Sprint velocities spiked once we componentized this layout." },
-    { name: "David Miller", role: "Security Engineer", init: "DM", quote: "Clean internal props architecture with completely zero vulnerabilities." },
-    { name: "Sofia Bianchi", role: "Creative Director", init: "SB", quote: "Adapts beautiful padding controls to fit asymmetrical designs." },
-  ]
+  {
+    name: "Adeel Mohammed",
+    role: "Lead QA Architect",
+    init: "AM",
+    quote: "Saved our modular sprint cycles over two weeks cleanly.",
+  },
+  {
+    name: "Sarah Jenkins",
+    role: "Product Designer",
+    init: "SJ",
+    quote: "The absolute clean layout speeded up our asset prototyping.",
+  },
+  {
+    name: "Chen Wei",
+    role: "Fullstack Engineer",
+    init: "CW",
+    quote: "Zero dependencies means our bundle size dropped significantly.",
+  },
+  {
+    name: "Elena Rostova",
+    role: "DevOps Engineer",
+    init: "ER",
+    quote: "Hydration matches and client side transitions are rock solid.",
+  },
+  {
+    name: "Marcus Vance",
+    role: "UI/UX Consultant",
+    init: "MV",
+    quote: "The LERP spring physics feels incredibly premium on mobile.",
+  },
+  {
+    name: "Aisha Rahman",
+    role: "Frontend Developer",
+    init: "AR",
+    quote: "Custom stride configuration solved our grid scroll roadblocks.",
+  },
+  {
+    name: "Liam O'Connor",
+    role: "Engineering VP",
+    init: "LO",
+    quote: "Drastically simplified our internal dashboard components library.",
+  },
+  {
+    name: "Clara Tanaka",
+    role: "Scrum Master",
+    init: "CT",
+    quote: "Sprint velocities spiked once we componentized this layout.",
+  },
+  {
+    name: "David Miller",
+    role: "Security Engineer",
+    init: "DM",
+    quote:
+      "Clean internal props architecture with completely zero vulnerabilities.",
+  },
+  {
+    name: "Sofia Bianchi",
+    role: "Creative Director",
+    init: "SB",
+    quote: "Adapts beautiful padding controls to fit asymmetrical designs.",
+  },
+];
 
-  const dummySlides = profiles.map((user, index) => (
-    <Card
-      key={index}
-      size="md"
-      variant="ghost"
-      className="bg-linear-to-b from-slate-50 to-slate-100/50 border border-slate-200/60 shadow-sm rounded-2xl h-full flex flex-col justify-between"
-    >
-      <CardHeader className="pb-2">
-        <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center text-xs border border-slate-200 shadow-sm shrink-0">
-            {user.init}
-          </div>
-          <div className="min-w-0">
-            <h4 className="text-sm font-bold text-slate-900 truncate leading-tight">
-              {user.name}
-            </h4>
-            <p className="text-[11px] text-slate-500 truncate">{user.role}</p>
-          </div>
+const dummySlides = profiles.map((user, index) => (
+  <Card
+    key={index}
+    size="md"
+    variant="ghost"
+    className="bg-linear-to-b from-slate-50 to-slate-100/50 border border-slate-200/60 shadow-sm rounded-2xl h-full flex flex-col justify-between"
+  >
+    <CardHeader className="pb-2">
+      <div className="flex items-center space-x-3">
+        <div className="w-9 h-9 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center text-xs border border-slate-200 shadow-sm shrink-0">
+          {user.init}
         </div>
-      </CardHeader>
-      
-      <CardContent className="pt-1">
-        <blockquote className="text-xs text-slate-700 italic font-medium leading-relaxed before:content-['“'] after:content-['”'] before:text-slate-300 before:font-serif">
-          {user.quote}
-        </blockquote>
-      </CardContent>
-    </Card>
-  ))
+        <div className="min-w-0">
+          <h4 className="text-sm font-bold text-slate-900 truncate leading-tight">
+            {user.name}
+          </h4>
+          <p className="text-[11px] text-slate-500 truncate">{user.role}</p>
+        </div>
+      </div>
+    </CardHeader>
+
+    <CardContent className="pt-1">
+      <blockquote className="text-xs text-slate-700 italic font-medium leading-relaxed before:content-['“'] after:content-['”'] before:text-slate-300 before:font-serif">
+        {user.quote}
+      </blockquote>
+    </CardContent>
+  </Card>
+));
 
 // Range Slider Component
 import {
@@ -269,6 +320,7 @@ import Switch from "@/components/ui/switch/Switch";
 import Password from "@/components/ui/password/Password";
 import { cn } from "@/lib/utils";
 import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
+
 export const registry: ComponentEntry[] = [
   // ── UI ──────────────────────────────────────────────────────
 
@@ -1009,7 +1061,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  
+
   //------------------------------Carousel-----------------------------
   {
     id: "Carousel",
@@ -1017,20 +1069,20 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="max-w-2xl mx-auto">
-            <div className="w-full">
-              <Carousel 
-                slides={dummySlides} 
-                perView={3}
-                scrollBy={3}
-                gap={16}
-                navStyle="outside" 
-                indicator="dots"          
-                interval={3000}
-                className="text-sm"
-              />
-            </div>
-          </div>
-    )
+        <div className="w-full">
+          <Carousel
+            slides={dummySlides}
+            perView={3}
+            scrollBy={3}
+            gap={16}
+            navStyle="outside"
+            indicator="dots"
+            interval={3000}
+            className="text-sm"
+          />
+        </div>
+      </div>
+    ),
   },
   //------------------------------Calendar-----------------------------
   {
@@ -1078,7 +1130,7 @@ export const registry: ComponentEntry[] = [
       </div>
     ),
   },
-  
+
   //-------------------------------Chart-------------------------------
   {
     id: "Chart",
@@ -1086,22 +1138,22 @@ export const registry: ComponentEntry[] = [
     category: "UI",
     preview: (
       <div className="w-lg flex flex-col gap-4">
-            <ChartContainer data={chartData}>
-              <BarChart>
-                <Bar dataKey="desktop" color="fill-blue-600" />
-                <Bar dataKey="mobile" color="fill-blue-400" />
-                <ChartTooltip position="right" />
-              </BarChart>
-            </ChartContainer>
-      
-            <ChartContainer data={chart1Data}>
-              <BarChart>
-                <Bar dataKey="sales" color="fill-blue-600" />
-                <ChartTooltip position="right" />
-              </BarChart>
-            </ChartContainer>
-          </div>
-    )
+        <ChartContainer data={chartData}>
+          <BarChart>
+            <Bar dataKey="desktop" color="fill-blue-600" />
+            <Bar dataKey="mobile" color="fill-blue-400" />
+            <ChartTooltip position="right" />
+          </BarChart>
+        </ChartContainer>
+
+        <ChartContainer data={chart1Data}>
+          <BarChart>
+            <Bar dataKey="sales" color="fill-blue-600" />
+            <ChartTooltip position="right" />
+          </BarChart>
+        </ChartContainer>
+      </div>
+    ),
   },
 
   //-------------------------------Badge-------------------------------
@@ -2154,44 +2206,43 @@ export const registry: ComponentEntry[] = [
     preview: <Container length={5} />,
   },
   {
-  id: "table",
-  name: "Table",
-  category: "blocks",
-  preview: <TableDemo />,
-},
-{
-  id: "tabs",
-  name: "Tabs",
-  category: "blocks",
-  preview: <TabsDemo />,
-},
-{
-  id: "pagination",
-  name: "Pagination",
-  category: "UI",
-  preview: <PaginationDemo />,
+    id: "table",
+    name: "Table",
+    category: "blocks",
+    preview: <TableDemo />,
+  },
+  {
+    id: "tabs",
+    name: "Tabs",
+    category: "blocks",
+    preview: <TabsDemo />,
+  },
+  {
+    id: "pagination",
+    name: "Pagination",
+    category: "UI",
+    preview: <PaginationDemo />,
+  },
 
-},
-
-{
-  id: "timeline",
-  name: "Timeline",
-  category: "UI",
-  preview: (
-    <Timeline>
-      <TimelineItem
-        title="Started Internship"
-        date="Jan 2025"
-        description="Joined company"
-      />
-      <TimelineItem
-        title="Built Tabs"
-        date="Feb 2025"
-        description="Reusable tabs component"
-      />
-    </Timeline>
-  ),
-},
+  {
+    id: "timeline",
+    name: "Timeline",
+    category: "UI",
+    preview: (
+      <Timeline>
+        <TimelineItem
+          title="Started Internship"
+          date="Jan 2025"
+          description="Joined company"
+        />
+        <TimelineItem
+          title="Built Tabs"
+          date="Feb 2025"
+          description="Reusable tabs component"
+        />
+      </Timeline>
+    ),
+  },
   {
     id: "marquee",
     name: "Marquee",

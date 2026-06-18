@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Serif, Roboto_Slab } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "../components/providers/ThemeProvider";
-import Link from "next/link";
-import { ThemeToggle } from "@/components/ui/theme/ThemeToggle";
 
-const headingOneFont = Roboto_Slab({
-  subsets: ["latin"],
-  variable: "--font-heading-one",
-});
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
-const paragraphFont = Noto_Serif({
+const appFont = Inter({
   subsets: ["latin"],
-  variable: "--font-paragraph",
+  variable: "--font-app",
 });
 
 export const metadata: Metadata = {
@@ -27,33 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${headingOneFont.variable} ${paragraphFont.variable}`}
-    >
-      <ThemeProvider>
-        <body className="min-h-full bg-canvas">
-          <nav className="sticky top-0 w-full h-12 flex px-8 items-center justify-end gap-4 bg-surface">
-            <Link className="text-fg-muted text-sm" href="/">
-              Home
-            </Link>
-            <Link className="text-fg-muted text-sm" href="/docs/introduction">
-              Components
-            </Link>
-            <Link className="text-fg-muted text-sm" href="/dev/sandbox">
-              Sandbox
-            </Link>
-            <Link className="text-fg-muted text-sm" href="/dev/preview">
-              Preview
-            </Link>
-            <Link className="text-fg-muted text-sm" href="/dev/docs">
-              Docs
-            </Link>
-            <ThemeToggle />
-          </nav>
-          {children}
-        </body>
-      </ThemeProvider>
+    <html lang="en" suppressHydrationWarning className={appFont.variable}>
+      <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

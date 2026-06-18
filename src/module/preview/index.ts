@@ -44,6 +44,7 @@ import {ProgressAnimatedPreview,ProgressDefaultPreview,} from "./progress/Progre
 import {RangeSliderControlledPreview,RangeSliderDualPreview,RangeSliderSinglePreview,} from "./range-slider/RangeSliderPreview";
 import { TextareaDefaultPreview } from "./text-area/TextAreaPreview";
 import {ToastControlledPreview,ToastUncontrolledPreview,} from "./toast/ToastPreview";
+import { FieldPreview } from "./field/FieldPreview";
 
 
 
@@ -231,4 +232,8 @@ export const previewMap: Record<string, ComponentType> = {
 // Toast
 "toast-uncontrolled": ToastUncontrolledPreview,
 "toast-controlled": ToastControlledPreview,
+
+// Field
+"field-basic": FieldPreview,
+"field-error": FieldPreview,
 };
