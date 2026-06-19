@@ -16,6 +16,7 @@ import { contextMenuDoc } from "./components/context-menu";
 import { dialogDoc } from "./components/dialog";
 import { drawerDoc } from "./components/drawer";
 import { dropdownMenuDoc } from "./components/dropdown-menu";
+import { fieldDoc } from "./components/field";
 import { fieldLabelDoc } from "./components/field-label";
 import { inputGroupDoc } from "./components/input-group";
 import { inputNumberDoc } from "./components/input-number";
@@ -24,6 +25,7 @@ import { marqueeDoc } from "./components/marquee";
 import { navigationMenuDoc } from "./components/navigation-menu";
 import { paginationDoc } from "./components/pagination";
 import { passwordDoc } from "./components/password";
+
 import { progressDoc } from "./components/progress";
 import { rangeSliderDoc } from "./components/range-slider";
 import { ratingDoc } from "./components/rating";
@@ -66,6 +68,7 @@ export const componentDocs: ComponentDoc[] = [
   dialogDoc,
   drawerDoc,
   dropdownMenuDoc,
+  fieldDoc,
   fieldLabelDoc,
   inputGroupDoc,
   inputNumberDoc,

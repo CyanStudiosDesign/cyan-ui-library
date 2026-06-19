@@ -24,6 +24,7 @@ export const componentLinks = [
   { title: "Dialog", href: "/components/dialog" },
   { title: "Drawer", href: "/components/drawer" },
   { title: "Drop Down Menu", href: "/components/dropdown-menu" },
+  { title: "Field", href: "/components/field" },
   { title: "Field Label", href: "/components/field-label" },
   { title: "Input Group", href: "/components/input-group" },
   { title: "Input Number", href: "/components/input-number" },

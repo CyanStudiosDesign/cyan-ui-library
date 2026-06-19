@@ -14,13 +14,12 @@ import {
   AlertOutlineVariantsPreview,
   AlertSeverityVariantsPreview,
   AlertFeaturesPreview,
-  AlertVariantsPreview
+  AlertVariantsPreview,
 } from "./alert/AlertPreview";
 
 // Aspect Ratio Previews
 import {
   AspectRatioCinemaPreview,
-  AspectRatioDefaultPreview,
   AspectRatioEmbedsPreview,
   AspectRatioLandscapePreview,
   AspectRatioMediaPreview,
@@ -107,7 +106,6 @@ import {
 import {
   CheckboxCardDefaultPreview,
   CheckboxDisabledPreview,
-
   CheckboxVariantsPreview,
   CheckboxWithDescriptionPreview,
 } from "./checkbox/CheckboxPreview";
@@ -212,7 +210,10 @@ import {
 } from "./progress/ProgressPreview";
 
 // Provider Previews
-import { SidebarProviderDefaultPreview, SidebarProviderBasicPreview } from "./provider/ProviderPreview";
+import {
+  SidebarProviderDefaultPreview,
+  SidebarProviderBasicPreview,
+} from "./provider/ProviderPreview";
 
 // Range Slider Previews
 import {
@@ -271,7 +272,12 @@ import {
 } from "./sheet/SheetPreview";
 
 // Sidebar Previews
-import { SidebarDefaultPreview, SidebarWorkspacePreview, SidebarDashboardPreview, SidebarInteractivePreview } from "./sidebar/SidebarPreview";
+import {
+  SidebarDefaultPreview,
+  SidebarWorkspacePreview,
+  SidebarDashboardPreview,
+  SidebarInteractivePreview,
+} from "./sidebar/SidebarPreview";
 
 // Skeleton Previews
 import {
@@ -348,6 +354,7 @@ import {
 import { TextareaVariantsPreview } from "./text-area/TextAreaPreview";
 import { ToastControlledPreview, ToastUncontrolledPreview } from "./toast/ToastPreview";
 import { BreadcrumbAsChildPreview, BreadcrumbCollapsedPreview, BreadcrumbCompletePreview, BreadcrumbDefaultPreview } from "./breadcrumbs/BreadcrumbsPreview";
+import FieldPreview from "./field/FieldPreview";
 
 export const previewMap: Record<string, ComponentType> = {
   // Accordion
@@ -510,6 +517,13 @@ export const previewMap: Record<string, ComponentType> = {
   "password-strong": PasswordStrongPreview,
   "password-indicators": PasswordIndicatorsPreview,
 
+  // Toast
+  "toast-uncontrolled": ToastUncontrolledPreview,
+  "toast-controlled": ToastControlledPreview,
+
+  // Field
+  "field-basic": FieldPreview,
+  "field-error": FieldPreview,
   // Progress
   "progress-default": ProgressDefaultPreview,
   "progress-animated": ProgressAnimatedPreview,
@@ -600,10 +614,6 @@ export const previewMap: Record<string, ComponentType> = {
   "timeline-product": TimelineProductPreview,
   "timeline-education": TimelineEducationPreview,
   "timeline-variants": TimelineVariantsPreview,
-
-  // Toast
-  "toast-uncontrolled": ToastUncontrolledPreview,
-  "toast-controlled": ToastControlledPreview,
 
   // Toggle Chip
   "toggle-chip-default": ToggleChipDefaultPreview,
