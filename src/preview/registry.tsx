@@ -39,6 +39,7 @@ import {
   Sun,
   HelpCircle,
   CircleDot,
+  Link,
 } from "lucide-react";
 
 // Drop Down Menu
@@ -52,6 +53,17 @@ import {
   DropdownSub,
   DropdownTrigger,
 } from "@/components/ui/dropdown-menu/DropDownMenu";
+
+import { FolderIcon, HomeIcon } from "lucide-react";
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+  BreadcrumbPage,
+} from "@/components/ui/breadcrumbs/BreadCrumbs";
 
 // Command-Menu
 import {
@@ -247,12 +259,10 @@ import {
   Clock,
 } from "lucide-react";
 
-import {
-  Checkbox
-} from "@/components/ui/checkbox/CheckBox";
+import { Checkbox } from "@/components/ui/checkbox/CheckBox";
 
 import { Textarea } from "@/components/ui/text-area/Textarea";
-import { Input} from "@/components/ui/input-group/Inputgroup";
+import { Input } from "@/components/ui/input-group/Inputgroup";
 import { FieldLabel } from "@/components/ui/field-label/Fieldlabel";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
@@ -548,6 +558,50 @@ export const registry: ComponentEntry[] = [
     name: "Progress",
     category: "ui",
     preview: <ProgressDemo />,
+  },
+
+  {
+    id: "breadcrumbs",
+    name: "BreadCrumbs",
+    category: "ui",
+    preview: (
+      <Breadcrumb>
+        <BreadcrumbList>
+          {/* 1. Root link with a custom icon layout */}
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild className="flex items-center gap-1">
+              <span>Dashboard</span>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+
+          {/* Automatically drops in the Chevron icon */}
+          <BreadcrumbSeparator />
+
+          {/* 2. Ellipsis to hide deeply nested historical routes cleanly */}
+          <BreadcrumbItem>
+            <BreadcrumbEllipsis />
+          </BreadcrumbItem>
+
+          <BreadcrumbSeparator />
+
+          {/* 3. A middle tier sub-category folder */}
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild className="flex items-center gap-1">
+              <span>Projects</span>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+
+          <BreadcrumbSeparator />
+
+          {/* 4. Active Current Page (No link, styled as current) */}
+          <BreadcrumbItem>
+            <BreadcrumbPage className="font-semibold text-neutral-950 dark:text-white">
+              Analytics_Final_Q3.csv
+            </BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
   },
 
   //----------------------------Resizable-----------------------------
@@ -1595,21 +1649,21 @@ export const registry: ComponentEntry[] = [
         <Checkbox />
 
         <div className="flex items-start gap-4 p-4 bg-surface border border-border rounded-lg max-w-md">
-      <Checkbox 
-        id="privacy-mode" 
-        defaultChecked={true} 
-      />
-      
-      <label 
-        htmlFor="privacy-mode" 
-        className="flex flex-col gap-1 cursor-pointer select-none"
-      >
-        <span className="text-base font-medium text-fg">Incognito Analytics</span>
-        <span className="text-sm text-fg-muted font-normal">
-          Anonymize telemetry data before syncing over network infrastructure.
-        </span>
-      </label>
-    </div>
+          <Checkbox id="privacy-mode" defaultChecked={true} />
+
+          <label
+            htmlFor="privacy-mode"
+            className="flex flex-col gap-1 cursor-pointer select-none"
+          >
+            <span className="text-base font-medium text-fg">
+              Incognito Analytics
+            </span>
+            <span className="text-sm text-fg-muted font-normal">
+              Anonymize telemetry data before syncing over network
+              infrastructure.
+            </span>
+          </label>
+        </div>
       </div>
     ),
   },
