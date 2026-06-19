@@ -10,7 +10,6 @@ import {
   Settings,
 } from "lucide-react";
 
-import Alert from "@/components/ui/alert/Alert";
 import AvatarProfile from "@/components/ui/avatar/AvatarProfile";
 import Badge from "@/components/ui/badge/Badge";
 import {
@@ -368,24 +367,6 @@ export default function ComponentShowcase() {
                 11 Planned
               </Badge>
             </div>
-
-            {showAlert ? (
-              <Alert
-                severity="info"
-                variant="subtle"
-                title="Preview updated"
-                description="Component documentation is synced."
-                onClose={() => setShowAlert(false)}
-              />
-            ) : (
-              <button
-                className="home-restore-alert"
-                type="button"
-                onClick={() => setShowAlert(true)}
-              >
-                Restore alert
-              </button>
-            )}
           </aside>
         </div>
 
