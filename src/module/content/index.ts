@@ -47,6 +47,7 @@ import { tooltipDoc } from "./components/tooltip";
 import { treeViewDoc } from "./components/tree-view";
 import { typographyDoc } from "./components/typography";
 import { sidebarProviderDoc } from "./components/provider";
+import { breadcrumbDoc } from "./components/breadcrumbs";
 
 export const componentDocs: ComponentDoc[] = [
   accordionDoc,
@@ -55,6 +56,7 @@ export const componentDocs: ComponentDoc[] = [
   avatarProfileDoc,
   badgeDoc,
   buttonDoc,
+  breadcrumbDoc,
   calendarDoc,
   cardDoc,
   carouselDoc,

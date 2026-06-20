@@ -352,10 +352,8 @@ import {
   TypographyVariantsPreview,
 } from "./typography/TypographyPreview";
 import { TextareaVariantsPreview } from "./text-area/TextAreaPreview";
-import {
-  ToastControlledPreview,
-  ToastUncontrolledPreview,
-} from "./toast/ToastPreview";
+import { ToastControlledPreview, ToastUncontrolledPreview } from "./toast/ToastPreview";
+import { BreadcrumbAsChildPreview, BreadcrumbCollapsedPreview, BreadcrumbCompletePreview, BreadcrumbDefaultPreview } from "./breadcrumbs/BreadcrumbsPreview";
 import FieldPreview from "./field/FieldPreview";
 
 export const previewMap: Record<string, ComponentType> = {
@@ -408,6 +406,12 @@ export const previewMap: Record<string, ComponentType> = {
   "button-variants-semantic": ButtonVariantsSemanticPreview,
   "button-sizes-states": ButtonSizesStatesPreview,
   "button-variants": ButtonVariantsPreview,
+
+  // Breadcrumb
+  "breadcrumb-default": BreadcrumbDefaultPreview,
+  "breadcrumb-complete": BreadcrumbCompletePreview,
+  "breadcrumb-collapsed": BreadcrumbCollapsedPreview,
+  "breadcrumb-aschild": BreadcrumbAsChildPreview,
 
   // Calendar
   "calendar-default": CalendarDefaultPreview,
