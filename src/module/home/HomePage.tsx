@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/ui/theme/ThemeToggle";
 import ComponentShowcase from "@/module/home/ComponentShowcase";
 import ComponentTypes from "@/module/home/ComponentTypes";
 import RotatingWords from "./RotatingWords";
+import GetStarted from "./GetStarted";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -157,6 +158,8 @@ export default function HomePage() {
             </Link>
           ))}
         </footer>
+
+        <GetStarted />
 
         <div className="home-inside-sections">
           <ComponentShowcase />

@@ -10,9 +10,9 @@
      bg-disabled       → disabled input / button background
   ───────────────────────────────────────── */
   --color-canvas: #ffffff;
-  --color-surface: #f9f9f9;
-  --color-subtle: #f1f1f1;
-  --color-inverse: #111111;
+  --color-surface: #fafafa;
+  --color-subtle: #f4f4f5;
+  --color-inverse: #0e0b1a;
   --color-disabled: #f3f4f6;
 
   /* ─────────────────────────────────────────
@@ -30,9 +30,9 @@
      text-fg-subtle    → disabled labels, placeholders, timestamps
      text-fg-inverse   → text on dark / inverse backgrounds
   ───────────────────────────────────────── */
-  --color-fg: #111111;
-  --color-fg-muted: #6b7280;
-  --color-fg-subtle: #9ca3af;
+  --color-fg: #09090b;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #a1a1aa;
   --color-fg-inverse: #ffffff;
 
   /* ─────────────────────────────────────────
@@ -43,8 +43,8 @@
      border-primary    → active tab underlines, focus accents
      text-primary-fg   → text ON a filled primary background (e.g. button label)
   ───────────────────────────────────────── */
-  --color-primary: oklch(54% 0.155 24);
-  --color-primary-hover: oklch(58% 0.17 23.5);
+  --color-primary: #18181b;
+  --color-primary-hover: #27272a;
   --color-primary-fg: #ffffff;
 
   /* ─────────────────────────────────────────
@@ -53,8 +53,8 @@
      bg-secondary-hover  → hover state on secondary buttons
      text-secondary-fg   → text ON a filled secondary background
   ───────────────────────────────────────── */
-  --color-secondary: #6366f1;
-  --color-secondary-hover: #4f46e5;
+  --color-secondary: #a855f7;
+  --color-secondary-hover: #9333ea;
   --color-secondary-fg: #ffffff;
 
   /* ─────────────────────────────────────────
@@ -63,8 +63,8 @@
      text-link-hover → hover state on text links
      (keep separate from primary so theming a brand color never breaks links)
   ───────────────────────────────────────── */
-  --color-link: #2563eb;
-  --color-link-hover: #1d4ed8;
+  --color-link: #a855f7;
+  --color-link-hover: #9333ea;
 
   /* ─────────────────────────────────────────
      BORDERS
@@ -72,9 +72,9 @@
      border-strong   → focus rings, active input borders
      border-disabled → disabled input / select borders
   ───────────────────────────────────────── */
-  --color-border: #e5e7eb;
-  --color-border-strong: #6366f1;
-  --color-border-disabled: #e5e7eb;
+  --color-border: #e4e4e7;
+  --color-border-strong: #a855f7;
+  --color-border-disabled: #f4f4f5;
 
   /* ─────────────────────────────────────────
      SEMANTIC TRIPLETS
@@ -83,21 +83,21 @@
        subtle  → soft background tint             e.g. bg-success-subtle  (use on banners, toasts, alerts)
        strong  → readable text on that tint       e.g. text-success-strong
   ───────────────────────────────────────── */
-  --color-success: #16a34a;
-  --color-success-subtle: #f0fdf4;
-  --color-success-strong: #14532d;
+  --color-success: #10b981;
+  --color-success-subtle: #ecfdf5;
+  --color-success-strong: #065f46;
 
-  --color-warning: #d97706;
+  --color-warning: #f59e0b;
   --color-warning-subtle: #fffbeb;
-  --color-warning-strong: #78350f;
+  --color-warning-strong: #92400e;
 
-  --color-danger: #dc2626;
+  --color-danger: #ef4444;
   --color-danger-subtle: #fef2f2;
-  --color-danger-strong: #7f1d1d;
+  --color-danger-strong: #991b1b;
 
-  --color-info: #2563eb;
+  --color-info: #3b82f6;
   --color-info-subtle: #eff6ff;
-  --color-info-strong: #1e3a8a;
+  --color-info-strong: #1e40af;
 
   /* ─────────────────────────────────────────
      SKELETON / LOADING
@@ -106,15 +106,15 @@
      Example:
        <div className="bg-skeleton-base animate-pulse rounded-md" />
   ───────────────────────────────────────── */
-  --color-skeleton-base: #e5e7eb;
-  --color-skeleton-shine: #f3f4f6;
+  --color-skeleton-base: #e4e4e7;
+  --color-skeleton-shine: #f4f4f5;
 
   /* ─────────────────────────────────────────
      FOCUS RING
      Use .focus-ring-visible on every interactive element
      The ring color and offset are consumed by the utility class below
   ───────────────────────────────────────── */
-  --ring: #6366f1;
+  --ring: #a855f7;
   --ring-offset: 2px;
 
   /* ─────────────────────────────────────────
@@ -240,10 +240,10 @@
 ───────────────────────────────────────── */
 [data-theme="dark"] {
   /* Backgrounds */
-  --color-canvas: #0a0a0a;
-  --color-surface: #151515;
-  --color-subtle: #262626;
-  --color-inverse: #e5e5e5;
+  --color-canvas: #0e0b1a;
+  --color-surface: #171324;
+  --color-subtle: #221c35;
+  --color-inverse: #ffffff;
   --color-disabled: #1e1e24;
 
   /* Overlay — stronger in dark mode so scrims are still visible */
@@ -251,27 +251,27 @@
   --color-overlay-subtle: rgb(0 0 0 / 0.35);
 
   /* Foreground */
-  --color-fg: #e5e5e5;
-  --color-fg-muted: #a7a7a7;
-  --color-fg-subtle: #4b5563;
-  --color-fg-inverse: #111111;
+  --color-fg: #ffffff;
+  --color-fg-muted: rgb(255 255 255 / 0.65);
+  --color-fg-subtle: rgb(255 255 255 / 0.4);
+  --color-fg-inverse: #09090b;
 
   /* Brand */
---color-primary: oklch(46% 0.13 24);
---color-primary-hover: oklch(50% 0.145 24);
---color-primary-fg: oklch(96% 0.015 24);
-  --color-secondary: #818cf8;
-  --color-secondary-hover: #6366f1;
+  --color-primary: #ffffff;
+  --color-primary-hover: #f4f4f5;
+  --color-primary-fg: #000000;
+  --color-secondary: #7c3aed;
+  --color-secondary-hover: #8b5cf6;
   --color-secondary-fg: #ffffff;
 
   /* Links */
-  --color-link: #60a5fa;
-  --color-link-hover: #93c5fd;
+  --color-link: #c4b5fd;
+  --color-link-hover: #ede9fe;
 
   /* Borders */
-  --color-border: #2e2e36;
-  --color-border-strong: #818cf8;
-  --color-border-disabled: #2e2e36;
+  --color-border: rgb(255 255 255 / 0.12);
+  --color-border-strong: #a78bfa;
+  --color-border-disabled: rgb(255 255 255 / 0.05);
 
   /* Semantic */
   --color-success: #4ade80;
@@ -291,11 +291,11 @@
   --color-info-strong: #bfdbfe;
 
   /* Skeleton — more visible on dark surfaces */
-  --color-skeleton-base: #1e1e24;
-  --color-skeleton-shine: #2e2e36;
+  --color-skeleton-base: rgb(255 255 255 / 0.05);
+  --color-skeleton-shine: rgb(255 255 255 / 0.1);
 
   /* Focus ring */
-  --ring: #818cf8;
+  --ring: #a78bfa;
 
   /* Shadows — higher alpha so elevation reads on dark backgrounds */
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3);
@@ -310,7 +310,6 @@
    <input  className="focus-ring-visible" />
    <a      className="focus-ring-visible" />
 ───────────────────────────────────────── */
-
 
 @layer base {
   h1 {
@@ -335,8 +334,8 @@
   }
   /* Hide scrollbar for IE, Edge and Firefox */
   .no-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
   }
 }
 
@@ -381,4 +380,3 @@
     background: var(--tree-line-color);
   }
 }
-
