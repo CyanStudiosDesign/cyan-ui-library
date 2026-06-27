@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import Navbar from "@/module/layout/Navbar";
+import Background from "@/module/home/Background";
 
 const appFont = Inter({
   subsets: ["latin"],
@@ -26,7 +27,14 @@ export default function RootLayout({
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
         <ThemeProvider>
           <Navbar />
-          {children}
+
+          <main className="relative pt-18">
+            <Background
+              className="fixed inset-0 -z-10 w-full h-full"
+              glow="right"
+            />
+            {children}
+          </main>
         </ThemeProvider>
       </body>
     </html>

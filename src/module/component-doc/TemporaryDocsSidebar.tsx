@@ -28,13 +28,11 @@ export function TemporaryDocsSidebar() {
 
     sessionStorage.setItem(
       SIDEBAR_SCROLL_KEY,
-      String(sidebarRef.current.scrollTop),
+      String(sidebarRef.current.scrollTop)
     );
   }
 
-  function renderLinks(
-    links: Array<{ title: string; href: string }>,
-  ) {
+  function renderLinks(links: Array<{ title: string; href: string }>) {
     return links.map((link) => {
       const isActive = pathname === link.href;
 
@@ -46,13 +44,10 @@ export function TemporaryDocsSidebar() {
               "focus-ring-visible block rounded-md px-3 py-2 transition-colors",
               isActive
                 ? "bg-subtle text-fg"
-                : "text-fg-muted hover:bg-subtle hover:text-fg",
+                : "text-fg-muted hover:bg-subtle hover:text-fg"
             )}
           >
-            <Text
-              variant="small"
-              className={isActive ? "text-fg" : undefined}
-            >
+            <Text variant="small" className={isActive ? "text-fg" : undefined}>
               {link.title}
             </Text>
           </Link>
@@ -65,20 +60,15 @@ export function TemporaryDocsSidebar() {
     <aside
       ref={sidebarRef}
       onScroll={saveScrollPosition}
-      className="no-scrollbar sticky top-12 hidden h-[calc(100vh-3rem)] overflow-y-auto border-r border-border bg-canvas lg:block"
+      className="no-scrollbar sticky top-12 hidden h-[calc(100vh-5rem)] overflow-y-auto border-r border-border bg-canvas lg:block"
     >
-      <nav
-        className="w-60 px-4 py-8"
-        aria-label="Documentation navigation"
-      >
+      <nav className="w-60 px-4 py-8" aria-label="Documentation navigation">
         <div>
           <Text variant="overline" className="px-3">
             Sections
           </Text>
 
-          <ul className="mt-3 space-y-1">
-            {renderLinks(sectionLinks)}
-          </ul>
+          <ul className="mt-3 space-y-1">{renderLinks(sectionLinks)}</ul>
         </div>
 
         <div className="mt-8">
@@ -86,9 +76,7 @@ export function TemporaryDocsSidebar() {
             Components
           </Text>
 
-          <ul className="mt-3 space-y-1">
-            {renderLinks(componentLinks)}
-          </ul>
+          <ul className="mt-3 space-y-1">{renderLinks(componentLinks)}</ul>
         </div>
       </nav>
     </aside>

@@ -209,7 +209,7 @@ function BlobCard() {
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden flex items-center transition-colors duration-300">
+    <section className="relative h-[calc(100vh-5rem)] overflow-hidden flex items-center transition-colors duration-300">
       {/* ── Layout ──────────────────────────────────────────── */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-8 lg:px-16 flex items-center gap-8 min-h-screen py-24">
         {/* Left content */}

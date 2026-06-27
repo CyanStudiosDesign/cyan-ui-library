@@ -6,14 +6,8 @@ import React from "react";
 const Home = () => {
   return (
     <main className="relative">
-      <Background
-        className="fixed inset-0 -z-10 w-full h-screen"
-        glow="right"
-      />
-      <div className="relative">
-        <HeroSection />
-        <GetStarted />
-      </div>
+      <HeroSection />
+      <GetStarted />
     </main>
   );
 };

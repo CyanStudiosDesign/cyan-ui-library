@@ -26,13 +26,13 @@ export default async function DocsRoute({ params }: DocsRouteProps) {
   if (!doc) {
     notFound();
   }
-
   return (
-    <div className="grid h-[calc(100vh-3rem)] min-h-0 grid-cols-1 overflow-hidden lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_14rem]">
+    <div className="grid h-[calc(100vh-5rem)] w-full grid-cols-1 overflow-hidden lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_14rem]">
       <TemporaryDocsSidebar />
 
-      <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
-        <div className="mx-auto w-full max-w-3xl">
+      {/* Removed redundant height calculation and conflicting max-w */}
+      <main className="no-scrollbar h-full min-w-0  px-auto overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
+        <div className="mx-auto max-w-xl">
           <MarkdownPage doc={doc} />
         </div>
       </main>

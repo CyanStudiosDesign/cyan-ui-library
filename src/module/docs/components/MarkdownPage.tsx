@@ -8,13 +8,11 @@ interface MarkdownPageProps {
 
 export function MarkdownPage({ doc }: MarkdownPageProps) {
   return (
-    <article className="flex min-w-0 flex-col gap-8">
+    <article className="flex min-w-0  flex-col gap-8">
       <header className="flex flex-col gap-3">
         <Text variant="h1">{doc.title}</Text>
 
-        {doc.description ? (
-          <Text variant="para">{doc.description}</Text>
-        ) : null}
+        {doc.description ? <Text variant="para">{doc.description}</Text> : null}
       </header>
 
       <div
