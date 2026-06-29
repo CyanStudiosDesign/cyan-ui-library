@@ -27,7 +27,12 @@ export default function AccordionContent({
       {...props}
     >
       <div className="overflow-hidden">
-        <div className={cn("px-4 pb-4 pt-1 text-sm leading-normal text-fg-muted", className)}>
+        <div
+          className={cn(
+            "px-4 pb-4 pt-1 text-sm leading-normal text-fg-muted",
+            className
+          )}
+        >
           {children}
         </div>
       </div>

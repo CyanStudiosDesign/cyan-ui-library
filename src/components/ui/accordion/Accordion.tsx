@@ -31,8 +31,8 @@ export default function Accordion({
   const initialOpenItems = Array.isArray(defaultValue)
     ? defaultValue
     : defaultValue
-      ? [defaultValue]
-      : [];
+    ? [defaultValue]
+    : [];
 
   const [openItems, setOpenItems] = useState<string[]>(initialOpenItems);
 
@@ -52,14 +52,7 @@ export default function Accordion({
 
   return (
     <AccordionContext.Provider value={{ type, openItems, toggleItem }}>
-      <div
-        className={cn(
-          "w-full overflow-hidden rounded-lg border border-border bg-surface",
-          className
-        )}
-      >
-        {children}
-      </div>
+      <div className={cn("w-full overflow-hidden", className)}>{children}</div>
     </AccordionContext.Provider>
   );
 }
