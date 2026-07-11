@@ -3,25 +3,9 @@
 import * as React from "react";
 import {
   Plus,
-  FileText,
-  Users,
-  Terminal,
-  LayoutDashboard,
-  User,
-  Folder,
-  MessageSquare,
-  CreditCard,
-  Settings,
-  Bell,
-  Shield,
-  Code2,
-  Moon,
-  Sun,
-  Monitor,
-  HelpCircle,
-  Mail,
-  Trash2,
-  LogOut,
+  Blocks,
+  Box,
+  Globe2,
   Sparkles,
   Search,
   Download,
@@ -43,7 +27,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command-menu/CommandMenu";
 
-function Spinner({ size, thickness, color }: { size: string; thickness: string; color: string }) {
+function Spinner() {
   return <div className="animate-spin rounded-full border-2 border-t-transparent border-gray-400 h-4 w-4" />;
 }
 
@@ -53,138 +37,65 @@ export function CommandDefaultPreview() {
     <div className="w-full max-w-xl justify-center flex mx-auto">
       <Command enableGlobalShortcut>
         <CommandTrigger className="flex gap-1">
-          <Spinner size="sm" thickness="lg" color="gray" />
+          <Spinner />
           <span>Click Me</span>
         </CommandTrigger>
-        <CommandInput placeholder="Type a command or search settings..." />
+        <CommandInput placeholder="Search..." />
      
         <CommandList>
           <CommandSeparator alwaysVisible />
 
           <CommandEmpty>No actions or pages found...</CommandEmpty>
 
-          <CommandGroup heading="Quick Actions">
-            <CommandItem keywords={["new", "add", "make", "create"]}>
-              <Plus className="h-4 w-4" />
-              <span>Create New Project</span>
-              <CommandShortcut>⌘N</CommandShortcut>
+          <CommandGroup heading="Plugins">
+            <CommandItem keywords={["browse", "all", "plugins"]}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-info text-fg-inverse">
+                <Sparkles className="h-4 w-4" />
+              </span>
+              <span>Browse All...</span>
             </CommandItem>
 
-            <CommandItem keywords={["file", "document", "scratchpad"]}>
-              <FileText className="h-4 w-4" />
-              <span>Create New File</span>
-              <CommandShortcut>⌘T</CommandShortcut>
+            <CommandItem
+              className="bg-subtle text-fg"
+              keywords={["workshop", "launch"]}
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-inverse text-fg-inverse">
+                <Box className="h-4 w-4" />
+              </span>
+              <span>Workshop</span>
+              <CommandShortcut>↩ to Launch</CommandShortcut>
             </CommandItem>
 
-            <CommandItem keywords={["add", "collaborator", "share", "add member"]}>
-              <Users className="h-4 w-4" />
-              <span>Invite Team Member</span>
-              <CommandShortcut>⌘I</CommandShortcut>
+            <CommandItem keywords={["google", "sheets", "spreadsheet"]}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-success text-fg-inverse">
+                <Database className="h-4 w-4" />
+              </span>
+              <span>Google Sheets</span>
             </CommandItem>
 
-            <CommandItem keywords={["console", "logs", "developer", "shell"]}>
-              <Terminal className="h-4 w-4" />
-              <span>Toggle Developer Console</span>
-              <CommandShortcut>⌘`</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading="Navigation">
-            <CommandItem keywords={["home", "root", "analytics", "overview"]}>
-              <LayoutDashboard className="h-4 w-4" />
-              <span>Go to Dashboard</span>
-              <CommandShortcut>⌘D</CommandShortcut>
-            </CommandItem>
-
-            <CommandItem keywords={["hello", "account", "me", "avatar", "bio"]}>
-              <User className="h-4 w-4" />
-              <span>Go to Profile</span>
-            </CommandItem>
-
-            <CommandItem keywords={["projects", "work", "repositories", "repos"]}>
-              <Folder className="h-4 w-4" />
-              <span>View All Projects</span>
-            </CommandItem>
-
-            <CommandItem keywords={["inbox", "messages", "chat", "dm", "slack"]}>
-              <MessageSquare className="h-4 w-4" />
-              <span>Open Messages</span>
-            </CommandItem>
-
-            <CommandItem keywords={["billing", "invoice", "plans", "pricing", "card"]}>
-              <CreditCard className="h-4 w-4" />
-              <span>Billing & Subscriptions</span>
+            <CommandItem keywords={["dither", "image", "pattern"]}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-warning text-fg-inverse">
+                <Blocks className="h-4 w-4" />
+              </span>
+              <span>Dither</span>
             </CommandItem>
           </CommandGroup>
 
-          <CommandSeparator />
-
-          <CommandGroup heading="Settings & Configuration">
-            <CommandItem keywords={["preferences", "options", "admin", "config"]}>
-              <Settings className="h-4 w-4" />
-              <span>System Settings</span>
-              <CommandShortcut>⌘,</CommandShortcut>
+          <CommandGroup heading="Project">
+            <CommandItem keywords={["create", "web", "page"]}>
+              <Plus className="text-fg-subtle" />
+              <span>Create Web Page...</span>
             </CommandItem>
 
-            <CommandItem keywords={["alerts", "mentions", "emails", "pings", "sounds"]}>
-              <Bell className="h-4 w-4" />
-              <span>Notification Settings</span>
+            <CommandItem keywords={["create", "component"]}>
+              <Plus className="text-fg-subtle" />
+              <span>Create Component...</span>
             </CommandItem>
 
-            <CommandItem keywords={["privacy", "password", "auth", "two factor", "2fa"]}>
-              <Shield className="h-4 w-4" />
-              <span>Security & Privacy</span>
-            </CommandItem>
-
-            <CommandItem keywords={["tokens", "webhooks", "dev", "secrets", "credentials"]}>
-              <Code2 className="h-4 w-4" />
-              <span>Developer API Keys</span>
-            </CommandItem>
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading="Theme Preferences">
-            <CommandItem keywords={["dark", "night", "black", "midnight"]}>
-              <Moon className="h-4 w-4" />
-              <span>Switch to Dark Mode</span>
-            </CommandItem>
-
-            <CommandItem keywords={["light", "day", "white", "bright"]}>
-              <Sun className="h-4 w-4" />
-              <span>Switch to Light Mode</span>
-            </CommandItem>
-
-            <CommandItem keywords={["system", "auto", "default", "os", "sync"]}>
-              <Monitor className="h-4 w-4" />
-              <span>Sync with System Theme</span>
-            </CommandItem>
-          </CommandGroup>
-
-          <CommandSeparator />
-
-          <CommandGroup heading="Support & Account">
-            <CommandItem keywords={["docs", "faq", "help", "guide", "tutorial"]}>
-              <HelpCircle className="h-4 w-4" />
-              <span>Documentation & Help</span>
-            </CommandItem>
-
-            <CommandItem keywords={["email", "contact", "ticket", "issue", "bug"]}>
-              <Mail className="h-4 w-4" />
-              <span>Contact Support Team</span>
-            </CommandItem>
-
-            <CommandItem keywords={["cache", "reset", "clear", "wipe", "flush"]}>
-              <Trash2 className="h-4 w-4" />
-              <span>Clear Application Cache</span>
-            </CommandItem>
-
-            <CommandItem keywords={["signout", "exit", "logout", "leave"]}>
-              <LogOut className="h-4 w-4 text-destructive" />
-              <span className="text-destructive">Log Out Account</span>
-              <CommandShortcut>⇧⌘Q</CommandShortcut>
+            <CommandItem keywords={["publish", "website", "deploy"]}>
+              <Globe2 className="text-fg-subtle" />
+              <span>Publish Website</span>
+              <CommandShortcut>⌘ ⇧ P</CommandShortcut>
             </CommandItem>
           </CommandGroup>
         </CommandList>

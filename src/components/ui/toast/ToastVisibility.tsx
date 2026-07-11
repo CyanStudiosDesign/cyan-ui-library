@@ -2,27 +2,47 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import ToastUi from "../toast/ToastUi";
 
+type ToastItem = {
+  id: number;
+  message: string;
+  description: string;
+};
+
 const ToastVisibility = () => {
-  const [showToast, setShowToast] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const toastId = useRef(0);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const handleToast = () => {
-    setShowToast(true);
+    toastId.current += 1;
+
+    const nextToast = {
+      id: toastId.current,
+      message: "Event has been created",
+      description: "Sunday, December 03, 2023 at 9:00 AM",
+    };
+
+    setToasts((currentToasts) => [nextToast, ...currentToasts].slice(0, 3));
+
+    const timerId = setTimeout(() => {
+      setToasts((currentToasts) =>
+        currentToasts.filter((toast) => toast.id !== nextToast.id),
+      );
+    }, 3000);
+
+    timers.current.push(timerId);
   };
 
   useEffect(() => {
-    if (!showToast) return;
-
-    const timerId = setTimeout(() => {
-      setShowToast(false);
-    }, 3000);
+    const pendingTimers = timers.current;
 
     return () => {
-      clearTimeout(timerId);
+      pendingTimers.forEach(clearTimeout);
     };
-  }, [showToast]);
+  }, []);
 
   return (
     <div className="bg-[var(--color-canvas)]">
@@ -45,7 +65,20 @@ const ToastVisibility = () => {
           Click Me!
         </button>
 
-        {showToast && <ToastUi toastMessage="Profile updated successfully!" />}
+        {toasts.map((toast, index) => (
+          <ToastUi
+            key={toast.id}
+            toastMessage={toast.message}
+            toastDescription={toast.description}
+            actionLabel="Undo"
+            stackIndex={index}
+            onAction={() =>
+              setToasts((currentToasts) =>
+                currentToasts.filter((item) => item.id !== toast.id),
+              )
+            }
+          />
+        ))}
       </div>
     </div>
   );

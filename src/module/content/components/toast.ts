@@ -14,13 +14,13 @@ export const toastDoc: ComponentDoc = {
   slug: "toast",
   title: "Toast",
   description:
-    "A temporary notification popup block used to float global feedback status messages near the edge of the window frame before fading away automatically.",
+    "A temporary notification popup block used to float global feedback status messages near the edge of the window frame, with optional action controls and stacked overlay states.",
 
   installation: {
     command: "cyan add toast",
     manual: [
       "Copy the toast presentation and visibility control files directly into your local components/ui/toast directory.",
-      "Ensure your global design system variables define custom elevated overlay shadows and inverted text colors properly.",
+      "Ensure your global design system variables define elevated overlay shadows, semantic z-index layers, and inverted text colors properly.",
     ],
   },
 
@@ -35,7 +35,7 @@ export const toastDoc: ComponentDoc = {
     {
       id: "toast-uncontrolled",
       title: "Self-Contained Uncontrolled Trigger",
-      description: "A plug-and-play notification setup containing its own internal localized layout toggles and trigger button actions.",
+      description: "A plug-and-play notification setup containing its own internal queue, auto-dismiss timers, and stacked overlay presentation.",
       previewKey: "toast-uncontrolled",
       code: `import ToastVisibility from "@/components/ui/toast/ToastVisibility";
 
@@ -83,7 +83,12 @@ export default function ToastControlledDemo() {
       </button>
 
       {showToast && (
-        <ToastUi toastMessage="Environmental sync completed successfully!" />
+        <ToastUi
+          toastMessage="Event has been created"
+          toastDescription="Sunday, December 03, 2023 at 9:00 AM"
+          actionLabel="Undo"
+          onAction={() => setShowToast(false)}
+        />
       )}
     </div>
   );
@@ -95,7 +100,22 @@ export default function ToastControlledDemo() {
     {
       name: "ToastUi.toastMessage",
       type: "string",
-      description: "The primary feedback text string displayed clearly inside the floating notification card frame track.",
+      description: "The primary feedback text string displayed clearly inside the floating notification surface.",
+    },
+    {
+      name: "ToastUi.toastDescription",
+      type: "string",
+      description: "Optional secondary line shown below the primary feedback message.",
+    },
+    {
+      name: "ToastUi.actionLabel",
+      type: "string",
+      description: "Optional label for the action button rendered on the right side of the toast.",
+    },
+    {
+      name: "ToastUi.stackIndex",
+      type: "number",
+      description: "Controls the visual offset and layering when multiple toasts are rendered as an overlay stack.",
     },
   ],
 };

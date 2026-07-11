@@ -48,7 +48,7 @@ export default function Tooltip({
       <div
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute z-[--z-popover] whitespace-nowrap rounded-md border border-border bg-inverse px-3 py-2 text-sm font-medium text-fg-inverse shadow-sm transition-all",
+          "pointer-events-none absolute z-[var(--z-popover)] whitespace-nowrap rounded-sm border border-border bg-inverse px-2 py-1 text-xs font-medium text-fg-inverse shadow-sm transition-all",
           durationStyles[duration],
           positionStyles[position],
           show

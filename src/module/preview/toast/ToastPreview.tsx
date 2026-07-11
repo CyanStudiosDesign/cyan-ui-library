@@ -40,7 +40,12 @@ export function ToastControlledPreview() {
       </button>
 
       {showToast && (
-        <ToastUi toastMessage="Environmental sync completed successfully!" />
+        <ToastUi
+          toastMessage="Event has been created"
+          toastDescription="Sunday, December 03, 2023 at 9:00 AM"
+          actionLabel="Undo"
+          onAction={() => setShowToast(false)}
+        />
       )}
     </div>
   );
@@ -71,7 +76,14 @@ export function ToastVariantsPreview() {
         >
           Fire Static Asset Banner
         </button>
-        {showToast && <ToastUi toastMessage="Asset compilation completed." />}
+        {showToast && (
+          <ToastUi
+            toastMessage="Event has been created"
+            toastDescription="Sunday, December 03, 2023 at 9:00 AM"
+            actionLabel="Undo"
+            onAction={() => setShowToast(false)}
+          />
+        )}
       </div>
     </div>
   );

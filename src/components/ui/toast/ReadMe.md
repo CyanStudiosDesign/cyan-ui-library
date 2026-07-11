@@ -1,6 +1,6 @@
 # Toast
 
-A simple toast notification system made up of two components. `ToastUi` renders the visible notification, and `ToastVisibility` manages when it appears and disappears.
+A simple toast notification system made up of two components. `ToastUi` renders the visible notification, and `ToastVisibility` manages a small stacked queue that appears and disappears automatically.
 
 ## Import
 
@@ -21,7 +21,14 @@ Use `ToastUi` directly when you want to control visibility yourself.
 
 ```tsx
 {
-  showToast && <ToastUi toastMessage="Profile updated successfully!" />;
+  showToast && (
+    <ToastUi
+      toastMessage="Event has been created"
+      toastDescription="Sunday, December 03, 2023 at 9:00 AM"
+      actionLabel="Undo"
+      onAction={() => setShowToast(false)}
+    />
+  );
 }
 ```
 
@@ -41,7 +48,14 @@ const handleSave = () => {
 return (
   <>
     <button onClick={handleSave}>Save</button>
-    {showToast && <ToastUi toastMessage="Changes saved!" />}
+    {showToast && (
+      <ToastUi
+        toastMessage="Changes saved!"
+        toastDescription="Your preferences were updated."
+        actionLabel="Undo"
+        onAction={() => setShowToast(false)}
+      />
+    )}
   </>
 );
 ```
@@ -50,28 +64,28 @@ return (
 
 ## ToastUi
 
-| Prop           | Type     | Default  | Description                                  |
-| -------------- | -------- | -------- | -------------------------------------------- |
-| `toastMessage` | `string` | Required | The message text displayed inside the toast. |
+| Prop               | Type         | Default  | Description                                             |
+| ------------------ | ------------ | -------- | ------------------------------------------------------- |
+| `toastMessage`     | `string`     | Required | The message text displayed inside the toast.            |
+| `toastDescription` | `string`     | Optional | Secondary line displayed below the primary message.     |
+| `actionLabel`      | `string`     | Optional | Text for the optional action button.                    |
+| `onAction`         | `() => void` | Optional | Handler for the optional action button.                 |
+| `stackIndex`       | `number`     | `0`      | Visual offset used when rendering multiple toast items. |
 
 ## ToastVisibility
 
-`ToastVisibility` takes no props. It manages its own internal state and includes a trigger button for demonstration purposes.
+`ToastVisibility` takes no props. It manages its own internal stacked queue and includes a trigger button for demonstration purposes. Repeated clicks add new toasts on top while older toasts remain partially visible underneath.
 
 ## Auto-dismiss Behavior
 
-The toast dismisses itself automatically after **3 seconds**. This is handled inside `ToastVisibility` using `useEffect` and `setTimeout`. The timer is also cleaned up correctly if the component unmounts before the timeout fires.
+Each toast dismisses itself automatically after **3 seconds**. This is handled inside `ToastVisibility` with per-toast timers that are cleaned up if the component unmounts.
 
 ```tsx
-useEffect(() => {
-  if (!showToast) return;
-
-  const timerId = setTimeout(() => {
-    setShowToast(false);
-  }, 3000);
-
-  return () => clearTimeout(timerId);
-}, [showToast]);
+const timerId = setTimeout(() => {
+  setToasts((currentToasts) =>
+    currentToasts.filter((toast) => toast.id !== nextToast.id),
+  );
+}, 3000);
 ```
 
 ## Styling
@@ -83,20 +97,21 @@ The components use design tokens from `globals.css`, such as:
 - `--color-primary`
 - `--color-fg-inverse`
 - `--color-canvas`
+- `--z-toast`
 - `--radius-lg`, `--radius-md`
 - `--shadow-md`, `--shadow-sm`
 - `--spacing-4`, `--spacing-8`
 - `--text-sm`
 - `--font-medium`
 
-The toast is always fixed to the **top-right corner** of the viewport (`top-20 right-5 z-50`). To change its position, update the positioning classes directly in `ToastUi`.
+The toast is fixed near the **top-right corner** of the viewport and uses the semantic toast layer (`z-[var(--z-toast)]`). To change its position, update the positioning classes directly in `ToastUi`.
 
 ```tsx
 // Default position — top right
-<div className="fixed top-20 right-5 z-50 ...">
+<div className="fixed right-4 top-6 z-[var(--z-toast)] ...">
 
 // Example: bottom right
-<div className="fixed bottom-5 right-5 z-50 ...">
+<div className="fixed bottom-4 right-4 z-[var(--z-toast)] ...">
 ```
 
 ## Notes
