@@ -1,6 +1,5 @@
 .root {
   --text-split-duration: 0.7s;
-  --text-split-part-delay: 0s;
   --text-split-from-opacity: 0;
   --text-split-from-x: 0px;
   --text-split-from-y: 0.75em;
@@ -33,7 +32,6 @@
   transform: translate3d(var(--text-split-from-x), var(--text-split-from-y), 0)
     scale(var(--text-split-from-scale));
   animation-duration: var(--text-split-duration);
-  animation-delay: var(--text-split-part-delay);
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
   animation-fill-mode: both;
   will-change: opacity, filter, transform;

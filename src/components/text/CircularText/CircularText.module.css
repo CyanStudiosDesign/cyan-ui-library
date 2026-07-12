@@ -1,0 +1,36 @@
+.root {
+  --circular-text-duration: 10s;
+  --circular-text-size: 228px;
+  display: inline-block;
+  width: var(--circular-text-size);
+  height: var(--circular-text-size);
+  color: var(--color-fg);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: circular-text-spin var(--circular-text-duration) linear infinite;
+  transform-origin: center;
+}
+
+.character {
+  fill: currentColor;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-none);
+  text-transform: uppercase;
+}
+
+@keyframes circular-text-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg {
+    animation: none;
+  }
+}

@@ -2,7 +2,16 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { BookOpen, Download, Hash, Palette, Terminal, Type } from "lucide-react";
+import {
+  BookOpen,
+  CircleDot,
+  Download,
+  Hash,
+  Palette,
+  RefreshCw,
+  Terminal,
+  Type,
+} from "lucide-react";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 import { sectionLinks } from "@/module/component-doc/index";
@@ -33,6 +42,16 @@ export function DocsSidebar() {
           title: "CountUp",
           href: "/docs/text/count-up",
           icon: Hash,
+        },
+        {
+          title: "Circular Text",
+          href: "/docs/text/circular-text",
+          icon: CircleDot,
+        },
+        {
+          title: "Rotating Text",
+          href: "/docs/text/rotating-text",
+          icon: RefreshCw,
         },
       ],
     },

@@ -53,7 +53,7 @@ type SplitPart =
   | { kind: "word"; value: Array<{ character: string; index: number }> };
 
 type IndexedPartStyle = CSSProperties & {
-  "--text-split-part-delay": string;
+  animationDelay: string;
 };
 
 const directionOffsets: Record<TextSplitDirection, TextSplitOffset> = {
@@ -272,7 +272,7 @@ function getPartStyle(
   stagger: number
 ): IndexedPartStyle {
   return {
-    "--text-split-part-delay": `${Math.max(delay, 0) + index * stagger}s`,
+    animationDelay: `${Math.max(delay, 0) + index * stagger}s`,
   };
 }
 

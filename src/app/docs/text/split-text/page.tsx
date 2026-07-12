@@ -134,8 +134,8 @@ export default function SplitTextPage() {
                 <TextSplit
                   text="Design systems should feel alive"
                   splitType="chars"
-                  direction="up"
-                  duration={0.45}
+                  direction="down"
+                  duration={2.45}
                   staggerDelay={0.075}
                   className="text-center text-3xl font-semibold leading-tight text-fg md:text-4xl"
                 />
