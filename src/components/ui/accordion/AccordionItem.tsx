@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 type AccordionItemContextValue = {
   value: string;
   isOpen: boolean;
+  level: number;
   triggerId: string;
   contentId: string;
   toggleItem: () => void;
@@ -51,7 +52,7 @@ export default function AccordionItem({
     throw new Error("AccordionItem must be used inside Accordion.");
   }
 
-  const { openItems, toggleItem } = accordion;
+  const { level, openItems, toggleItem } = accordion;
   const isOpen = openItems.includes(value);
 
   return (
@@ -59,6 +60,7 @@ export default function AccordionItem({
       value={{
         value,
         isOpen,
+        level,
         triggerId: `${id}-trigger`,
         contentId: `${id}-content`,
         toggleItem: () => toggleItem(value),

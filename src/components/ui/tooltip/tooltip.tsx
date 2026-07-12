@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { cloneElement, isValidElement, useId, useState } from "react";
+import type { ReactElement } from "react";
 
 type TooltipPosition = "top" | "bottom" | "left" | "right";
 type TooltipDuration = 75 | 100 | 150 | 200 | 300 | 500;
@@ -37,18 +38,27 @@ export default function Tooltip({
   className,
 }: TooltipProps) {
   const [show, setShow] = useState(false);
+  const tooltipId = useId();
+  const trigger = isValidElement(children)
+    ? cloneElement(children as ReactElement<{ "aria-describedby"?: string }>, {
+        "aria-describedby": show ? tooltipId : undefined,
+      })
+    : children;
 
   return (
     <div
       className="relative inline-flex"
+      onFocus={() => setShow(true)}
+      onBlur={() => setShow(false)}
       onMouseEnter={() => setShow(true)}
       onMouseLeave={() => setShow(false)}
     >
-      {children}
+      {trigger}
       <div
+        id={tooltipId}
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute z-[var(--z-popover)] whitespace-nowrap rounded-sm border border-border bg-inverse px-2 py-1 text-xs font-medium text-fg-inverse shadow-sm transition-all",
+          "pointer-events-none absolute z-[var(--z-popover)] whitespace-nowrap rounded-radius border border-border bg-inverse px-2 py-1 text-xs font-medium text-fg-inverse shadow-sm transition-all",
           durationStyles[duration],
           positionStyles[position],
           show

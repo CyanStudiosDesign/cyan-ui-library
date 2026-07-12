@@ -43,59 +43,63 @@ export function CommandDefaultPreview() {
         <CommandInput placeholder="Search..." />
      
         <CommandList>
-          <CommandSeparator alwaysVisible />
-
           <CommandEmpty>No actions or pages found...</CommandEmpty>
 
           <CommandGroup heading="Plugins">
-            <CommandItem keywords={["browse", "all", "plugins"]}>
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-info text-fg-inverse">
-                <Sparkles className="h-4 w-4" />
-              </span>
+            <CommandItem
+              icon={<Sparkles className="h-4 w-4" />}
+              iconClassName="bg-info text-fg-inverse"
+              keywords={["browse", "all", "plugins"]}
+              value="Browse All"
+            >
               <span>Browse All...</span>
             </CommandItem>
 
             <CommandItem
-              className="bg-subtle text-fg"
+              icon={<Box className="h-4 w-4" />}
+              iconClassName="bg-canvas text-fg"
               keywords={["workshop", "launch"]}
+              shortcut="↩ to Launch"
+              value="Workshop"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-inverse text-fg-inverse">
-                <Box className="h-4 w-4" />
-              </span>
               <span>Workshop</span>
-              <CommandShortcut>↩ to Launch</CommandShortcut>
             </CommandItem>
 
-            <CommandItem keywords={["google", "sheets", "spreadsheet"]}>
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-success text-fg-inverse">
-                <Database className="h-4 w-4" />
-              </span>
+            <CommandItem
+              icon={<Database className="h-4 w-4" />}
+              iconClassName="bg-success text-fg-inverse"
+              keywords={["google", "sheets", "spreadsheet"]}
+              value="Google Sheets"
+            >
               <span>Google Sheets</span>
             </CommandItem>
 
-            <CommandItem keywords={["dither", "image", "pattern"]}>
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-warning text-fg-inverse">
-                <Blocks className="h-4 w-4" />
-              </span>
+            <CommandItem
+              icon={<Blocks className="h-4 w-4" />}
+              iconClassName="bg-warning text-fg-inverse"
+              keywords={["dither", "image", "pattern"]}
+              value="Dither"
+            >
               <span>Dither</span>
             </CommandItem>
           </CommandGroup>
 
           <CommandGroup heading="Project">
-            <CommandItem keywords={["create", "web", "page"]}>
-              <Plus className="text-fg-subtle" />
+            <CommandItem icon={<Plus className="h-4 w-4" />} keywords={["create", "web", "page"]} value="Create Web Page">
               <span>Create Web Page...</span>
             </CommandItem>
 
-            <CommandItem keywords={["create", "component"]}>
-              <Plus className="text-fg-subtle" />
+            <CommandItem icon={<Plus className="h-4 w-4" />} keywords={["create", "component"]} value="Create Component">
               <span>Create Component...</span>
             </CommandItem>
 
-            <CommandItem keywords={["publish", "website", "deploy"]}>
-              <Globe2 className="text-fg-subtle" />
+            <CommandItem
+              icon={<Globe2 className="h-4 w-4" />}
+              keywords={["publish", "website", "deploy"]}
+              shortcut="⌘ ⇧ P"
+              value="Publish Website"
+            >
               <span>Publish Website</span>
-              <CommandShortcut>⌘ ⇧ P</CommandShortcut>
             </CommandItem>
           </CommandGroup>
         </CommandList>

@@ -42,11 +42,12 @@ export function Button({
     <button
       disabled={disabled}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium leading-tight transition-colors duration-base focus-ring-visible disabled:cursor-not-allowed disabled:bg-disabled disabled:text-fg-subtle disabled:border-border-disabled",
+        "inline-flex items-center justify-center gap-2 rounded-radius font-medium leading-tight transition-colors duration-base focus-ring-visible disabled:cursor-not-allowed disabled:bg-disabled disabled:text-fg-subtle disabled:border-border-disabled",
         variants[variant],
         sizes[size],
         className,
       )}
+      type="button"
       {...props}
     >
       {children}

@@ -21,7 +21,6 @@ export function ContextMenu({ children }: ContextMenuProps) {
   const handleContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
 
-    
     setOpen(false);
 
     setPosition({
@@ -42,7 +41,7 @@ export function ContextMenu({ children }: ContextMenuProps) {
     <div
       onContextMenu={handleContextMenu}
       className={cn(
-        "flex aspect-2/1 w-full max-w-md items-center justify-center rounded-2xl border-2 border-dashed border-border bg-surface text-sm text-fg-muted transition-colors",
+        "flex aspect-2/1 w-full max-w-md items-center justify-center rounded-radius border-2 border-dashed border-border bg-surface text-sm text-fg-muted transition-colors"
       )}
     >
       {React.Children.map(children, (child) => {
@@ -54,7 +53,7 @@ export function ContextMenu({ children }: ContextMenuProps) {
             {
               x: position.x,
               y: position.y,
-            },
+            }
           );
         }
         return child;

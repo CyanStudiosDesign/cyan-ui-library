@@ -13,13 +13,15 @@ export function ContextMenuItem({
   children,
   separator,
   disabled,
-  className
+  className,
 }: ContextMenuItemProps) {
   if (separator) {
-    return <hr 
+    return (
+      <hr
         // 3. Merge custom classNames onto the separator if needed
-        className={cn("-mx-4 my-1 border-t border-border/80", className)} 
-      />;
+        className={cn("-mx-4 my-1 border-t border-border/80", className)}
+      />
+    );
   }
 
   return (
@@ -27,17 +29,15 @@ export function ContextMenuItem({
       type="button"
       disabled={disabled}
       className={cn(
-        "flex w-full items-center justify-between rounded-3xl", 
-        "px-3 py-2",         
-        "text-left text-sm text-fg",  
+        "flex w-full items-center justify-between rounded-radius",
+        "px-3 py-2",
+        "text-left text-sm text-fg",
         "transition-colors",
         "hover:bg-subtle focus:bg-subtle focus:outline-none",
         "disabled:opacity-50 disabled:cursor-not-allowed"
       )}
     >
-      <div className="flex w-full items-center gap-2">
-        {children}
-      </div>
+      <div className="flex w-full items-center gap-2">{children}</div>
     </button>
   );
 }

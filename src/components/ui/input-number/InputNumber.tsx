@@ -27,17 +27,18 @@ export const InputNumber = ({
   className,
 }: InputNumberProps) => {
   const increment = () => {
-    onChange(Math.min(value + step, max));
+    onChange(clampNumber(value + step, min, max));
   };
 
   const decrement = () => {
-    onChange(Math.max(value - step, min));
+    onChange(clampNumber(value - step, min, max));
   };
 
   const variantProps = {
     value,
     min,
     max,
+    step,
     className,
     onChange,
     increment,
@@ -60,3 +61,8 @@ export const InputNumber = ({
 };
 
 InputNumber.displayName = "InputNumber";
+
+function clampNumber(value: number, min: number, max: number) {
+  if (Number.isNaN(value)) return min;
+  return Math.min(Math.max(value, min), max);
+}

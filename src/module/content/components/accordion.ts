@@ -135,10 +135,11 @@ ${defaultExampleCode}`,
       code: multipleExampleCode,
     },
     {
-      id: "collapsed",
-      title: "Completely Closed",
-      description: "Keeps everything cleanly tucked away and hidden when the page first loads.",
-      previewKey: "accordion-collapsed",
+      id: "nested",
+      title: "Nested Trees",
+      description:
+        "Supports accordion trees inside accordion content. Nested roots receive indentation by default.",
+      previewKey: "accordion-nested",
       code: `import {
   Accordion,
   AccordionContent,
@@ -146,11 +147,56 @@ ${defaultExampleCode}`,
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+export default function AccordionNestedDemo() {
+  return (
+    <Accordion type="multiple" defaultValue={["project"]}>
+      <AccordionItem value="project">
+        <AccordionTrigger>Project setup</AccordionTrigger>
+        <AccordionContent>
+          <Accordion type="multiple" defaultValue={["frontend"]}>
+            <AccordionItem value="frontend">
+              <AccordionTrigger>Frontend tasks</AccordionTrigger>
+              <AccordionContent>
+                Install dependencies, configure tokens, and wire the app shell.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="backend">
+              <AccordionTrigger>Backend tasks</AccordionTrigger>
+              <AccordionContent>
+                Prepare endpoints, environment variables, and deployment checks.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`,
+    },
+    {
+      id: "collapsed",
+      title: "Completely Closed",
+      description: "Keeps everything cleanly tucked away and shows custom open and closed icons on the trigger.",
+      previewKey: "accordion-collapsed",
+      code: `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { ChevronDown, ChevronRight } from "lucide-react";
+
 export default function AccordionClosedDemo() {
   return (
     <Accordion type="single">
       <AccordionItem value="item-1">
-        <AccordionTrigger>Click to open</AccordionTrigger>
+        <AccordionTrigger
+          closedIcon={<ChevronRight className="size-4" />}
+          openIcon={<ChevronDown className="size-4" />}
+        >
+          Click to open
+        </AccordionTrigger>
         <AccordionContent>Surprise! Here is your content.</AccordionContent>
       </AccordionItem>
     </Accordion>
@@ -226,6 +272,41 @@ export default function AccordionDisabledDemo() {
       defaultValue: "false",
       description:
         "When switched on, it greys out the tab title and stops clicks from expanding or collapsing that box.",
+    },
+    {
+      name: "AccordionTrigger.icon",
+      type: "React.ReactNode | ({ isOpen }) => React.ReactNode",
+      defaultValue: "undefined",
+      description:
+        "Optional static icon or render function for complete control over the trigger icon.",
+    },
+    {
+      name: "AccordionTrigger.openIcon",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description:
+        "Icon shown when the accordion item is open. Falls back to the default plus/minus icon pair when omitted.",
+    },
+    {
+      name: "AccordionTrigger.closedIcon",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description:
+        "Icon shown when the accordion item is closed. Falls back to the default plus/minus icon pair when omitted.",
+    },
+    {
+      name: "AccordionTrigger.hideIcon",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "Removes the icon area for projects that need a text-only accordion trigger.",
+    },
+    {
+      name: "AccordionTrigger.iconClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Adds classes to the icon wrapper. The icon inherits the trigger text color by default.",
     },
   ],
 };

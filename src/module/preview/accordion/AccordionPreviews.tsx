@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -54,12 +55,53 @@ export function AccordionMultiplePreview() {
   );
 }
 
+export function AccordionNestedPreview() {
+  return (
+    <div className="w-full max-w-xl">
+      <Accordion type="multiple" defaultValue={["project"]}>
+        <AccordionItem value="project">
+          <AccordionTrigger>Project setup</AccordionTrigger>
+          <AccordionContent>
+            <Accordion type="multiple" defaultValue={["frontend"]}>
+              <AccordionItem value="frontend">
+                <AccordionTrigger>Frontend tasks</AccordionTrigger>
+                <AccordionContent>
+                  Install dependencies, configure tokens, and wire the app shell.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="backend">
+                <AccordionTrigger>Backend tasks</AccordionTrigger>
+                <AccordionContent>
+                  Prepare endpoints, environment variables, and deployment checks.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="release">
+          <AccordionTrigger>Release checklist</AccordionTrigger>
+          <AccordionContent>
+            Review accessibility, keyboard behavior, and final visual states.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  );
+}
+
 export function AccordionCollapsedPreview() {
   return (
     <div className="w-full max-w-xl">
       <Accordion type="single">
         <AccordionItem value="item-1">
-          <AccordionTrigger>Click to open</AccordionTrigger>
+          <AccordionTrigger
+            closedIcon={<ChevronRight className="size-4" />}
+            openIcon={<ChevronDown className="size-4" />}
+          >
+            Click to open
+          </AccordionTrigger>
           <AccordionContent>Surprise! Here is your content.</AccordionContent>
         </AccordionItem>
       </Accordion>

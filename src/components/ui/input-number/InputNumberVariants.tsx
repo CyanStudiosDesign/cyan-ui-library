@@ -6,6 +6,7 @@ interface VariantProps {
   value: number;
   min: number;
   max: number;
+  step: number;
   className?: string;
   onChange: (value: number) => void;
   increment: () => void;
@@ -16,6 +17,7 @@ export const HorizontalVariant = ({
   value,
   min,
   max,
+  step,
   onChange,
   increment,
   decrement,
@@ -27,7 +29,7 @@ export const HorizontalVariant = ({
         -
       </InputNumberButton>
 
-      <InputNumberField value={value} onChange={onChange} min={min} max={max} />
+      <InputNumberField value={value} onChange={onChange} min={min} max={max} step={step} />
 
       <InputNumberButton onClick={increment} disabled={value >= max}>
         +
@@ -40,6 +42,7 @@ export const VerticalVariant = ({
   value,
   min,
   max,
+  step,
   onChange,
   increment,
   decrement,
@@ -51,7 +54,7 @@ export const VerticalVariant = ({
         +
       </InputNumberButton>
 
-      <InputNumberField value={value} onChange={onChange} min={min} max={max} />
+      <InputNumberField value={value} onChange={onChange} min={min} max={max} step={step} />
 
       <InputNumberButton onClick={decrement} disabled={value <= min}>
         -
@@ -64,6 +67,7 @@ export const CompactVariant = ({
   value,
   min,
   max,
+  step,
   onChange,
   increment,
   decrement,
@@ -81,6 +85,7 @@ export const CompactVariant = ({
         onChange={onChange}
         min={min}
         max={max}
+        step={step}
       />
 
       <InputNumberButton compact onClick={increment} disabled={value >= max}>
@@ -94,6 +99,7 @@ export const LabeledVariant = ({
   value,
   min,
   max,
+  step,
   onChange,
   increment,
   decrement,
@@ -113,6 +119,7 @@ export const LabeledVariant = ({
           onChange={onChange}
           min={min}
           max={max}
+          step={step}
         />
 
         <InputNumberButton onClick={increment} disabled={value >= max}>

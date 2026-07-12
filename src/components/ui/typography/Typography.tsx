@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type TextVariant =
@@ -9,7 +9,10 @@ type TextProps = {
   children: ReactNode;
   variant?: TextVariant;
   className?: string;
-};
+  as?: ElementType;
+} & Omit<ComponentPropsWithoutRef<"p">, "as" | "className" | "children"> &
+  Omit<ComponentPropsWithoutRef<"a">, "as" | "className" | "children"> &
+  Omit<ComponentPropsWithoutRef<"label">, "as" | "className" | "children">;
 
 
 const styles: Record<TextVariant, string> = {
@@ -28,8 +31,8 @@ const styles: Record<TextVariant, string> = {
   overline: "text-xs font-medium uppercase leading-tight text-fg-muted",
 
   link: "text-base font-medium text-primary underline-offset-4 hover:underline",
-  code: "rounded-sm bg-subtle px-2 py-1 font-mono text-sm text-fg",
-  kbd: "rounded-sm border border-border bg-surface px-1.5 py-0.5 font-mono text-xs text-fg",
+  code: "rounded-radius bg-subtle px-2 py-1 font-mono text-sm text-fg",
+  kbd: "rounded-radius border border-border bg-surface px-1.5 py-0.5 font-mono text-xs text-fg",
 
   strong: "font-medium text-fg",
   error: "text-sm leading-normal text-danger-strong",
@@ -62,11 +65,13 @@ export function Text({
   children,
   variant = "para",
   className,
+  as,
+  ...props
 }: TextProps) {
-  const Component = tags[variant];
+  const Component = as ?? tags[variant];
 
   return (
-    <Component className={cn(styles[variant], className)}>
+    <Component className={cn(styles[variant], className)} {...props}>
       {children}
     </Component>
   );

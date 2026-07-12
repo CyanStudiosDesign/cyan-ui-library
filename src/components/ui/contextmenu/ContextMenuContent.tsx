@@ -22,13 +22,13 @@ export function ContextMenuContent({
       }}
       className={cn(
         "fixed z-50 flex flex-col origin-top-left",
-        "", 
-        "rounded-3xl",  
-        "border-2 border-border", 
-        "bg-surface",    
-        "p-2",              
-        "shadow-2xl",  
-        "animate-in fade-in zoom-in-95 duration-100", 
+        "",
+        "rounded-radius",
+        "border-2 border-border",
+        "bg-surface",
+        "p-2",
+        "shadow-2xl",
+        "animate-in fade-in zoom-in-95 duration-100"
       )}
     >
       {children}

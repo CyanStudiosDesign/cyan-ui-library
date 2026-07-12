@@ -4,6 +4,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 type ScrollAreaProps = {
+  ariaLabel?: string;
   title?: string;
   items: string[];
   height?: string;
@@ -12,6 +13,7 @@ type ScrollAreaProps = {
 };
 
 export default function ScrollArea({
+  ariaLabel,
   title,
   items,
   height = "300px",
@@ -20,14 +22,17 @@ export default function ScrollArea({
 }: ScrollAreaProps) {
   return (
     <div
+      aria-label={ariaLabel ?? title ?? "Scrollable content"}
+      role="region"
       style={{ height }}
+      tabIndex={0}
       className={cn(
-        "flex w-full flex-col overflow-y-auto no-scrollbar overflow-x-hidden rounded-3xl border-2 border-border bg-surface p-4 shadow-2xl",
+        "flex w-full flex-col overflow-y-auto no-scrollbar overflow-x-hidden rounded-radius border border-border bg-surface p-2 shadow-sm focus-ring-visible",
         className
       )}
     >
       {title && (
-        <h2 className="px-2 pb-2.5 pt-1 text-xs font-bold tracking-wider text-fg-muted uppercase">
+        <h2 className="px-1.5 pb-2 pt-1 text-xs font-semibold tracking-wider text-fg-muted uppercase">
           {title}
         </h2>
       )}
@@ -38,7 +43,7 @@ export default function ScrollArea({
             key={`${item}-${index}`}
             type="button"
             onClick={() => onItemSelect?.(item)}
-            className="flex w-full items-center rounded-full px-3 py-2 text-left text-sm text-fg transition-colors duration-100 hover:bg-subtle focus:bg-subtle focus:outline-none"
+            className="flex w-full items-center rounded-radius px-2 py-1.5 text-left text-sm text-fg transition-colors duration-100 hover:bg-subtle focus:bg-subtle focus-ring-visible"
           >
             <span className="truncate">{item}</span>
           </button>

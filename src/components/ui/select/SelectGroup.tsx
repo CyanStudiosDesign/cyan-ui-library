@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import React from "react";
 
 type SelectGroupProps = {
@@ -17,20 +16,24 @@ export function SelectGroup({
   showDivider = false,
 }: SelectGroupProps) {
   return (
-    <div className="flex flex-col py-1.5">
-      <p className="px-2 pb-1.5 pt-1 text-xs font-bold tracking-wider text-fg-muted uppercase">
+    <div className="flex flex-col py-1">
+      <p className="px-1.5 pb-1.5 pt-1 text-xs font-semibold tracking-wider text-fg-muted uppercase">
         {title}
       </p>
       
       <div className="flex flex-col gap-1">
-        {React.Children.map(children, (child: any) =>
-          React.cloneElement(child, {
+        {React.Children.map(children, (child) => {
+          if (!React.isValidElement<{ onSelect?: (value: string) => void }>(child)) {
+            return child;
+          }
+
+          return React.cloneElement(child, {
             onSelect,
-          })
-        )}
+          });
+        })}
       </div>
 
-      {showDivider && <hr className="-mx-4 my-1 border-t border-border/80" />}
+      {showDivider && <hr className="-mx-2 my-1 border-t border-border/80" />}
     </div>
   );
 }

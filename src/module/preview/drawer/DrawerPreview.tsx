@@ -7,9 +7,9 @@ import { DrawerContent } from "@/components/ui/drawer/DrawerContent";
 export function DrawerDefaultPreview() {
   return (
     <div className="w-full max-w-xl justify-center flex mx-auto">
-      <Drawer side="top">
+      <Drawer>
         <DrawerTrigger>
-          <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
+          <button className="rounded-radius px-4 py-2.5 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible">
             View Application Metrics
           </button>
         </DrawerTrigger>
@@ -26,7 +26,7 @@ export function DrawerDefaultPreview() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
+            <div className="p-4 rounded-radius bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
               <div className="flex justify-between">
                 <span>Active Node:</span>
                 <span className="text-success-strong">edge-worker-asia</span>
@@ -42,7 +42,7 @@ export function DrawerDefaultPreview() {
             </div>
 
             <div className="pt-2">
-              <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
+              <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-radius hover:opacity-90 transition-opacity focus-ring-visible">
                 Acknowledge & Dismiss
               </button>
             </div>
@@ -60,7 +60,7 @@ export function DrawerSidesPreview() {
       {/* 1. Top Panel Overlay Layout */}
       <Drawer side="top">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-radius text-sm font-medium hover:bg-subtle transition-colors focus-ring-visible">
             Top
           </button>
         </DrawerTrigger>
@@ -76,7 +76,7 @@ export function DrawerSidesPreview() {
       {/* 2. Mobile-First Bottom Sheet Layout */}
       <Drawer side="bottom">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors">
+          <button className="px-4 py-2 bg-primary text-fg-inverse rounded-radius text-sm font-medium hover:bg-primary-hover transition-colors focus-ring-visible">
             Bottom
           </button>
         </DrawerTrigger>
@@ -92,7 +92,7 @@ export function DrawerSidesPreview() {
       {/* 3. Right-Side Overlay Sidebar Panel */}
       <Drawer side="right">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-radius text-sm font-medium hover:bg-subtle transition-colors focus-ring-visible">
             Right
           </button>
         </DrawerTrigger>
@@ -108,7 +108,7 @@ export function DrawerSidesPreview() {
       {/* 4. Left-Side Navigation Panel */}
       <Drawer side="left">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-radius text-sm font-medium hover:bg-subtle transition-colors focus-ring-visible">
             Left
           </button>
         </DrawerTrigger>

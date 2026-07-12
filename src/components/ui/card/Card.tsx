@@ -24,24 +24,24 @@ const CardContext = React.createContext<CardContextType>({
 // UNIFIED STRUCTURAL VARIANT MAPS (Sizing, Radii, and Border Widths)
 // =========================================================================
 const containerSizeVariants: Record<CardSize, string> = {
-  sm: "w-full max-w-sm rounded-sm border text-sm",
-  md: "w-full max-w-md rounded-md border",
-  lg: "w-full max-w-lg rounded-lg border-2",
-  xl: "w-full max-w-2xl rounded-3xl border-2",
+  sm: "w-full max-w-sm rounded-radius border text-sm",
+  md: "w-full max-w-md rounded-radius border",
+  lg: "w-full max-w-lg rounded-radius border",
+  xl: "w-full max-w-2xl rounded-radius border",
 };
 
 const mediaRadiusVariants: Record<CardSize, string> = {
-  sm: "rounded-[calc(4px-1px)]",
-  md: "rounded-[calc(8px-1px)]",
-  lg: "rounded-[calc(12px-2px)]",
-  xl: "rounded-[calc(16px-2px)]",
+  sm: "rounded-radius",
+  md: "rounded-radius",
+  lg: "rounded-radius",
+  xl: "rounded-radius",
 };
 
 const actionSizeVariants: Record<CardSize, string> = {
-  sm: "h-8 px-3 text-xs rounded-sm border",
-  md: "h-10 px-4 text-sm rounded-md border",
-  lg: "h-12 px-5 text-base rounded-lg border-2",
-  xl: "h-14 px-7 text-lg rounded-xl border-2",
+  sm: "h-8 px-3 text-xs rounded-radius border",
+  md: "h-10 px-4 text-sm rounded-radius border",
+  lg: "h-11 px-5 text-sm rounded-radius border",
+  xl: "h-12 px-6 text-base rounded-radius border",
 };
 
 const paddingVariants: Record<
@@ -54,19 +54,19 @@ const paddingVariants: Record<
     horizontalGap: "p-3 gap-3",
   },
   md: {
-    header: "p-5 flex flex-col space-y-1.5",
-    inner: "p-5 pt-0",
-    horizontalGap: "p-5 gap-4",
+    header: "p-4 flex flex-col space-y-1.5",
+    inner: "p-4 pt-0",
+    horizontalGap: "p-4 gap-4",
   },
   lg: {
-    header: "p-7 flex flex-col space-y-2",
-    inner: "p-7 pt-0",
-    horizontalGap: "p-7 gap-6",
+    header: "p-5 flex flex-col space-y-2",
+    inner: "p-5 pt-0",
+    horizontalGap: "p-5 gap-5",
   },
   xl: {
-    header: "p-9 flex flex-col space-y-3",
-    inner: "p-9 pt-0",
-    horizontalGap: "p-9 gap-8",
+    header: "p-6 flex flex-col space-y-2",
+    inner: "p-6 pt-0",
+    horizontalGap: "p-6 gap-6",
   },
 };
 
@@ -93,9 +93,9 @@ const hoverVariants: Record<CardHoverEffect, string> = {
 
 const titleVariants: Record<CardSize, string> = {
   sm: "text-base font-weight-semibold leading-tight",
-  md: "text-xl font-weight-semibold leading-none tracking-tight",
-  lg: "text-2xl font-weight-bold leading-none tracking-tight",
-  xl: "text-3xl font-weight-bold leading-none tracking-tight",
+  md: "text-lg font-weight-semibold leading-tight",
+  lg: "text-xl font-weight-semibold leading-tight",
+  xl: "text-2xl font-weight-bold leading-tight",
 };
 
 const descriptionVariants: Record<CardSize, string> = {
@@ -149,9 +149,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
               isPressable &&
               "cursor-pointer select-none active:scale-[0.99]",
             disabled &&
-              "opacity-60 pointer-events-none select-none bg-surface-muted/50 border-border-muted shadow-none",
-            disabled &&
-              "opacity-60 pointer-events-none select-none bg-surface-muted/50 border-transparent shadow-none",
+              "opacity-60 pointer-events-none select-none bg-disabled border-border-disabled shadow-none",
             className,
           )}
           {...props}

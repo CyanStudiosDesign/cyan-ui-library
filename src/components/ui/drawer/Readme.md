@@ -104,9 +104,11 @@ The component uses design tokens from `globals.css`, such as:
 - `--color-surface`
 - `--color-border`
 - `--color-subtle`
-- `--shadow-2xl`
+- `--color-overlay`
+- `--z-modal`
+- `--shadow-lg`
 
-The drag handle bar and backdrop use `bg-subtle/80` and `bg-black/40` respectively. Animations use `cubic-bezier(0.32, 0.94, 0.6, 1)` with a `400ms` duration. Transitions are paused during active drag.
+The drag handle bar and backdrop use `bg-subtle/80` and `bg-overlay` respectively. Animations use `cubic-bezier(0.2, 0.8, 0.2, 1)` with a `300ms` duration. Transitions are paused during active drag.
 
 ```tsx
 // To change the side panel width (left/right drawers)
@@ -132,7 +134,7 @@ drawer/
 - All drawer components are `"use client"` and must run in the browser.
 - `DrawerTrigger` and `DrawerContent` must be rendered inside a `<Drawer>` wrapper — they consume context via `useDrawer()` and will throw if used outside.
 - When the drawer is open, `document.body` overflow is set to `hidden` to prevent background scrolling. It is restored on close.
-- The panel mounts into the DOM when the drawer opens and unmounts `400ms` after it closes, matching the exit animation duration.
-- `DrawerTrigger` wraps its children in an `inline-flex` div. If you need a different display context, wrap it yourself or adjust the class directly.
-- Content inside `DrawerContent` is rendered in a scrollable `flex-1 overflow-y-auto p-6` container.
+- The panel mounts into the DOM when the drawer opens and unmounts `300ms` after it closes, matching the exit animation duration.
+- `DrawerTrigger` passes the open handler into a valid child element. Non-element children fall back to a button wrapper.
+- Content inside `DrawerContent` is rendered in a scrollable `flex-1 overflow-y-auto px-4 pb-4 pt-1` container.
 - The `cn()` utility from `@/lib/utils` is required.

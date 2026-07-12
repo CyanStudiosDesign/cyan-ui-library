@@ -26,21 +26,30 @@ export function DrawerContent({ children }: DrawerContentProps) {
 
   useEffect(() => {
     if (open) {
-      setMounted(true);
-      const timer = setTimeout(() => {
+      const mountTimer = setTimeout(() => {
+        setMounted(true);
+      }, 0);
+      const animationTimer = setTimeout(() => {
         setAnimateIn(true);
-      }, 16);
+      }, 50);
       document.body.style.overflow = "hidden";
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(mountTimer);
+        clearTimeout(animationTimer);
+      };
     } else {
-      setAnimateIn(false);
       document.body.style.overflow = "";
-      
+      const animationTimer = setTimeout(() => {
+        setAnimateIn(false);
+      }, 0);
       const timeout = setTimeout(() => {
         setMounted(false);
-      }, 400); 
+      }, 300);
 
-      return () => clearTimeout(timeout);
+      return () => {
+        clearTimeout(animationTimer);
+        clearTimeout(timeout);
+      };
     }
   }, [open]);
 
@@ -73,8 +82,8 @@ export function DrawerContent({ children }: DrawerContentProps) {
   const sideConfig = {
     bottom: {
       flexContext: "items-end justify-center",
-      panelStyles: "w-full max-h-[85vh] rounded-t-3xl border-t border-border",
-      handleWrapper: "flex justify-center py-4 cursor-grab active:cursor-grabbing",
+      panelStyles: "w-full max-h-[85vh] rounded-t-radius border-t border-border",
+      handleWrapper: "flex justify-center py-3 cursor-grab active:cursor-grabbing",
       handleBar: "h-1.5 w-16 rounded-full bg-subtle/80",
       closedTransform: "translateY(100%)",
       draggingTransform: `translateY(${currentOffset}px)`,
@@ -82,8 +91,8 @@ export function DrawerContent({ children }: DrawerContentProps) {
     },
     top: {
       flexContext: "items-start justify-center",
-      panelStyles: "w-full max-h-[85vh] rounded-b-3xl border-b border-border",
-      handleWrapper: "flex justify-center py-4 cursor-grab active:cursor-grabbing order-last",
+      panelStyles: "w-full max-h-[85vh] rounded-b-radius border-b border-border",
+      handleWrapper: "flex justify-center py-3 cursor-grab active:cursor-grabbing order-last",
       handleBar: "h-1.5 w-16 rounded-full bg-subtle/80",
       closedTransform: "translateY(-100%)",
       draggingTransform: `translateY(${currentOffset}px)`,
@@ -92,7 +101,7 @@ export function DrawerContent({ children }: DrawerContentProps) {
     right: {
       flexContext: "items-center justify-end",
       panelStyles: "h-full w-full sm:w-96 border-l border-border",
-      handleWrapper: "flex items-center px-4 cursor-grab active:cursor-grabbing h-full",
+      handleWrapper: "flex items-center px-3 cursor-grab active:cursor-grabbing h-full",
       handleBar: "w-1.5 h-16 rounded-full bg-subtle/80",
       closedTransform: "translateX(100%)",
       draggingTransform: `translateX(${currentOffset}px)`,
@@ -101,7 +110,7 @@ export function DrawerContent({ children }: DrawerContentProps) {
     left: {
       flexContext: "items-center justify-start",
       panelStyles: "h-full w-full sm:w-96 border-r border-border",
-      handleWrapper: "flex items-center px-4 cursor-grab active:cursor-grabbing h-full order-last",
+      handleWrapper: "flex items-center px-3 cursor-grab active:cursor-grabbing h-full order-last",
       handleBar: "w-1.5 h-16 rounded-full bg-subtle/80",
       closedTransform: "translateX(-100%)",
       draggingTransform: `translateX(${currentOffset}px)`,
@@ -112,25 +121,23 @@ export function DrawerContent({ children }: DrawerContentProps) {
   const config = sideConfig[side];
 
   return (
-    <div className={cn("fixed inset-0 z-999 flex", config.flexContext)}>
-      {/* Backdrop Backdrop with dynamic fade timing */}
+    <div className={cn("fixed inset-0 z-[var(--z-modal)] flex", config.flexContext)}>
       <div
         onClick={() => setOpen(false)}
         className={cn(
-          "absolute inset-0 bg-black/40 backdrop-blur-xs",
-          "transition-opacity duration-400 ease-[cubic-bezier(0.32,0.94,0.6,1)]",
+          "absolute inset-0 bg-overlay backdrop-blur-xs",
+          "transition-opacity duration-300 ease-out",
           animateIn ? "opacity-100" : "opacity-0"
         )}
       />
 
-      {/* Drawer Sheet Panel */}
       <div
         ref={drawerRef}
         className={cn(
-          "relative bg-surface shadow-2xl flex will-change-transform z-10",
+          "relative z-[calc(var(--z-modal)+1)] flex bg-surface text-fg shadow-lg will-change-transform",
           side === "left" || side === "right" ? "flex-row" : "flex-col",
           config.panelStyles,
-          !isDragging && "transition-transform duration-400"
+          !isDragging && "transition-transform duration-300"
         )}
         style={{
           transform: isDragging
@@ -138,12 +145,9 @@ export function DrawerContent({ children }: DrawerContentProps) {
             : animateIn
               ? "translate(0px, 0px)"
               : config.closedTransform,
-          transitionTimingFunction: isDragging
-            ? "none"
-            : "cubic-bezier(0.32, 0.94, 0.6, 1)",
+          transitionTimingFunction: isDragging ? "none" : "cubic-bezier(0.2, 0.8, 0.2, 1)",
         }}
       >
-        {/* Drag Handle Track Zone */}
         <div
           className={cn("select-none shrink-0", config.handleWrapper)}
           onMouseDown={(e) => handleStart(config.getCoord(e))}
@@ -157,8 +161,7 @@ export function DrawerContent({ children }: DrawerContentProps) {
           <div className={config.handleBar} />
         </div>
 
-        {/* Content Container Padding */}
-        <div className="flex-1 overflow-y-auto p-6">{children}</div>
+        <div className="flex-1 overflow-y-auto px-4 pb-4 pt-1">{children}</div>
       </div>
     </div>
   );

@@ -55,14 +55,14 @@ interface SeparatorProps {
 }
 
 const DropdownContext = createContext<DropdownContextType | undefined>(
-  undefined,
+  undefined
 );
 
 const useDropdown = () => {
   const context = useContext(DropdownContext);
   if (!context)
     throw new Error(
-      "Dropdown components must be used within a <Dropdown /> provider",
+      "Dropdown components must be used within a <Dropdown /> provider"
     );
   return context;
 };
@@ -121,11 +121,11 @@ export function DropdownTrigger({
       aria-expanded={isOpen}
       aria-haspopup="true"
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-semibold text-fg border border-border transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-md bg-surface px-3 py-2 text-sm font-semibold text-fg border border-border transition-colors",
         disabled
           ? "cursor-not-allowed opacity-50 pointer-events-none"
           : "hover:bg-subtle focus-ring-visible",
-        className,
+        className
       )}
     >
       {children}
@@ -144,8 +144,8 @@ export function DropdownContent({ children, className = "" }: ContentProps) {
     <div
       className={cn(
         /* max-h and overflow limits added to support mobile views gracefully */
-        "absolute left-0 z-var(--z-dropdown) mt-1 w-45 max-h-[85vh] origin-top-right rounded-lg bg-surface p-1 border border-border shadow-md",
-        className,
+        "absolute left-0 z-var(--z-dropdown) mt-1 w-45 max-h-[85vh] origin-top-right rounded-md bg-surface p-1 border border-border shadow-md",
+        className
       )}
       role="menu"
     >
@@ -162,7 +162,7 @@ export function DropdownLabel({ children, className = "" }: LabelProps) {
     <div
       className={cn(
         "px-2 py-1.5 text-xs font-bold text-fg-muted tracking-wider uppercase",
-        className,
+        className
       )}
     >
       {children}
@@ -187,7 +187,7 @@ export function DropdownItem({
     disabled
       ? "opacity-50 cursor-not-allowed pointer-events-none"
       : "hover:bg-subtle focus-ring-visible",
-    className,
+    className
   );
 
   const handleClick = (e: React.MouseEvent) => {
@@ -233,7 +233,7 @@ export function DropdownShortcut({ children, className = "" }: ShortcutProps) {
     <span
       className={cn(
         "ml-auto text-xs tracking-widest text-fg-subtle font-mono",
-        className,
+        className
       )}
     >
       {children}
@@ -275,7 +275,7 @@ export function DropdownSub({
     disabled
       ? "opacity-50 cursor-not-allowed pointer-events-none"
       : "hover:bg-subtle focus-ring-visible",
-    className,
+    className
   );
 
   return (
@@ -299,7 +299,7 @@ export function DropdownSub({
 
       {isSubOpen && !disabled && (
         <div className="absolute left-full top-0 z-var(--z-dropdown) pl-2 origin-top-left">
-          <div className="w-30 max-h-[70vh] rounded-lg bg-surface p-1 border border-border shadow-md">
+          <div className="w-30 max-h-[70vh] rounded-md bg-surface p-1 border border-border shadow-md">
             {children}
           </div>
         </div>

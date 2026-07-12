@@ -104,11 +104,11 @@ The components use design tokens from `globals.css`, such as:
 - `--text-sm`
 - `--font-medium`
 
-The toast is fixed near the **top-right corner** of the viewport and uses the semantic toast layer (`z-[var(--z-toast)]`). To change its position, update the positioning classes directly in `ToastUi`.
+The toast is fixed at the **top center** of the viewport and uses the semantic toast layer (`z-[var(--z-toast)]`). To change its position, update the positioning classes directly in `ToastUi`.
 
 ```tsx
-// Default position — top right
-<div className="fixed right-4 top-6 z-[var(--z-toast)] ...">
+// Default position — top center
+<div className="fixed inset-x-0 top-4 mx-auto z-[var(--z-toast)] ...">
 
 // Example: bottom right
 <div className="fixed bottom-4 right-4 z-[var(--z-toast)] ...">

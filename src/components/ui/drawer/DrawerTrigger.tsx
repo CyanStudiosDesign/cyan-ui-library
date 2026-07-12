@@ -1,5 +1,7 @@
 "use client";
 
+import { cloneElement, isValidElement } from "react";
+import type { MouseEvent, ReactElement } from "react";
 import { useDrawer } from "./DrawerContext";
 
 interface DrawerTriggerProps {
@@ -9,9 +11,24 @@ interface DrawerTriggerProps {
 export function DrawerTrigger({ children }: DrawerTriggerProps) {
   const { setOpen } = useDrawer();
 
+  if (isValidElement(children)) {
+    const child = children as ReactElement<{
+      onClick?: (event: MouseEvent<HTMLElement>) => void;
+    }>;
+
+    return cloneElement(child, {
+      onClick: (event: MouseEvent<HTMLElement>) => {
+        child.props.onClick?.(event);
+        if (!event.defaultPrevented) {
+          setOpen(true);
+        }
+      },
+    });
+  }
+
   return (
-    <div onClick={() => setOpen(true)} className="inline-flex">
+    <button type="button" onClick={() => setOpen(true)} className="inline-flex">
       {children}
-    </div>
+    </button>
   );
 }

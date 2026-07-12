@@ -6,6 +6,7 @@ import {
   AccordionDefaultPreview,
   AccordionDisabledPreview,
   AccordionMultiplePreview,
+  AccordionNestedPreview,
 } from "./accordion/AccordionPreviews";
 
 // Alert Previews
@@ -360,6 +361,7 @@ export const previewMap: Record<string, ComponentType> = {
   // Accordion
   "accordion-default": AccordionDefaultPreview,
   "accordion-multiple": AccordionMultiplePreview,
+  "accordion-nested": AccordionNestedPreview,
   "accordion-collapsed": AccordionCollapsedPreview,
   "accordion-disabled": AccordionDisabledPreview,
 

@@ -1,6 +1,6 @@
 # Badge Component
 
-A reusable, accessible, and design-system-friendly Badge component built with React, TypeScript, and Tailwind CSS.
+A reusable, accessible, and design-system-friendly Badge component built with React, TypeScript, Tailwind CSS, and global design tokens.
 
 The component supports multiple semantic variants, visual severities, optional icons, and flexible positioning, making it suitable for status indicators, labels, tags, notifications, and metadata displays.
 
@@ -55,6 +55,8 @@ The component supports five semantic variants.
 ```tsx
 <Badge variant="neutral">Neutral</Badge>
 ```
+
+Badges render as rounded status pills by default, using tokenized gradients, borders, text colors, and glow shadows built from `globals.css` variables so they remain readable in both light and dark themes.
 
 Use Cases:
 

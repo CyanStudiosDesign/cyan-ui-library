@@ -13,10 +13,45 @@ export function Select({ title, children }: SelectProps) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(title);
   const selectRef = useRef<HTMLDivElement>(null);
+  const options = getSelectOptions(children);
 
   function handleSelect(value: string) {
     setSelected(value);
     setOpen(false);
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "Escape") {
+      setOpen(false);
+      return;
+    }
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setOpen((currentOpen) => !currentOpen);
+      return;
+    }
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setOpen(true);
+      return;
+    }
+
+    if (event.key.length !== 1 || event.metaKey || event.ctrlKey || event.altKey) {
+      return;
+    }
+
+    const typedKey = event.key.toLocaleLowerCase();
+    const match = options.find((option) =>
+      option.toLocaleLowerCase().startsWith(typedKey)
+    );
+
+    if (match) {
+      event.preventDefault();
+      setSelected(match);
+      setOpen(true);
+    }
   }
 
   useEffect(() => {
@@ -39,10 +74,12 @@ export function Select({ title, children }: SelectProps) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
+        onKeyDown={handleKeyDown}
+        aria-expanded={open}
+        aria-haspopup="listbox"
         className={cn(
-          "flex h-11 w-full items-center justify-between px-4 text-sm font-medium text-fg transition-all outline-none",
-          "bg-surface border-2 border-border rounded-xl shadow-sm hover:bg-subtle",
-          // "focus:ring-2 focus:ring-ring focus:border-ring/30"
+          "flex h-10 w-full items-center justify-between px-3 text-sm font-medium text-fg transition-all outline-none",
+          "bg-surface border border-border rounded-radius shadow-sm hover:bg-subtle focus-ring-visible"
         )}
       >
         <span className="truncate">{selected}</span>
@@ -57,13 +94,18 @@ export function Select({ title, children }: SelectProps) {
       {/* Floating Dropdown Panel Box */}
       {open && (
         <div
+          role="listbox"
           className={cn(
-            "absolute left-0 -top-6 w-full max-h-60 overflow-y-auto no-scrollbar z-50 flex flex-col gap-1",
-            "bg-surface border-2 border-border rounded-3xl p-4 shadow-2xl",
+            "absolute left-0 top-[calc(100%+var(--spacing-2))] w-full max-h-60 overflow-y-auto no-scrollbar z-[var(--z-dropdown)] flex flex-col gap-1",
+            "bg-surface border border-border rounded-radius p-2 shadow-lg",
             "animate-in fade-in zoom-in-95 duration-100 origin-top"
           )}
         >
-          {React.Children.map(children, (child: any) => {
+          {React.Children.map(children, (child) => {
+            if (!React.isValidElement<{ onSelect?: (value: string) => void }>(child)) {
+              return child;
+            }
+
             return React.cloneElement(child, {
               onSelect: handleSelect,
             });
@@ -72,4 +114,23 @@ export function Select({ title, children }: SelectProps) {
       )}
     </div>
   );
+}
+
+function getSelectOptions(children: React.ReactNode): string[] {
+  const options: string[] = [];
+
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return;
+
+    const childContent = child.props.children;
+
+    if (typeof childContent === "string") {
+      options.push(childContent);
+      return;
+    }
+
+    options.push(...getSelectOptions(childContent));
+  });
+
+  return options;
 }

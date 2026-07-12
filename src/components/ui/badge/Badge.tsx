@@ -1,98 +1,104 @@
-import React from 'react';
-import { cn } from '@/lib/utils'; 
+import React from "react";
+import { cn } from "@/lib/utils";
 
-type BadgeVariant = 'success' | 'warning' | 'error' | 'info' | 'neutral';
-type BadgeSeverity = 'solid' | 'subtle' | 'outline';
-type BadgeSize = 'sm' | 'md' | 'lg' | 'xl'; 
+type BadgeVariant = "success" | "warning" | "error" | "info" | "neutral";
+type BadgeSeverity = "solid" | "subtle" | "outline";
+type BadgeSize = "sm" | "md" | "lg" | "xl";
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
   variant?: BadgeVariant;
-  severity?: BadgeSeverity; 
-  size?: BadgeSize; 
-  disabled?: boolean; 
-  icon?: React.ReactNode; 
-  iconPosition?: 'left' | 'right';
+  severity?: BadgeSeverity;
+  size?: BadgeSize;
+  disabled?: boolean;
+  icon?: React.ReactNode;
+  iconPosition?: "left" | "right";
 }
 
 export default function Badge({
   children,
-  variant = 'neutral',
-  severity = 'subtle', 
-  size = 'md', 
+  variant = "neutral",
+  severity = "subtle",
+  size = "md",
   disabled = false,
   icon,
-  iconPosition = 'left',
+  iconPosition = "left",
   className,
   ...props
 }: BadgeProps) {
-   
-
   const variantStyles: Record<BadgeVariant, Record<BadgeSeverity, string>> = {
     neutral: {
-      solid: 'bg-inverse text-fg-inverse border border-inverse',
-      subtle: 'bg-subtle text-fg-muted border border-border',
-      outline: 'bg-transparent text-fg border border-border',
+      solid:
+        "border-border-strong bg-[linear-gradient(135deg,var(--color-inverse),color-mix(in_srgb,var(--color-inverse)_82%,var(--color-canvas)))] text-fg-inverse shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_24%,transparent),0_0_18px_color-mix(in_srgb,var(--color-inverse)_28%,transparent)]",
+      subtle:
+        "border-border bg-[linear-gradient(135deg,var(--color-subtle),color-mix(in_srgb,var(--color-subtle)_60%,var(--color-canvas)))] text-fg-muted shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_24%,transparent),0_0_14px_color-mix(in_srgb,var(--color-border)_55%,transparent)]",
+      outline:
+        "border-border bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-border)_18%,var(--color-canvas)),var(--color-canvas))] text-fg shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_20%,transparent),0_0_14px_color-mix(in_srgb,var(--color-border)_55%,transparent)]",
     },
     info: {
-      solid: 'bg-info text-white border border-info',
-      subtle: 'bg-info-subtle text-info-strong border border-info-subtle',
-      outline: 'bg-transparent text-info border border-info',
+      solid:
+        "border-info bg-[linear-gradient(135deg,var(--color-info),color-mix(in_srgb,var(--color-info)_72%,var(--color-canvas)))] text-fg-inverse shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_28%,transparent),0_0_18px_color-mix(in_srgb,var(--color-info)_32%,transparent)]",
+      subtle:
+        "border-info/50 bg-[linear-gradient(135deg,var(--color-info-subtle),color-mix(in_srgb,var(--color-info)_16%,var(--color-canvas)))] text-info-strong shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_24%,transparent),0_0_16px_color-mix(in_srgb,var(--color-info)_28%,transparent)]",
+      outline:
+        "border-info/70 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-info)_12%,var(--color-canvas)),var(--color-canvas))] text-info shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_20%,transparent),0_0_16px_color-mix(in_srgb,var(--color-info)_26%,transparent)]",
     },
     success: {
-      solid: 'bg-success text-white border border-success',
-      subtle: 'bg-success-subtle text-success-strong border border-success-subtle',
-      outline: 'bg-transparent text-success border border-success',
+      solid:
+        "border-success bg-[linear-gradient(135deg,var(--color-success),color-mix(in_srgb,var(--color-success)_72%,var(--color-canvas)))] text-fg-inverse shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_28%,transparent),0_0_18px_color-mix(in_srgb,var(--color-success)_32%,transparent)]",
+      subtle:
+        "border-success/50 bg-[linear-gradient(135deg,var(--color-success-subtle),color-mix(in_srgb,var(--color-success)_16%,var(--color-canvas)))] text-success-strong shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_24%,transparent),0_0_16px_color-mix(in_srgb,var(--color-success)_28%,transparent)]",
+      outline:
+        "border-success/70 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-success)_12%,var(--color-canvas)),var(--color-canvas))] text-success shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_20%,transparent),0_0_16px_color-mix(in_srgb,var(--color-success)_26%,transparent)]",
     },
     warning: {
-      solid: 'bg-warning text-white border border-warning',
-      subtle: 'bg-warning-subtle text-warning-strong border border-warning-subtle',
-      outline: 'bg-transparent text-warning border border-warning',
+      solid:
+        "border-warning bg-[linear-gradient(135deg,var(--color-warning),color-mix(in_srgb,var(--color-warning)_72%,var(--color-canvas)))] text-fg-inverse shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_28%,transparent),0_0_18px_color-mix(in_srgb,var(--color-warning)_32%,transparent)]",
+      subtle:
+        "border-warning/50 bg-[linear-gradient(135deg,var(--color-warning-subtle),color-mix(in_srgb,var(--color-warning)_18%,var(--color-canvas)))] text-warning-strong shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_24%,transparent),0_0_16px_color-mix(in_srgb,var(--color-warning)_30%,transparent)]",
+      outline:
+        "border-warning/70 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-warning)_14%,var(--color-canvas)),var(--color-canvas))] text-warning shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_20%,transparent),0_0_16px_color-mix(in_srgb,var(--color-warning)_28%,transparent)]",
     },
     error: {
-      solid: 'bg-danger text-white border border-danger',
-      subtle: 'bg-danger-subtle text-danger-strong border border-danger-subtle',
-      outline: 'bg-transparent text-danger border border-danger',
+      solid:
+        "border-danger bg-[linear-gradient(135deg,var(--color-danger),color-mix(in_srgb,var(--color-danger)_72%,var(--color-canvas)))] text-fg-inverse shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_28%,transparent),0_0_18px_color-mix(in_srgb,var(--color-danger)_32%,transparent)]",
+      subtle:
+        "border-danger/50 bg-[linear-gradient(135deg,var(--color-danger-subtle),color-mix(in_srgb,var(--color-danger)_16%,var(--color-canvas)))] text-danger-strong shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_24%,transparent),0_0_16px_color-mix(in_srgb,var(--color-danger)_28%,transparent)]",
+      outline:
+        "border-danger/70 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-danger)_12%,var(--color-canvas)),var(--color-canvas))] text-danger shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-fg-inverse)_20%,transparent),0_0_16px_color-mix(in_srgb,var(--color-danger)_26%,transparent)]",
     },
   };
 
-  // 1. Core scale maps using your typography and spacing rules
   const sizeStyles: Record<BadgeSize, string> = {
-    sm: 'px-2 py-1 text-xs gap-1',
-    md: 'px-3 py-2 text-sm gap-1',    
-    lg: 'px-4.5 py-3 text-base gap-1.5',
-    xl: 'px-5 py-4 text-lg gap-2',
+    sm: "gap-1 px-2 py-1 text-xs",
+    md: "gap-2 px-3 py-2 text-sm",
+    lg: "gap-2 px-4 py-3 text-base",
+    xl: "gap-3 px-6 py-4 text-lg",
   };
 
-
-  const disabledStyles = 'bg-disabled text-fg-subtle border border-border-disabled opacity-50 pointer-events-none select-none shadow-none';
+  const disabledStyles =
+    "border-border-disabled bg-disabled text-fg-subtle pointer-events-none select-none shadow-none";
 
   return (
     <span
       {...props}
       className={cn(
-        "inline-flex items-center font-normal leading-none rounded-full select-none transition-colors",
-        
+        "relative inline-flex items-center rounded-full border font-medium leading-none select-none transition-colors",
         sizeStyles[size],
-
         disabled ? disabledStyles : variantStyles[variant][severity],
-
         className
       )}
     >
-      {/* Icon Left */}
-      {icon && iconPosition === 'left' && (
-        <span className="shrink-0 opacity-90 inline-flex items-center justify-center">
+      {icon && iconPosition === "left" && (
+        <span className="inline-flex shrink-0 items-center justify-center text-current">
           {icon}
         </span>
       )}
 
-      {/* Badge Content */}
       <span className="leading-none">{children}</span>
 
-      {/* Icon Right */}
-      {icon && iconPosition === 'right' && (
-        <span className="shrink-0 opacity-90 inline-flex items-center justify-center">
+      {icon && iconPosition === "right" && (
+        <span className="inline-flex shrink-0 items-center justify-center text-current">
           {icon}
         </span>
       )}

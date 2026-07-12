@@ -50,7 +50,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
       <Comp
         ref={ref}
         className={cn(
-          "text-link transition-colors hover:text-link-hover focus-ring-visible rounded-sm",
+          "rounded-radius text-link transition-colors hover:text-link-hover focus-ring-visible",
           className,
         )}
         {...props}
@@ -70,7 +70,7 @@ const BreadcrumbPage = React.forwardRef<
     role="link"
     aria-disabled="true"
     aria-current="page"
-    className={cn("font-normal text-fg", className)}
+    className={cn("font-medium text-fg", className)}
     {...props}
   />
 ));

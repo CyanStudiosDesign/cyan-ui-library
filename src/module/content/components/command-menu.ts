@@ -301,11 +301,46 @@ export default function CommandControlledDemo() {
         "When turned on, activates a global keyboard listener so users can hit Cmd+K or Ctrl+K anywhere on the page to toggle the modal.",
     },
     {
+      name: "className",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Adds custom classes to the command panel so projects can adjust width, surface, or border treatment without editing component internals.",
+    },
+    {
+      name: "overlayClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Adds custom classes to the full-screen overlay behind the command panel.",
+    },
+    {
       name: "CommandItem.keywords",
       type: "string[]",
       defaultValue: "[]",
       description:
         "Extra hidden lookup words associated with an option row. For example, adding 'home' enables typing 'home' to quickly find a row named 'Dashboard'.",
+    },
+    {
+      name: "CommandItem.value",
+      type: "string",
+      defaultValue: "undefined",
+      description:
+        "Plain text used for filtering when a command item has rich JSX content.",
+    },
+    {
+      name: "CommandItem.icon",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description:
+        "Optional icon rendered in the standard item icon slot.",
+    },
+    {
+      name: "CommandItem.shortcut",
+      type: "React.ReactNode",
+      defaultValue: "undefined",
+      description:
+        "Optional shortcut label rendered at the end of the item.",
     },
     {
       name: "CommandItem.onSelect",

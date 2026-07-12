@@ -1,6 +1,17 @@
 "use client";
 
 import React from "react";
+import {
+  Archive,
+  Check,
+  ClipboardList,
+  Circle,
+  Minus,
+  Pause,
+  Plus,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import Badge from "@/components/ui/badge/Badge";
 
 const variants = [
@@ -13,12 +24,37 @@ const variants = [
 
 export function BadgeDefaultPreview() {
   return (
-    <div className="flex flex-wrap gap-2 justify-center w-full">
-      <Badge variant="neutral">Neutral</Badge>
-      <Badge variant="info">New Feature</Badge>
-      <Badge variant="success">Active</Badge>
-      <Badge variant="warning">Pending</Badge>
-      <Badge variant="error">Failed</Badge>
+    <div className="flex max-w-xl flex-wrap justify-center gap-3">
+      <Badge variant="info" icon={<Circle className="size-3" />}>
+        In progress
+      </Badge>
+      <Badge variant="info" severity="outline" icon={<Plus className="size-3" />}>
+        To-do
+      </Badge>
+      <Badge variant="warning" icon={<ClipboardList className="size-3" />}>
+        In Review
+      </Badge>
+      <Badge variant="info" severity="outline" icon={<ClipboardList className="size-3" />}>
+        Design Review
+      </Badge>
+      <Badge variant="error" severity="outline" icon={<RotateCcw className="size-3" />}>
+        Rework
+      </Badge>
+      <Badge variant="success" icon={<Check className="size-3" />}>
+        Done
+      </Badge>
+      <Badge variant="error" icon={<Minus className="size-3" />}>
+        Not Started
+      </Badge>
+      <Badge variant="error" severity="outline" icon={<X className="size-3" />}>
+        Blocked
+      </Badge>
+      <Badge variant="info" severity="outline" icon={<Pause className="size-3" />}>
+        On Hold
+      </Badge>
+      <Badge variant="neutral" severity="solid" icon={<Archive className="size-3" />}>
+        Archived
+      </Badge>
     </div>
   );
 }

@@ -25,9 +25,11 @@ interface CommandContextType {
 
 interface CommandProps {
   children: ReactNode;
+  className?: string;
   open?: boolean; 
   onOpenChange?: (open: boolean) => void; 
   enableGlobalShortcut?: boolean; // <-- NEW PROP ADDED HERE
+  overlayClassName?: string;
 }
 interface TriggerProps {
   children: ReactNode;
@@ -50,7 +52,11 @@ interface ItemProps {
   onSelect?: () => void;
   className?: string;
   disabled?: boolean;
+  icon?: ReactNode;
+  iconClassName?: string;
   keywords?: string[];
+  shortcut?: ReactNode;
+  value?: string;
 }
 interface EmptyProps {
   children: ReactNode;
@@ -79,10 +85,12 @@ export const useCommand = () => {
 };
 
 export function Command({ 
+  className,
   children, 
   open, 
   onOpenChange, 
-  enableGlobalShortcut = false 
+  enableGlobalShortcut = false,
+  overlayClassName,
 }: CommandProps) {
 
   const [internalOpen, setInternalOpen] = useState(false);
@@ -256,11 +264,19 @@ export function Command({
       {triggerChild}
 
       {isOpen && (
-        <div className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-overlay backdrop-blur-sm">
+        <div
+          className={cn(
+            "fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-overlay backdrop-blur-sm",
+            overlayClassName,
+          )}
+        >
           <div
             ref={containerRef}
             data-command-panel
-            className="flex w-[calc(100vw-var(--spacing-8))] max-w-sm origin-top flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-lg animate-in fade-in zoom-in-95 duration-100"
+            className={cn(
+              "flex w-[calc(100vw-var(--spacing-8))] max-w-sm origin-top flex-col overflow-visible rounded-lg border border-border bg-surface shadow-lg animate-in fade-in zoom-in-95 duration-100",
+              className,
+            )}
           >
             {modalContentChildren}
           </div>
@@ -349,7 +365,7 @@ export function CommandList({ children, className = "" }: ListProps) {
   return (
     <div
       className={cn(
-        "max-h-80 overflow-y-auto overflow-x-hidden p-2 no-scrollbar",
+        "max-h-80 overflow-y-auto overflow-x-visible p-3 no-scrollbar",
         className,
       )}
       role="listbox"
@@ -397,7 +413,11 @@ export function CommandItem({
   onSelect,
   className = "",
   disabled = false,
+  icon,
+  iconClassName,
   keywords = [],
+  shortcut,
+  value,
 }: ItemProps) {
   const { setIsOpen, searchQuery, registerItem, unregisterItem } = useCommand();
   const itemId = useId();
@@ -406,7 +426,10 @@ export function CommandItem({
     if (!searchQuery) return true;
     const query = searchQuery.trim().toLowerCase();
     const childrenText = typeof children === "string" ? children : "";
-    const textToSearch = [childrenText, ...keywords].join(" ").toLowerCase();
+    const textToSearch = [value, childrenText, ...keywords]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
     return textToSearch.includes(query);
   };
 
@@ -439,7 +462,18 @@ export function CommandItem({
       )}
     >
       <div className="flex w-full min-w-0 items-center gap-3 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0 [&>span:first-of-type]:truncate">
+        {icon && (
+          <span
+            className={cn(
+              "flex size-6 shrink-0 items-center justify-center rounded-md bg-subtle text-fg-muted",
+              iconClassName,
+            )}
+          >
+            {icon}
+          </span>
+        )}
         {children}
+        {shortcut && <CommandShortcut>{shortcut}</CommandShortcut>}
       </div>
     </button>
   );

@@ -4,7 +4,7 @@ const defaultExampleCode = `export default function DrawerDemo() {
   return (
     <Drawer side="bottom">
       <DrawerTrigger>
-        <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
+        <button className="rounded-radius px-4 py-2.5 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible">
           View Application Metrics
         </button>
       </DrawerTrigger>
@@ -16,7 +16,7 @@ const defaultExampleCode = `export default function DrawerDemo() {
             <p className="text-xs text-fg-muted mt-1">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>
           </div>
           
-          <div className="p-4 rounded-xl bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
+          <div className="p-4 rounded-radius bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
             <div className="flex justify-between"><span>Active Node:</span><span className="text-success-strong">edge-worker-asia</span></div>
             <div className="flex justify-between"><span>SSL Matrix:</span><span className="text-fg font-medium">TLSv1.3 Certified</span></div>
             <div className="flex justify-between"><span>Next Sync:</span><span>July 3, 2026</span></div>
@@ -37,7 +37,7 @@ export const drawerDoc: ComponentDoc = {
     command: "cyan add drawer",
     manual: [
       "Copy the drawer, context, trigger, and content layout files directly into your components/ui directory.",
-      "Verify that your tailwind configuration contains the z-999 overlay layers utility alongside your dynamic design tokens.",
+      "Verify that your global CSS includes the semantic z-index, radius, color, and shadow tokens used by the drawer.",
     ],
   },
 
@@ -58,17 +58,17 @@ export const drawerDoc: ComponentDoc = {
   examples: [
     {
       id: "drawer-default",
-      title: "Default Top Drawer Metrics View",
-      description: "Standard layout showing structural system profile logs collapsing cleanly from the top boundary track.",
+      title: "Default Bottom Drawer Metrics View",
+      description: "Standard layout showing structural system profile logs sliding cleanly from the bottom sheet track.",
       previewKey: "drawer-default",
       code: `import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
 
 export default function DrawerDefaultDemo() {
   return (
     <div className="w-full max-w-xl justify-center flex mx-auto">
-      <Drawer side="top">
+      <Drawer>
         <DrawerTrigger>
-          <button className="rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-primary hover:bg-primary-hover transition-colors shadow-sm">
+          <button className="rounded-radius px-4 py-2.5 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible">
             View Application Metrics
           </button>
         </DrawerTrigger>
@@ -80,14 +80,14 @@ export default function DrawerDefaultDemo() {
               <p className="text-xs text-fg-muted mt-1">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>
             </div>
             
-            <div className="p-4 rounded-xl bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
+            <div className="p-4 rounded-radius bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
               <div className="flex justify-between"><span>Active Node:</span><span className="text-success-strong">edge-worker-asia</span></div>
               <div className="flex justify-between"><span>SSL Matrix:</span><span className="text-fg font-medium">TLSv1.3 Certified</span></div>
               <div className="flex justify-between"><span>Next Sync:</span><span>July 3, 2026</span></div>
             </div>
 
             <div className="pt-2">
-              <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
+              <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-radius hover:opacity-90 transition-opacity focus-ring-visible">
                 Acknowledge & Dismiss
               </button>
             </div>
@@ -111,7 +111,7 @@ export default function DrawerSidesDemo() {
       {/* 1. Top Panel Overlay Layout */}
       <Drawer side="top">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-radius text-sm font-medium hover:bg-subtle transition-colors focus-ring-visible">
             Open Top Drawer
           </button>
         </DrawerTrigger>
@@ -124,7 +124,7 @@ export default function DrawerSidesDemo() {
       {/* 2. Mobile-First Bottom Sheet Layout */}
       <Drawer side="bottom">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors">
+          <button className="px-4 py-2 bg-primary text-fg-inverse rounded-radius text-sm font-medium hover:bg-primary-hover transition-colors focus-ring-visible">
             Open Bottom Sheet
           </button>
         </DrawerTrigger>
@@ -137,7 +137,7 @@ export default function DrawerSidesDemo() {
       {/* 3. Right-Side Overlay Sidebar Panel */}
       <Drawer side="right">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-radius text-sm font-medium hover:bg-subtle transition-colors focus-ring-visible">
             Open Right Drawer
           </button>
         </DrawerTrigger>
@@ -150,7 +150,7 @@ export default function DrawerSidesDemo() {
       {/* 4. Left-Side Navigation Panel */}
       <Drawer side="left">
         <DrawerTrigger>
-          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-lg text-sm font-medium hover:bg-subtle transition-colors">
+          <button className="px-4 py-2 bg-outline border border-border text-fg rounded-radius text-sm font-medium hover:bg-subtle transition-colors focus-ring-visible">
             Open Left Drawer
           </button>
         </DrawerTrigger>

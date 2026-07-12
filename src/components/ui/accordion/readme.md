@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/ui/accordian";
+} from "@/components/ui/accordion";
 ```
 
 ## Basic Usage
@@ -62,6 +62,52 @@ Use `type="multiple"` when you want users to open more than one item at a time.
 </Accordion>
 ```
 
+## Nested Trees
+
+You can place an `Accordion` inside `AccordionContent` to create nested trees. Nested accordion roots are indented by default with token-based spacing and borders.
+
+```tsx
+<Accordion type="multiple" defaultValue={["project"]}>
+  <AccordionItem value="project">
+    <AccordionTrigger>Project setup</AccordionTrigger>
+    <AccordionContent>
+      <Accordion type="multiple" defaultValue={["frontend"]}>
+        <AccordionItem value="frontend">
+          <AccordionTrigger>Frontend tasks</AccordionTrigger>
+          <AccordionContent>
+            Configure tokens, components, and previews.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## Custom Icons
+
+Use `openIcon` and `closedIcon` when the icon should change with the item state.
+
+```tsx
+import { ChevronDown, ChevronRight } from "lucide-react";
+
+<Accordion type="single">
+  <AccordionItem value="details">
+    <AccordionTrigger
+      closedIcon={<ChevronRight className="size-4" />}
+      openIcon={<ChevronDown className="size-4" />}
+    >
+      Project details
+    </AccordionTrigger>
+    <AccordionContent>
+      Add any content here.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+Use `icon` for a static icon, a render function for full state control, or `hideIcon` when you want a text-only trigger.
+
 ## Props
 
 ## Accordion
@@ -88,6 +134,11 @@ Use `type="multiple"` when you want users to open more than one item at a time.
 | `children` | `ReactNode` | Required | The clickable title/header for the accordion item. |
 | `className` | `string` | `undefined` | Adds custom classes to the trigger button. |
 | `disabled` | `boolean` | `false` | Disables the trigger button. |
+| `icon` | `ReactNode \| ({ isOpen }) => ReactNode` | `undefined` | Custom icon, either static or rendered from the open state. |
+| `openIcon` | `ReactNode` | `undefined` | Icon shown when the item is open. |
+| `closedIcon` | `ReactNode` | `undefined` | Icon shown when the item is closed. |
+| `iconClassName` | `string` | `undefined` | Adds custom classes to the icon wrapper. |
+| `hideIcon` | `boolean` | `false` | Removes the trigger icon. |
 
 `AccordionTrigger` also accepts normal button props like `id`, `aria-label`, `onClick`, and `type`.
 
@@ -120,6 +171,7 @@ The accordion uses the design tokens from `globals.css`, such as:
 
 - `bg-surface`
 - `border-border`
+- `text-primary`
 - `text-fg`
 - `text-fg-muted`
 - `focus-ring-visible`
@@ -146,3 +198,6 @@ You can customize the look by passing `className` to `Accordion`, `AccordionItem
 - `AccordionItem` must be placed inside `Accordion`.
 - For `type="single"`, `defaultValue` should be a string.
 - For `type="multiple"`, `defaultValue` should be an array of strings.
+- Trigger text and the default icon use `text-primary` by default. The icon inherits the trigger color, so custom trigger colors and disabled state stay in sync.
+- Keyboard support includes `Tab`, `Shift+Tab`, `Enter`, `Space`, `ArrowUp`, `ArrowDown`, `Home`, and `End`.
+- Arrow navigation is scoped to the current accordion tree, so nested accordions do not steal focus from their parent tree.

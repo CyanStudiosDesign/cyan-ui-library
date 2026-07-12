@@ -14,18 +14,18 @@ interface ToggleChipProps {
 
 const SIZE_STYLES = {
   sm: {
-    container: "px-3 py-1 text-xs rounded-sm gap-1.5",
-    iconOnly: "p-1.5 rounded-sm",
+    container: "px-3 py-1 text-xs rounded-radius gap-1.5",
+    iconOnly: "p-1.5 rounded-radius",
     iconSize: "w-3.5 h-3.5",
   },
   md: {
-    container: "px-4 py-2 text-sm font-bold rounded-md gap-2",
-    iconOnly: "p-2 rounded-md",   
+    container: "px-4 py-2 text-sm font-bold rounded-radius gap-2",
+    iconOnly: "p-2 rounded-radius",
     iconSize: "w-4 h-4",
   },
   lg: {
-    container: "px-5 py-2.5 text-base rounded-lg gap-2.5",
-    iconOnly: "p-2.5 rounded-lg", // 
+    container: "px-5 py-2.5 text-base rounded-radius gap-2.5",
+    iconOnly: "p-2.5 rounded-radius",
     iconSize: "w-5 h-5",
   },
 };
@@ -90,7 +90,7 @@ export default function ToggleChip({
         checked={checked}
         onChange={handleToggle}
         disabled={disabled}
-        className="sr-only"
+        className="peer sr-only"
         aria-label={ariaLabel}
       />
 
@@ -99,7 +99,8 @@ export default function ToggleChip({
           inline-flex items-center justify-center
           border border-solid
           transition-all duration-200
-          focus-ring-visible
+          peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[var(--ring-offset)]
+          peer-focus-visible:outline-[var(--ring)]
           ${isIconOnly ? SIZE_STYLES[size].iconOnly : SIZE_STYLES[size].container}
 
           ${

@@ -2,7 +2,6 @@
 
 import {
   PanelLeft,
-  ChevronDown,
   ChevronRight,
   BookOpen,
   Settings,
@@ -32,7 +31,7 @@ export default function Sidebar() {
   } = useSidebar();
 
   return (
-    <div className="flex bg-canvas h-full">
+    <aside className="flex h-full bg-canvas" aria-label="Sidebar navigation">
       <div
         className={cn(
           "bg-canvas border-r border-border transition-all duration-200",
@@ -49,9 +48,11 @@ export default function Sidebar() {
           >
             <button
               type="button"
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!collapsed}
               onClick={toggleSidebar}
               className={cn(
-                "p-2 rounded-md border border-border bg-canvas hover:bg-subtle focus-ring-visible shrink-0",
+                "p-2 rounded-radius border border-border bg-canvas hover:bg-subtle focus-ring-visible shrink-0",
               )}
             >
               <PanelLeft className="h-5 w-5 text-fg shrink-0" />
@@ -77,13 +78,14 @@ export default function Sidebar() {
               collapsed && "flex flex-col items-center",
             )}
           >
-            <div className="space-y-1 w-full">
+            <nav className="space-y-1 w-full" aria-label="Main">
               {/* Item 1: Playground */}
               <button
                 type="button"
+                aria-expanded={collapsed ? undefined : playgroundOpen}
                 onClick={togglePlayground}
                 className={cn(
-                  "w-full flex items-center gap-3 py-3 rounded-full hover:bg-subtle text-fg focus-ring-visible transition-colors",
+                  "w-full flex items-center gap-3 py-2.5 rounded-radius hover:bg-subtle text-fg focus-ring-visible transition-colors",
                   collapsed ? "justify-center px-0" : "px-3",
                 )}
               >
@@ -105,19 +107,19 @@ export default function Sidebar() {
                 <div className="ml-4 flex flex-col border-l border-border pl-4 animate-in slide-in-from-top-1 duration-150">
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     History
                   </button>
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Starred
                   </button>
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Settings
                   </button>
@@ -127,9 +129,10 @@ export default function Sidebar() {
               {/* Item 2: Models */}
               <button
                 type="button"
+                aria-expanded={collapsed ? undefined : modelsOpen}
                 onClick={toggleModels}
                 className={cn(
-                  "w-full flex items-center gap-3 py-3 rounded-full hover:bg-subtle text-fg focus-ring-visible transition-colors",
+                  "w-full flex items-center gap-3 py-2.5 rounded-radius hover:bg-subtle text-fg focus-ring-visible transition-colors",
                   collapsed ? "justify-center px-0" : "px-3",
                 )}
               >
@@ -151,19 +154,19 @@ export default function Sidebar() {
                 <div className="ml-4 flex flex-col border-l border-border pl-4 animate-in slide-in-from-top-1 duration-150">
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Genesis
                   </button>
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Explorer
                   </button>
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Quantum
                   </button>
@@ -173,9 +176,10 @@ export default function Sidebar() {
               {/* Item 3: Documentation */}
               <button
                 type="button"
+                aria-expanded={collapsed ? undefined : docsOpen}
                 onClick={toggleDocs}
                 className={cn(
-                  "w-full flex items-center gap-3 py-3 rounded-full hover:bg-subtle text-fg focus-ring-visible transition-colors",
+                  "w-full flex items-center gap-3 py-2.5 rounded-radius hover:bg-subtle text-fg focus-ring-visible transition-colors",
                   collapsed ? "justify-center px-0" : "px-3",
                 )}
               >
@@ -197,13 +201,13 @@ export default function Sidebar() {
                 <div className="ml-4 flex flex-col border-l border-border pl-4 animate-in slide-in-from-top-1 duration-150">
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Introduction
                   </button>
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Get Started
                   </button>
@@ -213,9 +217,10 @@ export default function Sidebar() {
               {/* Item 4: Settings */}
               <button
                 type="button"
+                aria-expanded={collapsed ? undefined : settingsOpen}
                 onClick={toggleSettings}
                 className={cn(
-                  "w-full flex items-center gap-3 py-3 rounded-full hover:bg-subtle text-fg focus-ring-visible transition-colors",
+                  "w-full flex items-center gap-3 py-2.5 rounded-radius hover:bg-subtle text-fg focus-ring-visible transition-colors",
                   collapsed ? "justify-center px-0" : "px-3",
                 )}
               >
@@ -237,22 +242,22 @@ export default function Sidebar() {
                 <div className="ml-4 flex flex-col border-l border-border pl-4 animate-in slide-in-from-top-1 duration-150">
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     General
                   </button>
                   <button
                     type="button"
-                    className="py-2 text-left text-sm text-fg-muted hover:text-fg transition-colors"
+                    className="rounded-radius py-2 text-left text-sm text-fg-muted hover:text-fg focus-ring-visible transition-colors"
                   >
                     Billing
                   </button>
                 </div>
               )}
-            </div>
+            </nav>
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

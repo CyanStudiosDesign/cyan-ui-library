@@ -9,9 +9,11 @@ export default function PaginationNext({
 }: PaginationNextProps) {
   return (
     <button
+      type="button"
       disabled={disabled}
       onClick={onClick}
-      className="px-3 py-2 rounded-md border border-border bg-canvas text-fg disabled:opacity-50"
+      aria-label="Go to next page"
+      className="focus-ring-visible h-9 rounded-radius border border-border bg-canvas px-3 text-sm text-fg transition-colors hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50"
     >
       Next
     </button>

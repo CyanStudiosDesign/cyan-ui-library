@@ -99,9 +99,11 @@ Enable `⌘K` / `Ctrl+K` to toggle the palette from anywhere on the page.
 | Prop                   | Type                      | Default     | Description                                                          |
 | ---------------------- | ------------------------- | ----------- | -------------------------------------------------------------------- |
 | `children`             | `ReactNode`               | Required    | Sub-components to render inside the command palette.                 |
+| `className`            | `string`                  | `undefined` | Adds custom classes to the command panel.                            |
 | `open`                 | `boolean`                 | `undefined` | Controlled open state. Use with `onOpenChange` for controlled usage. |
 | `onOpenChange`         | `(open: boolean) => void` | `undefined` | Callback fired when the open state changes.                          |
 | `enableGlobalShortcut` | `boolean`                 | `false`     | Enables `⌘K` / `Ctrl+K` to toggle the palette globally.              |
+| `overlayClassName`     | `string`                  | `undefined` | Adds custom classes to the full-screen overlay.                      |
 
 ## CommandTrigger
 
@@ -136,13 +138,17 @@ Enable `⌘K` / `Ctrl+K` to toggle the palette from anywhere on the page.
 
 ## CommandItem
 
-| Prop        | Type         | Default     | Description                                                                |
-| ----------- | ------------ | ----------- | -------------------------------------------------------------------------- |
-| `children`  | `ReactNode`  | Required    | Content of the item — text, icons, `CommandShortcut`.                      |
-| `onSelect`  | `() => void` | `undefined` | Callback fired when the item is clicked. The palette closes automatically. |
-| `disabled`  | `boolean`    | `false`     | Disables the item.                                                         |
-| `keywords`  | `string[]`   | `[]`        | Extra search terms to match against, in addition to the visible text.      |
-| `className` | `string`     | `undefined` | Adds custom classes to the item button.                                    |
+| Prop            | Type         | Default     | Description                                                                |
+| --------------- | ------------ | ----------- | -------------------------------------------------------------------------- |
+| `children`      | `ReactNode`  | Required    | Label or custom content for the item.                                      |
+| `onSelect`      | `() => void` | `undefined` | Callback fired when the item is clicked. The palette closes automatically. |
+| `disabled`      | `boolean`    | `false`     | Disables the item.                                                         |
+| `icon`          | `ReactNode`  | `undefined` | Optional icon rendered in the standard item icon slot.                     |
+| `iconClassName` | `string`     | `undefined` | Adds classes to the icon slot.                                             |
+| `shortcut`      | `ReactNode`  | `undefined` | Optional shortcut rendered at the end of the item.                         |
+| `value`         | `string`     | `undefined` | Searchable plain-text value for rich item content.                         |
+| `keywords`      | `string[]`   | `[]`        | Extra search terms to match against.                                       |
+| `className`     | `string`     | `undefined` | Adds custom classes to the item button.                                    |
 
 ## CommandEmpty
 
@@ -167,11 +173,13 @@ Enable `⌘K` / `Ctrl+K` to toggle the palette from anywhere on the page.
 
 ## Search Behavior
 
-`CommandInput` filters `CommandItem` components in real time. An item is visible if its text content or any of its `keywords` include the search query (case-insensitive). Use `keywords` to add hidden aliases.
+`CommandInput` filters `CommandItem` components in real time. An item is visible if its `value`, text children, or any `keywords` include the search query (case-insensitive). Use `value` when the item label is rich JSX, and `keywords` for hidden aliases.
 
 ```tsx
 // Matches "new file", "create", and "add document"
-<CommandItem keywords={["create", "add document"]}>New File</CommandItem>
+<CommandItem value="New File" keywords={["create", "add document"]}>
+  New File
+</CommandItem>
 ```
 
 Group headings and `CommandSeparator` are hidden automatically while searching.
@@ -186,17 +194,17 @@ The component uses design tokens from `globals.css`, such as:
 - `--color-fg-muted`
 - `--color-fg-subtle`
 - `--color-subtle`
-- `--shadow-2xl`
+- `--shadow-lg`
 - `focus-ring-visible`
 
-The modal panel is always `w-xs` and centered in the viewport. To change the width update the class directly on the inner container div.
+The modal panel is centered in the viewport and uses a compact `max-w-sm` width by default.
 
 ```tsx
 // Default
-<div className="w-xs ...">
+<div className="w-[calc(100vw-var(--spacing-8))] max-w-sm ...">
 
 // Wider
-<div className="w-sm ...">
+<Command className="max-w-lg" />
 ```
 
 ## Notes

@@ -48,10 +48,13 @@ export default function Spinner({
   return (
     <div 
       className="inline-flex items-center gap-2 text-fg font-sans leading-none" 
+      aria-busy="true"
+      aria-live="polite"
       role="status" 
       aria-label={label ? undefined : ariaLabel}
     >
       <div
+        aria-hidden="true"
         className={`${speedClass} shrink-0 flex items-center justify-center text-inherit`}
         style={{ width: pixelSize, height: pixelSize }}
       >

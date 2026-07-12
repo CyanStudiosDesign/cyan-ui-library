@@ -1,13 +1,40 @@
 import type { ComponentDoc } from "@/module/types/component-doc";
 
-const defaultExampleCode = `export default function BadgeDemo() {
+const defaultExampleCode = `import {
+  Archive,
+  Check,
+  Circle,
+  ClipboardList,
+  Minus,
+  Plus,
+  X,
+} from "lucide-react";
+import Badge from "@/components/ui/badge/Badge";
+
+export default function BadgeDemo() {
   return (
-    <div className="flex flex-wrap gap-2">
-      <Badge variant="neutral">Neutral</Badge>
-      <Badge variant="info">New Feature</Badge>
-      <Badge variant="success">Active</Badge>
-      <Badge variant="warning">Pending</Badge>
-      <Badge variant="error">Failed</Badge>
+    <div className="flex flex-wrap gap-3">
+      <Badge variant="info" icon={<Circle className="size-3" />}>
+        In progress
+      </Badge>
+      <Badge variant="info" severity="outline" icon={<Plus className="size-3" />}>
+        To-do
+      </Badge>
+      <Badge variant="warning" icon={<ClipboardList className="size-3" />}>
+        In Review
+      </Badge>
+      <Badge variant="success" icon={<Check className="size-3" />}>
+        Done
+      </Badge>
+      <Badge variant="error" icon={<Minus className="size-3" />}>
+        Not Started
+      </Badge>
+      <Badge variant="error" severity="outline" icon={<X className="size-3" />}>
+        Blocked
+      </Badge>
+      <Badge variant="neutral" severity="solid" icon={<Archive className="size-3" />}>
+        Archived
+      </Badge>
     </div>
   );
 }`;
@@ -22,12 +49,12 @@ export const badgeDoc: ComponentDoc = {
     command: "cyan add badge",
     manual: [
       "Copy the badge component file into your local components/ui directory.",
-      "Make sure your Tailwind configuration includes your design system color tokens (like bg-success-subtle and text-danger-strong).",
+      "Make sure your global CSS exposes the design system color tokens used by the badge variants.",
     ],
   },
 
   usage: {
-    importCode: `import Badge from "@/components/ui/badge";`,
+    importCode: `import Badge from "@/components/ui/badge/Badge";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -39,7 +66,7 @@ export const badgeDoc: ComponentDoc = {
       title: "Color Meanings and Style Weights",
       description: "A showcase grouping basic background colors next to their style variations (Solid fills, Subtle backgrounds, or clean Outlines).",
       previewKey: "badge-colors-styles",
-      code: `import Badge from "@/components/ui/badge";
+      code: `import Badge from "@/components/ui/badge/Badge";
 
 export default function BadgeStylesGroup() {
   return (
@@ -74,7 +101,7 @@ export default function BadgeStylesGroup() {
       title: "Sizing Options and Disabled State",
       description: "Bundled examples illustrating the small, medium, large, and extra-large layouts alongside the grayed-out locked view.",
       previewKey: "badge-sizes-states",
-      code: `import Badge from "@/components/ui/badge";
+      code: `import Badge from "@/components/ui/badge/Badge";
 
 export default function BadgeSizesGroup() {
   return (
@@ -106,7 +133,7 @@ export default function BadgeSizesGroup() {
       title: "Icons and Loading Indicators",
       description: "Shows how to tuck inside third-party graphical icons on either the left or right side, or inject custom animation loading spinners.",
       previewKey: "badge-icons-loaders",
-      code: `import Badge from "@/components/ui/badge";
+      code: `import Badge from "@/components/ui/badge/Badge";
 
 export default function BadgeIconsGroup() {
   return (

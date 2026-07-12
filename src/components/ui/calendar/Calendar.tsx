@@ -10,11 +10,11 @@ import {
   DropdownItem,
 } from "@/components/ui/dropdown-menu/DropDownMenu";
 
-export interface CalendarProps {
-  mode?: "single" | "multiple" | "range";
-  value?: Date | Date[] | { from: Date; to?: Date };
-  onChange?: (value: any) => void;
-  defaultValue?: Date | Date[] | { from: Date; to?: Date };
+type CalendarRange = { from?: Date; to?: Date };
+type SelectedCalendarRange = { from: Date; to?: Date };
+type CalendarValue = Date | Date[] | CalendarRange | undefined;
+
+type CalendarBaseProps = {
   minDate?: Date;
   maxDate?: Date;
   showOutsideDays?: boolean;
@@ -33,7 +33,33 @@ export interface CalendarProps {
     day_outside?: string;
     day_disabled?: string;
   };
-}
+};
+
+type SingleCalendarProps = CalendarBaseProps & {
+  mode?: "single";
+  value?: Date;
+  onChange?: (value: Date | undefined) => void;
+  defaultValue?: Date;
+};
+
+type MultipleCalendarProps = CalendarBaseProps & {
+  mode: "multiple";
+  value?: Date[];
+  onChange?: (value: Date[]) => void;
+  defaultValue?: Date[];
+};
+
+type RangeCalendarProps = CalendarBaseProps & {
+  mode: "range";
+  value?: CalendarRange;
+  onChange?: (value: SelectedCalendarRange) => void;
+  defaultValue?: CalendarRange;
+};
+
+export type CalendarProps =
+  | SingleCalendarProps
+  | MultipleCalendarProps
+  | RangeCalendarProps;
 
 const MONTH_NAMES = [
   "January",
@@ -76,6 +102,7 @@ export const Calendar = ({
   className,
   classNames,
 }: CalendarProps) => {
+  const handleChange = onChange as ((value: CalendarValue) => void) | undefined;
   // --- 1. Hybrid State Orchestration ---
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState(() => {
@@ -150,13 +177,13 @@ export const Calendar = ({
   };
 
   const updateValue = useCallback(
-    (newValue: any) => {
+    (newValue: CalendarValue) => {
       if (!isControlled) {
         setInternalValue(newValue);
       }
-      onChange?.(newValue);
+      handleChange?.(newValue);
     },
-    [isControlled, onChange],
+    [handleChange, isControlled],
   );
 
   const weekdays = useMemo(() => {
@@ -165,7 +192,7 @@ export const Calendar = ({
       : BASE_WEEKDAYS;
   }, [weekStartsOn]);
 
-  const days = useMemo(() => {
+  const days = (() => {
     const daysInCurrentMonth = getDaysInMonth(year, month);
     const firstDayIndex = new Date(year, month, 1).getDay();
     const startOffset =
@@ -212,7 +239,7 @@ export const Calendar = ({
     }
 
     return calendarDays;
-  }, [year, month, weekStartsOn, showOutsideDays]);
+  })();
 
   const handleDayClick = useCallback(
     (date: Date, isCurrentMonthDay: boolean) => {
@@ -269,19 +296,13 @@ export const Calendar = ({
     };
   }, [value, mode]);
 
-  const prevMonthNav = useCallback(
-    () => setCurrentMonth(new Date(year, month - 1, 1)),
-    [year, month],
-  );
-  const nextMonthNav = useCallback(
-    () => setCurrentMonth(new Date(year, month + 1, 1)),
-    [year, month],
-  );
+  const prevMonthNav = () => setCurrentMonth(new Date(year, month - 1, 1));
+  const nextMonthNav = () => setCurrentMonth(new Date(year, month + 1, 1));
 
   return (
     <div
       className={cn(
-        "w-full max-w-sm p-4 sm:p-5 bg-surface rounded-2xl shadow-md border border-border select-none overflow-visible flex flex-col",
+        "w-full max-w-sm p-3 sm:p-4 bg-surface rounded-radius shadow-sm border border-border select-none overflow-visible flex flex-col",
         className,
       )}
     >
@@ -294,8 +315,9 @@ export const Calendar = ({
       >
         <button
           type="button"
+          aria-label="Previous month"
           onClick={prevMonthNav}
-          className="p-1 rounded-md text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0 z-10"
+          className="p-1 rounded-radius text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0 z-10"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -304,11 +326,11 @@ export const Calendar = ({
           <div className="flex items-center pointer-events-auto min-w-0">
             {/* Month Menu Dropdown */}
             <Dropdown>
-              <DropdownTrigger className="inline-flex items-center justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-md transition-colors pl-3 pr-1 py-0 shadow-none focus-ring-visible hover:underline truncate cursor-pointer">
+              <DropdownTrigger className="inline-flex items-center justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-radius transition-colors pl-3 pr-1 py-0 shadow-none focus-ring-visible hover:underline truncate cursor-pointer">
                 {MONTH_NAMES[month]}
               </DropdownTrigger>
 
-              <DropdownContent className="absolute top-full mt-1 w-28 max-h-50 overflow-y-auto no-scrollbar z-50 border border-border bg-surface shadow-lg rounded-lg origin-top">
+              <DropdownContent className="absolute top-full mt-1 w-28 max-h-50 overflow-y-auto no-scrollbar z-[var(--z-dropdown)] border border-border bg-surface shadow-lg rounded-radius origin-top">
                 {MONTH_NAMES.map((name, index) => (
                   <DropdownItem
                     key={name}
@@ -327,11 +349,11 @@ export const Calendar = ({
 
             {/* Year Menu Dropdown */}
             <Dropdown>
-              <DropdownTrigger className="inline-flex items-center justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-md transition-colors pl-1 pr-3 py-0 shadow-none tabular-nums focus-ring-visible hover:underline cursor-pointer shrink-0">
+              <DropdownTrigger className="inline-flex items-center justify-center border-none bg-transparent hover:bg-transparent text-fg font-semibold text-sm sm:text-base rounded-radius transition-colors pl-1 pr-3 py-0 shadow-none tabular-nums focus-ring-visible hover:underline cursor-pointer shrink-0">
                 {year}
               </DropdownTrigger>
 
-              <DropdownContent className="absolute top-full mt-1 w-20 max-h-50 overflow-y-auto no-scrollbar z-50 border border-border bg-surface shadow-lg rounded-lg origin-top">
+              <DropdownContent className="absolute top-full mt-1 w-20 max-h-50 overflow-y-auto no-scrollbar z-[var(--z-dropdown)] border border-border bg-surface shadow-lg rounded-radius origin-top">
                 {yearsList.map((y) => (
                   <DropdownItem
                     key={y}
@@ -352,8 +374,9 @@ export const Calendar = ({
 
         <button
           type="button"
+          aria-label="Next month"
           onClick={nextMonthNav}
-          className="p-1 rounded-md text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0 z-10"
+          className="p-1 rounded-radius text-fg-muted hover:bg-subtle transition-colors focus-ring-visible shrink-0 z-10"
         >
           <ChevronRight className="h-5 w-5" />{" "}
         </button>
@@ -421,17 +444,19 @@ export const Calendar = ({
             <button
               key={time}
               type="button"
+              aria-label={`Select ${date.toLocaleDateString()}`}
+              aria-pressed={selected}
               disabled={disabled}
               onClick={() => handleDayClick(date, isCurrentMonth)}
               className={cn(
-                "w-full aspect-square text-xs sm:text-sm rounded-lg flex items-center justify-center transition-all font-normal text-fg hover:bg-subtle relative focus-ring-visible max-w-10",
+                "w-full aspect-square text-xs sm:text-sm rounded-radius flex items-center justify-center transition-all font-normal text-fg hover:bg-subtle relative focus-ring-visible max-w-10",
 
                 !isCurrentMonth && "text-fg-subtle opacity-40",
                 current && "border-2 border-primary font-semibold text-primary",
                 rangeMiddle &&
-                  "bg-primary/5 text-primary/70 rounded-lg hover:bg-info-subtle/80",
+                  "bg-primary/5 text-primary/70 rounded-radius hover:bg-info-subtle/80",
                 selected &&
-                  "bg-primary! text-primary-fg! font-semibold hover:bg-primary-hover shadow-sm rounded-lg",
+                  "bg-primary! text-primary-fg! font-semibold hover:bg-primary-hover shadow-sm rounded-radius",
                 disabled &&
                   "text-fg-subtle cursor-not-allowed hover:bg-transparent line-through opacity-20 pointer-events-none",
 
