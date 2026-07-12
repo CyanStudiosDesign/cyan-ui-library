@@ -29,7 +29,7 @@ const ModalUi = ({ handleClose }: DialogProps) => {
             </div>
 
             <p className="text-xs text-fg-muted mt-2 hover:cursor-default">
-              Make changes to your profile here. Click save when you're done.
+              Make changes to your profile here. Click save when you&apos;re done.
             </p>
 
             <div className="mt-6 space-y-4">

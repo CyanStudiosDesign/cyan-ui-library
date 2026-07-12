@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Lightfall from "./Lightfall";
 
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import Navbar from "@/module/layout/Navbar";

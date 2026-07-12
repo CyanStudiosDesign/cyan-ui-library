@@ -99,10 +99,9 @@ export function RangeSlider({
 
         nextValues[idx] = newValue;
         return nextValues;
-        return nextValues;
       });
     },
-    [min, max, step, disabled, onChange],
+    [min, max, step, disabled],
   );
 
   const handleMove = useCallback(
@@ -120,9 +119,7 @@ export function RangeSlider({
   const handleEnd = useCallback(() => {
     activeThumbIndex.current = null;
     window.removeEventListener("mousemove", handleMove);
-    window.removeEventListener("mouseup", handleEnd);
     window.removeEventListener("touchmove", handleMove);
-    window.removeEventListener("touchend", handleEnd);
   }, [handleMove]);
 
   const handleTrackClick = useCallback(
@@ -150,9 +147,9 @@ export function RangeSlider({
       updateValueFromCoordinate(clientX, closestIndex);
 
       window.addEventListener("mousemove", handleMove);
-      window.addEventListener("mouseup", handleEnd);
+      window.addEventListener("mouseup", handleEnd, { once: true });
       window.addEventListener("touchmove", handleMove, { passive: false });
-      window.addEventListener("touchend", handleEnd);
+      window.addEventListener("touchend", handleEnd, { once: true });
     },
     [
       min,
@@ -173,9 +170,9 @@ export function RangeSlider({
       activeThumbIndex.current = index;
 
       window.addEventListener("mousemove", handleMove);
-      window.addEventListener("mouseup", handleEnd);
+      window.addEventListener("mouseup", handleEnd, { once: true });
       window.addEventListener("touchmove", handleMove, { passive: false });
-      window.addEventListener("touchend", handleEnd);
+      window.addEventListener("touchend", handleEnd, { once: true });
     };
 
   useEffect(() => {

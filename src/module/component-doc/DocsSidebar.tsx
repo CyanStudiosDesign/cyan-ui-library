@@ -7,6 +7,7 @@ import {
   CircleDot,
   Download,
   Hash,
+  ListOrdered,
   Palette,
   RefreshCw,
   Terminal,
@@ -52,6 +53,16 @@ export function DocsSidebar() {
           title: "Rotating Text",
           href: "/docs/text/rotating-text",
           icon: RefreshCw,
+        },
+      ],
+    },
+    {
+      title: "Animations",
+      items: [
+        {
+          title: "Counter",
+          href: "/docs/animate/counter",
+          icon: ListOrdered,
         },
       ],
     },

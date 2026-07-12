@@ -97,13 +97,13 @@ export default function TableDemo() {
         </TableBody>
 
         <TableFooter>
-          <TableRow>
-            <TableCell>Total</TableCell>
-            <TableCell children={undefined}></TableCell>
-            <TableCell children={undefined}></TableCell>
+            <TableRow>
+              <TableCell>Total</TableCell>
+            <TableCell>{null}</TableCell>
+            <TableCell>{null}</TableCell>
 
-            <TableCell className="text-right">$2,500.00</TableCell>
-          </TableRow>
+              <TableCell className="text-right">$2,500.00</TableCell>
+            </TableRow>
         </TableFooter>
       </Table>
       <TableCaption>A list of your recent invoices.</TableCaption>

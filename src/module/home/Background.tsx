@@ -12,6 +12,41 @@
 //   <Background dots={false} />             — glow only, no dots
 //   <Background className="fixed inset-0" /> — pin behind entire page
 
+type BackgroundGlow =
+  | "right"
+  | "left"
+  | "center"
+  | "top-right"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-left"
+  | "none";
+type BackgroundIntensity = "subtle" | "default" | "strong";
+type BackgroundProps = {
+  glow?: BackgroundGlow;
+  color?: string;
+  intensity?: BackgroundIntensity;
+  dots?: boolean;
+  className?: string;
+};
+
+const opacityMap: Record<BackgroundIntensity, number> = {
+  subtle: 0.22,
+  default: 0.36,
+  strong: 0.52,
+};
+
+const positionMap: Record<BackgroundGlow, string | null> = {
+  right: "68% 40%",
+  left: "32% 40%",
+  center: "50% 50%",
+  "top-right": "75% 20%",
+  "top-left": "25% 20%",
+  "bottom-right": "75% 80%",
+  "bottom-left": "25% 80%",
+  none: null,
+};
+
 export default function Background({
   // Glow position: "right" | "left" | "center" | "top-right" | "top-left" | "bottom-right" | "bottom-left" | "none"
   glow = "none",
@@ -23,22 +58,10 @@ export default function Background({
   dots = true,
   // Extra classes — e.g. "fixed inset-0 -z-10" to pin behind whole page
   className = "absolute inset-0 pointer-events-none transition-colors duration-300",
-}) {
-  const opacityMap = { subtle: 0.22, default: 0.36, strong: 0.52 };
+}: BackgroundProps) {
   const alpha = opacityMap[intensity] ?? 0.36;
 
   // Map glow position to CSS radial-gradient origin
-  const positionMap = {
-    right: "68% 40%",
-    left: "32% 40%",
-    center: "50% 50%",
-    "top-right": "75% 20%",
-    "top-left": "25% 20%",
-    "bottom-right": "75% 80%",
-    "bottom-left": "25% 80%",
-    none: null,
-  };
-
   const glowOrigin = positionMap[glow] ?? null;
 
   // Using CSS color-mix lets us handle both hex strings and CSS variables seamlessly

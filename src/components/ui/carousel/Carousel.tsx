@@ -115,10 +115,12 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     }, []);
 
     React.useEffect(() => {
-      if (autoplay) {
-        startAutoplay();
-      }
+      if (!autoplay) return;
+
+      const autoplayFrame = requestAnimationFrame(startAutoplay);
+
       return () => {
+        cancelAnimationFrame(autoplayFrame);
         if (timerRef.current) clearInterval(timerRef.current);
       };
     }, [autoplay, startAutoplay]);

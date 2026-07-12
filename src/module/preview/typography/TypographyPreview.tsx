@@ -22,8 +22,8 @@ export function TextDefaultPreview() {
         </Text>
 
         <Text variant="blockquote">
-          "Consistently structured text blocks drastically enhance developer
-          scannability and user text comprehension."
+          &ldquo;Consistently structured text blocks drastically enhance developer
+          scannability and user text comprehension.&rdquo;
         </Text>
       </div>
     </div>
@@ -50,7 +50,7 @@ export function TextArticlePreview() {
         </Text>
 
         <Text variant="blockquote">
-          "Consistency is one of the strongest multipliers in product design."
+          &ldquo;Consistency is one of the strongest multipliers in product design.&rdquo;
         </Text>
       </div>
     </div>
@@ -76,7 +76,7 @@ export function TextDocumentationPreview() {
         </Text>
 
         <Text variant="blockquote">
-          "Good documentation reduces friction and accelerates adoption."
+          &ldquo;Good documentation reduces friction and accelerates adoption.&rdquo;
         </Text>
       </div>
     </div>

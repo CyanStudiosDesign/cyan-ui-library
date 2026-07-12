@@ -15,7 +15,7 @@ const Container = ({ length = 4 }: ContainerProps) => {
   ) => {
     const val = e.target.value;
     if (!/^[0-9]*$/.test(val)) return;
-    let newInputArray = [...inputArray];
+    const newInputArray = [...inputArray];
     newInputArray[index] = val;
     setInputArray(newInputArray);
     if (val && index < length - 1) {

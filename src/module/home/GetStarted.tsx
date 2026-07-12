@@ -15,13 +15,16 @@ const COMMANDS = {
     pnpm: "pnpm dlx jsrepo add @react-bits/Aurora-TS-TW",
     bun: "bunx jsrepo add @react-bits/Aurora-TS-TW",
   },
-};
+} as const;
 
-const PACKAGE_MANAGERS = ["npx", "yarn", "pnpm", "bun"];
+type ActiveTab = keyof typeof COMMANDS;
+type PackageManager = keyof (typeof COMMANDS)["cyan"];
+
+const PACKAGE_MANAGERS: PackageManager[] = ["npx", "yarn", "pnpm", "bun"];
 
 export default function GetStarted() {
-  const [activeTab, setActiveTab] = useState("cyan");
-  const [packageManager, setPackageManager] = useState("npx");
+  const [activeTab, setActiveTab] = useState<ActiveTab>("cyan");
+  const [packageManager, setPackageManager] = useState<PackageManager>("npx");
   const [pmDropdownOpen, setPmDropdownOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -45,7 +48,7 @@ export default function GetStarted() {
         {/* Tab bar */}
         <div className="flex items-center justify-between px-5 pt-1 border-b border-(--color-border)">
           <div className="flex gap-1">
-            {["cyan", "npx"].map((tab) => (
+            {(["cyan", "npx"] as ActiveTab[]).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface AvatarProfileProps {
@@ -16,11 +16,8 @@ export function AvatarProfile({
   fallbackText,
   className,
 }: AvatarProfileProps) {
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    setHasError(false);
-  }, [imageUrl]);
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
+  const hasError = failedImageUrl === imageUrl;
 
   return (
     <div
@@ -38,7 +35,7 @@ export function AvatarProfile({
           src={imageUrl}
           alt={imageAlt || "User profile"}
           className="h-full w-full object-cover"
-          onError={() => setHasError(true)}
+          onError={() => setFailedImageUrl(imageUrl)}
         />
       )}
     </div>

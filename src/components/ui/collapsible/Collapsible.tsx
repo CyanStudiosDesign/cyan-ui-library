@@ -75,7 +75,7 @@ Collapsible.displayName = "Collapsible";
 // ==========================================
 // SUB-COMPONENT: CollapsibleTrigger
 // ==========================================
-interface CollapsibleTriggerProps extends React.ComponentPropsWithRef<"button"> {}
+type CollapsibleTriggerProps = React.ComponentPropsWithRef<"button">;
 
 export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(
   ({ className, children, ...props }, ref) => {

@@ -16,7 +16,7 @@ const TILE_CURVES = [
   { d: "M 20,70 Q 52,20 80,50", w: 1.7 },
 ];
 
-function GlassTile({ index }) {
+function GlassTile({ index }: { index: number }) {
   const curve = TILE_CURVES[index % TILE_CURVES.length];
   // Alternate the depth per tile for subtle variation using canvas and surface blends
   const depths = [

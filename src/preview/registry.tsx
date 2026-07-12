@@ -1160,7 +1160,7 @@ export const registry: ComponentEntry[] = [
             className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
-            Default mode: mode="single" <br />
+            Default mode: <code>mode=&quot;single&quot;</code> <br />
             Users can select one date at a time.
           </span>
         </div>
@@ -1172,7 +1172,7 @@ export const registry: ComponentEntry[] = [
             className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
-            Range Mode: mode="range" <br />
+            Range Mode: <code>mode=&quot;range&quot;</code> <br />
             Users can select: Start Date → End Date
           </span>
         </div>
@@ -1184,7 +1184,7 @@ export const registry: ComponentEntry[] = [
             className="w-2xs shadow-2xl border border-border/80 bg-surface rounded-3xl"
           />
           <span className="bg-surface text-fg rounded-xl p-4">
-            Multiple Mode: mode="multiple"
+            Multiple Mode: <code>mode=&quot;multiple&quot;</code>
             <br />
             Users can select multiple dates.
           </span>
