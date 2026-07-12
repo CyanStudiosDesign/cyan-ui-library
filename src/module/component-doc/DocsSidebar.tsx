@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { BookOpen, Download, Palette, Terminal } from "lucide-react";
+import { BookOpen, Download, Hash, Palette, Terminal, Type } from "lucide-react";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
 import { sectionLinks } from "@/module/component-doc/index";
@@ -20,6 +20,21 @@ export function DocsSidebar() {
         ...link,
         icon: getSectionIcon(link.href),
       })),
+    },
+    {
+      title: "TextAnimations",
+      items: [
+        {
+          title: "Split Text",
+          href: "/docs/text/split-text",
+          icon: Type,
+        },
+        {
+          title: "CountUp",
+          href: "/docs/text/count-up",
+          icon: Hash,
+        },
+      ],
     },
     {
       title: "Components",
