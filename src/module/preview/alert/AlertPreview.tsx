@@ -28,31 +28,34 @@ export function AlertDefaultPreview() {
 export function AlertVariantsPreview() {
   return (
     <div className="flex flex-col gap-4 w-fit">
-      {/* 1. Subtle Variant (Soft background tint) */}
-      <Alert severity="success" variant="subtle">
+      <Alert severity="info" variant="subtle">
         <AlertIcon />
-        <AlertTitle>
-          Progress Saved
-          <AlertDescription>Your changes have been updated smoothly.</AlertDescription>
-        </AlertTitle>
+        <div className="flex-1 min-w-0">
+          <AlertTitle>Storage Limit</AlertTitle>
+          <AlertDescription>
+            Your workspace is currently at 84% capacity limit.
+          </AlertDescription>
+        </div>
       </Alert>
 
-      {/* 2. Solid Variant (High impact filled block) */}
-      <Alert severity="error" variant="solid">
+      <Alert severity="error" variant="subtle">
         <AlertIcon />
-        <AlertTitle>
-          Critical Error
-          <AlertDescription>Connection lost while transmitting application state.</AlertDescription>
-        </AlertTitle>
+        <div className="flex-1 min-w-0">
+          <AlertTitle>Storage Limit</AlertTitle>
+          <AlertDescription>
+            Your workspace is currently at 84% capacity limit.
+          </AlertDescription>
+        </div>
       </Alert>
 
-      {/* 3. Outline Variant (Minimalist border style) */}
-      <Alert severity="warning" variant="outline">
+      <Alert severity="warning" variant="subtle">
         <AlertIcon />
-        <AlertTitle>
-          Attention Required
-          <AlertDescription>Your subscription trial is ending in three days.</AlertDescription>
-        </AlertTitle>
+        <div className="flex-1 min-w-0">
+          <AlertTitle>Storage Limit</AlertTitle>
+          <AlertDescription>
+            Your workspace is currently at 84% capacity limit.
+          </AlertDescription>
+        </div>
       </Alert>
     </div>
   );
@@ -66,7 +69,9 @@ export function AlertFeaturesPreview() {
         <AlertIcon />
         <AlertTitle>
           Dismissible Notification
-          <AlertDescription>Click the button on the right to remove this block.</AlertDescription>
+          <AlertDescription>
+            Click the button on the right to remove this block.
+          </AlertDescription>
         </AlertTitle>
         <AlertAction onClose={() => alert("Alert closed!")} />
       </Alert>
@@ -76,7 +81,9 @@ export function AlertFeaturesPreview() {
         <AlertIcon icon={Terminal} />
         <AlertTitle>
           Developer Console Log
-          <AlertDescription>The cloud instance build process completed code processing.</AlertDescription>
+          <AlertDescription>
+            The cloud instance build process completed code processing.
+          </AlertDescription>
         </AlertTitle>
       </Alert>
     </div>
@@ -117,7 +124,8 @@ export function AlertSeverityVariantsPreview() {
         <div className="flex-1 min-w-0">
           <AlertTitle>Sync Failure</AlertTitle>
           <AlertDescription>
-            The backup layout telemetry synchronization process dropped mid-stream.
+            The backup layout telemetry synchronization process dropped
+            mid-stream.
           </AlertDescription>
         </div>
         <AlertAction onClose={() => undefined} />
