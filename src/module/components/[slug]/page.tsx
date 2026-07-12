@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ComponentPage } from "@/module/component-doc/ComponentPage";
-import { TemporaryDocsSidebar } from "@/module/component-doc/TemporaryDocsSidebar";
+import { DocsSidebar } from "@/module/component-doc/DocsSidebar";
 import { TemporaryOnThisPage } from "@/module/component-doc/TemporaryOnThisPage";
 import { componentDocs, getComponentDoc } from "@/module/content";
 
@@ -34,7 +34,7 @@ export default async function ComponentRoute({ params }: ComponentRouteProps) {
 
   return (
     <div className="grid h-[calc(100vh-trem)] min-h-0 grid-cols-1 overflow-hidden lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_14rem]">
-      <TemporaryDocsSidebar />
+      <DocsSidebar />
 
       <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
         <div className="mx-auto w-full max-w-2xl">

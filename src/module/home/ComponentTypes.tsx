@@ -42,7 +42,7 @@ export default function ComponentTypes() {
 
               <div className="home-category-links">
                 {items.map((item) => (
-                  <Link key={item.slug} href={`/components/${item.slug}`}>
+                  <Link key={item.slug} href={`/docs/component/${item.slug}`}>
                     <span>{item.symbol}</span>
                     {item.name}
                   </Link>

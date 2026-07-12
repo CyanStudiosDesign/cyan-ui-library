@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { forwardRef, type ComponentType, type UIEventHandler } from "react";
 import {
   PanelLeft,
   ChevronRight,
@@ -12,7 +14,41 @@ import {
 import { useSidebar } from "@/components/ui/provider/SidebarProvider";
 import { cn } from "@/lib/utils";
 
-export default function Sidebar() {
+export type SidebarLinkItem = {
+  title: string;
+  href: string;
+  icon?: ComponentType<{ className?: string }>;
+};
+
+export type SidebarSection = {
+  title: string;
+  items: SidebarLinkItem[];
+};
+
+export type SidebarProps = {
+  sections?: SidebarSection[];
+  activeHref?: string;
+  title?: string;
+  ariaLabel?: string;
+  className?: string;
+  contentClassName?: string;
+  onScroll?: UIEventHandler<HTMLElement>;
+  showHeader?: boolean;
+};
+
+const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
+  {
+    sections,
+    activeHref,
+    title = "Menu",
+    ariaLabel = "Sidebar navigation",
+    className,
+    contentClassName,
+    onScroll,
+    showHeader = true,
+  },
+  ref,
+) {
   const {
     collapsed,
     toggleSidebar,
@@ -30,42 +66,49 @@ export default function Sidebar() {
     toggleSettings,
   } = useSidebar();
 
+  const hasCustomSections = sections && sections.length > 0;
+
   return (
-    <aside className="flex h-full bg-canvas" aria-label="Sidebar navigation">
+    <aside
+      aria-label={ariaLabel}
+      className={cn("flex h-full overflow-hidden bg-canvas", className)}
+    >
       <div
         className={cn(
-          "bg-canvas border-r border-border transition-all duration-200",
+          "flex h-full min-h-0 flex-col border-r border-border bg-canvas transition-all duration-200",
           collapsed ? "w-16" : "w-56 sm:w-64 md:w-80",
         )}
       >
-        <div className="flex h-full flex-col">
+        <div className="flex h-full min-h-0 flex-col">
           {/* Sidebar Header Toggle Area */}
-          <div
-            className={cn(
-              "flex items-center p-2 sm:p-3 md:p-4 border-b border-border min-h-16.25",
-              collapsed ? "justify-center" : "justify-between",
-            )}
-          >
-            <button
-              type="button"
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              aria-expanded={!collapsed}
-              onClick={toggleSidebar}
+          {showHeader && (
+            <div
               className={cn(
-                "p-2 rounded-radius border border-border bg-canvas hover:bg-subtle focus-ring-visible shrink-0",
+                "flex items-center p-2 sm:p-3 md:p-4 border-b border-border min-h-16.25",
+                collapsed ? "justify-center" : "justify-between",
               )}
             >
-              <PanelLeft className="h-5 w-5 text-fg shrink-0" />
-            </button>
+              <button
+                type="button"
+                aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                aria-expanded={!collapsed}
+                onClick={toggleSidebar}
+                className={cn(
+                  "p-2 rounded-radius border border-border bg-canvas hover:bg-subtle focus-ring-visible shrink-0",
+                )}
+              >
+                <PanelLeft className="h-5 w-5 text-fg shrink-0" />
+              </button>
 
-            {!collapsed && (
-              <span className="text-sm font-medium text-fg-muted animate-in fade-in duration-200">
-                Menu
-              </span>
-            )}
-          </div>
+              {!collapsed && (
+                <span className="text-sm font-medium text-fg-muted animate-in fade-in duration-200">
+                  {title}
+                </span>
+              )}
+            </div>
+          )}
 
-          {!collapsed && (
+          {!collapsed && !hasCustomSections && (
             <div className="px-3 sm:px-4 md:px-6 py-2.5 text-xs font-bold tracking-wider text-fg-muted uppercase mt-2">
               Platform
             </div>
@@ -73,12 +116,67 @@ export default function Sidebar() {
 
           {/* Navigation Action Container */}
           <div
+            ref={ref as React.Ref<HTMLDivElement>}
+            onScroll={onScroll}
             className={cn(
-              "flex-1 p-2 pt-0 sm:p-3",
+              "no-scrollbar min-h-0 flex-1 overflow-y-auto bg-canvas p-2 pt-0 sm:p-3",
               collapsed && "flex flex-col items-center",
+              contentClassName,
             )}
           >
-            <nav className="space-y-1 w-full" aria-label="Main">
+            {hasCustomSections ? (
+              <nav className="w-full space-y-6" aria-label="Documentation">
+                {sections.map((section) => (
+                  <div key={section.title}>
+                    <div
+                      className={cn(
+                        "flex h-8 items-center px-3 pb-2 pt-2 text-xs font-semibold uppercase tracking-wider text-fg-muted",
+                        collapsed && "justify-center px-0 opacity-0",
+                      )}
+                      aria-hidden={collapsed ? "true" : undefined}
+                    >
+                      {!collapsed ? section.title : null}
+                    </div>
+
+                    <div className="space-y-1">
+                      {section.items.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = activeHref === item.href;
+
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            aria-current={isActive ? "page" : undefined}
+                            title={collapsed ? item.title : undefined}
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-radius py-2 text-sm transition-colors focus-ring-visible",
+                              collapsed ? "justify-center px-0" : "px-3",
+                              isActive
+                                ? "bg-subtle text-fg"
+                                : "text-fg-muted hover:bg-subtle hover:text-fg",
+                            )}
+                          >
+                            {Icon && (
+                              <Icon className="h-4 w-4 shrink-0" />
+                            )}
+                            {!Icon && collapsed && (
+                              <span className="text-xs font-medium uppercase">
+                                {getCollapsedLabel(item.title)}
+                              </span>
+                            )}
+                            {!collapsed && (
+                              <span className="truncate">{item.title}</span>
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </nav>
+            ) : (
+              <nav className="space-y-1 w-full" aria-label="Main">
               {/* Item 1: Playground */}
               <button
                 type="button"
@@ -254,10 +352,17 @@ export default function Sidebar() {
                   </button>
                 </div>
               )}
-            </nav>
+              </nav>
+            )}
           </div>
         </div>
       </div>
     </aside>
   );
+});
+
+export default Sidebar;
+
+function getCollapsedLabel(title: string) {
+  return title.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase();
 }

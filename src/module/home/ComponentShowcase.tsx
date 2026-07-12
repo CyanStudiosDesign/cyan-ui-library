@@ -205,7 +205,7 @@ export default function ComponentShowcase() {
           <aside className="home-lab-sidebar">
             <div className="home-preview-label">
               <span>Navigation map</span>
-              <Link href="/components/tree-view">Open docs -&gt;</Link>
+              <Link href="/docs/component/tree-view">Open docs -&gt;</Link>
             </div>
 
             <TreeView
@@ -242,7 +242,7 @@ export default function ComponentShowcase() {
                 <Link
                   key={item.slug}
                   className="home-side-link"
-                  href={`/components/${item.slug}`}
+                  href={`/docs/component/${item.slug}`}
                 >
                   <span>{item.name}</span>
                   <small>{item.type}</small>
@@ -284,7 +284,7 @@ export default function ComponentShowcase() {
                 <Link
                   key={item.slug}
                   className="home-component-card"
-                  href={`/components/${item.slug}`}
+                  href={`/docs/component/${item.slug}`}
                 >
                   <span>{item.label}</span>
                   {item.preview}
@@ -296,7 +296,7 @@ export default function ComponentShowcase() {
           <aside className="home-lab-actions">
             <div className="home-preview-label">
               <span>Quick actions</span>
-              <Link href="/components/command-menu">Open docs -&gt;</Link>
+              <Link href="/docs/component/command-menu">Open docs -&gt;</Link>
             </div>
 
             <Command>
@@ -345,7 +345,7 @@ export default function ComponentShowcase() {
                 <Link
                   key={item.slug}
                   className={`home-quick-link home-quick-${item.tone}`}
-                  href={`/components/${item.slug}`}
+                  href={`/docs/component/${item.slug}`}
                 >
                   {item.name}
                 </Link>
@@ -382,7 +382,7 @@ export default function ComponentShowcase() {
           >
             <div className="home-marquee-row">
               {marqueeItems.map(([name, slug]) => (
-                <Link key={slug} href={`/components/${slug}`}>
+                <Link key={slug} href={`/docs/component/${slug}`}>
                   <span />
                   {name}
                 </Link>

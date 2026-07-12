@@ -452,7 +452,7 @@ export default function ComponentsPage() {
                 {group.items.map((item) => (
                   <Link
                     className="component-card"
-                    href={`/components/${item.slug}`}
+                    href={`/docs/component/${item.slug}`}
                     key={item.slug}
                   >
                     <div>

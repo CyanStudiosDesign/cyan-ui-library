@@ -106,7 +106,7 @@ export default function HomePage() {
               <Link
                 key={item.slug}
                 className={`home-star-node ${item.className}`}
-                href={`/components/${item.slug}`}
+                href={`/docs/component/${item.slug}`}
               >
                 <span />
                 <div className="node-content">
@@ -152,7 +152,7 @@ export default function HomePage() {
 
         <footer className="home-component-strip">
           {componentStrip.map((item) => (
-            <Link key={item.slug} href={`/components/${item.slug}`}>
+            <Link key={item.slug} href={`/docs/component/${item.slug}`}>
               <span>{item.name}</span>
               <small>Open component</small>
             </Link>
