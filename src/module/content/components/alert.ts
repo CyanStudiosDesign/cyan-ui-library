@@ -57,7 +57,7 @@ export const alertDoc: ComponentDoc = {
       id: "visual-variants",
       title: "Visual Themes Showcase",
       description:
-        "Shows how the component looks across different style presets (Subtle, Solid, and Outline).",
+        "Shows how the component looks across different style presets.",
       previewKey: "alert-variants",
       code: `import Alert, { 
   AlertIcon, 
@@ -67,34 +67,37 @@ export const alertDoc: ComponentDoc = {
 
 export default function AlertVariantsGroup() {
   return (
-    <div className="flex flex-col gap-4">
-      {/* 1. Subtle Variant (Soft background tint) */}
-      <Alert severity="success" variant="subtle">
-        <AlertIcon />
-        <AlertTitle>
-          Progress Saved
-          <AlertDescription>Your changes have been updated smoothly.</AlertDescription>
-        </AlertTitle>
-      </Alert>
-
-      {/* 2. Solid Variant (High impact filled block) */}
-      <Alert severity="error" variant="solid">
-        <AlertIcon />
-        <AlertTitle>
-          Critical Error
-          <AlertDescription>Connection lost while transmitting application state.</AlertDescription>
-        </AlertTitle>
-      </Alert>
-
-      {/* 3. Outline Variant (Minimalist border style) */}
-      <Alert severity="warning" variant="outline">
-        <AlertIcon />
-        <AlertTitle>
-          Attention Required
-          <AlertDescription>Your subscription trial is ending in three days.</AlertDescription>
-        </AlertTitle>
-      </Alert>
-    </div>
+    <div className="flex flex-col gap-4 w-fit">
+      <Alert severity="info" variant="subtle">
+            <AlertIcon />
+            <div className="flex-1 min-w-0">
+              <AlertTitle>Storage Limit</AlertTitle>
+              <AlertDescription>
+                Your workspace is currently at 84% capacity limit.
+              </AlertDescription>
+            </div>
+          </Alert>
+    
+          <Alert severity="error" variant="subtle">
+            <AlertIcon />
+            <div className="flex-1 min-w-0">
+              <AlertTitle>Storage Limit</AlertTitle>
+              <AlertDescription>
+                Your workspace is currently at 84% capacity limit.
+              </AlertDescription>
+            </div>
+          </Alert>
+    
+          <Alert severity="warning" variant="subtle">
+            <AlertIcon />
+            <div className="flex-1 min-w-0">
+              <AlertTitle>Storage Limit</AlertTitle>
+              <AlertDescription>
+                Your workspace is currently at 84% capacity limit.
+              </AlertDescription>
+            </div>
+          </Alert>
+        </div>
   );
 }`,
     },
