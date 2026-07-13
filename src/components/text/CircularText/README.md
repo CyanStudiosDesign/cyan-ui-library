@@ -10,7 +10,7 @@ export default function Example() {
     <CircularText
       text="React Bits * Components * "
       duration={12}
-      radius={86}
+      radius={60}
       className="text-fg"
     />
   );
@@ -23,5 +23,5 @@ export default function Example() {
 |---|---|---|---|
 | `text` | `string` | Required | Text rendered around the circular path. |
 | `duration` | `number` | `10` | Time for one full rotation, in seconds. |
-| `radius` | `number` | `86` | Radius of the circular path in pixels. |
+| `radius` | `number` | `72` | Radius of the circular path in pixels. Use a smaller value in compact previews. |
 | `className` | `string` | `undefined` | Classes applied to the root wrapper. |

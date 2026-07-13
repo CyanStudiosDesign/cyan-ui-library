@@ -255,6 +255,12 @@ const componentGroups: ComponentGroup[] = [
         tag: "Date",
       },
       {
+        name: "Date Picker",
+        slug: "date-picker",
+        description: "Calendar popover trigger.",
+        tag: "Date",
+      },
+      {
         name: "Carousel",
         slug: "carousel",
         description: "Scrollable collections.",
@@ -318,7 +324,13 @@ const componentGroups: ComponentGroup[] = [
       {
         name: "Footer",
         slug: "footer",
-        description: "Footer composition.",
+        description: "Responsive footer block.",
+        tag: "Block",
+      },
+      {
+        name: "Terminal Code",
+        slug: "terminal-code",
+        description: "Install command block.",
         tag: "Block",
       },
       {

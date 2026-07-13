@@ -133,6 +133,13 @@ import {
   ContextMenuRowsPreview,
 } from "./contextmenu/ContextmenuPreview";
 
+// Date Picker Previews
+import {
+  DatePickerConstraintsPreview,
+  DatePickerControlledPreview,
+  DatePickerDefaultPreview,
+} from "./date-picker/DatePickerPreview";
+
 // Dialog Previews
 import {
   DialogArrangementsPreview,
@@ -158,6 +165,12 @@ import {
   FieldLabelDefaultPreview,
   FieldLabelPairingsPreview,
 } from "./field-label/FieldlabelPreview";
+
+// Footer Previews
+import {
+  FooterCustomPreview,
+  FooterDefaultPreview,
+} from "./footer/FooterPreview";
 
 // Input Group Previews
 import {
@@ -305,6 +318,19 @@ import {
   SwitchWorkspacePreview,
 } from "./switch/SwitchPreview";
 
+// Table Previews
+import {
+  TableDefaultPreview,
+  TableInteractivePreview,
+} from "./table/TablePreview";
+
+// Tabs Previews
+import {
+  TabsDefaultPreview,
+  TabsManualPreview,
+  TabsVerticalPreview,
+} from "./tabs/TabsPreview";
+
 // Theme Toggle Previews
 import {
   ThemeToggleDashboardPreview,
@@ -356,6 +382,10 @@ import { TextareaVariantsPreview } from "./text-area/TextAreaPreview";
 import { ToastControlledPreview, ToastUncontrolledPreview } from "./toast/ToastPreview";
 import { BreadcrumbAsChildPreview, BreadcrumbCollapsedPreview, BreadcrumbCompletePreview, BreadcrumbDefaultPreview } from "./breadcrumbs/BreadcrumbsPreview";
 import FieldPreview from "./field/FieldPreview";
+import {
+  TerminalCodeCustomPreview,
+  TerminalCodeDefaultPreview,
+} from "./get-started/GetStartedPreview";
 
 export const previewMap: Record<string, ComponentType> = {
   // Accordion
@@ -469,6 +499,11 @@ export const previewMap: Record<string, ComponentType> = {
   "context-menu-rows": ContextMenuRowsPreview,
   "context-menu-arrangements": ContextMenuArrangementsPreview,
 
+  // Date Picker
+  "date-picker-default": DatePickerDefaultPreview,
+  "date-picker-controlled": DatePickerControlledPreview,
+  "date-picker-constraints": DatePickerConstraintsPreview,
+
   // Dialog
   "dialog-uncontrolled": DialogUncontrolledPreview,
   "dialog-controlled": DialogControlledPreview,
@@ -486,6 +521,10 @@ export const previewMap: Record<string, ComponentType> = {
   // Field Label
   "field-label-basic": FieldLabelDefaultPreview,
   "field-label-pairings": FieldLabelPairingsPreview,
+
+  // Footer
+  "footer-default": FooterDefaultPreview,
+  "footer-custom": FooterCustomPreview,
 
   // Input Group
   "input-group-default": InputGroupDefaultPreview,
@@ -526,6 +565,11 @@ export const previewMap: Record<string, ComponentType> = {
   // Field
   "field-basic": FieldPreview,
   "field-error": FieldPreview,
+
+  // Terminal Code
+  "terminal-code-default": TerminalCodeDefaultPreview,
+  "terminal-code-custom": TerminalCodeCustomPreview,
+
   // Progress
   "progress-default": ProgressDefaultPreview,
   "progress-animated": ProgressAnimatedPreview,
@@ -601,6 +645,15 @@ export const previewMap: Record<string, ComponentType> = {
   "switch-notifications": SwitchNotificationsPreview,
   "switch-workspace": SwitchWorkspacePreview,
   "switch-variants": SwitchVariantsPreview,
+
+  // Table
+  "table-default": TableDefaultPreview,
+  "table-interactive": TableInteractivePreview,
+
+  // Tabs
+  "tabs-default": TabsDefaultPreview,
+  "tabs-vertical": TabsVerticalPreview,
+  "tabs-manual": TabsManualPreview,
 
   // Text Area
   "textarea-default": TextareaVariantsPreview,

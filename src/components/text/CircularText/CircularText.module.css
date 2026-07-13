@@ -1,13 +1,18 @@
 .root {
   --circular-text-duration: 10s;
-  --circular-text-size: 228px;
-  display: inline-block;
+  --circular-text-size: 272px;
+  --circular-text-radius: 72px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: var(--circular-text-size);
   height: var(--circular-text-size);
   color: var(--color-fg);
 }
 
-.svg {
+.visual {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -15,12 +20,30 @@
   transform-origin: center;
 }
 
+.spoke {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--circular-text-angle));
+  transform-origin: center;
+}
+
 .character {
-  fill: currentColor;
-  font-size: var(--text-xl);
+  position: absolute;
+  display: inline-block;
+  color: currentColor;
+  font-size: var(--text-2xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--leading-none);
+  letter-spacing: 0;
   text-transform: uppercase;
+  white-space: pre;
+  transform: translate(-50%, calc(var(--circular-text-radius) * -1))
+    rotate(var(--circular-text-character-angle));
+  transform-origin: center;
+  backface-visibility: hidden;
 }
 
 @keyframes circular-text-spin {
@@ -30,7 +53,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .svg {
+  .visual {
     animation: none;
   }
 }

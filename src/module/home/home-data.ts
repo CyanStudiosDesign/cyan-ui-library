@@ -21,6 +21,7 @@ export const homeComponents: HomeComponent[] = [
   { name: "Button", slug: "button", symbol: "BT", description: "Accessible interactive actions." },
   { name: "Calendar", slug: "calendar", symbol: "CA", description: "Date selection interfaces." },
   { name: "Card", slug: "card", symbol: "CD", description: "Structured content containers." },
+  { name: "Date Picker", slug: "date-picker", symbol: "DP", description: "Calendar popover selection." },
   { name: "Carousel", slug: "carousel", symbol: "CR", description: "Scrollable content collections." },
   { name: "Chart", slug: "chart", symbol: "CH", description: "Data visualization patterns." },
   { name: "Checkbox", slug: "checkbox", symbol: "CK", description: "Boolean selection controls." },
@@ -72,7 +73,7 @@ export const componentCategories: ComponentCategory[] = [
     number: "02",
     title: "Inputs",
     description: "Controls for collecting, validating and changing values.",
-    slugs: ["checkbox", "input-group", "input-number", "input-otp", "range-slider", "select"],
+    slugs: ["checkbox", "date-picker", "input-group", "input-number", "input-otp", "range-slider"],
   },
   {
     number: "03",

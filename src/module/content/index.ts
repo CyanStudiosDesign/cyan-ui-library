@@ -13,11 +13,14 @@ import { checkboxDoc } from "./components/checkbox";
 import { collapsibleDoc } from "./components/collapsible";
 import { commandMenuDoc } from "./components/command-menu";
 import { contextMenuDoc } from "./components/context-menu";
+import { datePickerDoc } from "./components/date-picker";
 import { dialogDoc } from "./components/dialog";
 import { drawerDoc } from "./components/drawer";
 import { dropdownMenuDoc } from "./components/dropdown-menu";
 import { fieldDoc } from "./components/field";
 import { fieldLabelDoc } from "./components/field-label";
+import { footerDoc } from "./components/footer";
+import { terminalCodeDoc } from "./components/get-started";
 import { inputGroupDoc } from "./components/input-group";
 import { inputNumberDoc } from "./components/input-number";
 import { otpInputDoc } from "./components/input-otp";
@@ -38,6 +41,8 @@ import { sidebarDoc } from "./components/sidebar";
 import { skeletonDoc } from "./components/skeleton";
 import { spinnerDoc } from "./components/spinner";
 import { switchDoc } from "./components/switch";
+import { tableDoc } from "./components/table";
+import { tabsDoc } from "./components/tabs";
 import { textareaDoc } from "./components/text-area";
 import { themeToggleDoc } from "./components/theme";
 import { timelineDoc } from "./components/timeline";
@@ -65,11 +70,14 @@ export const componentDocs: ComponentDoc[] = [
   collapsibleDoc,
   commandMenuDoc,
   contextMenuDoc,
+  datePickerDoc,
   dialogDoc,
   drawerDoc,
   dropdownMenuDoc,
   fieldDoc,
   fieldLabelDoc,
+  footerDoc,
+  terminalCodeDoc,
   inputGroupDoc,
   inputNumberDoc,
   otpInputDoc,
@@ -90,6 +98,8 @@ export const componentDocs: ComponentDoc[] = [
   skeletonDoc,
   spinnerDoc,
   switchDoc,
+  tableDoc,
+  tabsDoc,
   textareaDoc,
   themeToggleDoc,
   timelineDoc,

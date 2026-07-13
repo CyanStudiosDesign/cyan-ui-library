@@ -13,9 +13,9 @@ const pageSections = [
 const importCode = `import { CircularText } from "@/components/text/CircularText";`;
 
 const usageCode = `<CircularText
-  text="React Bits * Components * "
+  text="Cyan * Studios * "
   duration={6}
-  radius={86}
+  radius={120}
   className="text-fg"
 />`;
 
@@ -35,7 +35,7 @@ const props = [
   {
     name: "radius",
     type: "number",
-    defaultValue: "86",
+    defaultValue: "72",
     description: "Radius of the circular path in pixels.",
   },
   {
@@ -61,11 +61,11 @@ export default function CircularTextPage() {
 
           <div className="flex flex-col gap-12">
             <section id="preview" className="scroll-mt-20">
-              <div className="flex min-h-96 items-center justify-center rounded-b-none rounded-t-radius border border-border bg-canvas p-8">
+              <div className="flex min-h-96 items-center justify-center overflow-hidden rounded-b-none rounded-t-radius border border-border bg-canvas p-10">
                 <CircularText
-                  text="React Bits * Components * "
+                  text="Cyan * Studios * "
                   duration={6}
-                  radius={86}
+                  radius={120}
                   className="text-fg"
                 />
               </div>
@@ -77,7 +77,10 @@ export default function CircularTextPage() {
               />
             </section>
 
-            <section id="installation" className="flex scroll-mt-20 flex-col gap-4">
+            <section
+              id="installation"
+              className="flex scroll-mt-20 flex-col gap-4"
+            >
               <Text variant="h2">Installation</Text>
               <CodeBlock code="cyan add circular-text" language="terminal" />
               <Text variant="muted">
@@ -93,7 +96,10 @@ export default function CircularTextPage() {
               <CodeBlock code={usageCode} language="tsx" />
             </section>
 
-            <section id="api-reference" className="flex scroll-mt-20 flex-col gap-4">
+            <section
+              id="api-reference"
+              className="flex scroll-mt-20 flex-col gap-4"
+            >
               <Text variant="h2">API Reference</Text>
 
               <div className="overflow-x-auto rounded-radius border border-border">

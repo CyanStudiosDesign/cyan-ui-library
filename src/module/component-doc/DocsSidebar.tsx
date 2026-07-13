@@ -6,7 +6,9 @@ import {
   BookOpen,
   CircleDot,
   Download,
+  FileCode2,
   Hash,
+  LayoutPanelTop,
   ListOrdered,
   Palette,
   RefreshCw,
@@ -19,6 +21,19 @@ import { sectionLinks } from "@/module/component-doc/index";
 import { componentDocs } from "@/module/content";
 
 const SIDEBAR_SCROLL_KEY = "cyan-docs-sidebar-scroll";
+const blockLinks = [
+  {
+    title: "Terminal Code",
+    href: "/docs/component/terminal-code",
+    icon: FileCode2,
+  },
+  {
+    title: "Footer",
+    href: "/docs/component/footer",
+    icon: LayoutPanelTop,
+  },
+];
+const blockSlugs = new Set(["terminal-code", "footer"]);
 
 export function DocsSidebar() {
   const pathname = usePathname();
@@ -67,11 +82,17 @@ export function DocsSidebar() {
       ],
     },
     {
+      title: "Blocks",
+      items: blockLinks,
+    },
+    {
       title: "Components",
-      items: componentDocs.map((doc) => ({
-        title: doc.title,
-        href: `/docs/component/${doc.slug}`,
-      })),
+      items: componentDocs
+        .filter((doc) => !blockSlugs.has(doc.slug))
+        .map((doc) => ({
+          title: doc.title,
+          href: `/docs/component/${doc.slug}`,
+        })),
     },
   ];
 
