@@ -14,7 +14,9 @@ const importCode = `import { CircularText } from "@/components/text/CircularText
 
 const usageCode = `<CircularText
   text="Cyan * Studios * "
-  duration={6}
+  trigger="in-view"
+  transition={{ duration: 6 }}
+  viewport={{ once: true, amount: 0.6 }}
   radius={120}
   className="text-fg"
 />`;
@@ -44,6 +46,24 @@ const props = [
     defaultValue: "undefined",
     description: "Classes forwarded to the root wrapper.",
   },
+  {
+    name: "trigger",
+    type: '"immediate" | "in-view" | "manual"',
+    defaultValue: '"immediate"',
+    description: "Controls when circular rotation starts.",
+  },
+  {
+    name: "transition",
+    type: "{ duration?: number }",
+    defaultValue: "duration prop",
+    description: "Framer-like timing object for one full rotation.",
+  },
+  {
+    name: "viewport",
+    type: "{ once?: boolean; amount?: number | 'some' | 'all'; margin?: string }",
+    defaultValue: "{ once: true }",
+    description: "IntersectionObserver options for trigger=\"in-view\".",
+  },
 ];
 
 export default function CircularTextPage() {
@@ -64,7 +84,9 @@ export default function CircularTextPage() {
               <div className="flex min-h-96 items-center justify-center overflow-hidden rounded-b-none rounded-t-radius border border-border bg-canvas p-10">
                 <CircularText
                   text="Cyan * Studios * "
-                  duration={6}
+                  trigger="in-view"
+                  transition={{ duration: 6 }}
+                  viewport={{ once: true, amount: 0.6 }}
                   radius={120}
                   className="text-fg"
                 />

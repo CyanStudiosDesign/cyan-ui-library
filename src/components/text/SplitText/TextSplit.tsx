@@ -2,30 +2,28 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { useMotionTrigger } from "@/motion/useMotionTrigger";
+import type { MotionProps, MotionState } from "@/motion/types";
 import styles from "./TextSplit.module.css";
 
 export type TextSplitType = "chars" | "words" | "lines" | "line";
 export type TextSplitDirection = "up" | "down" | "left" | "right" | "none";
-export type TextSplitMotionState = {
-  opacity?: number;
-  x?: number | string;
-  y?: number | string;
-  scale?: number;
-  filter?: string;
-};
+export type TextSplitMotionState = MotionState;
 type TextSplitOffset = {
   x: number | string;
   y: number | string;
 };
+type TextSplitResolvedMotionState = Required<
+  Pick<TextSplitMotionState, "opacity" | "x" | "y" | "scale" | "filter">
+>;
 
-export type TextSplitProps = {
+export type TextSplitProps = MotionProps & {
   text: string;
   splitType?: TextSplitType;
   mode?: TextSplitType;
   direction?: TextSplitDirection;
   from?: TextSplitMotionState;
   to?: TextSplitMotionState;
-  startWhen?: boolean;
   delay?: number;
   duration?: number;
   staggerDelay?: number;
@@ -71,13 +69,31 @@ export function TextSplit({
   direction = "up",
   from,
   to,
-  startWhen = true,
+  initial,
+  animate,
+  whileInView,
+  transition,
+  trigger,
+  startWhen,
+  once,
+  threshold,
+  rootMargin,
+  viewport,
   delay = 0,
   duration = 0.7,
   staggerDelay,
   className,
 }: TextSplitProps) {
   const [hasStarted, setHasStarted] = useState(false);
+  const { ref: motionRef, shouldStart } = useMotionTrigger<HTMLSpanElement>({
+    trigger,
+    startWhen,
+    once,
+    threshold,
+    rootMargin,
+    viewport,
+    whileInView,
+  });
 
   useEffect(() => {
     let startFrame = 0;
@@ -85,7 +101,7 @@ export function TextSplit({
       setHasStarted(false);
 
       startFrame = requestAnimationFrame(() => {
-        setHasStarted(startWhen);
+        setHasStarted(shouldStart);
       });
     });
 
@@ -93,7 +109,15 @@ export function TextSplit({
       cancelAnimationFrame(resetFrame);
       cancelAnimationFrame(startFrame);
     };
-  }, [direction, duration, mode, splitType, staggerDelay, startWhen, text]);
+  }, [
+    direction,
+    duration,
+    mode,
+    shouldStart,
+    splitType,
+    staggerDelay,
+    text,
+  ]);
 
   if (typeof text !== "string" || text.length === 0) {
     return null;
@@ -102,7 +126,9 @@ export function TextSplit({
   const resolvedSplitType = normalizeSplitType(splitType ?? mode ?? "chars");
   const parts = splitText(text, resolvedSplitType);
   const animatedCount = countAnimatedParts(parts);
-  const childDuration = Math.max(duration, 0);
+  const childDuration = Math.max(transition?.duration ?? duration, 0);
+  const initialMotion = from ?? initial;
+  const targetMotion = to ?? whileInView ?? animate;
   const computedStagger =
     animatedCount > 1
       ? Math.max(
@@ -110,7 +136,11 @@ export function TextSplit({
           0.035
         )
       : 0;
-  const stagger = Math.max(staggerDelay ?? computedStagger, 0);
+  const stagger = Math.max(
+    transition?.staggerChildren ?? staggerDelay ?? computedStagger,
+    0
+  );
+  const activeDelay = Math.max(transition?.delay ?? delay, 0);
   const initialState = resolveMotionState(
     {
       opacity: 0,
@@ -118,7 +148,7 @@ export function TextSplit({
       filter: "none",
       ...directionOffsets[direction],
     },
-    from
+    initialMotion
   );
   const targetState = resolveMotionState(
     {
@@ -128,7 +158,7 @@ export function TextSplit({
       scale: 1,
       filter: "none",
     },
-    to
+    targetMotion
   );
 
   const rootStyle: TextSplitStyle = {
@@ -147,6 +177,7 @@ export function TextSplit({
 
   return (
     <span
+      ref={motionRef}
       className={cn(styles.root, className)}
       data-started={hasStarted ? "true" : "false"}
       style={rootStyle}
@@ -167,7 +198,7 @@ export function TextSplit({
               <span
                 key={`${part.value}-${part.index}`}
                 className={cn(styles.part, styles.line)}
-                style={getPartStyle(part.index, delay, stagger)}
+                style={getPartStyle(part.index, activeDelay, stagger)}
               >
                 {part.value || "\u00A0"}
               </span>
@@ -182,7 +213,7 @@ export function TextSplit({
                     <span
                       key={`${character.character}-${character.index}`}
                       className={styles.part}
-                      style={getPartStyle(character.index, delay, stagger)}
+                      style={getPartStyle(character.index, activeDelay, stagger)}
                     >
                       {character.character}
                     </span>
@@ -196,7 +227,7 @@ export function TextSplit({
             <span
               key={`${part.value}-${part.index}`}
               className={styles.part}
-              style={getPartStyle(part.index, delay, stagger)}
+              style={getPartStyle(part.index, activeDelay, stagger)}
             >
               {part.value}
             </span>
@@ -277,15 +308,17 @@ function getPartStyle(
 }
 
 function resolveMotionState(
-  defaults: Required<TextSplitMotionState>,
-  override?: TextSplitMotionState
+  defaults: TextSplitResolvedMotionState,
+  override?: TextSplitMotionState | string
 ) {
+  const resolvedOverride = typeof override === "object" ? override : undefined;
+
   return {
-    opacity: `${override?.opacity ?? defaults.opacity}`,
-    x: formatDistance(override?.x ?? defaults.x),
-    y: formatDistance(override?.y ?? defaults.y),
-    scale: `${override?.scale ?? defaults.scale}`,
-    filter: override?.filter ?? defaults.filter,
+    opacity: `${resolvedOverride?.opacity ?? defaults.opacity}`,
+    x: formatDistance(resolvedOverride?.x ?? defaults.x),
+    y: formatDistance(resolvedOverride?.y ?? defaults.y),
+    scale: `${resolvedOverride?.scale ?? defaults.scale}`,
+    filter: resolvedOverride?.filter ?? defaults.filter,
   };
 }
 

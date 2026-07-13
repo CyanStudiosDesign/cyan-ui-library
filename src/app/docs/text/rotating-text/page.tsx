@@ -16,9 +16,10 @@ const usageCode = `<span className="text-3xl font-semibold text-fg">
   Build interfaces that feel{" "}
   <RotatingText
     text={["fast", "polished", "reusable"]}
+    trigger="in-view"
     stayDuration={0.9}
-    rotationDuration={0.38}
-    staggerDelay={0.045}
+    transition={{ duration: 0.38, staggerChildren: 0.045 }}
+    viewport={{ once: true, amount: 0.45 }}
     className="text-primary"
   />
 </span>`;
@@ -57,8 +58,27 @@ const props = [
   {
     name: "startWhen",
     type: "boolean",
-    defaultValue: "true",
-    description: "Controls whether rotation starts.",
+    defaultValue: "undefined",
+    description:
+      "Manual trigger flag. Use with trigger=\"manual\" for coordinated sections.",
+  },
+  {
+    name: "trigger",
+    type: '"immediate" | "in-view" | "manual"',
+    defaultValue: '"immediate"',
+    description: "Controls when phrase rotation starts.",
+  },
+  {
+    name: "transition",
+    type: "{ duration?: number; staggerChildren?: number }",
+    defaultValue: "rotation props",
+    description: "Framer-like timing controls for each letter animation.",
+  },
+  {
+    name: "viewport",
+    type: "{ once?: boolean; amount?: number | 'some' | 'all'; margin?: string }",
+    defaultValue: "{ once: true }",
+    description: "IntersectionObserver options for trigger=\"in-view\".",
   },
   {
     name: "loop",
@@ -93,9 +113,10 @@ export default function RotatingTextPage() {
                   Build interfaces that feel{" "}
                   <RotatingText
                     text={["fast", "polished", "reusable"]}
+                    trigger="in-view"
                     stayDuration={0.9}
-                    rotationDuration={0.38}
-                    staggerDelay={0.045}
+                    transition={{ duration: 0.38, staggerChildren: 0.045 }}
+                    viewport={{ once: true, amount: 0.45 }}
                     className="text-primary"
                   />
                 </span>

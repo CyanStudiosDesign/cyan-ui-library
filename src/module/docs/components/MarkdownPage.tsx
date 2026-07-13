@@ -1,5 +1,7 @@
 import { Text } from "@/components/ui/typography/Typography";
+import { sectionLinks } from "@/module/component-doc";
 import type { MarkdownDoc } from "@/module/docs/lib/getMarkdownDoc";
+import { DocsNextLink } from "./DocsNextLink";
 import styles from "./MarkdownPage.module.css";
 
 interface MarkdownPageProps {
@@ -7,8 +9,14 @@ interface MarkdownPageProps {
 }
 
 export function MarkdownPage({ doc }: MarkdownPageProps) {
+  const currentIndex = sectionLinks.findIndex(
+    (link) => link.href === `/docs/${doc.slug}`,
+  );
+  const nextPage =
+    currentIndex >= 0 ? sectionLinks[currentIndex + 1] : undefined;
+
   return (
-    <article className="flex min-w-0  flex-col gap-8">
+    <article className="flex min-w-0 flex-col gap-8">
       <header className="flex flex-col gap-3">
         <Text variant="h1">{doc.title}</Text>
 
@@ -19,6 +27,10 @@ export function MarkdownPage({ doc }: MarkdownPageProps) {
         className={styles.content}
         dangerouslySetInnerHTML={{ __html: doc.contentHtml }}
       />
+
+      {nextPage ? (
+        <DocsNextLink href={nextPage.href} title={nextPage.title} />
+      ) : null}
     </article>
   );
 }

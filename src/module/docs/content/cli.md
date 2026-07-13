@@ -1,126 +1,63 @@
 ---
 title: CLI
-description: Use the Cyan UI command-line interface to initialize projects, discover components, copy source files, and manage dependencies.
+description: Use the Cyan UI CLI to initialize a project, discover components, and copy source files into your app.
 ---
 
-## Overview
+## What The CLI Does
 
-The Cyan UI CLI copies reusable React and Next.js component source into your application.
+The Cyan UI CLI copies component source into your project. It is not a runtime
+dependency and it does not hide components inside `node_modules`.
 
-The published package is:
+You use it to:
 
-```text
-cyan-ui-library
-```
+- Create `cyan.config.json`.
+- List available UI components, blocks, and providers.
+- Copy selected source files into your app.
+- Copy shared utilities such as `cn()` when required.
+- Install missing external packages when a component needs them.
 
-It exposes three executable names:
+After a component is copied, it is normal application code owned by your
+project.
 
-```text
-cyan-ui-library
-cyan-ui
-cyan
-```
+## Command Styles
 
-These commands invoke the same CLI.
-
-The documentation uses:
+You can run every command with `npx`:
 
 ```bash
-cyan
+npx cyan-ui-library@latest add button
 ```
 
-For one-time usage or environments where the executable is not installed, use:
-
-```bash
-npx cyan-ui-library
-```
-
-## Install the CLI
-
-Install the latest published version globally:
+Or install the CLI once and use the shorter command:
 
 ```bash
 npm install -g cyan-ui-library@latest
+cyan add button
 ```
 
-After installation, use the shorter executable:
+Both styles use the same CLI. Use `npx` for one-off usage and `cyan` if you work
+with the library often.
+
+## Common Workflow
+
+Most projects only need this flow:
 
 ```bash
-cyan
-```
-
-For a one-time command without global installation:
-
-```bash
-npx cyan-ui-library@latest <command>
-```
-
-## Help
-
-Check the installation and display the complete command reference:
-
-```bash
-cyan --help
-```
-
-NPX form:
-
-```bash
-npx cyan-ui-library@latest --help
-```
-
-The help output includes initialization, listing, individual component installation, category installation, and complete registry installation examples.
-
-## Command overview
-
-Use the CLI in this order when setting up a project:
-
-```text
-1. cyan --help
-2. cyan init
-3. cyan list ui
-4. cyan add <component>
-```
-
-The primary reference commands are:
-
-```text
-cyan --help
-cyan --version
 cyan init
-cyan list
-cyan add <name>
+cyan list ui
+cyan add button
 ```
 
-## Version
+Initialize once, list what is available, then add only the components you need.
 
-Display the installed CLI version:
+## Initialize
 
-```bash
-cyan --version
-```
-
-NPX form:
-
-```bash
-npx cyan-ui-library --version
-```
-
-## Initialize a project
-
-Create the Cyan UI configuration:
+Run from the root of your React or Next.js project:
 
 ```bash
 cyan init
 ```
 
-The `create` alias performs the same action:
-
-```bash
-cyan create
-```
-
-The command creates:
+This creates:
 
 ```text
 cyan.config.json
@@ -140,466 +77,155 @@ Default configuration:
 }
 ```
 
-If a configuration file already exists, the CLI keeps the existing file.
-
-Overwrite it intentionally with:
+If the config already exists, the CLI keeps it. Use `--force` only when you
+intentionally want to recreate it:
 
 ```bash
 cyan init --force
 ```
 
-## List components
+## List Available Source
 
-List all categories and available source entries:
+List everything:
 
 ```bash
 cyan list
 ```
 
-The shorter alias is:
-
-```bash
-cyan ls
-```
-
-List only UI components:
+List one category:
 
 ```bash
 cyan list ui
-```
-
-List blocks:
-
-```bash
 cyan list blocks
-```
-
-List providers:
-
-```bash
 cyan list providers
 ```
 
-If an unknown category is supplied, the CLI reports the error and prints valid categories.
-
-## Add one component
-
-Use:
+The short alias also works:
 
 ```bash
-cyan add <component>
+cyan ls ui
 ```
 
-Example:
+Use the public names shown by the list command when installing components.
+
+## Add Components
+
+Add one component:
 
 ```bash
 cyan add accordion
 ```
 
-Additional examples:
-
-```bash
-cyan add alert
-cyan add button
-cyan add dialog
-cyan add navigation-menu
-cyan add select
-cyan add tooltip
-```
-
-The component name should match the public name shown by:
-
-```bash
-cyan list ui
-```
-
-## Public names and internal folders
-
-Some registry folders use legacy or implementation-specific names. The CLI exposes stable public names through aliases.
-
-Current aliases include:
-
-```text
-button          → buttons
-context-menu    → contextmenu
-navigation-menu → navigationMenu
-sidebar-provider → provider
-scroll-area     → scrollArea
-theme-toggle    → theme
-toggle-chip     → toggle
-```
-
-Users should always run the public command:
-
-```bash
-cyan add navigation-menu
-```
-
-Do not depend on internal registry names in documentation or application scripts.
-
-## Add all UI components
+Add a larger group:
 
 ```bash
 cyan add ui
-```
-
-This copies every directory from the UI component registry into the configured `uiDir`.
-
-## Add all blocks
-
-```bash
 cyan add blocks
-```
-
-This copies every registered block into the configured `blocksDir`.
-
-## Add providers
-
-```bash
 cyan add providers
 ```
 
-This copies provider source into the configured `providersDir`.
-
-## Add everything
-
-Install UI components, blocks, and providers:
-
-```bash
-cyan add components
-```
-
-Equivalent command:
+Add the full registry only when you truly need most of it:
 
 ```bash
 cyan add all
 ```
 
-Use complete installation only when the application genuinely requires most of the registry. Individual installation usually produces a smaller and easier-to-review change.
+Individual installs are easier to review and keep your project smaller.
 
-## Force overwrite
+## Existing Files
 
-The CLI protects existing component directories by default.
+The CLI does not overwrite existing destinations by default. If a component is
+already present, it is skipped.
 
-If the destination already exists, it is skipped.
-
-Overwrite an existing component with:
+To replace it intentionally:
 
 ```bash
 cyan add accordion --force
 ```
 
-Short option:
+Use this carefully. Copied components may have local product changes, and
+`--force` can replace them.
 
-```bash
-cyan add accordion -f
-```
+## Dependencies
 
-Overwriting replaces registry-managed files at the destination. Review and commit local modifications before using this option.
-
-## Skip dependency installation
-
-By default, the CLI scans copied source and installs missing external dependencies.
-
-Copy files without installing packages:
-
-```bash
-cyan add accordion --no-install
-```
-
-Use this when:
-
-- Dependencies are installed in a separate step.
-- The project uses a controlled monorepo dependency policy.
-- CI handles package installation.
-- You want to review required packages first.
-
-## Internal component dependencies
-
-Some components require other Cyan components.
-
-The CLI resolves registered internal dependencies before copying the requested component.
-
-Current dependency relationships include:
+After copying files, the CLI scans imports and installs missing external
+packages using the package manager detected from your lock file.
 
 ```text
-calendar        → dropdown-menu
-navigation-menu → button
-sidebar         → sidebar-provider
-theme-toggle    → providers
-tree-view       → accordion
+pnpm-lock.yaml     -> pnpm
+yarn.lock          -> Yarn
+bun.lock or bun.lockb -> Bun
+no recognized lock -> npm
 ```
 
-For example:
+If your team manages dependencies separately, copy files without installing
+packages:
+
+```bash
+cyan add button --no-install
+```
+
+Components that use the shared `cn()` helper also need:
+
+```text
+clsx
+tailwind-merge
+```
+
+The CLI copies the utility to `utilsPath` when needed.
+
+## Internal Dependencies
+
+Some Cyan UI components depend on other Cyan UI source files. The CLI installs
+known internal dependencies automatically.
+
+Examples:
+
+```text
+calendar        -> dropdown-menu
+navigation-menu -> button
+sidebar         -> sidebar-provider
+theme-toggle    -> providers
+tree-view       -> accordion
+```
+
+So if you run:
 
 ```bash
 cyan add tree-view
 ```
 
-also installs the Accordion source required by Tree View.
+the Accordion source needed by Tree View is copied too.
 
-## External package detection
-
-The CLI scans JavaScript and TypeScript files for:
-
-- ES module imports.
-- Side-effect imports.
-- CommonJS `require()` calls.
-
-Relative imports and local aliases are not treated as package dependencies.
-
-The CLI ignores framework packages expected to be supplied by the application:
-
-```text
-react
-react-dom
-next
-next/image
-next/link
-next/navigation
-next/font/google
-```
-
-If copied source uses `@/lib/utils`, the CLI also prepares:
-
-```text
-clsx
-tailwind-merge
-```
-
-Only packages missing from `dependencies`, `devDependencies`, and `peerDependencies` are installed.
-
-## Package manager detection
-
-The package manager is selected from the project lock file.
-
-```text
-pnpm-lock.yaml     → pnpm
-yarn.lock          → Yarn
-bun.lockb          → Bun
-bun.lock           → Bun
-no recognized lock → npm
-```
-
-The generated dependency command is equivalent to:
+## Useful Commands
 
 ```bash
-pnpm add <dependencies>
-yarn add <dependencies>
-bun add <dependencies>
-npm install <dependencies>
-```
-
-## Shared utility handling
-
-Many components use:
-
-```ts
-import { cn } from "@/lib/utils";
-```
-
-When such an import is detected, the CLI copies the registry utility to the configured `utilsPath`.
-
-Default destination:
-
-```text
-src/lib/utils.ts
-```
-
-If the utility already exists, it is preserved unless `--force` is used.
-
-The utility depends on:
-
-```text
-clsx
-tailwind-merge
-```
-
-## Import alias handling
-
-When the default alias is `@`, the CLI updates `tsconfig.json` or `jsconfig.json`.
-
-For a source-based project, it configures:
-
-```json
-{
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  }
-}
-```
-
-If the alias already contains the expected target, no change is made.
-
-Custom aliases are not automatically configured. When using another alias:
-
-1. Update `cyan.config.json`.
-2. Configure the alias manually in `tsconfig.json` or `jsconfig.json`.
-3. Update copied imports if the registry source still uses `@/`.
-
-## Copy destinations
-
-The CLI selects destinations using `cyan.config.json`.
-
-UI components:
-
-```text
-uiDir
-```
-
-Blocks:
-
-```text
-blocksDir
-```
-
-Providers:
-
-```text
-providersDir
-```
-
-Shared utility:
-
-```text
-utilsPath
-```
-
-The CLI creates destination directories as needed.
-
-## Command examples
-
-Initialize:
-
-```bash
-npx cyan-ui-library init
-```
-
-List components:
-
-```bash
+cyan --help
+cyan --version
+cyan init
 cyan list ui
-```
-
-Install Button:
-
-```bash
 cyan add button
+cyan add button --no-install
+cyan add button --force
 ```
 
-Install Calendar and its internal dependency:
+Equivalent `npx` form:
 
 ```bash
-cyan add calendar
+npx cyan-ui-library@latest <command>
 ```
 
-Install Theme Toggle and providers:
+## Team Usage
 
-```bash
-cyan add theme-toggle
-```
-
-Install all UI components without external package installation:
-
-```bash
-cyan add ui --no-install
-```
-
-Replace an existing component:
-
-```bash
-cyan add accordion --force
-```
-
-## Command results
-
-After an add operation, the CLI reports:
-
-- Files or directories added.
-- Existing destinations skipped.
-- Shared utilities copied or skipped.
-- Missing external dependencies being installed.
-- A final count of added and skipped items.
-
-Example result shape:
-
-```text
-Added accordion -> src/components/ui/accordion
-Dependencies already installed.
-
-Done. Added 1 item.
-```
-
-## Error handling
-
-### Unknown component
-
-If a component or group is unknown:
-
-```text
-Component or group "<name>" was not found.
-```
-
-The CLI then prints available entries.
-
-Check valid names with:
-
-```bash
-cyan list ui
-```
-
-### Unknown category
-
-If `list` receives an unsupported category, the CLI prints available categories.
-
-```bash
-cyan list unknown
-```
-
-### Existing destination
-
-If the destination exists:
-
-```text
-Skipped <component>; already exists. Use --force to overwrite.
-```
-
-### Missing `package.json`
-
-Source files may still be copied, but external dependency installation is skipped when the project does not contain `package.json`.
-
-### Missing registry utility
-
-If a component requires `cn()` but the registry utility is unavailable, the CLI reports a warning. The consuming project must provide a compatible utility manually.
-
-## CI and team usage
-
-For predictable team workflows:
+For predictable project workflows:
 
 - Commit `cyan.config.json`.
 - Run commands from the repository root.
 - Commit copied component source.
-- Review CLI-generated changes like normal application code.
-- Avoid `--force` in automated workflows unless replacement is intentional.
-- Use `--no-install` when dependency updates are managed by another system.
-- Run build, lint, and tests after adding components.
+- Review copied files like normal application code.
+- Avoid `--force` unless replacement is intentional.
+- Use `--no-install` when dependency changes are controlled elsewhere.
+- Run your normal build, lint, and tests after adding components.
 
-Because Cyan UI copies source into the project, installation results should be code-reviewed rather than treated as opaque generated output.
-
-## Updating installed components
-
-The CLI currently copies registry source; it does not perform a semantic merge with local changes.
-
-To update an installed component safely:
-
-1. Commit the existing implementation.
-2. Compare it with the latest registry source.
-3. Decide whether local changes must be retained.
-4. Use `--force` only after reviewing the impact.
-5. Restore or reapply intentional customizations.
-6. Run tests and inspect both themes.
-
-This process preserves the main advantage of source ownership while avoiding accidental loss of local work.
+The CLI gets code into your project. Your team still owns the review,
+customization, and maintenance of that code.

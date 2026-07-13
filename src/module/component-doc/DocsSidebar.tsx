@@ -8,6 +8,7 @@ import {
   Download,
   FileCode2,
   Hash,
+  LayoutGrid,
   LayoutPanelTop,
   ListOrdered,
   Palette,
@@ -133,6 +134,7 @@ export function DocsSidebar() {
 
 function getSectionIcon(href: string) {
   if (href.includes("installation")) return Download;
+  if (href.includes("components")) return LayoutGrid;
   if (href.includes("theming")) return Palette;
   if (href.includes("cli")) return Terminal;
   return BookOpen;

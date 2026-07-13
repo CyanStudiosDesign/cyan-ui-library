@@ -14,9 +14,11 @@ const importCode = `import { Counter } from "@/components/animate/counter";`;
 
 const usageCode = `<Counter
   value={128}
+  trigger="in-view"
+  viewport={{ once: true, amount: 0.5 }}
   places={[100000, 10000, 1000, 100, 10, 1]}
   allowNegative
-  duration={0.55}
+  transition={{ duration: 0.55 }}
   className="text-5xl font-semibold text-fg"
 />`;
 
@@ -43,8 +45,27 @@ const props = [
   {
     name: "startWhen",
     type: "boolean",
-    defaultValue: "true",
-    description: "Controls whether the animation starts.",
+    defaultValue: "undefined",
+    description:
+      "Manual trigger flag. Use with trigger=\"manual\" for coordinated sections.",
+  },
+  {
+    name: "trigger",
+    type: '"immediate" | "in-view" | "manual"',
+    defaultValue: '"immediate"',
+    description: "Controls when the counter begins animating.",
+  },
+  {
+    name: "transition",
+    type: "{ duration?: number }",
+    defaultValue: "duration prop",
+    description: "Framer-like timing object for digit reel transitions.",
+  },
+  {
+    name: "viewport",
+    type: "{ once?: boolean; amount?: number | 'some' | 'all'; margin?: string }",
+    defaultValue: "{ once: true }",
+    description: "IntersectionObserver options for trigger=\"in-view\".",
   },
   {
     name: "separator",

@@ -2,6 +2,8 @@
 
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { useMotionTrigger } from "@/motion/useMotionTrigger";
+import type { MotionProps } from "@/motion/types";
 import styles from "./Counter.module.css";
 
 export type CounterPlace = number | ".";
@@ -9,11 +11,10 @@ type CounterStyle = CSSProperties & {
   "--counter-duration": string;
 };
 
-export type CounterProps = {
+export type CounterProps = MotionProps & {
   value: number;
   duration?: number;
   className?: string;
-  startWhen?: boolean;
   separator?: string;
   decimals?: number;
   places?: CounterPlace[];
@@ -26,7 +27,14 @@ export function Counter({
   value,
   duration = 0.45,
   className,
-  startWhen = true,
+  startWhen,
+  trigger,
+  once,
+  threshold,
+  rootMargin,
+  viewport,
+  whileInView,
+  transition,
   separator = ",",
   decimals,
   places,
@@ -34,8 +42,17 @@ export function Counter({
   prefix = "",
   suffix = "",
 }: CounterProps) {
+  const { ref: motionRef, shouldStart } = useMotionTrigger<HTMLSpanElement>({
+    trigger,
+    startWhen,
+    once,
+    threshold,
+    rootMargin,
+    viewport,
+    whileInView,
+  });
   const normalizedValue = allowNegative ? value : Math.max(value, 0);
-  const displayedValue = startWhen ? normalizedValue : 0;
+  const displayedValue = shouldStart ? normalizedValue : 0;
   const activePlaces = places ?? getAutoPlaces(displayedValue, decimals);
   const wholePlaceIndexes = activePlaces
     .map((place, index) => (typeof place === "number" && place >= 1 ? index : null))
@@ -45,11 +62,13 @@ export function Counter({
 
   return (
     <span
+      ref={motionRef}
       className={cn(styles.root, className)}
       style={{
-        "--counter-duration": `${Math.max(duration, 0)}s`,
+        "--counter-duration": `${Math.max(transition?.duration ?? duration, 0)}s`,
       } as CounterStyle}
       aria-label={label}
+      data-started={shouldStart ? "true" : "false"}
     >
       {prefix ? <span className={styles.static}>{prefix}</span> : null}
       {isNegative ? <span className={styles.static}>-</span> : null}

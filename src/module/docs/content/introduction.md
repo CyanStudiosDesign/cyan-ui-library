@@ -1,267 +1,77 @@
 ---
 title: Introduction
-description: Learn what Cyan UI Library is, how it works, and how to use its components safely in your application.
+description: Cyan UI is a source-based component library for building polished React and Next.js interfaces with components you fully own.
 ---
 
-## What is Cyan UI Library?
+## What Cyan UI Is
 
-Cyan UI Library is a source-based component library for React and Next.js applications. It provides reusable interface components, layout blocks, providers, design tokens, documentation, and a command-line tool for copying component source code into your project.
+Cyan UI gives you reusable UI components, animated text components, larger page
+blocks, providers, design tokens, examples, and documentation for React and
+Next.js projects.
 
-Unlike a traditional component package, Cyan UI does not hide component implementation inside `node_modules`. When you add a component, its source files are copied into your application. The copied component becomes part of your codebase, so your team can inspect it, modify it, test it, and maintain it directly.
+It works like a component library, but the components do not stay hidden inside
+`node_modules`. When you add something, Cyan copies the source into your app.
+From that point on, the component belongs to your project.
 
-This approach gives teams control over both behavior and presentation while still providing a consistent starting point.
+## Why It Exists
 
-## Core goals
+Most teams want a strong starting point without giving up control. Cyan UI is
+built for that middle ground.
 
-Cyan UI is designed around the following goals:
+You get components that are already shaped around accessibility, keyboard
+behavior, theming, reusable props, and clean examples. You also get the freedom
+to inspect the code, tune the styling, change the API, or adapt the behavior for
+your product.
 
-- Provide reusable components with consistent APIs and styling.
-- Keep component source code visible and editable.
-- Use shared design tokens instead of isolated hardcoded styles.
-- Support light and dark themes through semantic CSS variables.
-- Make components easy to discover through documentation and previews.
-- Reduce setup work with a component installation CLI.
-- Allow teams to adopt one component at a time instead of installing an entire interface framework.
+## How It Works
 
-## How the library works
-
-The system contains three main layers.
-
-### Component source
-
-The actual reusable components live inside the UI library:
-
-```text
-src/components/
-├── ui/
-├── blocks/
-└── providers/
-```
-
-UI components are smaller reusable controls such as Accordion, Alert, Button, Select, and Tooltip.
-
-Blocks are larger interface sections such as tables, tabs, footers, and testimonials.
-
-Providers contain shared application state or context required by other components.
-
-### Component registry and CLI
-
-The Cyan CLI reads source files from its component registry and copies them into the consuming project.
-
-For example:
-
-```bash
-cyan add accordion
-```
-
-The command locates the Accordion source in the registry, copies it into the configured UI directory, checks whether shared utilities are required, and installs missing external dependencies when necessary.
-
-### Documentation system
-
-Each component has a documentation page generated from structured data and registered preview components.
-
-The component page contains:
-
-- A title and description.
-- A live component preview.
-- The source code represented by that preview.
-- An installation command.
-- Manual setup notes.
-- Import and usage examples.
-- Additional variants and examples.
-- An API reference for component props.
-
-The public route follows this pattern:
-
-```text
-/components/<component-slug>
-```
-
-Examples:
-
-```text
-/components/accordion
-/components/alert
-/components/button
-```
-
-## Source-based ownership
-
-When Cyan UI copies a component into your application, your team owns that copied source.
-
-This means you may:
-
-- Change styling to match your product.
-- Extend component props.
-- Add product-specific behavior.
-- Write tests around the copied component.
-- Review accessibility and performance for your use case.
-
-It also means updates are not automatically applied to files you have already copied. If the registry receives a newer implementation, you should review the differences before replacing a customized local component.
-
-Use the `--force` option only when you intentionally want to overwrite existing component files.
-
-## Design system foundation
-
-Cyan UI components use semantic design tokens defined in `globals.css`.
-
-Instead of writing a fixed color such as:
-
-```css
-background: #ffffff;
-```
-
-a component uses a semantic token:
-
-```tsx
-<div className="bg-canvas text-fg border-border">
-  Content
-</div>
-```
-
-The token describes the purpose of the value rather than a specific visual color.
-
-Common token groups include:
-
-- Canvas, surface, subtle, inverse, and disabled backgrounds.
-- Primary, muted, subtle, and inverse foreground text.
-- Primary and secondary brand colors.
-- Link colors.
-- Default, strong, and disabled borders.
-- Success, warning, danger, and information states.
-- Spacing, typography, radius, shadow, focus, and z-index values.
-
-Because components use semantic tokens, the same component can adapt to different themes without changing its JSX.
-
-## Component categories
-
-The CLI currently organizes installable source into three categories.
-
-### UI components
-
-UI components are individual controls and reusable interface primitives.
-
-Examples:
-
-```text
-accordion
-alert
-button
-checkbox
-dialog
-select
-tooltip
-```
-
-List them with:
-
-```bash
-cyan list ui
-```
-
-### Blocks
-
-Blocks are larger reusable interface sections composed from multiple elements.
-
-Current block examples include:
-
-```text
-footer
-table
-tabs
-testimonial
-```
-
-List them with:
-
-```bash
-cyan list blocks
-```
-
-### Providers
-
-Providers contain context or shared state used across components.
-
-List them with:
-
-```bash
-cyan list providers
-```
-
-## Recommended workflow
-
-Use the following workflow when adopting Cyan UI in a project.
-
-### 1. Initialize the project
-
-Run the initialization command from the root of your React or Next.js project:
-
-```bash
-npx cyan-ui-library init
-```
-
-This creates `cyan.config.json` and prepares the default `@/*` import alias when needed.
-
-### 2. Explore available components
-
-```bash
-npx cyan-ui-library list
-```
-
-After the binary is available locally or globally, the shorter command can also be used:
-
-```bash
-cyan list
-```
-
-### 3. Read the component documentation
-
-Before adding a component, review its:
-
-- Dependencies.
-- Required providers.
-- Import path.
-- Props.
-- Accessibility behavior.
-- Available variants.
-
-### 4. Add only what the project needs
+You choose a component from the docs, then run a command such as:
 
 ```bash
 cyan add button
 ```
 
-Installing individual components keeps the project smaller and makes changes easier to review.
+The CLI copies the component source into your configured folder, adds shared
+utilities when needed, and installs any missing external packages. You can also
+run the same commands with `npx` if you do not want to install the CLI globally.
 
-### 5. Review the copied source
+## What You Own
 
-After installation:
+After a component is copied, it is normal application code.
 
-- Confirm the files were copied to the expected directory.
-- Review automatically installed dependencies.
-- Check imports and aliases.
-- Run the application build and lint commands.
-- Test the component in both light and dark themes.
-- Verify keyboard and screen-reader behavior.
+- Keep the default design when it fits.
+- Change the styling when your product needs it.
+- Extend props for product-specific behavior.
+- Add tests around the copied source.
+- Review changes before overwriting local edits.
 
-## Project conventions
+Cyan UI gives you the starting point. Your app keeps the final implementation.
 
-To keep the library consistent, follow these conventions when modifying copied components:
+## Design Foundation
 
-- Prefer semantic design tokens over hardcoded colors.
-- Use the shared spacing and typography scale.
-- Add `focus-ring-visible` to interactive elements.
-- Preserve accessible HTML roles and ARIA relationships.
-- Keep public component APIs typed.
-- Use the project `cn()` helper for conditional class merging.
-- Avoid changing import paths without updating `cyan.config.json`.
-- Test responsive behavior before publishing changes.
+Components are built on semantic tokens from `globals.css`, not hardcoded visual
+values. Classes such as `bg-canvas`, `bg-surface`, `text-fg`,
+`text-fg-muted`, `border-border`, and `rounded-radius` describe the role of a
+style instead of locking it to one theme.
 
-## Where to go next
+That is why the same component can work across light mode, dark mode, and custom
+themes without rewriting every component.
 
-Continue with the following guides:
+## What To Install
 
-- Installation explains setup, configuration, and adding components.
-- Theming explains design tokens, dark mode, and theme-aware component styling.
-- CLI explains every available command, option, alias, and installation behavior.
-- Components contains live previews, usage examples, and API references for individual components.
+Install only what you need.
+
+- Use UI components for controls such as buttons, dialogs, accordions, selects,
+  tooltips, and forms.
+- Use blocks for larger composed sections such as footers, tables, tabs, and
+  terminal-style callouts.
+- Use text and animate components when a page needs motion, counters, rotating
+  text, split text, or circular text effects.
+
+You do not need to install the whole library to use one component.
+
+## Before You Start
+
+You only need a React or Next.js project, a package manager, and a global
+stylesheet where Cyan UI tokens can live. The installation page lets you choose
+between the one-off `npx` command style and the shorter global `cyan` command.

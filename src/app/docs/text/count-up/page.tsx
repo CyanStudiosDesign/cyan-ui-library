@@ -15,8 +15,9 @@ const importCode = `import { CountUp } from "@/components/text/CountUp";`;
 const usageCode = `<CountUp
   start={0}
   end={12840}
-  delay={0.15}
-  duration={2}
+  trigger="in-view"
+  transition={{ delay: 0.15, duration: 2 }}
+  viewport={{ once: true, amount: 0.5 }}
   separator=","
   className="text-5xl font-semibold text-fg"
 />`;
@@ -49,9 +50,27 @@ const props = [
   {
     name: "startWhen",
     type: "boolean",
-    defaultValue: "true",
+    defaultValue: "undefined",
     description:
-      "Controls whether the count starts. Pass an in-view boolean when needed.",
+      "Manual trigger flag. Use with trigger=\"manual\" for coordinated sections.",
+  },
+  {
+    name: "trigger",
+    type: '"immediate" | "in-view" | "manual"',
+    defaultValue: '"immediate"',
+    description: "Controls when the count starts.",
+  },
+  {
+    name: "transition",
+    type: "{ delay?: number; duration?: number }",
+    defaultValue: "delay / duration props",
+    description: "Framer-like timing object for delay and duration.",
+  },
+  {
+    name: "viewport",
+    type: "{ once?: boolean; amount?: number | 'some' | 'all'; margin?: string }",
+    defaultValue: "{ once: true }",
+    description: "IntersectionObserver options for trigger=\"in-view\".",
   },
   {
     name: "separator",
@@ -92,8 +111,9 @@ export default function CountUpPage() {
                 <CountUp
                   start={0}
                   end={12840}
-                  delay={0.15}
-                  duration={2}
+                  trigger="in-view"
+                  transition={{ delay: 0.15, duration: 2 }}
+                  viewport={{ once: true, amount: 0.5 }}
                   separator=","
                   className="text-5xl font-semibold leading-none text-fg"
                 />

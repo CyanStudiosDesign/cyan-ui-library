@@ -9,9 +9,10 @@ export default function Example() {
   return (
     <RotatingText
       text={["fast", "polished", "reusable"]}
+      trigger="in-view"
       stayDuration={1.6}
-      rotationDuration={0.42}
-      staggerDelay={0.035}
+      transition={{ duration: 0.42, staggerChildren: 0.035 }}
+      viewport={{ once: true, amount: 0.45 }}
       className="text-primary"
     />
   );
@@ -27,6 +28,9 @@ export default function Example() {
 | `stayDuratiion` | `number` | `undefined` | Compatibility alias for `stayDuration`. |
 | `rotationDuration` | `number` | `0.42` | Enter and exit animation duration for each letter, in seconds. |
 | `staggerDelay` | `number` | `0.035` | Delay between each letter animation, in seconds. |
-| `startWhen` | `boolean` | `true` | Controls whether rotation starts. |
+| `trigger` | `"immediate" \| "in-view" \| "manual"` | `"immediate"` | Controls when phrase rotation starts. |
+| `startWhen` | `boolean` | `undefined` | Manual trigger flag. Use with `trigger="manual"`. |
+| `transition` | `{ duration?: number; staggerChildren?: number }` | Rotation props | Framer-like timing controls. |
+| `viewport` | `{ once?: boolean; amount?: number \| "some" \| "all"; margin?: string }` | `{ once: true }` | In-view observer options. |
 | `loop` | `boolean` | `true` | Restarts from the first phrase after the last phrase. |
 | `className` | `string` | `undefined` | Classes applied to the root text wrapper. |

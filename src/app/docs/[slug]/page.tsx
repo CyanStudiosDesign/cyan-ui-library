@@ -15,7 +15,9 @@ interface DocsRouteProps {
 export async function generateStaticParams() {
   const slugs = await getMarkdownDocSlugs();
 
-  return slugs.map((slug) => ({ slug }));
+  return slugs
+    .filter((slug) => slug !== "installation")
+    .map((slug) => ({ slug }));
 }
 
 export default async function DocsRoute({ params }: DocsRouteProps) {

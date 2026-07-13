@@ -20,9 +20,11 @@ export function CounterExample() {
     <div className="flex flex-col items-center gap-6">
       <Counter
         value={value}
+        trigger="in-view"
+        viewport={{ once: true, amount: 0.5 }}
         places={places}
         allowNegative
-        duration={0.55}
+        transition={{ duration: 0.55 }}
         className="text-5xl font-semibold leading-none text-fg"
       />
 

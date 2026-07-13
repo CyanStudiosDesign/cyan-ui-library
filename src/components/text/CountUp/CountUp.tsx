@@ -2,14 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useMotionTrigger } from "@/motion/useMotionTrigger";
+import type { MotionProps } from "@/motion/types";
 
-export type CountUpProps = {
+export type CountUpProps = MotionProps & {
   start: number;
   end: number;
   delay?: number;
   duration?: number;
   className?: string;
-  startWhen?: boolean;
   separator?: string;
   seperator?: string;
 };
@@ -20,15 +21,33 @@ export function CountUp({
   delay = 0,
   duration = 1,
   className,
-  startWhen = true,
+  startWhen,
+  trigger,
+  once,
+  threshold,
+  rootMargin,
+  viewport,
+  whileInView,
+  transition,
   separator,
   seperator,
 }: CountUpProps) {
   const [value, setValue] = useState(start);
   const frameRef = useRef<number | null>(null);
   const timeoutRef = useRef<number | null>(null);
+  const { ref: motionRef, shouldStart } = useMotionTrigger<HTMLSpanElement>({
+    trigger,
+    startWhen,
+    once,
+    threshold,
+    rootMargin,
+    viewport,
+    whileInView,
+  });
   const activeSeparator = separator ?? seperator ?? ",";
   const decimals = useMemo(() => getDecimalPlaces(start, end), [start, end]);
+  const activeDelay = transition?.delay ?? delay;
+  const activeDuration = transition?.duration ?? duration;
 
   useEffect(() => {
     if (frameRef.current) {
@@ -39,12 +58,12 @@ export function CountUp({
       window.clearTimeout(timeoutRef.current);
     }
 
-    if (!startWhen) {
+    if (!shouldStart) {
       return;
     }
 
-    const safeDelay = Math.max(delay, 0) * 1000;
-    const safeDuration = Math.max(duration, 0) * 1000;
+    const safeDelay = Math.max(activeDelay, 0) * 1000;
+    const safeDuration = Math.max(activeDuration, 0) * 1000;
 
     timeoutRef.current = window.setTimeout(() => {
       setValue(start);
@@ -79,12 +98,17 @@ export function CountUp({
         window.clearTimeout(timeoutRef.current);
       }
     };
-  }, [delay, duration, end, start, startWhen]);
+  }, [activeDelay, activeDuration, end, shouldStart, start]);
 
-  const displayedValue = startWhen ? value : start;
+  const displayedValue = shouldStart ? value : start;
 
   return (
-    <span className={cn(className)} aria-label={formatNumber(end, decimals, activeSeparator)}>
+    <span
+      ref={motionRef}
+      className={cn(className)}
+      aria-label={formatNumber(end, decimals, activeSeparator)}
+      data-started={shouldStart ? "true" : "false"}
+    >
       {formatNumber(displayedValue, decimals, activeSeparator)}
     </span>
   );

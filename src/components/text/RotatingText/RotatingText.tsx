@@ -2,16 +2,17 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { useMotionTrigger } from "@/motion/useMotionTrigger";
+import type { MotionProps } from "@/motion/types";
 import styles from "./RotatingText.module.css";
 
-export type RotatingTextProps = {
+export type RotatingTextProps = MotionProps & {
   text: string[];
   stayDuration?: number;
   stayDuratiion?: number;
   rotationDuration?: number;
   staggerDelay?: number;
   className?: string;
-  startWhen?: boolean;
   loop?: boolean;
 };
 
@@ -32,22 +33,40 @@ export function RotatingText({
   rotationDuration = 0.42,
   staggerDelay = 0.035,
   className,
-  startWhen = true,
+  startWhen,
+  trigger,
+  once,
+  threshold,
+  rootMargin,
+  viewport,
+  whileInView,
+  transition,
   loop = true,
 }: RotatingTextProps) {
   const items = useMemo(() => text.filter(Boolean), [text]);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<"enter" | "exit">("enter");
+  const { ref: motionRef, shouldStart } = useMotionTrigger<HTMLSpanElement>({
+    trigger,
+    startWhen,
+    once,
+    threshold,
+    rootMargin,
+    viewport,
+    whileInView,
+  });
   const activeStayDuration = stayDuration ?? stayDuratiion ?? 1.6;
+  const activeRotationDuration = transition?.duration ?? rotationDuration;
+  const activeStaggerDelay = transition?.staggerChildren ?? staggerDelay;
   const activeText = items[index] ?? items[0] ?? "";
   const parts = splitCharacters(activeText);
   const characterCount = countCharacters(parts);
   const transitionDuration =
-    Math.max(rotationDuration, 0) +
-    Math.max(characterCount - 1, 0) * Math.max(staggerDelay, 0);
+    Math.max(activeRotationDuration, 0) +
+    Math.max(characterCount - 1, 0) * Math.max(activeStaggerDelay, 0);
 
   useEffect(() => {
-    if (!startWhen || items.length <= 1) {
+    if (!shouldStart || items.length <= 1) {
       return;
     }
 
@@ -56,7 +75,7 @@ export function RotatingText({
     }, Math.max(activeStayDuration, 0) * 1000);
 
     return () => window.clearTimeout(stayTimer);
-  }, [activeStayDuration, index, items.length, startWhen]);
+  }, [activeStayDuration, index, items.length, shouldStart]);
 
   useEffect(() => {
     if (phase !== "exit") {
@@ -83,15 +102,17 @@ export function RotatingText({
   }
 
   const style: RotatingTextStyle = {
-    "--rotating-text-duration": `${Math.max(rotationDuration, 0)}s`,
+    "--rotating-text-duration": `${Math.max(activeRotationDuration, 0)}s`,
   };
 
   return (
     <span
+      ref={motionRef}
       className={cn(styles.root, className)}
       style={style}
       aria-label={activeText}
       aria-live="polite"
+      data-started={shouldStart ? "true" : "false"}
     >
       <span
         key={`${activeText}-${phase}`}
@@ -113,7 +134,7 @@ export function RotatingText({
                 <span
                   key={`${character.character}-${character.index}`}
                   className={styles.character}
-                  style={getCharacterStyle(character.index, staggerDelay)}
+                  style={getCharacterStyle(character.index, activeStaggerDelay)}
                 >
                   {character.character}
                 </span>

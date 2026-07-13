@@ -16,30 +16,33 @@ const importCode = `import { TextSplit } from "@/components/text/SplitText";`;
 const usageCode = `<TextSplit
   text="Design systems should feel alive"
   splitType="chars"
-  direction="up"
-  duration={0.45}
-  staggerDelay={0.075}
+  trigger="in-view"
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, staggerChildren: 0.055 }}
+  viewport={{ once: true, amount: 0.35 }}
   className="text-3xl font-semibold text-fg"
 />`;
 
 const wordsCode = `<TextSplit
   text="Animate by full words for calmer editorial motion."
   splitType="words"
+  trigger="in-view"
   direction="right"
   delay={0.15}
-  duration={0.5}
-  staggerDelay={0.14}
+  transition={{ duration: 0.5, staggerChildren: 0.14 }}
+  viewport={{ once: true, amount: 0.4 }}
   className="text-xl text-fg-muted"
 />`;
 
 const linesCode = `<TextSplit
   text={"Interface motion\\nshould clarify state\\nwithout stealing focus"}
   splitType="lines"
-  from={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-  to={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-  startWhen
-  duration={0.8}
-  staggerDelay={0.14}
+  trigger="in-view"
+  initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+  transition={{ duration: 0.8, staggerChildren: 0.14 }}
+  viewport={{ once: true, amount: 0.45 }}
   className="text-2xl font-medium leading-tight text-fg"
 />`;
 
@@ -86,7 +89,34 @@ const props = [
     type: "boolean",
     defaultValue: "true",
     description:
-      "Controls whether the animation starts. Pass an in-view boolean when needed.",
+      'Manual trigger flag. Use with trigger="manual" for coordinated sections.',
+  },
+  {
+    name: "trigger",
+    type: '"immediate" | "in-view" | "manual"',
+    defaultValue: '"immediate"',
+    description:
+      "Controls whether animation starts on mount, in view, or through startWhen.",
+  },
+  {
+    name: "initial / animate / whileInView",
+    type: "MotionState",
+    defaultValue: "undefined",
+    description:
+      "Framer-like motion states. whileInView automatically uses the in-view trigger.",
+  },
+  {
+    name: "transition",
+    type: "{ duration?: number; delay?: number; staggerChildren?: number }",
+    defaultValue: "duration props",
+    description:
+      "Framer-like timing controls for duration, delay, and stagger.",
+  },
+  {
+    name: "viewport",
+    type: "{ once?: boolean; amount?: number | 'some' | 'all'; margin?: string }",
+    defaultValue: "{ once: true }",
+    description: "IntersectionObserver options for in-view animations.",
   },
   {
     name: "delay",
@@ -134,9 +164,11 @@ export default function SplitTextPage() {
                 <TextSplit
                   text="Design systems should feel alive"
                   splitType="chars"
-                  direction="down"
-                  duration={2.45}
-                  staggerDelay={0.075}
+                  trigger="in-view"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, staggerChildren: 0.055 }}
+                  viewport={{ once: true, amount: 0.35 }}
                   className="text-center text-3xl font-semibold leading-tight text-fg md:text-4xl"
                 />
               </div>
@@ -175,10 +207,11 @@ export default function SplitTextPage() {
                   <TextSplit
                     text="Animate by full words for calmer editorial motion."
                     splitType="words"
+                    trigger="in-view"
                     direction="right"
                     delay={0.15}
-                    duration={0.5}
-                    staggerDelay={0.14}
+                    transition={{ duration: 0.5, staggerChildren: 0.14 }}
+                    viewport={{ once: true, amount: 0.4 }}
                     className="max-w-xl text-center text-xl leading-normal text-fg-muted"
                   />
                 </div>
@@ -197,11 +230,11 @@ export default function SplitTextPage() {
                       "Interface motion\nshould clarify state\nwithout stealing focus"
                     }
                     splitType="lines"
-                    from={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-                    to={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    startWhen
-                    duration={0.8}
-                    staggerDelay={0.14}
+                    trigger="in-view"
+                    initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+                    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    transition={{ duration: 0.8, staggerChildren: 0.14 }}
+                    viewport={{ once: true, amount: 0.45 }}
                     className="text-center text-2xl font-medium leading-tight text-fg"
                   />
                 </div>
