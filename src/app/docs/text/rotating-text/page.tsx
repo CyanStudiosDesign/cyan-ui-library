@@ -47,7 +47,8 @@ const props = [
     name: "rotationDuration",
     type: "number",
     defaultValue: "0.42",
-    description: "Enter and exit animation duration for each letter, in seconds.",
+    description:
+      "Enter and exit animation duration for each letter, in seconds.",
   },
   {
     name: "staggerDelay",
@@ -60,7 +61,7 @@ const props = [
     type: "boolean",
     defaultValue: "undefined",
     description:
-      "Manual trigger flag. Use with trigger=\"manual\" for coordinated sections.",
+      'Manual trigger flag. Use with trigger="manual" for coordinated sections.',
   },
   {
     name: "trigger",
@@ -78,7 +79,7 @@ const props = [
     name: "viewport",
     type: "{ once?: boolean; amount?: number | 'some' | 'all'; margin?: string }",
     defaultValue: "{ once: true }",
-    description: "IntersectionObserver options for trigger=\"in-view\".",
+    description: 'IntersectionObserver options for trigger="in-view".',
   },
   {
     name: "loop",
@@ -108,8 +109,8 @@ export default function RotatingTextPage() {
 
           <div className="flex flex-col gap-12">
             <section id="preview" className="scroll-mt-20">
-              <div className="flex min-h-72 items-center justify-center rounded-b-none rounded-t-radius border border-border bg-canvas p-8">
-                <span className="text-center text-3xl font-semibold leading-tight text-fg md:text-4xl">
+              <div className="flex min-h-72 items-center justify-start rounded-b-none rounded-t-radius border border-border bg-canvas p-8">
+                <span className="text-left text-3xl font-semibold leading-tight text-fg md:text-4xl">
                   Build interfaces that feel{" "}
                   <RotatingText
                     text={["fast", "polished", "reusable"]}
@@ -129,7 +130,10 @@ export default function RotatingTextPage() {
               />
             </section>
 
-            <section id="installation" className="flex scroll-mt-20 flex-col gap-4">
+            <section
+              id="installation"
+              className="flex scroll-mt-20 flex-col gap-4"
+            >
               <Text variant="h2">Installation</Text>
               <CodeBlock code="cyan add rotating-text" language="terminal" />
               <Text variant="muted">
@@ -145,7 +149,10 @@ export default function RotatingTextPage() {
               <CodeBlock code={usageCode} language="tsx" />
             </section>
 
-            <section id="api-reference" className="flex scroll-mt-20 flex-col gap-4">
+            <section
+              id="api-reference"
+              className="flex scroll-mt-20 flex-col gap-4"
+            >
               <Text variant="h2">API Reference</Text>
 
               <div className="overflow-x-auto rounded-radius border border-border">

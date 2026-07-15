@@ -21,7 +21,8 @@ type CircularTextStyle = CSSProperties & {
 
 type CircularCharacterStyle = CSSProperties & {
   "--circular-text-angle": string;
-  "--circular-text-character-angle": string;
+  "--circular-text-x": string;
+  "--circular-text-y": string;
 };
 
 export function CircularText({
@@ -75,9 +76,11 @@ export function CircularText({
       <span aria-hidden="true" className={styles.visual}>
         {characters.map((character, index) => {
           const angle = (360 / characters.length) * index;
+          const angleInRadians = (angle * Math.PI) / 180;
           const characterStyle: CircularCharacterStyle = {
             "--circular-text-angle": `${angle}deg`,
-            "--circular-text-character-angle": `${angle * -1}deg`,
+            "--circular-text-x": `${Math.sin(angleInRadians) * radius}px`,
+            "--circular-text-y": `${Math.cos(angleInRadians) * radius * -1}px`,
           };
 
           return (

@@ -31,8 +31,6 @@
   left: 50%;
   width: 0;
   height: 0;
-  transform: rotate(var(--circular-text-angle));
-  transform-origin: center;
 }
 
 .character {
@@ -45,8 +43,11 @@
   letter-spacing: 0;
   text-transform: uppercase;
   white-space: pre;
-  transform: translate(-50%, calc(var(--circular-text-radius) * -1))
-    rotate(var(--circular-text-character-angle));
+  transform: translate(
+      calc(-50% + var(--circular-text-x)),
+      calc(-50% + var(--circular-text-y))
+    )
+    rotate(var(--circular-text-angle));
   transform-origin: center;
   backface-visibility: hidden;
 }
