@@ -1,15 +1,29 @@
-import Background from "@/module/home/Background";
 import GetStarted from "@/module/home/GetStarted";
-import HeroSection from "@/module/home/Hero";
-import React from "react";
+import GhostCursor from "@/module/home/GhostTrail";
+import Hero from "@/module/home/hero/Hero";
 
-const Home = () => {
+export default function Home() {
   return (
-    <main className="relative">
-      <HeroSection />
-      <GetStarted />
+    <main className="relative isolate overflow-hidden">
+      <GhostCursor
+        color="#0081A3"
+        brightness={0.4}
+        edgeIntensity={0}
+        trailLength={20}
+        inertia={0.5}
+        grainIntensity={0.05}
+        bloomStrength={0.1}
+        bloomRadius={1}
+        bloomThreshold={0.03}
+        fadeDelayMs={1000}
+        fadeDurationMs={1500}
+        zIndex={10}
+      />
+
+      <div className="relative z-20">
+        <Hero />
+        <GetStarted />
+      </div>
     </main>
   );
-};
-
-export default Home;
+}

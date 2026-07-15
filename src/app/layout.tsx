@@ -28,11 +28,11 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar />
 
-          <main className="relative pt-18">
-            <Background
+          <main className="relative pt-20 bg-black">
+            {/*<Background
               className="fixed inset-0 -z-10 w-full h-full"
               glow="right"
-            />
+            />*/}
             {children}
           </main>
         </ThemeProvider>
