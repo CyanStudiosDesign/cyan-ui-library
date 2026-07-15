@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { useEffect, useState } from "react";
 
 function CyanMark() {
   return (
@@ -33,42 +33,6 @@ function GithubIcon() {
   );
 }
 
-function SunIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-    </svg>
-  );
-}
-
 function MenuIcon() {
   return (
     <svg
@@ -94,99 +58,92 @@ const navigation = [
 ];
 
 const navLinkClass =
-  "inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-normal text-white/75 transition-colors duration-200 hover:text-white";
+  "inline-flex items-center whitespace-nowrap text-[15px] font-normal text-white/75 transition-colors duration-200 hover:text-white";
 
 export default function Navbar() {
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateNavbar = () => setScrolled(window.scrollY > 12);
+
+    updateNavbar();
+    window.addEventListener("scroll", updateNavbar, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateNavbar);
+  }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-20 border-white/[0.06] bg-[#07090b]/95 text-white backdrop-blur-xl">
-        <div className="mx-auto flex h-full w-full max-w-[1600px] items-center px-5 sm:px-8 lg:px-12 xl:px-16">
-          <Link
-            href="/"
-            aria-label="Cyan UI home"
-            className="flex shrink-0 items-center gap-2 text-white transition-opacity hover:opacity-80"
-          >
-            <CyanMark />
-            <span className="text-[21px] font-bold tracking-[-0.04em]">
-              Cyan UI
-            </span>
-          </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 h-20 border-b text-white transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
+        scrolled
+          ? "border-white/[0.06] bg-[#07090b]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
+          : "border-transparent bg-transparent backdrop-blur-none"
+      }`}
+    >
+      <div className="mx-auto flex h-full w-full max-w-[1600px] items-center px-5 sm:px-8 lg:px-12 xl:px-16">
+        <Link
+          href="/"
+          aria-label="Cyan UI home"
+          className="flex shrink-0 items-center gap-2 text-white transition-opacity hover:opacity-80"
+        >
+          <CyanMark />
+          <span className="text-[21px] font-bold tracking-[-0.04em]">
+            Cyan UI
+          </span>
+        </Link>
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center lg:ml-16 lg:flex lg:gap-9 xl:ml-24 xl:gap-11"
-          >
-            {navigation.map((item) => (
-              <Link key={item.label} href={item.href} className={navLinkClass}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center lg:ml-16 lg:flex lg:gap-9 xl:ml-24 xl:gap-11"
+        >
+          {navigation.map((item) => (
+            <Link key={item.label} href={item.href} className={navLinkClass}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-          <div className="ml-auto hidden items-center gap-5 lg:flex">
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-white/40 hover:bg-white/[0.06] hover:text-white"
+        <a
+          href="https://github.com"
+          className="ml-auto hidden items-center gap-2 text-[15px] text-white/80 transition-colors hover:text-white lg:inline-flex"
+        >
+          <GithubIcon />
+          <span>Star Us</span>
+        </a>
+
+        <div className="ml-auto lg:hidden">
+          <details className="group relative">
+            <summary
+              aria-label="Open navigation menu"
+              className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white/85 transition hover:bg-white/[0.06] [&::-webkit-details-marker]:hidden"
             >
-              {isDark ? <SunIcon /> : <MoonIcon />}
-            </button>
+              <MenuIcon />
+            </summary>
 
-            <a
-              href="https://github.com"
-              className="inline-flex items-center gap-2 text-[15px] text-white/80 transition-colors hover:text-white"
-            >
-              <GithubIcon />
-              <span>Star Us</span>
-            </a>
-
-          </div>
-
-          <div className="ml-auto flex items-center gap-3 lg:hidden">
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:bg-white/[0.06] hover:text-white"
-            >
-              {isDark ? <SunIcon /> : <MoonIcon />}
-            </button>
-
-            <details className="group relative">
-              <summary
-                aria-label="Open navigation menu"
-                className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white/85 transition hover:bg-white/[0.06] [&::-webkit-details-marker]:hidden"
-              >
-                <MenuIcon />
-              </summary>
-
-              <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f12]/98 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl">
-                <nav aria-label="Mobile navigation" className="flex flex-col">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="rounded-xl px-4 py-3 text-sm text-white/75 transition hover:bg-white/[0.06] hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                  <div className="my-2 h-px bg-white/10" />
-                  <a
-                    href="https://github.com"
-                    className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-white/75 transition hover:bg-white/[0.06] hover:text-white"
+            <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f12]/98 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl">
+              <nav aria-label="Mobile navigation" className="flex flex-col">
+                {navigation.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="rounded-xl px-4 py-3 text-sm text-white/75 transition hover:bg-white/[0.06] hover:text-white"
                   >
-                    <GithubIcon />
-                    Star Us
-                  </a>
-                </nav>
-              </div>
-            </details>
-          </div>
+                    {item.label}
+                  </Link>
+                ))}
+                <div className="my-2 h-px bg-white/10" />
+                <a
+                  href="https://github.com"
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-white/75 transition hover:bg-white/[0.06] hover:text-white"
+                >
+                  <GithubIcon />
+                  Star Us
+                </a>
+              </nav>
+            </div>
+          </details>
         </div>
-      </header>
+      </div>
+    </header>
   );
 }

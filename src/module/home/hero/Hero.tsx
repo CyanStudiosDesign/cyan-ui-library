@@ -46,7 +46,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-black text-white"
+      className="relative isolate overflow-hidden text-white"
       onMouseMove={handleMouseMove}
       onMouseLeave={hideReveal}
     >

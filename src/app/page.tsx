@@ -4,7 +4,7 @@ import Hero from "@/module/home/hero/Hero";
 
 export default function Home() {
   return (
-    <main className="relative isolate overflow-hidden">
+    <main className="relative -mt-20 isolate overflow-hidden">
       <GhostCursor
         color="#0081A3"
         brightness={0.4}
