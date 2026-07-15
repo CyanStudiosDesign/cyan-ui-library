@@ -143,18 +143,6 @@ export default function Navbar() {
               <span>Star Us</span>
             </a>
 
-            <Link
-              href="/#sign-in"
-              className="hidden h-11 items-center rounded-full border border-white/20 px-6 text-xs font-semibold uppercase tracking-wide text-white transition hover:border-white/40 hover:bg-white/[0.06] xl:inline-flex"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/docs/installation"
-              className="inline-flex h-11 items-center rounded-full border border-white/20 px-6 text-xs font-semibold uppercase tracking-wide text-white transition hover:border-white/40 hover:bg-white/[0.06]"
-            >
-              Sign up
-            </Link>
           </div>
 
           <div className="ml-auto flex items-center gap-3 lg:hidden">
@@ -194,20 +182,6 @@ export default function Navbar() {
                     <GithubIcon />
                     Star Us
                   </a>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <Link
-                      href="/#sign-in"
-                      className="rounded-full border border-white/20 px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wide"
-                    >
-                      Sign in
-                    </Link>
-                    <Link
-                      href="/docs/installation"
-                      className="rounded-full border border-white/20 px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wide"
-                    >
-                      Sign up
-                    </Link>
-                  </div>
                 </nav>
               </div>
             </details>
