@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+
+import GooeyNav from "@/module/react-bits/gooey-nav";
 
 function CyanMark() {
   return (
@@ -57,11 +60,14 @@ const navigation = [
   { label: "Components", href: "/components" },
 ];
 
-const navLinkClass =
-  "inline-flex items-center whitespace-nowrap text-[15px] font-normal text-white/75 transition-colors duration-200 hover:text-white";
-
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const activeNavIndex = pathname.startsWith("/components")
+    ? 1
+    : pathname.startsWith("/docs")
+    ? 0
+    : -1;
 
   useEffect(() => {
     const updateNavbar = () => setScrolled(window.scrollY > 12);
@@ -92,19 +98,22 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center lg:ml-16 lg:flex lg:gap-9 xl:ml-24 xl:gap-11"
-        >
-          {navigation.map((item) => (
-            <Link key={item.label} href={item.href} className={navLinkClass}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden lg:ml-12 lg:block xl:ml-20">
+          <GooeyNav
+            key={pathname}
+            items={navigation}
+            particleCount={15}
+            particleDistances={[90, 10]}
+            particleR={100}
+            initialActiveIndex={activeNavIndex}
+            animationTime={600}
+            timeVariance={300}
+            colors={[1, 2, 3, 1, 2, 3, 1, 4]}
+          />
+        </div>
 
         <a
-          href="https://github.com"
+          href="https://github.com/CyanStudiosDesign/Npx_Cyan_Packages"
           className="ml-auto hidden items-center gap-2 text-[15px] text-white/80 transition-colors hover:text-white lg:inline-flex"
         >
           <GithubIcon />
