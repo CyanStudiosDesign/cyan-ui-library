@@ -73,7 +73,7 @@ export default function Hero() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={revealImgRef}
-        src="/studio.jpg"
+        src="/ComponentsDemo.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[75vh] w-full object-cover opacity-30 mix-blend-lighten"
@@ -147,7 +147,7 @@ export default function Hero() {
           <div className="relative h-full w-full overflow-hidden rounded-md bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/studio.jpg"
+              src="/CyanTerminal.png"
               alt="Cyan UI component workspace"
               className="block h-full w-full object-contain"
             />

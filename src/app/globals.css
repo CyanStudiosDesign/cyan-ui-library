@@ -10,10 +10,10 @@
      bg-disabled       → disabled input / button background
   ───────────────────────────────────────── */
   --color-canvas: #ffffff;
-  --color-surface: #fafafa;
-  --color-subtle: #f4f4f5;
-  --color-inverse: #0e0b1a;
-  --color-disabled: #f3f4f6;
+  --color-surface: #f7fbfc;
+  --color-subtle: #edf7f9;
+  --color-inverse: #041a20;
+  --color-disabled: #eaf2f4;
 
   /* ─────────────────────────────────────────
      OVERLAY / SCRIM
@@ -53,8 +53,8 @@
      bg-secondary-hover  → hover state on secondary buttons
      text-secondary-fg   → text ON a filled secondary background
   ───────────────────────────────────────── */
-  --color-secondary: #a855f7;
-  --color-secondary-hover: #9333ea;
+  --color-secondary: #0081a3;
+  --color-secondary-hover: #006982;
   --color-secondary-fg: #ffffff;
 
   /* ─────────────────────────────────────────
@@ -63,8 +63,8 @@
      text-link-hover → hover state on text links
      (keep separate from primary so theming a brand color never breaks links)
   ───────────────────────────────────────── */
-  --color-link: #a855f7;
-  --color-link-hover: #9333ea;
+  --color-link: #00718f;
+  --color-link-hover: #005f75;
 
   /* ─────────────────────────────────────────
      BORDERS
@@ -72,9 +72,9 @@
      border-strong   → focus rings, active input borders
      border-disabled → disabled input / select borders
   ───────────────────────────────────────── */
-  --color-border: #e4e4e7;
-  --color-border-strong: #a855f7;
-  --color-border-disabled: #f4f4f5;
+  --color-border: #d6e6ea;
+  --color-border-strong: #0081a3;
+  --color-border-disabled: #e6eff1;
 
   /* ─────────────────────────────────────────
      SEMANTIC TRIPLETS
@@ -114,7 +114,7 @@
      Use .focus-ring-visible on every interactive element
      The ring color and offset are consumed by the utility class below
   ───────────────────────────────────────── */
-  --ring: #a855f7;
+  --ring: #0081a3;
   --ring-offset: 2px;
 
   /* ─────────────────────────────────────────
@@ -243,11 +243,11 @@
 ───────────────────────────────────────── */
 [data-theme="dark"] {
   /* Backgrounds */
-  --color-canvas: #0e0b1a;
-  --color-surface: #171324;
-  --color-subtle: #221c35;
+  --color-canvas: #07090a;
+  --color-surface: #0c1012;
+  --color-subtle: #121719;
   --color-inverse: #ffffff;
-  --color-disabled: #1e1e24;
+  --color-disabled: #191e20;
 
   /* Overlay — stronger in dark mode so scrims are still visible */
   --color-overlay: rgb(0 0 0 / 0.7);
@@ -263,17 +263,17 @@
   --color-primary: #ffffff;
   --color-primary-hover: #f4f4f5;
   --color-primary-fg: #000000;
-  --color-secondary: #7c3aed;
-  --color-secondary-hover: #8b5cf6;
+  --color-secondary: #0081a3;
+  --color-secondary-hover: #009bc3;
   --color-secondary-fg: #ffffff;
 
   /* Links */
-  --color-link: #c4b5fd;
-  --color-link-hover: #ede9fe;
+  --color-link: #54cce9;
+  --color-link-hover: #8adef1;
 
   /* Borders */
   --color-border: rgb(255 255 255 / 0.12);
-  --color-border-strong: #a78bfa;
+  --color-border-strong: #33b9d8;
   --color-border-disabled: rgb(255 255 255 / 0.05);
 
   /* Semantic */
@@ -298,7 +298,7 @@
   --color-skeleton-shine: rgb(255 255 255 / 0.1);
 
   /* Focus ring */
-  --ring: #a78bfa;
+  --ring: #33b9d8;
 
   /* Shadows — higher alpha so elevation reads on dark backgrounds */
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3);
