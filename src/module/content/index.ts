@@ -34,6 +34,7 @@ import { rangeSliderDoc } from "./components/range-slider";
 import { ratingDoc } from "./components/rating";
 import { resizableDoc } from "./components/resizable";
 import { scrollAreaDoc } from "./components/scroll-area";
+import { searchCommandDoc } from "./components/search-command";
 import { selectDoc } from "./components/select";
 import { separatorDoc } from "./components/separator";
 import { sheetDoc } from "./components/sheet";
@@ -91,6 +92,7 @@ export const componentDocs: ComponentDoc[] = [
   ratingDoc,
   resizableDoc,
   scrollAreaDoc,
+  searchCommandDoc,
   selectDoc,
   separatorDoc,
   sheetDoc,

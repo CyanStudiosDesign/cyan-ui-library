@@ -40,6 +40,7 @@ export const componentLinks = [
   { title: "Rating", href: "/docs/component/rating" },
   { title: "Resizable", href: "/docs/component/resizable" },
   { title: "Scroll Area", href: "/docs/component/scroll-area" },
+  { title: "Search Command", href: "/docs/component/search-command" },
   { title: "Select", href: "/docs/component/select" },
   { title: "Seperator", href: "/docs/component/separator" },
   { title: "Sheet", href: "/docs/component/sheet" },

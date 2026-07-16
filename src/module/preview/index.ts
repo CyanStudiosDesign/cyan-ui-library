@@ -126,6 +126,9 @@ import {
   CommandLayoutsActionsPreview,
 } from "./command-menu/CommandmenuPreview";
 
+// Search Command Preview
+import { SearchCommandDefaultPreview } from "./search-command/SearchCommandPreview";
+
 // Context Menu Previews
 import {
   ContextMenuArrangementsPreview,
@@ -493,6 +496,9 @@ export const previewMap: Record<string, ComponentType> = {
   "command-actions-hub": CommandActionsHubPreview,
   "command-controlled": CommandControlledPreview,
   "command-layouts-actions": CommandLayoutsActionsPreview,
+
+  // Search Command
+  "search-command-default": SearchCommandDefaultPreview,
 
   // Context Menu
   "context-menu-default": ContextMenuDefaultPreview,

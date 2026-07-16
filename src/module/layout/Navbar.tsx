@@ -1,9 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BookOpen, Box, Boxes, Search, Sparkles, Type } from "lucide-react";
 
+import SearchCommand, {
+  type SearchCommandItem,
+} from "@/components/ui/search-command/SearchCommand";
+import { componentLinks, sectionLinks } from "@/module/component-doc";
 import GooeyNav from "@/module/react-bits/gooey-nav";
 
 function CyanMark() {
@@ -60,8 +65,84 @@ const navigation = [
   { label: "Components", href: "/components" },
 ];
 
+const searchItems: SearchCommandItem[] = [
+  ...sectionLinks.map((item) => ({
+    id: `guide-${item.href}`,
+    label: item.title,
+    href: item.href,
+    group: "Documentation",
+    keywords: ["guide", "docs"],
+    icon: <BookOpen className="size-4" />,
+  })),
+  {
+    id: "text-split-text",
+    label: "Split Text",
+    href: "/docs/text/split-text",
+    group: "Text animations",
+    keywords: ["letters", "words", "motion"],
+    icon: <Type className="size-4" />,
+  },
+  {
+    id: "text-count-up",
+    label: "CountUp",
+    href: "/docs/text/count-up",
+    group: "Text animations",
+    keywords: ["number", "counter", "motion"],
+    icon: <Type className="size-4" />,
+  },
+  {
+    id: "text-circular-text",
+    label: "Circular Text",
+    href: "/docs/text/circular-text",
+    group: "Text animations",
+    keywords: ["circle", "rotation", "motion"],
+    icon: <Type className="size-4" />,
+  },
+  {
+    id: "text-rotating-text",
+    label: "Rotating Text",
+    href: "/docs/text/rotating-text",
+    group: "Text animations",
+    keywords: ["swap", "rotation", "motion"],
+    icon: <Type className="size-4" />,
+  },
+  {
+    id: "animation-counter",
+    label: "Counter Animation",
+    href: "/docs/animate/counter",
+    group: "Animations",
+    keywords: ["number", "count", "motion"],
+    icon: <Sparkles className="size-4" />,
+  },
+  {
+    id: "block-terminal-code",
+    label: "Terminal Code",
+    href: "/docs/component/terminal-code",
+    group: "Blocks",
+    keywords: ["cli", "install", "code"],
+    icon: <Boxes className="size-4" />,
+  },
+  {
+    id: "block-footer",
+    label: "Footer",
+    href: "/docs/component/footer",
+    group: "Blocks",
+    keywords: ["navigation", "links", "page"],
+    icon: <Boxes className="size-4" />,
+  },
+  ...componentLinks.map((item) => ({
+    id: `component-${item.href}`,
+    label: item.title,
+    href: item.href,
+    group: "Components",
+    keywords: ["component", "ui"],
+    icon: <Box className="size-4" />,
+  })),
+];
+
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const activeNavIndex = pathname.startsWith("/components")
     ? 1
@@ -112,15 +193,38 @@ export default function Navbar() {
           />
         </div>
 
+        <div className="ml-auto">
+          <SearchCommand
+            items={searchItems}
+            shortcut="/"
+            triggerLabel="Search documentation"
+            onSelect={(item) => {
+              if (item.href) router.push(item.href);
+            }}
+            triggerClassName="w-10 justify-center border-white/15 bg-white/[0.04] px-0 text-white/65 hover:bg-white/[0.08] hover:text-white sm:w-auto sm:justify-start sm:px-3"
+            panelClassName="border-white/10 bg-[#0d0f12] text-white"
+            overlayClassName="bg-black/75"
+            trigger={
+              <>
+                <Search aria-hidden="true" className="size-4 shrink-0" />
+                <span className="hidden text-sm sm:inline">Search docs</span>
+                <kbd className="ml-2 hidden rounded-md border border-white/10 bg-black/20 px-1.5 py-0.5 font-mono text-[0.65rem] text-white/45 sm:inline">
+                  /
+                </kbd>
+              </>
+            }
+          />
+        </div>
+
         <a
           href="https://github.com/CyanStudiosDesign/Npx_Cyan_Packages"
-          className="ml-auto hidden items-center gap-2 text-[15px] text-white/80 transition-colors hover:text-white lg:inline-flex"
+          className="ml-5 hidden items-center gap-2 text-[15px] text-white/80 transition-colors hover:text-white lg:inline-flex"
         >
           <GithubIcon />
           <span>Star Us</span>
         </a>
 
-        <div className="ml-auto lg:hidden">
+        <div className="ml-2 lg:hidden">
           <details className="group relative">
             <summary
               aria-label="Open navigation menu"
