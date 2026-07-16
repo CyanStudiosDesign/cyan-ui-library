@@ -204,10 +204,7 @@ export default function Testimonial() {
 
       <div className="relative mx-auto w-full max-w-7xl">
         <header className="mb-8 max-w-3xl lg:mb-10">
-          <p className="text-xs font-semibold tracking-[0.18em] text-secondary uppercase">
-            Built for real products
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
             Don&apos;t take our word for it.
           </h2>
           <p className="mt-3 text-sm leading-6 text-white/60 sm:text-base">

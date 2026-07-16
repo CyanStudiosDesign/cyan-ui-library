@@ -25,13 +25,33 @@ export default function Home() {
 
         <div className="relative z-20">
           <Hero />
-          <GetStarted />
           <Workflow />
         </div>
       </div>
 
       <div className="relative z-20">
         <Testimonial />
+      </div>
+
+      <div className="relative isolate overflow-hidden">
+        <GhostCursor
+          color="#00A6C7"
+          brightness={0.32}
+          edgeIntensity={0}
+          trailLength={32}
+          inertia={0.72}
+          grainIntensity={0.035}
+          bloomStrength={0.14}
+          bloomRadius={0.85}
+          bloomThreshold={0.025}
+          fadeDelayMs={700}
+          fadeDurationMs={1800}
+          zIndex={10}
+        />
+
+        <div className="relative z-20">
+          <GetStarted />
+        </div>
       </div>
     </main>
   );
