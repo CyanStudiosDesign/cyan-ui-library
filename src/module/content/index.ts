@@ -52,7 +52,6 @@ import { toggleChipDoc } from "./components/toggle";
 import { tooltipDoc } from "./components/tooltip";
 import { treeViewDoc } from "./components/tree-view";
 import { typographyDoc } from "./components/typography";
-import { sidebarProviderDoc } from "./components/provider";
 import { breadcrumbDoc } from "./components/breadcrumbs";
 
 export const componentDocs: ComponentDoc[] = [
@@ -87,7 +86,6 @@ export const componentDocs: ComponentDoc[] = [
   paginationDoc,
   passwordDoc,
   progressDoc,
-  sidebarProviderDoc,
   rangeSliderDoc,
   ratingDoc,
   resizableDoc,
@@ -109,11 +107,9 @@ export const componentDocs: ComponentDoc[] = [
   toggleChipDoc,
   tooltipDoc,
   treeViewDoc,
-  typographyDoc
+  typographyDoc,
 ];
 
-export function getComponentDoc(
-  slug: string,
-): ComponentDoc | undefined {
+export function getComponentDoc(slug: string): ComponentDoc | undefined {
   return componentDocs.find((doc) => doc.slug === slug);
 }

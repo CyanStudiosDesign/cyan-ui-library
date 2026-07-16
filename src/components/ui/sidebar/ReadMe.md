@@ -79,6 +79,10 @@ The component uses design tokens from `globals.css`, such as:
 
 Width transitions use `transition-all duration-200`. Label and sub-link sections animate in with `animate-in fade-in duration-150` and `animate-in slide-in-from-top-1 duration-150`.
 
+Section headings become invisible when the sidebar is collapsed, but their
+vertical layout slot is preserved so groups keep the same spacing in both
+states.
+
 ```tsx
 // To change expanded width, update the width classes on the inner div
 collapsed ? "w-16" : "w-56 sm:w-64 md:w-80";

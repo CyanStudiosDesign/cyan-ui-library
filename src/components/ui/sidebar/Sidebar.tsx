@@ -108,9 +108,15 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
             </div>
           )}
 
-          {!collapsed && !hasCustomSections && (
-            <div className="px-3 sm:px-4 md:px-6 py-2.5 text-xs font-bold tracking-wider text-fg-muted uppercase mt-2">
-              Platform
+          {!hasCustomSections && (
+            <div
+              className={cn(
+                "mt-2 flex min-h-9 shrink-0 items-center px-3 py-2.5 text-xs font-bold tracking-wider text-fg-muted uppercase sm:px-4 md:px-6",
+                collapsed && "px-0",
+              )}
+              aria-hidden={collapsed ? "true" : undefined}
+            >
+              {!collapsed ? "Platform" : null}
             </div>
           )}
 
@@ -130,8 +136,8 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                   <div key={section.title}>
                     <div
                       className={cn(
-                        "flex h-8 items-center px-3 pb-2 pt-2 text-xs font-semibold uppercase tracking-wider text-fg-muted",
-                        collapsed && "justify-center px-0 opacity-0",
+                        "flex h-8 shrink-0 items-center px-3 pb-2 pt-2 text-xs font-semibold uppercase tracking-wider text-fg-muted",
+                        collapsed && "justify-center px-0",
                       )}
                       aria-hidden={collapsed ? "true" : undefined}
                     >
