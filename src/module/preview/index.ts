@@ -389,6 +389,14 @@ import {
   TerminalCodeCustomPreview,
   TerminalCodeDefaultPreview,
 } from "./get-started/GetStartedPreview";
+import {
+  UploadDefaultPreview,
+  UploadProgressPreview,
+  UploadProcessingPreview,
+  UploadErrorPreview,
+  UploadSuccessPreview,
+  UploadAllStatesPreview,
+} from "./upload/UploadPreview"; // adjust the path if needed
 
 export const previewMap: Record<string, ComponentType> = {
   // Accordion
@@ -699,4 +707,12 @@ export const previewMap: Record<string, ComponentType> = {
   "typography-article": TextArticlePreview,
   "typography-documentation": TextDocumentationPreview,
   "typography-variants": TypographyVariantsPreview,
+
+  // Upload
+"upload-default": UploadDefaultPreview,
+"upload-progress": UploadProgressPreview,
+"upload-processing": UploadProcessingPreview,
+"upload-error": UploadErrorPreview,
+"upload-success": UploadSuccessPreview,
+"upload-all-states": UploadAllStatesPreview,
 };
