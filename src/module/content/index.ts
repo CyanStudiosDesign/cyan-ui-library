@@ -53,7 +53,7 @@ import { tooltipDoc } from "./components/tooltip";
 import { treeViewDoc } from "./components/tree-view";
 import { typographyDoc } from "./components/typography";
 import { breadcrumbDoc } from "./components/breadcrumbs";
-
+import{uploadDoc}from"./components/upload";
 export const componentDocs: ComponentDoc[] = [
   accordionDoc,
   alertDoc,
@@ -108,6 +108,7 @@ export const componentDocs: ComponentDoc[] = [
   tooltipDoc,
   treeViewDoc,
   typographyDoc,
+  uploadDoc,
 ];
 
 export function getComponentDoc(slug: string): ComponentDoc | undefined {
