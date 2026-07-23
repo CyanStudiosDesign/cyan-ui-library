@@ -46,5 +46,5 @@ Additional classes passed via `className` are merged using [`cn()`](https://gith
 
 - React 18+
 - Tailwind CSS
-- `cn` utility from `@/lib/utils` (e.g. `clsx` + `tailwind-merge`)
+- `cn` utility from `@/lib/cn` (e.g. `clsx` + `tailwind-merge`)
 - `text-fg` color defined in your Tailwind theme

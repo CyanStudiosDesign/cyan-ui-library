@@ -148,5 +148,5 @@ The calendar is always `max-w-sm` and `w-full`. Wrap it in a container to contro
 - The grid always renders 42 cells (6 rows × 7 columns). If the 6th row contains only outside days and `showOutsideDays` is `false`, it is trimmed to 35 cells.
 - Today's date is highlighted with a primary-colored border. It is independent of the selected state.
 - Disabled days have `pointer-events-none` and a strikethrough style.
-- The month/year header uses the `Dropdown`, `DropdownTrigger`, `DropdownContent`, and `DropdownItem` components from `@/components/ui/dropdown-menu/DropDownMenu`.
+- The month/year header uses the `Dropdown`, `DropdownTrigger`, `DropdownContent`, and `DropdownItem` components from `@/components/ui/dropdown-menu/DropdownMenu`.
 - `lucide-react` is required for the `ChevronLeft` and `ChevronRight` navigation icons.

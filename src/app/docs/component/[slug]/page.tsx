@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { ComponentPage } from "@/module/component-doc/ComponentPage";
-import { TemporaryOnThisPage } from "@/module/component-doc/TemporaryOnThisPage";
-import { componentDocs, getComponentDoc } from "@/module/content";
+import { ComponentPage } from "@/site/docs/components/ComponentPage";
+import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
+import { componentDocs, getComponentDoc } from "@/registry/components";
 
 interface ComponentRouteProps {
   params: Promise<{

@@ -68,7 +68,7 @@ import {
   DropdownShortcut,
   DropdownSeparator,
   DropdownSub,
-} from "@/components/ui/dropdown";
+} from "@/components/ui/dropdown-menu";
 ```
 
 ---

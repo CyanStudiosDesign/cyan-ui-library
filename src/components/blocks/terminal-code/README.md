@@ -6,7 +6,7 @@ Canonical export path for the reusable terminal command block.
 import { TerminalCode } from "@/components/blocks/terminal-code";
 ```
 
-The implementation lives in `components/blocks/terminalCode`.
+The implementation lives in `components/blocks/terminal-code`.
 `GetStartedBlock` is still exported as a backwards-compatible alias.
 
 The block renders only the command card by default. Wrap it with page-level

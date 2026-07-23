@@ -8,7 +8,7 @@ import {
   type HTMLAttributes,
 } from "react";
 import { AccordionContext } from "./Accordion";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 type AccordionItemContextValue = {
   value: string;

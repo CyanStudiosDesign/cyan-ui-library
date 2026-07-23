@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 type TextVariant =
   | "h1"| "h2"| "h3"| "h4"| "lead"| "para"| "muted"| "small"| "caption"| "label"| "overline"| "link"| "code"| "kbd"| "strong"| "error"| "success"| "blockquote";

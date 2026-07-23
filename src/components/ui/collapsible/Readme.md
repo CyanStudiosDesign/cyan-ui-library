@@ -168,4 +168,4 @@ The root wrapper is always `w-full`. The trigger is `w-10 h-10 rounded-lg`. The 
 - `CollapsibleContent` unmounts from the DOM when closed (unless `alwaysVisible` is set). There is no CSS-only hide/show — content is conditionally rendered.
 - In controlled mode (`open` prop provided), internal state is bypassed. `onOpenChange` still fires on every toggle.
 - `lucide-react` is required for the default `ChevronsUpDown` icon in `CollapsibleTrigger`.
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

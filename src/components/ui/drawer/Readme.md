@@ -137,4 +137,4 @@ drawer/
 - The panel mounts into the DOM when the drawer opens and unmounts `300ms` after it closes, matching the exit animation duration.
 - `DrawerTrigger` passes the open handler into a valid child element. Non-element children fall back to a button wrapper.
 - Content inside `DrawerContent` is rendered in a scrollable `flex-1 overflow-y-auto px-4 pb-4 pt-1` container.
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

@@ -1,11 +1,9 @@
-export {
-  GetStartedBlock,
-  TerminalCode,
-  default,
-  type GetStartedBlockProps,
-  type GetStartedCommandGroup,
-  type GetStartedPackageManager,
-  type TerminalCodeCommandGroup,
-  type TerminalCodePackageManager,
-  type TerminalCodeProps,
-} from "../terminalCode";
+export { GetStartedBlock, TerminalCode, default } from "./TerminalCode";
+export type {
+  GetStartedBlockProps,
+  GetStartedCommandGroup,
+  GetStartedPackageManager,
+  TerminalCodeCommandGroup,
+  TerminalCodePackageManager,
+  TerminalCodeProps,
+} from "./TerminalCode";

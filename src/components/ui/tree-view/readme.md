@@ -27,7 +27,7 @@ export default function Example() {
           <TreeFolder label="ui">
             <TreeFolder label="tree-view">
               <TreeItem label="TreeView.tsx" />
-              <TreeItem label="readme.md" />
+              <TreeItem label="README.md" />
             </TreeFolder>
 
             <TreeFolder label="accordion">

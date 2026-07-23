@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import Navbar from "@/module/layout/Navbar";
-import Background from "@/module/home/Background";
+import { ThemeProvider } from "@/components/providers/theme";
+import Navbar from "@/site/navigation/Navbar";
 
 const appFont = Inter({
   subsets: ["latin"],
@@ -28,13 +27,7 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar />
 
-          <main className="relative pt-20 bg-black">
-            {/*<Background
-              className="fixed inset-0 -z-10 w-full h-full"
-              glow="right"
-            />*/}
-            {children}
-          </main>
+          <main className="relative bg-black pt-20">{children}</main>
         </ThemeProvider>
       </body>
     </html>

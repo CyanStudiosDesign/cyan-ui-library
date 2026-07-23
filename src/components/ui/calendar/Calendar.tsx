@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState, useMemo, useCallback } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Dropdown,
   DropdownTrigger,
   DropdownContent,
   DropdownItem,
-} from "@/components/ui/dropdown-menu/DropDownMenu";
+} from "@/components/ui/dropdown-menu/DropdownMenu";
 
 type CalendarRange = { from?: Date; to?: Date };
 type SelectedCalendarRange = { from: Date; to?: Date };

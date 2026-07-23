@@ -1,7 +1,7 @@
 import PaginationButton from "./PaginationButton";
 import PaginationPrevious from "./PaginationPrevious";
 import PaginationNext from "./PaginationNext";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 interface PaginationProps {
   currentPage: number;

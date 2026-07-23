@@ -19,7 +19,7 @@ This component depends on:
 npm install lucide-react
 ```
 
-It also expects a `cn` utility (typically a `clsx` + `tailwind-merge` helper) available at `@/lib/utils`. If you don't already have one:
+It also expects a `cn` utility (typically a `clsx` + `tailwind-merge` helper) available at `@/lib/cn`. If you don't already have one:
 
 ```ts
 // lib/utils.ts

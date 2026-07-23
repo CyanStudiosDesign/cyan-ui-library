@@ -5,7 +5,7 @@ An auto-resizing textarea component that grows with the content up to a maximum 
 ## Import
 
 ```tsx
-import { Textarea } from "@/components/ui/textarea/Textarea";
+import { Textarea } from "@/components/ui/text-area/TextArea";
 ```
 
 ## Basic Usage
@@ -96,4 +96,4 @@ className = "max-h-60"; // Tailwind class
 - The component uses an internal ref by default. If you pass an external `ref` via `forwardRef`, it takes precedence.
 - `resize-none` is set on the textarea — manual resizing is disabled since height is managed programmatically.
 - The scrollbar is hidden via `no-scrollbar` even when the textarea is in the scrollable state.
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

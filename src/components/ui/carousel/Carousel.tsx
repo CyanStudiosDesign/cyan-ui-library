@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const LERP = (a: number, b: number, t: number) => a + (b - a) * t;

@@ -10,7 +10,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { CalendarIcon, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { Calendar } from "@/components/ui/calendar/Calendar";
 
 export type DatePickerAlign = "start" | "center" | "end";

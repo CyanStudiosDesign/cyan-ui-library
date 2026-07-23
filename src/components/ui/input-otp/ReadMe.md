@@ -5,7 +5,7 @@ A simple OTP input component that renders a row of single-character fields. It h
 ## Import
 
 ```tsx
-import Container from "@/components/ui/otp/Container";
+import Container from "@/components/ui/input-otp/Container";
 ```
 
 ## Basic Usage

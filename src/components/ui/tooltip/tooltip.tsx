@@ -1,5 +1,5 @@
 "use client";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { cloneElement, isValidElement, useId, useState } from "react";
 import type { ReactElement } from "react";
 

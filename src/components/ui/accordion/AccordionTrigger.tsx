@@ -7,7 +7,7 @@ import {
   ReactNode,
 } from "react";
 import { useAccordionItem } from "./AccordionItem";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { Minus, Plus } from "lucide-react";
 
 type AccordionIconRenderer = (state: { isOpen: boolean }) => ReactNode;

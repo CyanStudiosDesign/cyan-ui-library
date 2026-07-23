@@ -6,7 +6,7 @@ A collapsible sidebar component with expandable navigation sections. Collapses t
 
 ```tsx
 import Sidebar from "@/components/ui/sidebar/Sidebar";
-import { SidebarProvider } from "@/components/ui/provider/SidebarProvider";
+import { SidebarProvider } from "@/components/providers/sidebar";
 ```
 
 ## Basic Usage
@@ -95,4 +95,4 @@ collapsed ? "w-16" : "w-56 sm:w-64 md:w-80";
 - Sub-links are currently plain `<button>` elements with no `onClick` handlers. Wire them up to your router (e.g. `router.push()` or `<Link>`) for navigation.
 - The "Platform" section label above the nav items is hardcoded and only visible when the sidebar is expanded.
 - `lucide-react` is required for all icons (`PanelLeft`, `Terminal`, `Box`, `BookOpen`, `Settings`, `ChevronRight`).
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

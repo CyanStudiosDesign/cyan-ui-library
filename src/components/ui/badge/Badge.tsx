@@ -1,5 +1,5 @@
 import React from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 type BadgeVariant = "success" | "warning" | "error" | "info" | "neutral";
 type BadgeSeverity = "solid" | "subtle" | "outline";

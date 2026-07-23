@@ -1,5 +1,1 @@
-import { redirect } from "next/navigation";
-
-export default function TextAnimationsPage() {
-  redirect("/docs/text/split-text");
-}
+export { default } from "@/site/docs/pages/text/TextPage";

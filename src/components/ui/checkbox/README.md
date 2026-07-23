@@ -643,4 +643,4 @@ The checkbox is always `h-5 w-5` and `rounded-md`. The `Check` icon is `h-3.5 w-
 - The `id` prop is auto-generated via `useId` if not provided — useful when pairing with a `<label>`.
 - In controlled mode (`checked` prop provided), internal state is bypassed. `onChange` still fires on every click.
 - `lucide-react` is required for the `Check` icon.
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

@@ -1,22 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cyan UI
 
-## Getting Started
+Cyan UI is a source-first React component library and documentation site built
+with Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Development
 
 ```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Useful checks:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Source layout
 
+```text
+src/
+  app/          Next.js route files and global styles
+  site/         Homepage, docs, navigation, and internal site features
+  components/   Reusable UI, blocks, text effects, animations, and providers
+  motion/       Shared motion hooks, types, and utilities
+  registry/     Component metadata, categories, dependencies, and previews
+  lib/          Framework-independent helpers
+```
 
-## Deploy on Vercel
+## Conventions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Use kebab-case for component directories.
+- Use PascalCase for React component files and exported components.
+- Every public component directory contains `index.ts` and `README.md`.
+- Import public components through their directory barrel when possible.
+- Keep route implementation details out of `src/app`; route files should
+  compose features from `src/site`.
+- Add component metadata once in `src/registry/components.ts`. Navigation and
+  documentation consumers derive their lists from that registry.
+- Keep shared animation primitives in `src/motion`; page-specific visual
+  effects belong to the relevant `src/site` feature.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding a component
+
+1. Add the implementation under the appropriate `src/components` category.
+2. Export its public API from the local `index.ts`.
+3. Document usage in the local `README.md`.
+4. Add its documentation record under `src/registry/components`.
+5. Add previews under `src/registry/previews` and register them in
+   `src/registry/previews.ts`.
+6. Add category and dependency metadata when applicable.

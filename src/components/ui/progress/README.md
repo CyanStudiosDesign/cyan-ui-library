@@ -164,7 +164,7 @@ Using `ProgressDemo` in your registry provides a live preview of the component a
 ## Dependencies
 
 ```tsx
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 ```
 
 The component uses the `cn()` utility to merge default and custom class names.

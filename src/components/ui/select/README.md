@@ -124,4 +124,4 @@ The trigger button is always `w-full max-w-sm h-11`. The dropdown panel is `max-
 - `cloneElement` uses `child: any` to inject props, which bypasses TypeScript prop checks on children. Use a context-based approach if stricter typing is needed.
 - Selected value state is managed internally by `Select`. There is no controlled `value` or `onChange` prop — extend the component if you need to read the selected value from outside.
 - `lucide-react` is required for the `ChevronDown` icon in the trigger button.
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

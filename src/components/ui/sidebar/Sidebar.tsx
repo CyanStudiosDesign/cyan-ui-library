@@ -11,8 +11,8 @@ import {
   Terminal,
 } from "lucide-react";
 
-import { useSidebar } from "@/components/ui/provider/SidebarProvider";
-import { cn } from "@/lib/utils";
+import { useSidebar } from "@/components/providers/sidebar";
+import { cn } from "@/lib/cn";
 
 export type SidebarLinkItem = {
   title: string;

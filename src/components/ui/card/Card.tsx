@@ -1,7 +1,7 @@
 // components/ui/Card.tsx
 "use client";
 import * as React from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 export type CardSize = "sm" | "md" | "lg" | "xl";
 export type CardVariant = "default" | "bordered" | "ghost" | "glass";

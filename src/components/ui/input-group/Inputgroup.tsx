@@ -2,7 +2,7 @@
 
 import React, { forwardRef } from "react";
 import { LucideIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 export type InputSize = "sm" | "md" | "lg";
 export type InputVariant = "outline" | "filled" | "ghost";

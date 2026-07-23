@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 
 type TabsOrientation = "horizontal" | "vertical";
 type TabsActivationMode = "automatic" | "manual";

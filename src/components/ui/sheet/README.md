@@ -170,4 +170,4 @@ The backdrop uses `bg-black/50` and fades in/out with `transition-opacity durati
 - Open/close state is managed internally by `Sheet`. There is no controlled `open` or `onOpenChange` prop — extend the component with context if you need external control.
 - `SheetFooter` uses `mt-auto` to push itself to the bottom of the panel. It requires the panel to be a flex column, which is already set in `SheetContent`.
 - `lucide-react` is required for the `X` close icon inside `SheetContent`.
-- The `cn()` utility from `@/lib/utils` is required.
+- The `cn()` utility from `@/lib/cn` is required.

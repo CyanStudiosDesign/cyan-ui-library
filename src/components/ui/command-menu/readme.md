@@ -15,7 +15,7 @@ import {
   CommandEmpty,
   CommandShortcut,
   CommandSeparator,
-} from "@/components/ui/command/Command";
+} from "@/components/ui/command-menu/CommandMenu";
 ```
 
 ## Basic Usage

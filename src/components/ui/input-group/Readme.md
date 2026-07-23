@@ -69,6 +69,6 @@ The container is `w-full` on mobile and fixed at `md:w-[350px]` on medium screen
 
 - React 18+
 - Tailwind CSS
-- `cn` utility from `@/lib/utils` (e.g. `clsx` + `tailwind-merge`)
+- `cn` utility from `@/lib/cn` (e.g. `clsx` + `tailwind-merge`)
 - [lucide-react](https://lucide.dev) for icons
 - Design tokens `surface`, `border`, `fg`, `fg-subtle`, and `ring` defined in your Tailwind theme

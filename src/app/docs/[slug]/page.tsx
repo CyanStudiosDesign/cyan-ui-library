@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { TemporaryOnThisPage } from "@/module/component-doc/TemporaryOnThisPage";
-import { MarkdownPage } from "@/module/docs/components/MarkdownPage";
+import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
+import { MarkdownPage } from "@/site/docs/markdown/components/MarkdownPage";
 import {
   getMarkdownDoc,
   getMarkdownDocSlugs,
-} from "@/module/docs/lib/getMarkdownDoc";
+} from "@/site/docs/markdown/lib/getMarkdownDoc";
 
 interface DocsRouteProps {
   params: Promise<{
