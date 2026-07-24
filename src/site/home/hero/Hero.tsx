@@ -46,7 +46,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative isolate overflow-hidden text-white"
+      className="relative isolate overflow-hidden text-fg"
       onMouseMove={handleMouseMove}
       onMouseLeave={hideReveal}
     >
@@ -93,11 +93,11 @@ export default function Hero() {
             <span className="relative flex h-2 w-2 shrink-0">
               <span
                 className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60"
-                style={{ backgroundColor: "#0081A3" }}
+                style={{ backgroundColor: "var(--color-secondary)" }}
               />
               <span
                 className="relative inline-flex rounded-full h-2 w-2"
-                style={{ backgroundColor: "#0081A3" }}
+                style={{ backgroundColor: "var(--color-secondary)" }}
               />
             </span>
             <span
@@ -136,15 +136,15 @@ export default function Hero() {
           </div>
           <Link
             href="/components"
-            className="mt-8 inline-flex min-h-12 items-center justify-center gap-4 rounded-full border border-white bg-white px-8 text-sm font-semibold  tracking-wide text-black transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
+            className="focus-ring-visible mt-8 inline-flex min-h-12 items-center justify-center gap-4 rounded-full border border-primary bg-primary px-8 text-sm font-semibold tracking-wide text-primary-fg transition-[background-color,transform] duration-200 hover:-translate-y-1 hover:bg-primary-hover motion-reduce:transition-none"
           >
             <span>Browse Components</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-linear-to-b from-[#0081A3] via-[#0081A3] to-black p-0.5 shadow-lg">
-          <div className="relative h-full w-full overflow-hidden rounded-md bg-black">
+        <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-linear-to-b from-secondary via-secondary/70 to-transparent p-0.5 shadow-lg">
+          <div className="relative h-full w-full overflow-hidden rounded-md bg-canvas">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/CyanTerminal.png"
@@ -152,7 +152,7 @@ export default function Hero() {
               className="block h-full w-full object-contain"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent via-black/10 to-black"
+              className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent via-canvas/10 to-canvas"
               aria-hidden="true"
             />
           </div>

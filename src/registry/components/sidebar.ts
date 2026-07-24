@@ -49,6 +49,13 @@ export const sidebarDoc: ComponentDoc = {
 
   props: [
     {
+      name: "linkComponent",
+      type: "React.ElementType",
+      defaultValue: '"a"',
+      description:
+        "Overrides native anchors with a router adapter that accepts href.",
+    },
+    {
       name: "collapsed",
       type: "boolean",
       description: "A shared visibility metric that shrinks the sidebar track down to a narrow icon channel or expands it to full size.",

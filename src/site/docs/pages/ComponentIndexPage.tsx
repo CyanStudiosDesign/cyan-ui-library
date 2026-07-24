@@ -13,9 +13,7 @@ const pageSections = [
 
 const blockSlugs = new Set<string>(componentCategories.blocks);
 
-const uiComponents = componentDocs.filter(
-  (doc) => !blockSlugs.has(doc.slug),
-);
+const uiComponents = componentDocs.filter((doc) => !blockSlugs.has(doc.slug));
 const blocks = componentDocs.filter((doc) => blockSlugs.has(doc.slug));
 
 export default function ComponentsPage() {
@@ -70,7 +68,7 @@ function ComponentGroup({
   return (
     <section id={id} className="flex scroll-mt-20 flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <Text variant="h2">{title}</Text>
+        <Text variant="h2">{title}X</Text>
         <Text variant="muted">{description}</Text>
       </div>
 

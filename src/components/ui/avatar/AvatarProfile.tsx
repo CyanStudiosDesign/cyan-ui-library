@@ -1,28 +1,52 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
+import type { HTMLAttributes, ImgHTMLAttributes } from "react";
 
-export interface AvatarProfileProps {
+import { cn } from "@/lib/cn";
+
+export interface AvatarProfileProps extends HTMLAttributes<HTMLDivElement> {
   imageUrl: string;
   imageAlt: string;
   fallbackText: string;
+  imageClassName?: string;
+  imageProps?: Omit<
+    ImgHTMLAttributes<HTMLImageElement>,
+    "src" | "alt" | "className" | "onError"
+  >;
 }
 
 const AvatarProfile = ({
   imageUrl,
   imageAlt,
   fallbackText,
+  className,
+  imageClassName,
+  imageProps,
+  ...props
 }: AvatarProfileProps) => {
   const [ifImageError, setIfImageError] = useState(false);
 
   return (
-    <div className="border border-[var(--color-border)] rounded-[var(--radius-full)] shrink-0 relative overflow-hidden h-14 w-14">
+    <div
+      className={cn(
+        "relative h-14 w-14 shrink-0 overflow-hidden rounded-[var(--radius-full)] border border-[var(--color-border)]",
+        className,
+      )}
+      {...props}
+    >
       {!ifImageError ? (
-        <Image
+        // Native image keeps the component compatible with any React framework.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          {...imageProps}
           src={imageUrl}
           alt={imageAlt}
-          fill
-          className="object-cover rounded-[var(--radius-full)]"
+          loading={imageProps?.loading ?? "lazy"}
+          decoding={imageProps?.decoding ?? "async"}
+          className={cn(
+            "h-full w-full rounded-[var(--radius-full)] object-cover",
+            imageClassName,
+          )}
           onError={() => setIfImageError(true)}
         />
       ) : (

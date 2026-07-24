@@ -47,9 +47,9 @@ export const componentDependencies = {
     sourceFiles: ["src/components/ui/avatar/AvatarProfile.tsx", "src/components/ui/avatar/index.ts"],
     components: [],
     providers: [],
-    utilities: [],
-    packages: [],
-    peerDependencies: ["next", "react", "tailwindcss"],
+    utilities: ["cn"],
+    packages: ["clsx", "tailwind-merge"],
+    peerDependencies: ["react", "tailwindcss"],
   },
   "badge": {
     sourceFiles: ["src/components/ui/badge/Badge.tsx", "src/components/ui/badge/index.ts"],
@@ -193,7 +193,7 @@ export const componentDependencies = {
     providers: [],
     utilities: ["cn"],
     packages: ["clsx", "lucide-react", "tailwind-merge"],
-    peerDependencies: ["next", "react", "tailwindcss"],
+    peerDependencies: ["react", "tailwindcss"],
   },
   "field": {
     sourceFiles: ["src/components/ui/field/Field.tsx", "src/components/ui/field/FieldContent.tsx", "src/components/ui/field/FieldDescription.tsx", "src/components/ui/field/FieldError.tsx", "src/components/ui/field/FieldTitle.tsx", "src/components/ui/field/index.ts"],
@@ -217,7 +217,7 @@ export const componentDependencies = {
     providers: [],
     utilities: ["cn"],
     packages: ["clsx", "tailwind-merge"],
-    peerDependencies: ["next", "react", "tailwindcss"],
+    peerDependencies: ["react", "tailwindcss"],
   },
   "input-group": {
     sourceFiles: ["src/components/ui/input-group/InputGroup.tsx", "src/components/ui/input-group/index.ts"],
@@ -257,7 +257,7 @@ export const componentDependencies = {
     providers: [],
     utilities: ["cn"],
     packages: ["clsx", "tailwind-merge"],
-    peerDependencies: ["next", "react", "tailwindcss"],
+    peerDependencies: ["react", "tailwindcss"],
   },
   "pagination": {
     sourceFiles: ["src/components/ui/pagination/Pagination.tsx", "src/components/ui/pagination/PaginationButton.tsx", "src/components/ui/pagination/PaginationNext.tsx", "src/components/ui/pagination/PaginationPrevious.tsx", "src/components/ui/pagination/index.ts"],
@@ -361,7 +361,7 @@ export const componentDependencies = {
     providers: ["sidebar-provider"],
     utilities: ["cn"],
     packages: ["clsx", "lucide-react", "tailwind-merge"],
-    peerDependencies: ["next", "react", "tailwindcss"],
+    peerDependencies: ["react", "tailwindcss"],
   },
   "sidebar-provider": {
     sourceFiles: ["src/components/providers/sidebar/SidebarProvider.tsx", "src/components/providers/sidebar/index.ts"],
@@ -447,8 +447,8 @@ export const componentDependencies = {
     sourceFiles: ["src/components/ui/theme-toggle/ThemeToggle.tsx", "src/components/ui/theme-toggle/index.ts"],
     components: [],
     providers: ["theme-provider"],
-    utilities: [],
-    packages: ["lucide-react"],
+    utilities: ["cn"],
+    packages: ["clsx", "lucide-react", "tailwind-merge"],
     peerDependencies: ["react", "tailwindcss"],
   },
   "timeline": {

@@ -1,18 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import type { ElementType } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { menuItems, type MenuName, menus } from "./NavigationMenuData";
+import {
+  menuItems as defaultMenuItems,
+  type MenuItem,
+  type MenuName,
+  menus as defaultMenus,
+} from "./NavigationMenuData";
 
-export default function NavigationMenu() {
+export interface NavigationMenuProps {
+  menuItems?: Record<MenuName, MenuItem[]>;
+  menus?: { label: string; value: MenuName }[];
+  activeHref?: string;
+  linkComponent?: ElementType;
+  className?: string;
+}
+
+export default function NavigationMenu({
+  menuItems = defaultMenuItems,
+  menus = defaultMenus,
+  activeHref,
+  linkComponent: LinkComponent = "a",
+  className,
+}: NavigationMenuProps) {
   const [activeMenu, setActiveMenu] = useState<MenuName | null>(null);
-  const pathname = usePathname();
 
   return (
-    <nav className="rounded-md border border-border bg-surface px-4 py-3 shadow-sm">
+    <nav
+      className={cn(
+        "rounded-md border border-border bg-surface px-4 py-3 shadow-sm",
+        className,
+      )}
+    >
       <ul className="flex list-none items-center gap-2">
         {menus.map((menu) => (
           <li
@@ -37,12 +59,13 @@ export default function NavigationMenu() {
               <div className="absolute left-0 top-full z-50 pt-2">
                 <div className="w-80 rounded-md border border-border bg-surface p-2 shadow-md">
                   {menuItems[menu.value].map((item) => (
-                    <Link
+                    <LinkComponent
                       key={item.title}
                       href={item.href}
                       className={cn(
                         "block rounded-md px-3 py-2 transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                        pathname === item.href.split("?")[0].split("#")[0] && "bg-subtle text-primary"
+                        activeHref === item.href.split("?")[0].split("#")[0] &&
+                          "bg-subtle text-primary",
                       )}
                     >
                       <span className="block text-sm font-medium text-fg">
@@ -51,7 +74,7 @@ export default function NavigationMenu() {
                       <span className="mt-1 block text-xs leading-normal text-fg-muted">
                         {item.description}
                       </span>
-                    </Link>
+                    </LinkComponent>
                   ))}
                 </div>
               </div>

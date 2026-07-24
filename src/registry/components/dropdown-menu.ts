@@ -145,7 +145,14 @@ export default function DropdownStandardDemo() {
       name: "DropdownItem.href",
       type: "string",
       description:
-        "Passing a URL path or web destination address automatically converts the option row into an optimized Next.js navigation link.",
+        "Passing a URL renders the item through the configured link component.",
+    },
+    {
+      name: "Dropdown.linkComponent",
+      type: "React.ElementType",
+      defaultValue: '"a"',
+      description:
+        "Overrides the native anchor with a framework router adapter that accepts href.",
     },
     {
       name: "DropdownItem.onClick",

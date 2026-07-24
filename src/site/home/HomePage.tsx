@@ -1,14 +1,18 @@
 import GetStarted from "@/site/home/GetStarted";
-import GhostCursor from "@/site/home/GhostTrail";
+import GhostTrail from "@/site/home/GhostTrail";
 import Hero from "@/site/home/hero/Hero";
 import Testimonial from "@/site/home/testimonial";
 import Workflow from "@/site/home/workflow";
 
 export default function Home() {
   return (
-    <main className="relative -mt-20 isolate overflow-hidden">
+    <main
+      data-home-page
+      data-theme="dark"
+      className="relative -mt-20 isolate overflow-hidden bg-canvas text-fg"
+    >
       <div className="relative isolate">
-        <GhostCursor
+        <GhostTrail
           color="#0081A3"
           brightness={0.4}
           edgeIntensity={0}
@@ -34,7 +38,7 @@ export default function Home() {
       </div>
 
       <div className="relative isolate overflow-hidden">
-        <GhostCursor
+        <GhostTrail
           color="#00A6C7"
           brightness={0.32}
           edgeIntensity={0}

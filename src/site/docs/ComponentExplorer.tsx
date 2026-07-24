@@ -85,7 +85,7 @@ export function ComponentExplorer({ items }: ComponentExplorerProps) {
           <ComponentPreview
             key={selected.slug}
             previewKey={selected.previewKey}
-            className="min-h-[28rem] w-full overflow-hidden rounded-2xl"
+            className="min-h-112 w-full overflow-hidden rounded-2xl "
           />
         </div>
       </div>

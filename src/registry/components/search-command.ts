@@ -1,7 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const exampleCode = `import { useRouter } from "next/navigation";
-import { SearchCommand } from "@/components/ui/search-command";
+const exampleCode = `import { SearchCommand } from "@/components/ui/search-command";
 
 const items = [
   {
@@ -23,14 +22,12 @@ const items = [
 ];
 
 export default function SearchExample() {
-  const router = useRouter();
-
   return (
     <SearchCommand
       items={items}
       shortcut="/"
       triggerLabel="Search documentation"
-      onSelect={(item) => item.href && router.push(item.href)}
+      onSelect={(item) => item.href && window.location.assign(item.href)}
     />
   );
 }`;

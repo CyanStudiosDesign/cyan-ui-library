@@ -199,7 +199,7 @@ export default function Testimonial() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden border-y border-white/10 bg-[#07090a] px-4 py-12 text-white sm:px-6 lg:px-8 lg:py-16">
+    <section className="relative overflow-hidden border-y border-border bg-canvas px-4 py-12 text-fg sm:px-6 lg:px-8 lg:py-16">
       <div className="pointer-events-none absolute top-0 left-1/2 h-52 w-[36rem] -translate-x-1/2 rounded-full bg-secondary/10 blur-3xl" />
 
       <div className="relative mx-auto w-full max-w-7xl">
@@ -207,12 +207,12 @@ export default function Testimonial() {
           <h2 className="text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
             Don&apos;t take our word for it.
           </h2>
-          <p className="mt-3 text-sm leading-6 text-white/60 sm:text-base">
+          <p className="mt-3 text-sm leading-6 text-fg-muted sm:text-base">
             Builders use Cyan UI to move faster without settling for generic.
           </p>
         </header>
 
-        <div className="grid overflow-hidden rounded-3xl border border-white/10 bg-white/10 gap-px md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-2 xl:grid-cols-3">
           {visibleIds.map((id, slotIndex) => {
             const testimonial = testimonials.find((item) => item.id === id);
             if (!testimonial) return null;
@@ -220,7 +220,7 @@ export default function Testimonial() {
             return (
               <article
                 key={slotIndex}
-                className="group relative min-h-44 overflow-hidden bg-[#07090a] p-5 transition-[background-color,box-shadow] duration-300 ease-out hover:z-10 hover:bg-[#101416] hover:shadow-[0_18px_60px_rgba(0,129,163,0.16)] motion-reduce:transition-none sm:p-6 xl:min-h-48"
+                className="group relative min-h-44 overflow-hidden bg-canvas p-5 transition-[background-color,box-shadow] duration-300 ease-out hover:z-10 hover:bg-subtle hover:shadow-[0_18px_60px_color-mix(in_srgb,var(--color-secondary)_16%,transparent)] motion-reduce:transition-none sm:p-6 xl:min-h-48"
                 onMouseEnter={() => {
                   hoveredSlotRef.current = slotIndex;
                 }}
@@ -240,7 +240,7 @@ export default function Testimonial() {
                       aria-hidden="true"
                       className="mb-3 size-4 text-secondary/70 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
                     />
-                    <blockquote className="text-sm leading-relaxed font-medium tracking-[-0.01em] text-white/90 sm:text-base">
+                    <blockquote className="text-sm leading-relaxed font-medium tracking-[-0.01em] text-fg sm:text-base">
                       “{testimonial.quote}”
                     </blockquote>
                   </div>
@@ -249,15 +249,15 @@ export default function Testimonial() {
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         aria-hidden="true"
-                        className={`grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br ${testimonial.avatarClass} text-[0.65rem] font-bold text-white shadow-lg ring-1 ring-white/20`}
+                        className={`grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br ${testimonial.avatarClass} text-[0.65rem] font-bold text-fg-inverse shadow-lg ring-1 ring-border`}
                       >
                         {testimonial.initials}
                       </span>
                       <span className="min-w-0">
-                        <strong className="block truncate text-sm font-medium text-white">
+                        <strong className="block truncate text-sm font-medium text-fg">
                           {testimonial.name}
                         </strong>
-                        <span className="mt-0.5 block truncate text-sm text-white/45">
+                        <span className="mt-0.5 block truncate text-sm text-fg-subtle">
                           {testimonial.handle}
                         </span>
                       </span>
@@ -265,7 +265,7 @@ export default function Testimonial() {
 
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="size-5 shrink-0 translate-y-1 text-white/25 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-secondary group-hover:opacity-100"
+                      className="size-5 shrink-0 translate-y-1 text-fg-subtle opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-secondary group-hover:opacity-100"
                     />
                   </footer>
                 </div>

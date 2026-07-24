@@ -35,7 +35,9 @@ import { NavigationMenu } from "@/components/ui/navigation-menu";
 | --- | --- | --- | --- |
 | `menuItems` | `Record<MenuName, MenuItem[]>` | — | A centralized key-value repository map dictionary housing the structural labels, route endpoints, and detailed descriptions for nested flyout links. |
 | `menus` | `{ label: string; value: MenuName }[]` | — | The top-level root string anchor array used by the tracking logic to map out navigation triggers across the horizontal navigation flex row. |
-| `MenuItem.href` | `string` | — | The strict target internal path destination parameter or anchor tag hash matched automatically against Next.js navigation routers. |
+| `activeHref` | `string` | — | Marks the matching destination as active without coupling the menu to a router. |
+| `linkComponent` | `React.ElementType` | `"a"` | Overrides native anchors with a router adapter that accepts `href`. |
+| `MenuItem.href` | `string` | — | The destination passed to the configured link component. |
 
 ## Accessibility
 
@@ -46,7 +48,7 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 - Components: `button`
 - Shared utilities: `cn`
 - Runtime packages: `clsx`, `tailwind-merge`
-- Peer requirements: `next`, `react`, `tailwindcss`
+- Peer requirements: `react`, `tailwindcss`
 - Source files: `NavigationMenu.tsx`, `NavigationMenuData.ts`, `index.ts`
 
 ## Examples

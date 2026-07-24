@@ -41,7 +41,8 @@ export default function DropdownDemo() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `DropdownItem.href` | `string` | — | Passing a URL path or web destination address automatically converts the option row into an optimized Next.js navigation link. |
+| `Dropdown.linkComponent` | `React.ElementType` | `"a"` | Overrides native anchors with a router adapter that accepts `href`. |
+| `DropdownItem.href` | `string` | — | Renders the item through the configured link component. |
 | `DropdownItem.onClick` | `() => void` | — | The operations callback function executed right before the menu closes itself automatically. |
 | `DropdownItem.disabled` | `boolean` | `false` | Locks down the row option selection, turning it translucent visually, changing the cursor look, and filtering out incoming click events. |
 | `DropdownSub.label` | `string` | — | The row button text that acts as the entry hover point to pop out an accompanying side cascading submenu panel. |
@@ -55,7 +56,7 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 
 - Shared utilities: `cn`
 - Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
-- Peer requirements: `next`, `react`, `tailwindcss`
+- Peer requirements: `react`, `tailwindcss`
 - Source files: `DropdownMenu.tsx`, `index.ts`
 
 ## Examples

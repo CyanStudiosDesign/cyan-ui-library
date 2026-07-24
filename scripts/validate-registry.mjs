@@ -51,7 +51,22 @@ for (const [name, metadata] of Object.entries(dependencies)) {
   for (const sourceFile of metadata.sourceFiles) {
     if (!fs.existsSync(path.join(root, sourceFile))) {
       issues.push(`Missing source file "${sourceFile}" used by "${name}".`);
+      continue;
     }
+
+    const source = read(sourceFile);
+    if (
+      /\bfrom\s+["']next\//.test(source) ||
+      /\brequire\(\s*["']next\//.test(source)
+    ) {
+      issues.push(
+        `Framework-specific Next.js import found in reusable source "${sourceFile}".`,
+      );
+    }
+  }
+
+  if (metadata.peerDependencies.includes("next")) {
+    issues.push(`Reusable component "${name}" declares Next.js as a peer.`);
   }
 
   for (const dependency of [

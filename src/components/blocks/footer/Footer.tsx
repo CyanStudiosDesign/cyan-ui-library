@@ -1,6 +1,4 @@
-import { Poppins, Noto_Serif_Georgian } from "next/font/google";
-import Link from "next/link";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -8,16 +6,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/cn";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const notoSerifGeorgian = Noto_Serif_Georgian({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export interface FooterLink {
   title: string;
@@ -59,6 +47,9 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
   copyrightText?: string;
   inverse?: boolean;
   inverted?: boolean;
+  fontClassName?: string;
+  headingFontClassName?: string;
+  linkComponent?: ElementType;
 }
 
 const defaultFooterData: FooterColumn[] = [
@@ -119,6 +110,9 @@ export const Footer = ({
   copyrightText = `© ${new Date().getFullYear()} Cyan UI. All rights reserved.`,
   inverse,
   inverted,
+  fontClassName,
+  headingFontClassName,
+  linkComponent: LinkComponent = "a",
   className,
   ...props
 }: FooterProps) => {
@@ -129,9 +123,9 @@ export const Footer = ({
   return (
     <footer
       className={cn(
-        poppins.className,
         "w-full min-h-[calc(100vh-30rem)]",
         colors.root,
+        fontClassName,
         className
       )}
       {...props}
@@ -141,6 +135,7 @@ export const Footer = ({
           {logo ??
             (logoSrc ? (
               <>
+                {/* Native image keeps the block compatible with any React framework. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={logoSrc} alt={logoAlt} className="w-64" />
               </>
@@ -172,13 +167,13 @@ export const Footer = ({
               <AccordionContent>
                 <div className={cn("flex flex-col gap-4 pb-5", colors.text)}>
                   {column.items.map((item) => (
-                    <Link
+                    <LinkComponent
                       key={item.title}
                       href={item.link}
                       className="hover:underline cursor-pointer"
                     >
                       {item.title}
-                    </Link>
+                    </LinkComponent>
                   ))}
                 </div>
               </AccordionContent>
@@ -197,13 +192,13 @@ export const Footer = ({
               </p>
               <div className={cn("flex flex-col gap-5 text-md", colors.text)}>
                 {column.items.map((item) => (
-                  <Link
+                  <LinkComponent
                     key={item.title}
                     href={item.link}
                     className="hover:underline cursor-pointer"
                   >
                     {item.title}
-                  </Link>
+                  </LinkComponent>
                 ))}
               </div>
             </div>
@@ -228,9 +223,9 @@ export const Footer = ({
               <div className="flex flex-col gap-1">
                 <h3
                   className={cn(
-                    notoSerifGeorgian.className,
                     "text-2xl font-bold leading-none transition",
-                    colors.cardTitle
+                    colors.cardTitle,
+                    headingFontClassName,
                   )}
                 >
                   {studioCard.name}
@@ -360,13 +355,13 @@ export const Footer = ({
       <div className="px-10 mt-8 pb-10 pt-20">
         <div className={cn("flex  gap-6 gap-y-3 text-sm mb-6", colors.text)}>
           {legalLinks.map((privacy) => (
-            <Link
+            <LinkComponent
               key={privacy.title}
               href={privacy.link}
               className="hover:underline cursor-pointer"
             >
               {privacy.title}
-            </Link>
+            </LinkComponent>
           ))}
         </div>
         <p className={cn("text-sm mb-4", colors.copyright)}>{copyrightText}</p>

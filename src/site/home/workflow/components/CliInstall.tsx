@@ -20,15 +20,15 @@ const pieces = [
 
 export default function CliInstall() {
   return (
-    <article className="group relative flex min-h-[27rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#080a0b] p-6 transition-colors duration-300 hover:bg-[#0d1113] sm:p-8 lg:col-span-7 lg:row-span-2">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(0,129,163,0.13),transparent_38%)] opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+    <article className="group relative flex min-h-[27rem] flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-colors duration-300 hover:bg-subtle sm:p-8 lg:col-span-7 lg:row-span-2">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,color-mix(in_srgb,var(--color-secondary)_13%,transparent),transparent_38%)] opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
 
       <div className="relative flex min-h-64 flex-1 items-center justify-center py-3">
         <svg
           aria-hidden="true"
           viewBox="0 0 640 250"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full text-white/25 transition-colors duration-500 group-hover:text-white/40 sm:block"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full text-fg-subtle transition-colors duration-500 group-hover:text-fg-muted sm:block"
           fill="none"
         >
           <defs>
@@ -59,7 +59,7 @@ export default function CliInstall() {
             )}
           </g>
 
-          <g fill="white" filter="url(#cli-line-glow)">
+          <g className="text-secondary" fill="currentColor" filter="url(#cli-line-glow)">
             {["215,105", "215,125", "215,145", "425,105", "425,125", "425,145"].map(
               (point) => {
                 const [cx, cy] = point.split(",");
@@ -73,7 +73,7 @@ export default function CliInstall() {
           {pieces.slice(0, 3).map(({ label, icon: Icon }) => (
             <span
               key={label}
-              className="flex items-center gap-2 self-start rounded-xl border border-white/10 bg-[#101314]/95 px-3 py-2 text-xs whitespace-nowrap text-white/65 shadow-xl backdrop-blur-sm transition-colors duration-300 group-hover:text-white"
+              className="flex items-center gap-2 self-start rounded-xl border border-border bg-canvas/95 px-3 py-2 text-xs whitespace-nowrap text-fg-muted shadow-xl backdrop-blur-sm transition-colors duration-300 group-hover:text-fg"
             >
               <Icon aria-hidden="true" className="size-3.5 text-secondary" />
               {label}
@@ -85,7 +85,7 @@ export default function CliInstall() {
           {pieces.slice(3).map(({ label, icon: Icon }) => (
             <span
               key={label}
-              className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#101314]/95 px-3 py-2 text-xs whitespace-nowrap text-white/65 shadow-xl backdrop-blur-sm transition-colors duration-300 group-hover:text-white"
+              className="flex items-center gap-2 rounded-xl border border-border bg-canvas/95 px-3 py-2 text-xs whitespace-nowrap text-fg-muted shadow-xl backdrop-blur-sm transition-colors duration-300 group-hover:text-fg"
             >
               <Icon aria-hidden="true" className="size-3.5 text-secondary" />
               {label}
@@ -93,20 +93,20 @@ export default function CliInstall() {
           ))}
         </div>
 
-        <div className="relative z-10 w-full max-w-xs overflow-hidden rounded-2xl border border-white/10 bg-[#0c0f10] shadow-[0_24px_80px_rgba(0,0,0,0.42)] sm:max-w-[19rem]">
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-            <span className="flex items-center gap-2 text-xs text-white/40">
+        <div className="relative z-10 w-full max-w-xs overflow-hidden rounded-2xl border border-border bg-canvas shadow-lg sm:max-w-[19rem]">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <span className="flex items-center gap-2 text-xs text-fg-subtle">
               <Terminal aria-hidden="true" className="size-3.5" />
               terminal
             </span>
-            <Copy aria-hidden="true" className="size-3.5 text-white/25" />
+            <Copy aria-hidden="true" className="size-3.5 text-fg-subtle" />
           </div>
           <div className="space-y-3 p-4 font-mono text-xs sm:text-sm">
-            <p className="text-white/85">
+            <p className="text-fg">
               <span className="mr-2 text-secondary">$</span>
               cyan add command-menu
             </p>
-            <div className="space-y-1.5 text-[0.65rem] text-white/40 sm:text-xs">
+            <div className="space-y-1.5 text-[0.65rem] text-fg-subtle sm:text-xs">
               <p className="flex items-center gap-2">
                 <Check aria-hidden="true" className="size-3.5 text-secondary" />
                 Resolving source dependencies
@@ -115,7 +115,7 @@ export default function CliInstall() {
                 <Check aria-hidden="true" className="size-3.5 text-secondary" />
                 Installing required packages
               </p>
-              <p className="flex items-center gap-2 text-white/65">
+              <p className="flex items-center gap-2 text-fg-muted">
                 <Check aria-hidden="true" className="size-3.5 text-secondary" />
                 Component copied. You own the code.
               </p>
@@ -125,10 +125,10 @@ export default function CliInstall() {
       </div>
 
       <div className="relative mt-6">
-        <h3 className="text-lg font-medium tracking-[-0.02em] text-white sm:text-xl">
+        <h3 className="text-lg font-medium tracking-[-0.02em] text-fg sm:text-xl">
           One command. Editable source.
         </h3>
-        <p className="mt-1.5 text-xs leading-5 text-white/55 sm:text-sm">
+        <p className="mt-1.5 text-xs leading-5 text-fg-muted sm:text-sm">
           Dependencies included. No runtime lock-in.
         </p>
       </div>

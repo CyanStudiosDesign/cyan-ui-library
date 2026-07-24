@@ -136,7 +136,20 @@ export default function CustomFooterDemo() {
       name: "fontClassName",
       type: "string",
       defaultValue: "undefined",
-      description: "Optional font class for matching the source design without coupling the block to next/font.",
+      description: "Optional font class for matching the source design without coupling the block to a framework font loader.",
+    },
+    {
+      name: "headingFontClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Optional font class applied to the studio card heading.",
+    },
+    {
+      name: "linkComponent",
+      type: "React.ElementType",
+      defaultValue: '"a"',
+      description:
+        "Overrides native navigation anchors with a router adapter that accepts href.",
     },
     {
       name: "copyrightText",

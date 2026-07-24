@@ -31,7 +31,7 @@ export default function RootLayout({
             sectionLinks={sectionLinks}
           />
 
-          <main className="relative bg-black pt-20">{children}</main>
+          <main className="relative bg-canvas pt-20 text-fg">{children}</main>
         </ThemeProvider>
       </body>
     </html>

@@ -69,6 +69,6 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 
 - **Multi-Level Complete Path:** A standard navigation stream demonstrating multiple layout items linked in sequence to represent an explicit product path structure.
 - **Collapsed Paths and Custom Separators:** A compressed navigation tree arrangement utilizing an ellipsis spacer panel element alongside custom text separators to handle deep layouts safely.
-- **Next.js Slot Link Integration:** Demonstrates slot forwarding mechanics utilizing the asChild property attribute to merge properties natively with custom framework routers.
+- **Custom Router Link Integration:** Demonstrates slot forwarding mechanics with a custom router-compatible link component.
 
 Interactive examples: [Breadcrumb documentation](/docs/component/breadcrumb).

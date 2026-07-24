@@ -21,7 +21,7 @@ export const themeToggleDoc: ComponentDoc = {
     command: "cyan add theme-toggle",
     manual: [
       "Copy the theme-toggle component file directly into your local components/ui directory.",
-      "Ensure you have a valid ThemeProvider initialized at the root layout level of your Next.js application tree.",
+      "Ensure a valid ThemeProvider is initialized near the root of your React application.",
     ],
   },
 
@@ -57,5 +57,18 @@ export default function ThemeToggleVariantsGroup() {
     },
   ],
 
-  props: [],
+  props: [
+    {
+      name: "className",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Adds custom classes to the theme toggle button.",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: "Generated from the target theme",
+      description: "Overrides the accessible label announced for the button.",
+    },
+  ],
 };

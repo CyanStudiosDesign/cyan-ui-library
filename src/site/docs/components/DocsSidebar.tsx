@@ -170,6 +170,7 @@ export function DocsSidebar({ sections }: DocsSidebarProps) {
           onScroll={saveScrollPosition}
           sections={sidebarSections}
           title="Docs"
+          linkComponent={Link}
         />
       </>
     </SidebarProvider>

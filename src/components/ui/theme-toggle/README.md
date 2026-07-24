@@ -11,7 +11,7 @@ cyan add theme-toggle
 Manual setup:
 
 - Copy the theme-toggle component file directly into your local components/ui directory.
-- Ensure you have a valid ThemeProvider initialized at the root layout level of your Next.js application tree.
+- Ensure a valid `ThemeProvider` is initialized near the root of your React application.
 
 ## Import
 
@@ -38,7 +38,12 @@ export default function ThemeToggleDemo() {
 
 ## API
 
-The public prop contract is exported as `ThemeToggleProps` when the component accepts props. Provider hooks and compound subcomponents are exported from the same directory barrel.
+`ThemeToggleProps` extends the native button attributes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | `undefined` | Adds custom classes to the button. |
+| `aria-label` | `string` | Generated from the target theme | Overrides the accessible button label. |
 
 ## Accessibility
 
@@ -47,7 +52,8 @@ Choose semantic surrounding markup, preserve sufficient color contrast, and prov
 ## Dependencies
 
 - Providers: `theme-provider`
-- Runtime packages: `lucide-react`
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
 - Peer requirements: `react`, `tailwindcss`
 - Source files: `ThemeToggle.tsx`, `index.ts`
 

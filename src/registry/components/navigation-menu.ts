@@ -45,9 +45,23 @@ export const navigationMenuDoc: ComponentDoc = {
       description: "The top-level root string anchor array used by the tracking logic to map out navigation triggers across the horizontal navigation flex row.",
     },
     {
+      name: "activeHref",
+      type: "string",
+      description:
+        "Marks the matching destination as active without coupling the menu to a router.",
+    },
+    {
+      name: "linkComponent",
+      type: "React.ElementType",
+      defaultValue: '"a"',
+      description:
+        "Overrides native anchors with a router adapter that accepts href.",
+    },
+    {
       name: "MenuItem.href",
       type: "string",
-      description: "The strict target internal path destination parameter or anchor tag hash matched automatically against Next.js navigation routers.",
+      description:
+        "The destination passed to the configured link component.",
     },
   ],
 };

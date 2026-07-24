@@ -8,6 +8,7 @@ import { BookOpen, Box, Boxes, Search, Sparkles, Type } from "lucide-react";
 import SearchCommand, {
   type SearchCommandItem,
 } from "@/components/ui/search-command";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import GooeyNav from "@/site/navigation/gooey-nav";
 import type { NavigationItem } from "@/registry/navigation";
 
@@ -178,9 +179,10 @@ export default function Navbar({
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-20 border-b text-white transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
+      data-theme={pathname === "/" ? "dark" : undefined}
+      className={`fixed inset-x-0 top-0 z-50 h-20 border-b text-fg transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
         scrolled
-          ? "border-white/[0.06] bg-[#07090b]/95 shadow-lg shadow-black/10 backdrop-blur-xl"
+          ? "border-border bg-surface/95 shadow-lg backdrop-blur-xl"
           : "border-transparent bg-transparent backdrop-blur-none"
       }`}
     >
@@ -188,7 +190,7 @@ export default function Navbar({
         <Link
           href="/"
           aria-label="Cyan UI home"
-          className="flex shrink-0 items-center gap-2 text-white transition-opacity hover:opacity-80"
+          className="flex shrink-0 items-center gap-2 text-fg transition-opacity hover:opacity-80"
         >
           <CyanMark />
           <span className="text-[21px] font-bold tracking-[-0.04em]">
@@ -218,14 +220,14 @@ export default function Navbar({
             onSelect={(item) => {
               if (item.href) router.push(item.href);
             }}
-            triggerClassName="w-10 justify-center border-white/15 bg-white/[0.04] px-0 text-white/65 hover:bg-white/[0.08] hover:text-white sm:w-auto sm:justify-start sm:px-3"
-            panelClassName="border-white/10 bg-[#0d0f12] text-white"
-            overlayClassName="bg-black/75"
+            triggerClassName="w-10 justify-center border-border bg-surface/80 px-0 text-fg-muted hover:bg-subtle hover:text-fg sm:w-auto sm:justify-start sm:px-3"
+            panelClassName="border-border bg-surface text-fg"
+            overlayClassName="bg-overlay"
             trigger={
               <>
                 <Search aria-hidden="true" className="size-4 shrink-0" />
                 <span className="hidden text-sm sm:inline">Search docs</span>
-                <kbd className="ml-2 hidden rounded-md border border-white/10 bg-black/20 px-1.5 py-0.5 font-mono text-[0.65rem] text-white/45 sm:inline">
+                <kbd className="ml-2 hidden rounded-md border border-border bg-subtle px-1.5 py-0.5 font-mono text-[0.65rem] text-fg-subtle sm:inline">
                   /
                 </kbd>
               </>
@@ -233,9 +235,13 @@ export default function Navbar({
           />
         </div>
 
+        {pathname !== "/" ? (
+          <ThemeToggle className="ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-border bg-surface/80 p-0 text-fg-muted hover:bg-subtle hover:text-fg" />
+        ) : null}
+
         <a
           href="https://github.com/CyanStudiosDesign/Npx_Cyan_Packages"
-          className="ml-5 hidden items-center gap-2 text-[15px] text-white/80 transition-colors hover:text-white lg:inline-flex"
+          className="ml-5 hidden items-center gap-2 text-[15px] text-fg-muted transition-colors hover:text-fg lg:inline-flex"
         >
           <GithubIcon />
           <span>Star Us</span>
@@ -245,26 +251,26 @@ export default function Navbar({
           <details className="group relative">
             <summary
               aria-label="Open navigation menu"
-              className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white/85 transition hover:bg-white/[0.06] [&::-webkit-details-marker]:hidden"
+              className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-border text-fg transition hover:bg-subtle [&::-webkit-details-marker]:hidden"
             >
               <MenuIcon />
             </summary>
 
-            <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f12]/98 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl">
+            <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-2xl border border-border bg-surface/95 p-2 text-fg shadow-lg backdrop-blur-xl">
               <nav aria-label="Mobile navigation" className="flex flex-col">
                 {navigation.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="rounded-xl px-4 py-3 text-sm text-white/75 transition hover:bg-white/[0.06] hover:text-white"
+                    className="rounded-xl px-4 py-3 text-sm text-fg-muted transition hover:bg-subtle hover:text-fg"
                   >
                     {item.label}
                   </Link>
                 ))}
-                <div className="my-2 h-px bg-white/10" />
+                <div className="my-2 h-px bg-border" />
                 <a
                   href="https://github.com"
-                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-white/75 transition hover:bg-white/[0.06] hover:text-white"
+                  className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-fg-muted transition hover:bg-subtle hover:text-fg"
                 >
                   <GithubIcon />
                   Star Us

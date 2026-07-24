@@ -315,6 +315,12 @@
 ───────────────────────────────────────── */
 
 @layer base {
+  html:has([data-home-page]),
+  body:has([data-home-page]),
+  [data-home-page] {
+    overscroll-behavior-y: none;
+  }
+
   h1 {
     font-family: var(--font-heading-one), system-ui, sans-serif;
   }

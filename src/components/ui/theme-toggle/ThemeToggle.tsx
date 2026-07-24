@@ -2,17 +2,38 @@
 "use client";
 
 import { useTheme } from "@/components/providers/theme";
+import { cn } from "@/lib/cn";
 import { Moon, Sun } from "lucide-react";
+import type { ButtonHTMLAttributes } from "react";
 
-export function ThemeToggle() {
+export type ThemeToggleProps = ButtonHTMLAttributes<HTMLButtonElement>;
+
+export function ThemeToggle({
+  className,
+  onClick,
+  "aria-label": ariaLabel,
+  ...props
+}: ThemeToggleProps) {
   const { theme, setTheme } = useTheme();
   const isDark = theme === "dark";
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="border border-border rounded-radius p-2 text-fg-muted hover:text-fg hover:bg-subtle transition-colors focus-ring-visible"
-      aria-label="Toggle theme"
+      {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) {
+          setTheme(isDark ? "light" : "dark");
+        }
+      }}
+      className={cn(
+        "focus-ring-visible rounded-radius border border-border p-2 text-fg-muted transition-colors hover:bg-subtle hover:text-fg",
+        className,
+      )}
+      aria-label={
+        ariaLabel ?? `Switch to ${isDark ? "light" : "dark"} theme`
+      }
+      title={`Switch to ${isDark ? "light" : "dark"} theme`}
       type="button"
     >
       {isDark ? (

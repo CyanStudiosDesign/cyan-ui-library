@@ -11,7 +11,7 @@ cyan add avatar
 Manual setup:
 
 - Copy the avatar-profile component file into your local components/ui directory.
-- Make sure you have Next.js image configurations enabled and global CSS tokens set up.
+- Ensure the shared `cn` utility and global design tokens are available.
 
 ## Import
 
@@ -45,6 +45,8 @@ export default function AvatarDemo() {
 | `imageAlt` | `string` | — | Alternative text describing the picture. Crucial for screen readers and accessibility tools. |
 | `fallbackText` | `string` | — | The letters or symbol (usually 1 to 3 initials) to show inside the circle if the photo breaks or isn't uploaded. |
 | `className` | `string` | `undefined` | Custom style rules passed onto the outer element wrapper to override structural sizing parameters. |
+| `imageClassName` | `string` | `undefined` | Custom classes applied to the native image element. |
+| `imageProps` | `React.ImgHTMLAttributes<HTMLImageElement>` | `undefined` | Additional native image attributes. |
 
 ## Accessibility
 
@@ -52,7 +54,9 @@ Choose semantic surrounding markup, preserve sufficient color contrast, and prov
 
 ## Dependencies
 
-- Peer requirements: `next`, `react`, `tailwindcss`
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
 - Source files: `AvatarProfile.tsx`, `index.ts`
 
 ## Examples

@@ -7,18 +7,20 @@ import React, {
   useRef,
   useEffect,
   ReactNode,
+  ElementType,
 } from "react";
-import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { ChevronRight } from "lucide-react";
 
 interface DropdownContextType {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
+  LinkComponent: ElementType;
 }
 
 export interface DropdownProps {
   children: ReactNode;
+  linkComponent?: ElementType;
 }
 export interface DropdownTriggerProps {
   children: ReactNode;
@@ -70,7 +72,10 @@ const useDropdown = () => {
 // ==========================================
 // Main Dropdown Provider
 // ==========================================
-export function Dropdown({ children }: DropdownProps) {
+export function Dropdown({
+  children,
+  linkComponent: LinkComponent = "a",
+}: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -96,7 +101,7 @@ export function Dropdown({ children }: DropdownProps) {
   }, []);
 
   return (
-    <DropdownContext.Provider value={{ isOpen, setIsOpen }}>
+    <DropdownContext.Provider value={{ isOpen, setIsOpen, LinkComponent }}>
       <div className="relative inline-block text-left" ref={containerRef}>
         {children}
       </div>
@@ -180,7 +185,7 @@ export function DropdownItem({
   className = "",
   disabled = false,
 }: DropdownItemProps) {
-  const { setIsOpen } = useDropdown();
+  const { setIsOpen, LinkComponent } = useDropdown();
 
   const combinedStyles = cn(
     "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg transition-colors text-left",
@@ -201,14 +206,14 @@ export function DropdownItem({
 
   if (href && !disabled) {
     return (
-      <Link
+      <LinkComponent
         href={href}
         className={combinedStyles}
         onClick={handleClick}
         role="menuitem"
       >
         {children}
-      </Link>
+      </LinkComponent>
     );
   }
 

@@ -43,7 +43,9 @@ export default function FooterDemo() {
 | `studioCard` | `{ name: string; description: string; link: string }` | `Cyan UI card` | Large call-to-action card shown near the social links. |
 | `socialLinks / iconsLink` | `{ linkedIn?: string; x?: string; X?: string; instagram?: string }` | `{}` | Social profile links. iconsLink is supported as an alias from the original snippet. |
 | `legalLinks` | `FooterLink[]` | `Privacy, Terms, License` | Legal links rendered in the bottom row. |
-| `fontClassName` | `string` | `undefined` | Optional font class for matching the source design without coupling the block to next/font. |
+| `fontClassName` | `string` | `undefined` | Optional font class for matching the source design without coupling the block to a framework font loader. |
+| `headingFontClassName` | `string` | `undefined` | Optional font class applied to the studio card heading. |
+| `linkComponent` | `React.ElementType` | `"a"` | Overrides native anchors with a router adapter that accepts `href`. |
 | `copyrightText` | `string` | `current year copyright` | Small copyright text rendered under the legal links. |
 
 ## Accessibility
@@ -55,7 +57,7 @@ Choose semantic surrounding markup, preserve sufficient color contrast, and prov
 - Components: `accordion`
 - Shared utilities: `cn`
 - Runtime packages: `clsx`, `tailwind-merge`
-- Peer requirements: `next`, `react`, `tailwindcss`
+- Peer requirements: `react`, `tailwindcss`
 - Source files: `Footer.tsx`, `index.ts`
 
 ## Examples

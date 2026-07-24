@@ -139,8 +139,8 @@ export default function CollapsedBreadcrumbDemo() {
     },
     {
       id: "aschild-linkage",
-      title: "Next.js Slot Link Integration",
-      description: "Demonstrates slot forwarding mechanics utilizing the asChild property attribute to merge properties natively with custom framework routers.",
+      title: "Custom Router Link Integration",
+      description: "Demonstrates slot forwarding mechanics with a custom router-compatible link component.",
       previewKey: "breadcrumb-aschild",
       code: `import {
   Breadcrumb,
@@ -150,7 +150,11 @@ export default function CollapsedBreadcrumbDemo() {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import Link from "next/link";
+import { forwardRef } from "react";
+
+const RouterLink = forwardRef(function RouterLink(props, ref) {
+  return <a ref={ref} {...props} />;
+});
 
 export default function AsChildBreadcrumbDemo() {
   return (
@@ -158,7 +162,7 @@ export default function AsChildBreadcrumbDemo() {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="/dashboard">Dashboard</Link>
+            <RouterLink href="/dashboard">Dashboard</RouterLink>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>→</BreadcrumbSeparator>

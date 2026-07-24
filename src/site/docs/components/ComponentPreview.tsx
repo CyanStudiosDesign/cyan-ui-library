@@ -19,8 +19,8 @@ export function ComponentPreview({
     return (
       <div
         className={cn(
-          "flex min-h-72 items-center justify-center rounded-lg border border-border bg-surface",
-          className,
+          "flex min-h-72 items-center  justify-center rounded-lg border border-border bg-surface",
+          className
         )}
       >
         <p className="text-sm text-fg-muted">
@@ -34,7 +34,7 @@ export function ComponentPreview({
     <div
       className={cn(
         "flex min-h-72 items-center justify-center rounded-lg border border-border bg-canvas p-8",
-        className,
+        className
       )}
     >
       <Suspense fallback={<PreviewLoading />}>

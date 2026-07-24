@@ -46,7 +46,7 @@ export default function MarqueeVariantsGroup() {
       <div className="flex flex-col gap-2">
         <span className="text-xs font-semibold text-fg-muted">Standard Flat Ribbon</span>
         <Marquee speed={1.5} gap={48} className="bg-surface border-y border-border py-4">
-          <span className="text-lg font-bold uppercase tracking-wider text-fg mx-4">Continuous Scrolling Stream</span>
+          <span className="text-lg font-bold uppercase tracking-wider text-fg">Continuous Scrolling Stream</span>
           <span className="text-lg text-primary">✦</span>
         </Marquee>
       </div>
@@ -60,7 +60,7 @@ export default function MarqueeVariantsGroup() {
           speed={2.5}
           pauseOnHover
           gap={60}
-          className="bg-primary text-white py-4 font-semibold shadow-md"
+          className="bg-primary text-primary-fg py-4 font-semibold shadow-md"
         >
           <span className="text-xl uppercase tracking-widest">Interactive Motion Track</span>
           <span className="text-xl">⚡</span>

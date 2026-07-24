@@ -24,8 +24,7 @@ import { SearchCommand } from "@/components/ui/search-command";
 ## Usage
 
 ```tsx
-import { useRouter } from "next/navigation";
-import SearchCommand from "@/components/ui/search-command/SearchCommand";
+import { SearchCommand } from "@/components/ui/search-command";
 
 const items = [
   {
@@ -47,14 +46,12 @@ const items = [
 ];
 
 export default function SearchExample() {
-  const router = useRouter();
-
   return (
     <SearchCommand
       items={items}
       shortcut="/"
       triggerLabel="Search documentation"
-      onSelect={(item) => item.href && router.push(item.href)}
+      onSelect={(item) => item.href && window.location.assign(item.href)}
     />
   );
 }

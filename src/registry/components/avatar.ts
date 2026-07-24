@@ -22,7 +22,7 @@ export const avatarProfileDoc: ComponentDoc = {
     command: "cyan add avatar",
     manual: [
       "Copy the avatar-profile component file into your local components/ui directory.",
-      "Make sure you have Next.js image configurations enabled and global CSS tokens set up.",
+      "Ensure the shared cn utility and global design tokens are available.",
     ],
   },
 
@@ -123,6 +123,18 @@ export default function AvatarStatesGroup() {
       defaultValue: "undefined",
       description:
         "Custom style rules passed onto the outer element wrapper to override structural sizing parameters.",
+    },
+    {
+      name: "imageClassName",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Custom classes applied to the native image element.",
+    },
+    {
+      name: "imageProps",
+      type: "React.ImgHTMLAttributes<HTMLImageElement>",
+      defaultValue: "undefined",
+      description: "Additional native image attributes.",
     },
   ],
 };

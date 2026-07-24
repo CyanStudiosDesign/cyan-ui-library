@@ -50,6 +50,7 @@ export default function SidebarDemo() {
 | `modelsOpen` | `boolean` | — | Governs whether the nested platform models category (Genesis, Explorer, Quantum) links are visible. |
 | `docsOpen` | `boolean` | — | Governs whether the nested documentation category walkthrough items are slides open. |
 | `settingsOpen` | `boolean` | — | Governs whether the nested application configuration links (General, Billing) are slides open. |
+| `linkComponent` | `React.ElementType` | `"a"` | Overrides native anchors with a router adapter that accepts `href`. |
 
 ## Accessibility
 
@@ -60,7 +61,7 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 - Providers: `sidebar-provider`
 - Shared utilities: `cn`
 - Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
-- Peer requirements: `next`, `react`, `tailwindcss`
+- Peer requirements: `react`, `tailwindcss`
 - Source files: `Sidebar.tsx`, `index.ts`
 
 ## Examples

@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -11,6 +10,13 @@ import {
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
 } from "@/components/ui/breadcrumb";
+
+const RouterLink = React.forwardRef<
+  HTMLAnchorElement,
+  React.ComponentPropsWithoutRef<"a">
+>(function RouterLink(props, ref) {
+  return <a ref={ref} {...props} />;
+});
 
 export function BreadcrumbDefaultPreview() {
   return (
@@ -89,7 +95,7 @@ export function BreadcrumbAsChildPreview() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/dashboard">Dashboard</Link>
+              <RouterLink href="/dashboard">Dashboard</RouterLink>
             </BreadcrumbLink>
           </BreadcrumbItem>
           

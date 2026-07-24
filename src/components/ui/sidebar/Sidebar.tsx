@@ -1,7 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { forwardRef, type ComponentType, type UIEventHandler } from "react";
+import {
+  forwardRef,
+  type ComponentType,
+  type ElementType,
+  type Ref,
+  type UIEventHandler,
+} from "react";
 import {
   PanelLeft,
   ChevronRight,
@@ -34,6 +39,7 @@ export type SidebarProps = {
   contentClassName?: string;
   onScroll?: UIEventHandler<HTMLElement>;
   showHeader?: boolean;
+  linkComponent?: ElementType;
 };
 
 const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
@@ -46,6 +52,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     contentClassName,
     onScroll,
     showHeader = true,
+    linkComponent: LinkComponent = "a",
   },
   ref,
 ) {
@@ -122,7 +129,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
 
           {/* Navigation Action Container */}
           <div
-            ref={ref as React.Ref<HTMLDivElement>}
+            ref={ref as Ref<HTMLDivElement>}
             onScroll={onScroll}
             className={cn(
               "no-scrollbar min-h-0 flex-1 overflow-y-auto bg-canvas p-2 pt-0 sm:p-3",
@@ -150,7 +157,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                         const isActive = activeHref === item.href;
 
                         return (
-                          <Link
+                          <LinkComponent
                             key={item.href}
                             href={item.href}
                             aria-current={isActive ? "page" : undefined}
@@ -174,7 +181,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
                             {!collapsed && (
                               <span className="truncate">{item.title}</span>
                             )}
-                          </Link>
+                          </LinkComponent>
                         );
                       })}
                     </div>
