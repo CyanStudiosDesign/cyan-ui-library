@@ -3,7 +3,7 @@
 import { BookOpen, Box, Palette } from "lucide-react";
 import SearchCommand, {
   type SearchCommandItem,
-} from "@/components/ui/search-command/SearchCommand";
+} from "@/components/ui/search-command";
 
 const exampleItems: SearchCommandItem[] = [
   {

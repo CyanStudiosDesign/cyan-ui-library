@@ -4,7 +4,7 @@ import React, { useState, useId } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-interface CheckboxProps extends Omit<React.ComponentPropsWithRef<"button">, "onChange"> {
+export interface CheckboxProps extends Omit<React.ComponentPropsWithRef<"button">, "onChange"> {
   checked?: boolean;
   defaultChecked?: boolean;
   onChange?: (checked: boolean) => void;

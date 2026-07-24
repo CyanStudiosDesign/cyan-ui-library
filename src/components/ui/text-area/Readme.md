@@ -1,99 +1,58 @@
-# Textarea
+# Text Area
 
-An auto-resizing textarea component that grows with the content up to a maximum height, then switches to a scrollable state. Built with `forwardRef` and accepts all standard textarea props.
+A multiline text input component that automatically expands its height to fit the text typed inside it, capped at a maximum layout threshold limit.
+
+## Installation
+
+```bash
+cyan add text-area
+```
+
+Manual setup:
+
+- Copy the textarea component file directly into your local components/ui directory.
+- Verify that your local theme definitions include the core border, bg-canvas, and text-fg-muted design token variables.
 
 ## Import
 
-```tsx
-import { Textarea } from "@/components/ui/text-area/TextArea";
-```
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Textarea />
+import { TextArea } from "@/components/ui/text-area";
 ```
 
-## With Placeholder and onChange
+## Usage
 
 ```tsx
-<Textarea
-  placeholder="Write something..."
-  onChange={(e) => console.log(e.target.value)}
-/>
+export default function TextareaDemo() {
+  return (
+    <div className="w-full max-w-xl rounded-xl border border-border bg-surface p-6 mx-auto">
+      <TextArea />
+    </div>
+  );
+}
 ```
 
-## Disabled State
+## API
 
-```tsx
-<Textarea disabled placeholder="Not editable" />
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `"Type your message here..."` | The ghost background description copy visible in the text block before the user types a value. |
+| `className` | `string` | `undefined` | Custom style override strings passed directly onto the underlying HTML textarea element via the standard cn() merge tool. |
 
-## Controlled Usage
+## Accessibility
 
-```tsx
-const [value, setValue] = useState("");
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
 
-<Textarea value={value} onChange={(e) => setValue(e.target.value)} />;
-```
+## Dependencies
 
-## With Ref
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `TextArea.tsx`, `index.ts`
 
-```tsx
-const ref = useRef<HTMLTextAreaElement>(null);
+## Examples
 
-<Textarea ref={ref} placeholder="Focused externally" />;
-```
+- **Default Text Area Box:** Standard multiline auto-expanding field framework embedded inside an enclosed surface panel canvas.
 
-## Props
-
-## Textarea
-
-`Textarea` accepts all standard `textarea` HTML attributes.
-
-| Prop          | Type                             | Default                       | Description                                                                           |
-| ------------- | -------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------- |
-| `placeholder` | `string`                         | `"Type your message here..."` | Placeholder text shown when the textarea is empty.                                    |
-| `disabled`    | `boolean`                        | `false`                       | Disables the textarea. Applies reduced opacity and `not-allowed` cursor.              |
-| `className`   | `string`                         | `undefined`                   | Adds custom classes to the textarea element.                                          |
-| `onChange`    | `ChangeEventHandler`             | `undefined`                   | Fires on every keystroke. Height adjustment runs before calling the external handler. |
-| `ref`         | `RefObject<HTMLTextAreaElement>` | `undefined`                   | Forwards a ref to the underlying textarea element.                                    |
-
-## Auto-resize Behavior
-
-The textarea starts at `rows={1}` and grows automatically as the user types. Once the content height reaches **200px**, the textarea stops growing and becomes scrollable instead.
-
-```tsx
-// Below 200px → height tracks content, overflow hidden
-// At or above 200px → height locked at 200px, overflow-y auto
-```
-
-Height is recalculated on every `onChange` event and once on mount via `useEffect`.
-
-## Styling
-
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-canvas`
-- `--color-border`
-- `--color-fg`
-- `--color-fg-muted`
-- `--color-ring`
-- `--shadow-inner`
-- `--radius-xl`
-
-The textarea is always `w-full min-h-11 max-h-50` with `resize-none`. Focus state uses `focus:ring-2 focus:ring-ring focus:border-ring/30`.
-
-```tsx
-// To change the max height, update both the JS threshold and the Tailwind class
-const maxHeight = 240; // JS threshold
-className = "max-h-60"; // Tailwind class
-```
-
-## Notes
-
-- `Textarea` is a `"use client"` component and must run in the browser.
-- The component uses an internal ref by default. If you pass an external `ref` via `forwardRef`, it takes precedence.
-- `resize-none` is set on the textarea — manual resizing is disabled since height is managed programmatically.
-- The scrollbar is hidden via `no-scrollbar` even when the textarea is in the scrollable state.
-- The `cn()` utility from `@/lib/cn` is required.
+Interactive examples: [Text Area documentation](/docs/component/text-area).

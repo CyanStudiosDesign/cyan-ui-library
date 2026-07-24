@@ -1,5 +1,5 @@
 import type { ComponentDoc } from "@/registry/types";
-import { Text } from "@/components/ui/typography/Typography";
+import { Text } from "@/components/ui/typography";
 import { CodeBlock } from "./CodeBlock";
 import { ComponentPreview } from "./ComponentPreview";
 import { CompositionTree } from "./CompositionTree";

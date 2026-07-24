@@ -1,7 +1,7 @@
 import type { ComponentDoc } from "@/registry/types";
 
 const defaultExampleCode = `import * as React from "react";
-import Pagination from "@/components/ui/pagination/Pagination";
+import { Pagination } from "@/components/ui/pagination";
 
 export default function PaginationDemo() {
   const [currentPage, setCurrentPage] = React.useState(1);
@@ -31,7 +31,7 @@ export const paginationDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Pagination from "@/components/ui/pagination/Pagination";`,
+    importCode: `import { Pagination } from "@/components/ui/pagination";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -44,7 +44,7 @@ export const paginationDoc: ComponentDoc = {
       description: "Standard page layout tracking dead-center row alignments across a 10-page dataset.",
       previewKey: "pagination-default",
       code: `import * as React from "react";
-import Pagination from "@/components/ui/pagination/Pagination";
+import { Pagination } from "@/components/ui/pagination";
 
 export default function PaginationDefaultDemo() {
   const [currentPage, setCurrentPage] = React.useState(1);
@@ -66,7 +66,7 @@ export default function PaginationDefaultDemo() {
       description: "An enclosed layout displaying a truncated 5-page setup paired with instructional status titles.",
       previewKey: "pagination-small",
       code: `import * as React from "react";
-import Pagination from "@/components/ui/pagination/Pagination";
+import { Pagination } from "@/components/ui/pagination";
 
 export default function PaginationSmallDemo() {
   const [currentPage, setCurrentPage] = React.useState(3);

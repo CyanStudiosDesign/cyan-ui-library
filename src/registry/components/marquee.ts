@@ -1,6 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `import Marquee from "@/components/ui/marquee";
+const defaultExampleCode = `import { Marquee } from "@/components/ui/marquee";
 
 export default function MarqueeDemo() {
   return (
@@ -25,7 +25,7 @@ export const marqueeDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Marquee from "@/components/ui/marquee";`,
+    importCode: `import { Marquee } from "@/components/ui/marquee";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -37,7 +37,7 @@ export const marqueeDoc: ComponentDoc = {
       title: "Motion Layout Configurations",
       description: "Bundled layouts displaying flat horizontal scrolling ribbons alongside angled scroll-reactive display choices.",
       previewKey: "marquee-variants",
-      code: `import Marquee from "@/components/ui/marquee";
+      code: `import { Marquee } from "@/components/ui/marquee";
 
 export default function MarqueeVariantsGroup() {
   return (
@@ -75,7 +75,7 @@ export default function MarqueeVariantsGroup() {
       title: "Flow Alignment Directions",
       description: "Examples covering opposite streaming alignment directions in one clustered block.",
       previewKey: "marquee-directions",
-      code: `import Marquee from "@/components/ui/marquee";
+      code: `import { Marquee } from "@/components/ui/marquee";
 
 export default function MarqueeDirectionsGroup() {
   return (

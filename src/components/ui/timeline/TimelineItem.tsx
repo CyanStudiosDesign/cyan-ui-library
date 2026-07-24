@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-interface TimelineItemProps {
+export interface TimelineItemProps {
   title: string;
   date: string;
   dateTime?: string;

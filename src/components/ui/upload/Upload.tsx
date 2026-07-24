@@ -28,7 +28,7 @@ export interface UploadFile {
   size?: string;
 }
 
-interface UploadProps {
+export interface UploadProps {
   files: UploadFile[];
   onRemove?: (id: string) => void;
   onRetry?: (id: string) => void;
@@ -55,7 +55,7 @@ export function Upload({
   );
 }
 
-interface UploadItemProps {
+export interface UploadItemProps {
   file: UploadFile;
   onRemove?: (id: string) => void;
   onRetry?: (id: string) => void;

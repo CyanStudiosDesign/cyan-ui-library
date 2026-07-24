@@ -1,17 +1,39 @@
-# FieldLabel
+# Field Label
 
-A simple, accessible form label component that wraps the native `<label>` element with consistent typography and spacing.
+A simple text label for form inputs. It connects directly with inputs using native HTML attributes to help screen readers and ensure proper spacing across all your forms.
+
+## Installation
+
+```bash
+cyan add field-label
+```
+
+Manual setup:
+
+- Copy the field-label component file directly into your local components/ui directory.
+- Ensure your global theme definitions include the core text-fg system color variable mapping.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { FieldLabel } from "@/components/ui/field-label";
+```
 
 ## Usage
 
 ```tsx
-import { FieldLabel } from "./FieldLabel";
-
-export default function Example() {
+export default function FieldLabelDemo() {
   return (
-    <div>
-      <FieldLabel htmlFor="email">Email address</FieldLabel>
-      <input id="email" type="email" />
+    <div className="w-full max-w-sm space-y-1.5 p-4 bg-surface border border-border rounded-xl shadow-sm">
+      <FieldLabel htmlFor="user-email">Email Address</FieldLabel>
+      <input
+        id="user-email"
+        type="email"
+        placeholder="name@example.com"
+        className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-primary transition-colors"
+      />
     </div>
   );
 }
@@ -19,32 +41,25 @@ export default function Example() {
 
 ## API
 
-### `<FieldLabel>`
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `htmlFor` | `string` | — | The unique ID of the input field this label belongs to. Clicking the text will automatically place focus onto that linked element. |
+| `children` | `React.ReactNode` | — | The string text, description, or indicator symbols to display inside the label boundary. |
+| `className` | `string` | `undefined` | Custom style rules appended to the element wrapper layer using the standard cn() template utility. |
 
-| Prop        | Type              | Required | Description                            |
-| ----------- | ----------------- | -------- | -------------------------------------- |
-| `children`  | `React.ReactNode` | Yes      | Label text or content                  |
-| `htmlFor`   | `string`          | Yes      | ID of the associated form element      |
-| `className` | `string`          | No       | Additional classes to merge via `cn()` |
+## Accessibility
 
-## Default Styles
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
 
-The component applies the following Tailwind classes by default:
+## Dependencies
 
-| Class         | Effect                                   |
-| ------------- | ---------------------------------------- |
-| `block`       | Renders as a block element               |
-| `text-sm`     | Small font size                          |
-| `font-medium` | Medium font weight                       |
-| `text-fg`     | Foreground text color (design token)     |
-| `mb-1.5`      | Bottom margin to space it from its input |
-| `select-none` | Prevents accidental text selection       |
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `FieldLabel.tsx`, `index.ts`
 
-Additional classes passed via `className` are merged using [`cn()`](https://github.com/shadcn-ui/ui/blob/main/apps/www/lib/utils.ts) and will override defaults where there is a conflict.
+## Examples
 
-## Requirements
+- **Form Field Pairings:** Bundled layouts showing standard text input fields alongside custom utility styling variants.
 
-- React 18+
-- Tailwind CSS
-- `cn` utility from `@/lib/cn` (e.g. `clsx` + `tailwind-merge`)
-- `text-fg` color defined in your Tailwind theme
+Interactive examples: [Field Label documentation](/docs/component/field-label).

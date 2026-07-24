@@ -9,7 +9,7 @@ const defaultExampleCode = `import {
   Plus,
   X,
 } from "lucide-react";
-import Badge from "@/components/ui/badge/Badge";
+import { Badge } from "@/components/ui/badge";
 
 export default function BadgeDemo() {
   return (
@@ -54,7 +54,7 @@ export const badgeDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Badge from "@/components/ui/badge/Badge";`,
+    importCode: `import { Badge } from "@/components/ui/badge";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -66,7 +66,7 @@ export const badgeDoc: ComponentDoc = {
       title: "Color Meanings and Style Weights",
       description: "A showcase grouping basic background colors next to their style variations (Solid fills, Subtle backgrounds, or clean Outlines).",
       previewKey: "badge-colors-styles",
-      code: `import Badge from "@/components/ui/badge/Badge";
+      code: `import { Badge } from "@/components/ui/badge";
 
 export default function BadgeStylesGroup() {
   return (
@@ -101,7 +101,7 @@ export default function BadgeStylesGroup() {
       title: "Sizing Options and Disabled State",
       description: "Bundled examples illustrating the small, medium, large, and extra-large layouts alongside the grayed-out locked view.",
       previewKey: "badge-sizes-states",
-      code: `import Badge from "@/components/ui/badge/Badge";
+      code: `import { Badge } from "@/components/ui/badge";
 
 export default function BadgeSizesGroup() {
   return (
@@ -133,7 +133,7 @@ export default function BadgeSizesGroup() {
       title: "Icons and Loading Indicators",
       description: "Shows how to tuck inside third-party graphical icons on either the left or right side, or inject custom animation loading spinners.",
       previewKey: "badge-icons-loaders",
-      code: `import Badge from "@/components/ui/badge/Badge";
+      code: `import { Badge } from "@/components/ui/badge";
 
 export default function BadgeIconsGroup() {
   return (

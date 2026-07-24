@@ -1,170 +1,59 @@
-# Progress
+# Progress Bar
 
-A lightweight animated progress bar component built with React and Tailwind CSS.
-
-## Preview
-
-```txt
-[████████████████████░░░░░░░░░░░░░░] 66%
-```
-
----
-
-## File Structure
-
-```txt
-progress/
-├── Progress.tsx
-├── ProgressDemo.tsx
-└── README.md
-```
-
----
+A clean horizontal loading bar used to show completion status, loading states, or file upload percentages visually.
 
 ## Installation
 
-Copy the `progress` folder into your project.
-
-```txt
-src/
-└── components/
-    └── ui/
-        └── progress/
-            ├── Progress.tsx
-            ├── ProgressDemo.tsx
-            └── README.md
+```bash
+cyan add progress
 ```
 
----
+Manual setup:
+
+- Copy the progress component files directly into your local components/ui directory.
+- Verify your canvas background and theme token mappings match your root stylesheet config setup.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+```
 
 ## Usage
 
-### Basic
-
 ```tsx
-import { Progress } from "./Progress";
-
-export default function Example() {
-  return <Progress value={50} />;
+export default function ProgressDemo() {
+  return (
+    <div className="w-full max-w-sm mx-auto">
+      <Progress value={50} />
+    </div>
+  );
 }
 ```
 
-### Custom Width
+## API
 
-```tsx
-<Progress
-  value={75}
-  className="w-full"
-/>
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | The completion number value forced within a safe bracket boundary of 0 to 100 (e.g., 0 for empty track, 100 for completed). |
+| `className` | `string` | `undefined` | Custom style layout definitions passed directly onto the outer track background rail wrapper via your cn() merge utility tool. |
 
-### Custom Width and Height
+## Accessibility
 
-```tsx
-<Progress
-  value={40}
-  className="w-96 h-2"
-/>
-```
-
----
-
-## Demo Component
-
-The package includes a demo component that animates the progress value.
-
-```tsx
-import { ProgressDemo } from "./ProgressDemo";
-
-export default function Example() {
-  return <ProgressDemo />;
-}
-```
-
-### Demo Behavior
-
-The demo:
-
-- Starts at `13`
-- Waits `500ms`
-- Updates to `66`
-- Smoothly animates using CSS transitions
-
----
-
-## Props
-
-### Progress
-
-| Prop | Type | Required | Description |
-|--------|--------|----------|-------------|
-| value | number | Yes | Progress value between 0 and 100 |
-| className | string | No | Additional classes applied to the container |
-
----
-
-## Examples
-
-### 0%
-
-```tsx
-<Progress value={0} />
-```
-
-### 25%
-
-```tsx
-<Progress value={25} />
-```
-
-### 50%
-
-```tsx
-<Progress value={50} />
-```
-
-### 75%
-
-```tsx
-<Progress value={75} />
-```
-
-### 100%
-
-```tsx
-<Progress value={100} />
-```
-
----
-
-## Registry Example
-
-```tsx
-{
-  id: "progress",
-  name: "Progress",
-  category: "UI",
-  preview: <ProgressDemo />,
-}
-```
-
-Using `ProgressDemo` in your registry provides a live preview of the component animation.
-
----
-
-## Implementation Notes
-
-- Built with React and Tailwind CSS.
-- Uses CSS `transform: translateX()` for animation.
-- Uses `transition-all duration-300` for smooth updates.
-- The outer container is styled using Tailwind utility classes.
-- Supports custom styling through the `className` prop.
-- Recommended value range: `0–100`.
+Respect `prefers-reduced-motion` for non-essential animation. Keep the final content readable when animation is disabled, and avoid using motion as the only way to communicate state.
 
 ## Dependencies
 
-```tsx
-import { cn } from "@/lib/cn";
-```
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Progress.tsx`, `index.ts`
 
-The component uses the `cn()` utility to merge default and custom class names.
+## Examples
+
+- **Default Static Baseline:** A standard base configuration showing a fixed, non-animated metric snapshot.
+- **Live Synchronization Loop:** An animated, interval-driven implementation displaying contextual text percentages paired with live loading increments.
+
+Interactive examples: [Progress Bar documentation](/docs/component/progress).

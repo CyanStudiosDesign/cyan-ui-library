@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AspectRatio } from "@/components/ui/aspect-ratio/AspectRatio";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 const LANDSCAPE_IMAGE = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=60";
 const AVATAR_IMAGE = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=60";

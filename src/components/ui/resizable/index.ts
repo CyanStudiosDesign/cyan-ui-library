@@ -1,1 +1,2 @@
-export { default as Resizable } from "./Resizable";
+export { default, default as Resizable } from "./Resizable";
+export type { ResizableProps } from "./Resizable";

@@ -1,8 +1,8 @@
 "use client";
 
-import { Drawer } from "@/components/ui/drawer/Drawer";
-import { DrawerTrigger } from "@/components/ui/drawer/DrawerTrigger";
-import { DrawerContent } from "@/components/ui/drawer/DrawerContent";
+import { Drawer } from "@/components/ui/drawer";
+import { DrawerTrigger } from "@/components/ui/drawer";
+import { DrawerContent } from "@/components/ui/drawer";
 
 export function DrawerDefaultPreview() {
   return (

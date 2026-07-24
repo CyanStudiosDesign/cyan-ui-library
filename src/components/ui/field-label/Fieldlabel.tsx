@@ -2,7 +2,7 @@
 import { cn } from "@/lib/cn";
 import React from "react";
 
-interface FieldLabelProps {
+export interface FieldLabelProps {
   children: React.ReactNode;
   htmlFor: string;
   className?: string;

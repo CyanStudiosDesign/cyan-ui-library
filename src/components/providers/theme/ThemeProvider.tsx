@@ -3,14 +3,18 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
+
+export type ThemeProviderProps = {
+  children: React.ReactNode;
+};
 
 const ThemeContext = createContext<{
   theme: Theme;
   setTheme: (t: Theme) => void;
 }>({ theme: "light", setTheme: () => {} });
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {

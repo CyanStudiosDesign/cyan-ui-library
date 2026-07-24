@@ -6,7 +6,7 @@ import type { ReactElement } from "react";
 type TooltipPosition = "top" | "bottom" | "left" | "right";
 type TooltipDuration = 75 | 100 | 150 | 200 | 300 | 500;
 
-type TooltipProps = {
+export type TooltipProps = {
   children: React.ReactNode;
   tooltipText: string;
   position?: TooltipPosition;

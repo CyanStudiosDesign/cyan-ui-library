@@ -6,7 +6,7 @@ import {
   Collapsible,
   CollapsibleTrigger,
   CollapsibleContent,
-} from "@/components/ui/collapsible/Collapsible";
+} from "@/components/ui/collapsible";
 import { cn } from "@/lib/cn";
 
 // --- Variant 1: Default Preview (With Always Visible Content Layer) ---

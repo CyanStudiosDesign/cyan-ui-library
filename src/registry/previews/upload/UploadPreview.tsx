@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Upload, UploadFile } from "@/components/ui/upload/Upload";
+import { Upload, UploadFile } from "@/components/ui/upload";
 
 export function UploadDefaultPreview() {
   const [files] = React.useState<UploadFile[]>([

@@ -1,6 +1,6 @@
 "use client";
 
-import { Separator } from "@/components/ui/separator/Separator";
+import { Separator } from "@/components/ui/separator";
 
 export function SeparatorDefaultPreview() {
   return (

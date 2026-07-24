@@ -5,7 +5,7 @@ type ButtonVariant = "primary"| "outline"| "ghost"| "subtle"| "danger"| "link"| 
 
 type ButtonSize = "sm" | "md" | "lg" | "icon";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;

@@ -38,7 +38,7 @@ export const contextMenuDoc: ComponentDoc = {
   ContextMenu, 
   ContextMenuContent, 
   ContextMenuItem 
-} from "@/components/ui/context-menu/ContextMenu";`,
+} from "@/components/ui/context-menu";`,
     exampleCode: defaultExampleCode,
   },
   
@@ -63,9 +63,9 @@ export const contextMenuDoc: ComponentDoc = {
       title: "Canvas Context Menu",
       description: "A standalone workspace testing area that overrides native browser menus across a broad layout surface.",
       previewKey: "context-menu-default",
-      code: `import { ContextMenu } from "@/components/ui/context-menu/ContextMenu";
-import { ContextMenuContent } from "@/components/ui/context-menu/ContextMenuContent";
-import { ContextMenuItem } from "@/components/ui/context-menu/ContextMenuItem";
+      code: `import { ContextMenu } from "@/components/ui/context-menu";
+import { ContextMenuContent } from "@/components/ui/context-menu";
+import { ContextMenuItem } from "@/components/ui/context-menu";
 
 export default function ContextMenuDefaultDemo() {
   return (
@@ -95,9 +95,9 @@ export default function ContextMenuDefaultDemo() {
       title: "Data Row List Integration",
       description: "Shows context menu interactions bound individually across dynamic repeating feed items.",
       previewKey: "context-menu-rows",
-      code: `import { ContextMenu } from "@/components/ui/context-menu/ContextMenu";
-import { ContextMenuContent } from "@/components/ui/context-menu/ContextMenuContent";
-import { ContextMenuItem } from "@/components/ui/context-menu/ContextMenuItem";
+      code: `import { ContextMenu } from "@/components/ui/context-menu";
+import { ContextMenuContent } from "@/components/ui/context-menu";
+import { ContextMenuItem } from "@/components/ui/context-menu";
 
 export default function ContextMenuRowsDemo() {
   const deployments = [

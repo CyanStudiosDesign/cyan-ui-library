@@ -1,33 +1,44 @@
-# CircularText
+# Circular Text
 
-Circular text animation for badges, visual accents, and interactive markers.
+Motion-aware text arranged around a configurable circular path.
+
+## Installation
+
+This module is installed automatically with its consuming component or can be copied from the source directory.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { CircularText } from "@/components/text/circular-text";
+```
+
+## Usage
 
 ```tsx
 import { CircularText } from "@/components/text/circular-text";
 
-export default function Example() {
-  return (
-    <CircularText
-      text="React Bits * Components * "
-      trigger="in-view"
-      transition={{ duration: 12 }}
-      viewport={{ once: true, amount: 0.6 }}
-      radius={60}
-      className="text-fg"
-    />
-  );
+export function Example() {
+  return <CircularText text="CYAN UI • MOTION •" />;
 }
 ```
 
-## Props
+## API
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `text` | `string` | Required | Text rendered around the circular path. |
-| `duration` | `number` | `10` | Time for one full rotation, in seconds. |
-| `radius` | `number` | `72` | Radius of the circular path in pixels. Use a smaller value in compact previews. |
-| `trigger` | `"immediate" \| "in-view" \| "manual"` | `"immediate"` | Controls when rotation starts. |
-| `startWhen` | `boolean` | `undefined` | Manual trigger flag. Use with `trigger="manual"`. |
-| `transition` | `{ duration?: number }` | Duration prop | Framer-like timing controls. |
-| `viewport` | `{ once?: boolean; amount?: number \| "some" \| "all"; margin?: string }` | `{ once: true }` | In-view observer options. |
-| `className` | `string` | `undefined` | Classes applied to the root wrapper. |
+The public prop contract is exported as `CircularTextProps` when the component accepts props. Provider hooks and compound subcomponents are exported from the same directory barrel.
+
+## Accessibility
+
+Respect `prefers-reduced-motion` for non-essential animation. Keep the final content readable when animation is disabled, and avoid using motion as the only way to communicate state.
+
+## Dependencies
+
+- Shared utilities: `cn`, `motion`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `CircularText.module.css`, `CircularText.tsx`, `index.ts`
+
+## Examples
+
+- See the usage example above and the source exports in `index.ts`.

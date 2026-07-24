@@ -7,7 +7,7 @@ import {
   LabeledVariant,
 } from "./InputNumberVariants";
 
-interface InputNumberProps {
+export interface InputNumberProps {
   value: number;
   onChange: (value: number) => void;
   min?: number;

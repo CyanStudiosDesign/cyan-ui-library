@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Marquee from "@/components/ui/marquee/Marquee";
+import Marquee from "@/components/ui/marquee";
 
 export function MarqueeDefaultPreview() {
   return (

@@ -34,7 +34,7 @@ export function useAccordionItem() {
   return context;
 }
 
-type AccordionItemProps = HTMLAttributes<HTMLDivElement> & {
+export type AccordionItemProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
   value: string;
 };

@@ -11,3 +11,8 @@ export {
   CompactVariant,
   LabeledVariant,
 } from "./InputNumberVariants";
+export type { InputNumberProps } from "./InputNumber";
+export type {
+  InputNumberButtonProps,
+  InputNumberFieldProps,
+} from "./InputNumberControls";

@@ -1,108 +1,115 @@
 # Dialog
 
-A simple modal dialog system made up of two components. `DialogUi` manages open/close state and renders the trigger button. `ModalUi` renders the modal overlay with a form inside.
+A composable modal dialog with controlled and uncontrolled state, portal
+rendering, focus management, and keyboard dismissal.
+
+## Installation
+
+```bash
+cyan add dialog
+```
+
+Use `DialogTitle` to give every dialog an accessible name. Add
+`DialogDescription` when supporting context is useful.
 
 ## Import
 
 ```tsx
-import DialogUi from "@/components/ui/dialog/DialogUi";
-import ModalUi from "@/components/ui/dialog/ModalUi";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 ```
 
-## Basic Usage
-
-Use `DialogUi` when you want a self-contained dialog with a trigger button already included.
+## Usage
 
 ```tsx
-<DialogUi />
-```
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
-Use `ModalUi` directly when you want to control visibility yourself.
+export default function DialogDemo() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open dialog</Button>
+      </DialogTrigger>
 
-```tsx
-{
-  isOpen && <ModalUi handleClose={() => setIsOpen(false)} />;
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Edit profile</DialogTitle>
+          <DialogDescription>
+            Make changes, then save when you are finished.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="px-6 py-4">Your content</div>
+
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button>Save changes</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
 }
 ```
 
-## Controlled Usage
+## API
 
-If you need to trigger the modal from outside the component, manage `isOpen` state yourself and conditionally render `ModalUi`.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Dialog.open` | `boolean` | — | Controls whether the dialog is open. |
+| `Dialog.defaultOpen` | `boolean` | `false` | Sets the initial uncontrolled state. |
+| `Dialog.onOpenChange` | `(open: boolean) => void` | — | Runs whenever the requested open state changes. |
+| `DialogTrigger.asChild` | `boolean` | `false` | Merges trigger behavior into its child. |
+| `DialogContent.closeOnEscape` | `boolean` | `true` | Allows Escape to dismiss the dialog. |
+| `DialogContent.closeOnInteractOutside` | `boolean` | `true` | Allows interaction with the overlay to dismiss the dialog. |
+| `DialogContent.showCloseButton` | `boolean` | `true` | Shows the top-right close control. |
+| `DialogClose.asChild` | `boolean` | `false` | Merges close behavior into its child. |
 
-```tsx
-const [isOpen, setIsOpen] = useState(false);
+All primitives also accept the native props for their rendered HTML element.
 
-return (
-  <>
-    <button onClick={() => setIsOpen(true)}>Open Dialog</button>
-    {isOpen && <ModalUi handleClose={() => setIsOpen(false)} />}
-  </>
-);
-```
+## Accessibility
 
-## Props
+- `DialogContent` renders through a portal with `role="dialog"` and
+  `aria-modal="true"`.
+- `DialogTitle` and `DialogDescription` provide the accessible name and
+  description.
+- Focus moves inside when the dialog opens, remains trapped while open, and
+  returns to the trigger when it closes.
+- Escape and interaction with the overlay dismiss the dialog by default.
+- The default close button has an accessible name.
 
-## DialogUi
+## Dependencies
 
-`DialogUi` takes no props. It manages its own open/close state and includes a trigger button.
+- Shared utilities: `cn`
+- Runtime packages: `@radix-ui/react-slot`, `clsx`, `lucide-react`,
+  `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Dialog.tsx`, `Modal.tsx`, `index.ts`
 
-## ModalUi
+## Examples
 
-| Prop          | Type         | Default  | Description                                                                 |
-| ------------- | ------------ | -------- | --------------------------------------------------------------------------- |
-| `handleClose` | `() => void` | Required | Callback fired when the overlay, close button, or Cancel button is clicked. |
+- **Uncontrolled dialog:** Dialog manages its own state.
+- **Controlled dialog:** A parent owns `open` and `onOpenChange`.
 
-## Close Behavior
-
-The modal can be closed in three ways — clicking the backdrop overlay, the `X` icon button in the header, or the Cancel button in the footer. All three call the same `handleClose` callback passed in by the parent.
-
-```tsx
-// Backdrop overlay — clicking anywhere outside the modal card
-<div className="fixed inset-0 ..." onClick={handleClose}>
-
-// X button — top right of the modal
-<button onClick={handleClose}>
-  <X size={20} />
-</button>
-
-// Cancel button — bottom right of the footer
-<button onClick={handleClose}>Cancel</button>
-```
-
-Click events on the modal card itself are stopped from bubbling up to the overlay using `e.stopPropagation()`, so interacting with the form does not accidentally close the modal.
-
-## Styling
-
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-fg`
-- `--color-fg-muted`
-- `--color-fg-inverse`
-- `--color-surface`
-- `--color-canvas`
-- `--color-subtle`
-- `--color-primary`
-- `--color-primary-hover`
-- `--color-border`
-- `--color-border-strong`
-- `--radius-lg`, `--radius-md`
-- `--shadow-md`
-
-To change the modal width, update `max-w-[400px]` on the inner container.
-
-```tsx
-// Default width
-<div className="w-full max-w-[400px] ...">
-
-// Wider modal
-<div className="w-full max-w-[600px] ...">
-```
-
-## Notes
-
-- `DialogUi` is a `"use client"` component and must run in the browser.
-- `ModalUi` is a presentational component but must be used inside a `"use client"` boundary since it receives a callback prop.
-- The modal is rendered using `fixed inset-0`, so it overlays the entire viewport regardless of where it is placed in the tree.
-- The Save changes button has no `onClick` handler by default — wire it up to your own submit logic.
-- `ModalUi` contains a Name and Username field. These are uncontrolled inputs with no state — manage them yourself if you need their values.
-- `lucide-react` is required for the `X` close icon used in `ModalUi`.
+Interactive examples: [Dialog documentation](/docs/component/dialog).

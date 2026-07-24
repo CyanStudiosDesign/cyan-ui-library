@@ -1,164 +1,56 @@
 # Navigation Menu
 
-A simple hover-based navigation menu for grouping links. It supports multiple menu groups, dropdown content, and link navigation using Next.js `Link`.
+A hover-activated compound navigation bar that reads multi-tier structure layouts to present detailed item groupings, descriptive links, and real-time active routing metrics.
+
+## Installation
+
+```bash
+cyan add navigation-menu
+```
+
+Manual setup:
+
+- Copy the navigation-menu layout and companion data tracking files into your components/ui directory.
+- Ensure you have mapped your standard background canvas and surface overlay design variables inside your global tailwind styles.
 
 ## Import
 
-```tsx
-import NavigationMenu from "@/components/ui/navigation-menu/NavigationMenu";
-```
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<NavigationMenu />
+import { NavigationMenu } from "@/components/ui/navigation-menu";
 ```
 
-## Example
+## Usage
 
 ```tsx
-import NavigationMenu from "@/components/ui/navigation-menu/NavigationMenu";
-
-export default function Page() {
-  return (
-    <main className="min-h-screen bg-canvas p-8">
-      <NavigationMenu />
-    </main>
-  );
-}
+<div className="w-full bg-canvas p-4 rounded-xl border border-border">
+  <NavigationMenu />
+</div>
 ```
 
-## Menu Data
-
-The menu items are stored separately in `NavigationMenuData.ts`.
-
-```ts
-export type MenuName = "getting-started" | "components" | "docs";
-
-export interface MenuItem {
-  title: string;
-  description: string;
-  href: string;
-}
-```
-
-Each menu group has a list of links.
-
-```ts
-export const menuItems: Record<MenuName, MenuItem[]> = {
-  "getting-started": [
-    {
-      title: "Introduction",
-      description: "Learn what Cyan UI is and how to use it.",
-      href: "/dev/docs",
-    },
-  ],
-  components: [
-    {
-      title: "Accordion",
-      description: "Show and hide sections of content.",
-      href: "/dev/preview",
-    },
-  ],
-  docs: [
-    {
-      title: "Docs Page",
-      description: "Open the full documentation page.",
-      href: "/dev/docs",
-    },
-  ],
-};
-```
-
-The top-level menu buttons are controlled by the `menus` array.
-
-```ts
-export const menus: { label: string; value: MenuName }[] = [
-  { label: "Getting Started", value: "getting-started" },
-  { label: "Components", value: "components" },
-  { label: "Docs", value: "docs" },
-];
-```
-
-## Adding a New Menu Group
-
-First, add the new group name to `MenuName`.
-
-```ts
-export type MenuName = "getting-started" | "components" | "docs" | "resources";
-```
-
-Then add the group to `menuItems`.
-
-```ts
-resources: [
-  {
-    title: "Examples",
-    description: "View examples for building layouts.",
-    href: "/dev/examples",
-  },
-],
-```
-
-Finally, add it to `menus`.
-
-```ts
-{ label: "Resources", value: "resources" }
-```
-
-## Adding a New Link
-
-Add a new item inside the correct group.
-
-```ts
-components: [
-  {
-    title: "Button",
-    description: "Trigger actions with different button styles.",
-    href: "/dev/preview",
-  },
-  {
-    title: "Typography",
-    description: "Render consistent text styles.",
-    href: "/dev/preview",
-  },
-],
-```
-
-## Props
-
-### NavigationMenu
+## API
 
 | Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| None | - | - | The component currently reads all menu groups and items from `NavigationMenuData.ts`. |
+| --- | --- | --- | --- |
+| `menuItems` | `Record<MenuName, MenuItem[]>` | — | A centralized key-value repository map dictionary housing the structural labels, route endpoints, and detailed descriptions for nested flyout links. |
+| `menus` | `{ label: string; value: MenuName }[]` | — | The top-level root string anchor array used by the tracking logic to map out navigation triggers across the horizontal navigation flex row. |
+| `MenuItem.href` | `string` | — | The strict target internal path destination parameter or anchor tag hash matched automatically against Next.js navigation routers. |
 
-### MenuItem
+## Accessibility
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `title` | `string` | The main text shown in the dropdown item. |
-| `description` | `string` | Supporting text shown below the title. |
-| `href` | `string` | The route or URL the item links to. |
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-### MenuName
+## Dependencies
 
-| Value | Description |
-|-------|-------------|
-| `getting-started` | Links for setup or introductory pages. |
-| `components` | Links for component examples. |
-| `docs` | Links for documentation pages. |
+- Components: `button`
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `next`, `react`, `tailwindcss`
+- Source files: `NavigationMenu.tsx`, `NavigationMenuData.ts`, `index.ts`
 
-## How Navigation Works
+## Examples
 
-The component uses Next.js `Link` for navigation.
+- **Hover Flyout Navbar:** A comprehensive out-of-the-box global header layout tracking multi-tier record categories seamlessly through unified state contexts.
 
-```tsx
-<Link href={item.href}>
-  {item.title}
-</Link>
-```
-
-For a link to work, the `href` must point to an existing route inside `src/app`.
-
-For example, this link:
+Interactive examples: [Navigation Menu documentation](/docs/component/navigation-menu).

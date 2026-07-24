@@ -9,7 +9,7 @@ import {
   DropdownShortcut,
   DropdownSeparator,
   DropdownSub,
-} from "@/components/ui/dropdown-menu/DropdownMenu";
+} from "@/components/ui/dropdown-menu";
 
 export function DropdownDefaultPreview() {
   return (

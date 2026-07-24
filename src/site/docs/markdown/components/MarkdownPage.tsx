@@ -1,5 +1,5 @@
-import { Text } from "@/components/ui/typography/Typography";
-import { sectionLinks } from "@/site/docs/components";
+import { Text } from "@/components/ui/typography";
+import { sectionLinks } from "@/registry/navigation";
 import type { MarkdownDoc } from "@/site/docs/markdown/lib/getMarkdownDoc";
 import { DocsNextLink } from "./DocsNextLink";
 import styles from "./MarkdownPage.module.css";

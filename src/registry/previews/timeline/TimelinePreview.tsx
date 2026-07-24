@@ -1,7 +1,6 @@
 "use client";
 
-import Timeline from "@/components/ui/timeline/Timeline";
-import TimelineItem from "@/components/ui/timeline/TimelineItem";
+import { Timeline, TimelineItem } from "@/components/ui/timeline";
 
 export function TimelineDefaultPreview() {
   return (

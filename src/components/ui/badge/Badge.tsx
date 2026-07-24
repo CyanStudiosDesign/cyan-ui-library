@@ -5,7 +5,7 @@ type BadgeVariant = "success" | "warning" | "error" | "info" | "neutral";
 type BadgeSeverity = "solid" | "subtle" | "outline";
 type BadgeSize = "sm" | "md" | "lg" | "xl";
 
-interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
   variant?: BadgeVariant;
   severity?: BadgeSeverity;

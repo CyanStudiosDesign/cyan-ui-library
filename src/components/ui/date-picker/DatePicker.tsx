@@ -11,7 +11,7 @@ import {
 } from "react";
 import { CalendarIcon, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Calendar } from "@/components/ui/calendar/Calendar";
+import { Calendar } from "@/components/ui/calendar";
 
 export type DatePickerAlign = "start" | "center" | "end";
 

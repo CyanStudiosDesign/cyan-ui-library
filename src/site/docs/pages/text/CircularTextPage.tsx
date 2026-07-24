@@ -1,6 +1,6 @@
 import { CodeBlock } from "@/site/docs/components/CodeBlock";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
-import { Text } from "@/components/ui/typography/Typography";
+import { Text } from "@/components/ui/typography";
 import { CircularText } from "@/components/text/circular-text";
 
 const pageSections = [

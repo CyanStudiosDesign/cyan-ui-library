@@ -1,68 +1,100 @@
 "use client";
 
-import * as React from "react";
-import DialogUi from "@/components/ui/dialog/DialogUi";
-import ModalUi from "@/components/ui/dialog/ModalUi";
+import { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+function ProfileForm() {
+  return (
+    <div className="grid gap-4 px-6 py-4">
+      <label className="grid gap-2 text-sm font-medium text-fg">
+        Name
+        <input
+          className="focus-ring-visible h-10 rounded-radius border border-border bg-canvas px-3 font-normal"
+          defaultValue="Pedro Duarte"
+        />
+      </label>
+
+      <label className="grid gap-2 text-sm font-medium text-fg">
+        Username
+        <input
+          className="focus-ring-visible h-10 rounded-radius border border-border bg-canvas px-3 font-normal"
+          defaultValue="@peduarte"
+        />
+      </label>
+    </div>
+  );
+}
+
+function ProfileDialogContent() {
+  return (
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Edit profile</DialogTitle>
+        <DialogDescription>
+          Make changes to your profile, then save when you are finished.
+        </DialogDescription>
+      </DialogHeader>
+
+      <ProfileForm />
+
+      <DialogFooter>
+        <DialogClose asChild>
+          <Button variant="outline">Cancel</Button>
+        </DialogClose>
+        <DialogClose asChild>
+          <Button>Save changes</Button>
+        </DialogClose>
+      </DialogFooter>
+    </DialogContent>
+  );
+}
 
 export function DialogUncontrolledPreview() {
   return (
-    <div className="max-w-xl mx-auto">
-      <DialogUi />
-    </div>
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open dialog</Button>
+      </DialogTrigger>
+      <ProfileDialogContent />
+    </Dialog>
   );
 }
 
 export function DialogControlledPreview() {
-  const [isOpen, setIsOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="w-full max-w-xl mx-auto">
-      <div className="flex flex-col items-center gap-4 p-6 bg-surface border border-border rounded-xl">
-        <p className="text-xs text-fg-muted text-center">
-          Drive modal presentation layer from any external navbar or profile dashboard action container.
-        </p>
-        
-        <button 
-          onClick={() => setIsOpen(true)} 
-          className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors"
-        >
-          Trigger Custom Profile Form
-        </button>
+    <div className="flex flex-col items-center gap-4">
+      <p className="max-w-md text-center text-sm text-fg-muted">
+        The parent owns the open state, so any application event can control the
+        dialog.
+      </p>
 
-        {isOpen && (
-          <ModalUi handleClose={() => setIsOpen(false)} />
-        )}
-      </div>
+      <Button onClick={() => setOpen(true)}>Open controlled dialog</Button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <ProfileDialogContent />
+      </Dialog>
     </div>
   );
 }
 
-// --- Add-on Section: Extra Combined Document Previews ---
 export function DialogArrangementsPreview() {
-  const [isOpen, setIsOpen] = React.useState(false);
-
   return (
-    <div className="flex flex-col md:flex-row items-start gap-10 w-full max-w-3xl mx-auto">
-      {/* Category 1: Self-Contained Standalone Button (Uncontrolled) */}
-      <div className="flex flex-col gap-2 p-4 bg-subtle/30 rounded-xl border border-border w-full">
-        <span className="text-xs font-semibold text-fg-muted">Self-Contained Trigger</span>
-        <DialogUi />
-      </div>
-
-      {/* Category 2: Programmatic Controlled Linkage */}
-      <div className="flex flex-col gap-2 p-4 bg-subtle/30 rounded-xl border border-border w-full">
-        <span className="text-xs font-semibold text-fg-muted">External Layout Action</span>
-        <button 
-          onClick={() => setIsOpen(true)} 
-          className="w-max px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors"
-        >
-          Trigger Custom Profile Form
-        </button>
-
-        {isOpen && (
-          <ModalUi handleClose={() => setIsOpen(false)} />
-        )}
-      </div>
+    <div className="flex w-full max-w-3xl flex-col items-center justify-center gap-4 sm:flex-row">
+      <DialogUncontrolledPreview />
+      <DialogControlledPreview />
     </div>
   );
 }

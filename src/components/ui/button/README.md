@@ -1,254 +1,61 @@
 # Button
 
-A simple button component for triggering actions. It supports multiple visual variants, sizes, hover states, active states, and disabled states.
+An interactive button used to submit forms, open dialogs, or trigger standalone operations across your application.
+
+## Installation
+
+```bash
+cyan add button
+```
+
+Manual setup:
+
+- Copy the button component file into your local components/ui directory.
+- Ensure your global CSS file includes your design system tokens (e.g., focus-ring-visible, bg-primary).
 
 ## Import
 
-```tsx
-import { Button } from "@/components/ui/button/Button";
-```
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Button>Primary</Button>
-
-<Button variant="outline">
-  Outline
-</Button>
-
-<Button variant="danger">
-  Delete
-</Button>
+import { Button } from "@/components/ui/button";
 ```
 
-## Variants
-
-Use `variant` to control the button style.
+## Usage
 
 ```tsx
-<Button>Primary</Button>
-
-<Button variant="outline">
-  Outline
-</Button>
-
-<Button variant="ghost">
-  Ghost
-</Button>
-
-<Button variant="subtle">
-  Subtle
-</Button>
-
-<Button variant="danger">
-  Danger
-</Button>
-
-<Button variant="info">
-  Info
-</Button>
-
-<Button variant="success">
-  Success
-</Button>
-
-<Button variant="warning">
-  Warning
-</Button>
-
-<Button variant="link">
-  Link
-</Button>
+export default function ButtonDemo() {
+  return (
+    <Button>Save Changes</Button>
+  );
+}
 ```
 
-## Sizes
-
-Use `size` to control the button height, padding, and text size.
-
-```tsx
-<Button size="sm">
-  Small
-</Button>
-
-<Button size="md">
-  Medium
-</Button>
-
-<Button size="lg">
-  Large
-</Button>
-
-<Button size="icon">
-  +
-</Button>
-```
-
-## Disabled State
-
-Use the normal `disabled` prop to disable the button.
-
-```tsx
-<Button disabled>
-  Disabled
-</Button>
-
-<Button variant="outline" disabled>
-  Disabled Outline
-</Button>
-
-<Button variant="danger" disabled>
-  Disabled Danger
-</Button>
-```
-
-## Props
-
-### Button
+## API
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | Required | The button content to render. |
-| `variant` | `ButtonVariant` | `"primary"` | Controls the visual style of the button. |
-| `size` | `ButtonSize` | `"md"` | Controls the button size. |
-| `className` | `string` | `undefined` | Adds custom classes to the button. |
-| `disabled` | `boolean` | `false` | Disables the button. |
+| --- | --- | --- | --- |
+| `variant` | `"primary" \| "outline" \| "ghost" \| "subtle" \| "danger" \| "link" \| "info" \| "success" \| "warning"` | `"primary"` | Selects the background layout style, outer frame outline, and text accent color parameters. |
+| `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Controls component proportions, shifting structural values between compact, default medium, large, or square icon paddings. |
+| `children` | `React.ReactNode` | — | The string content labels, icons, or custom layout elements placed inside the clickable frame. |
+| `disabled` | `boolean` | `false` | Stops all click interactions, blocks element focus tabs, and locks the visual presentation in an inactive state. |
+| `className` | `string` | `undefined` | Custom style rules appended to the element wrapper layer using the standard cn() template utility. |
 
-`Button` also accepts normal button props like `type`, `id`, `aria-label`, `onClick`, `name`, and `disabled`.
+## Accessibility
 
-### ButtonVariant
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-| Variant | Description |
-|---|---|
-| `primary` | Main action button. |
-| `outline` | Neutral bordered button. |
-| `ghost` | Minimal button for low-emphasis actions. |
-| `subtle` | Soft background button for secondary actions. |
-| `danger` | Destructive action button. |
-| `info` | Informational action button. |
-| `success` | Positive confirmation button. |
-| `warning` | Cautionary action button. |
-| `link` | Text-style button that looks like a link. |
+## Dependencies
 
-### ButtonSize
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Button.tsx`, `index.ts`
 
-| Size | Description |
-|---|---|
-| `sm` | Small button for compact layouts. |
-| `md` | Default button size. |
-| `lg` | Large button for stronger emphasis. |
-| `icon` | Square button for icons or short symbols. |
+## Examples
 
-## Variant Examples
+- **Core Style Variants:** Bundled examples of common structural looks, including primary actions, bordered alternative selections, clean ghosts, and subtle secondary boxes.
+- **Status & Link Choices:** A category covering system response buttons such as confirmation states, cautionary tones, info links, or destructive blocks.
+- **Sizing Options & Disabled View:** Bundled views displaying size proportions alongside a greyed-out deactivated layout.
 
-Use `primary` for the main action on a page or section.
-
-```tsx
-<Button>
-  Save Changes
-</Button>
-```
-
-Use `outline`, `ghost`, or `subtle` for secondary actions.
-
-```tsx
-<Button variant="outline">
-  Cancel
-</Button>
-
-<Button variant="ghost">
-  Back
-</Button>
-
-<Button variant="subtle">
-  View Details
-</Button>
-```
-
-Use `danger` for destructive actions.
-
-```tsx
-<Button variant="danger">
-  Delete Account
-</Button>
-```
-
-Use semantic variants for status-related actions.
-
-```tsx
-<Button variant="success">
-  Approve
-</Button>
-
-<Button variant="warning">
-  Review
-</Button>
-
-<Button variant="info">
-  Learn More
-</Button>
-```
-
-## Icon Buttons
-
-Use `size="icon"` for icon-only buttons.
-
-```tsx
-<Button
-  size="icon"
-  aria-label="Close dialog"
->
-  ✕
-</Button>
-```
-
-Always provide an accessible label using `aria-label` when the button does not contain visible text.
-
-## Styling
-
-The button uses the design tokens from `globals.css`, such as:
-
-- `bg-primary`
-- `bg-primary-hover`
-- `bg-subtle`
-- `bg-surface`
-- `bg-canvas`
-- `bg-disabled`
-- `text-fg`
-- `text-fg-muted`
-- `text-fg-subtle`
-- `text-fg-inverse`
-- `text-primary`
-- `border-border`
-- `border-primary`
-- `border-danger`
-- `border-info`
-- `border-success`
-- `border-warning`
-- `focus-ring-visible`
-
-You can customize the look by passing `className`.
-
-```tsx
-<Button className="w-full">
-  Full Width
-</Button>
-
-<Button
-  variant="outline"
-  className="border-primary text-primary"
->
-  Custom Outline
-</Button>
-```
-
-## Notes
-
-- Use `primary` for the main action on a page or section.
-- Use `outline`, `ghost`, or `subtle` for secondary actions.
-- Use `danger` only for destructive actions such as delete or remove.
-- Use `success`, `warning`, and `info` for semantic actions.
-- Use `size="icon"` for icon-only buttons.
-- Always provide an `aria-label` for icon-only buttons.
-- Custom styles can be applied using the `className` prop.
-- The component supports all standard HTML button attributes.
+Interactive examples: [Button documentation](/docs/component/button).

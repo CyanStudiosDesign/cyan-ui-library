@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { InputNumber } from "@/components/ui/input-number/InputNumber";
+import { InputNumber } from "@/components/ui/input-number";
 
 export function InputNumberHorizontalPreview() {
   const [value, setValue] = React.useState(1);

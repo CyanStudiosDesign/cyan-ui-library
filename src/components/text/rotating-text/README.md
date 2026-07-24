@@ -1,36 +1,44 @@
-# RotatingText
+# Rotating Text
 
-Animated rotating text for short phrases, headlines, and compact status copy.
+Animated text that cycles through a list of words or phrases.
+
+## Installation
+
+This module is installed automatically with its consuming component or can be copied from the source directory.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { RotatingText } from "@/components/text/rotating-text";
+```
+
+## Usage
 
 ```tsx
 import { RotatingText } from "@/components/text/rotating-text";
 
-export default function Example() {
-  return (
-    <RotatingText
-      text={["fast", "polished", "reusable"]}
-      trigger="in-view"
-      stayDuration={1.6}
-      transition={{ duration: 0.42, staggerChildren: 0.035 }}
-      viewport={{ once: true, amount: 0.45 }}
-      className="text-primary"
-    />
-  );
+export function Example() {
+  return <RotatingText texts={["Fast", "Typed", "Composable"]} />;
 }
 ```
 
-## Props
+## API
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `text` | `string[]` | Required | Phrases to rotate through. |
-| `stayDuration` | `number` | `1.6` | Time each phrase stays visible, in seconds. |
-| `stayDuratiion` | `number` | `undefined` | Compatibility alias for `stayDuration`. |
-| `rotationDuration` | `number` | `0.42` | Enter and exit animation duration for each letter, in seconds. |
-| `staggerDelay` | `number` | `0.035` | Delay between each letter animation, in seconds. |
-| `trigger` | `"immediate" \| "in-view" \| "manual"` | `"immediate"` | Controls when phrase rotation starts. |
-| `startWhen` | `boolean` | `undefined` | Manual trigger flag. Use with `trigger="manual"`. |
-| `transition` | `{ duration?: number; staggerChildren?: number }` | Rotation props | Framer-like timing controls. |
-| `viewport` | `{ once?: boolean; amount?: number \| "some" \| "all"; margin?: string }` | `{ once: true }` | In-view observer options. |
-| `loop` | `boolean` | `true` | Restarts from the first phrase after the last phrase. |
-| `className` | `string` | `undefined` | Classes applied to the root text wrapper. |
+The public prop contract is exported as `RotatingTextProps` when the component accepts props. Provider hooks and compound subcomponents are exported from the same directory barrel.
+
+## Accessibility
+
+Respect `prefers-reduced-motion` for non-essential animation. Keep the final content readable when animation is disabled, and avoid using motion as the only way to communicate state.
+
+## Dependencies
+
+- Shared utilities: `cn`, `motion`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `RotatingText.module.css`, `RotatingText.tsx`, `index.ts`
+
+## Examples
+
+- See the usage example above and the source exports in `index.ts`.

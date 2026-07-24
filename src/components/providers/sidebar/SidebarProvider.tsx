@@ -1,6 +1,10 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+
+export type SidebarProviderProps = {
+  children: ReactNode;
+};
 
 type SidebarContextType = {
   collapsed: boolean;
@@ -21,7 +25,7 @@ type SidebarContextType = {
 
 const SidebarContext = createContext<SidebarContextType | null>(null);
 
-export function SidebarProvider({ children }: { children: ReactNode }) {
+export function SidebarProvider({ children }: SidebarProviderProps) {
   const [collapsed, setCollapsed] = useState(false);
 
   const [playgroundOpen, setPlaygroundOpen] = useState(false);

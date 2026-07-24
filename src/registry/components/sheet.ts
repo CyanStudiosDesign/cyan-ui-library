@@ -7,7 +7,7 @@ const defaultExampleCode = `import {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-} from "@/components/ui/sheet/Sheet";
+} from "@/components/ui/sheet";
 
 export default function SheetDemo() {
   return (
@@ -61,7 +61,7 @@ export const sheetDoc: ComponentDoc = {
   SheetTitle,
   SheetDescription,
   SheetFooter
-} from "@/components/ui/sheet/Sheet";`,
+} from "@/components/ui/sheet";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -99,7 +99,7 @@ export const sheetDoc: ComponentDoc = {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-} from "@/components/ui/sheet/Sheet";
+} from "@/components/ui/sheet";
 
 export default function SheetDefaultDemo() {
   return (
@@ -147,7 +147,7 @@ export default function SheetDefaultDemo() {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-} from "@/components/ui/sheet/Sheet";
+} from "@/components/ui/sheet";
 
 export default function SheetSettingsDemo() {
   return (
@@ -205,7 +205,7 @@ export default function SheetSettingsDemo() {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-} from "@/components/ui/sheet/Sheet";
+} from "@/components/ui/sheet";
 
 export default function SheetProfileDemo() {
   return (

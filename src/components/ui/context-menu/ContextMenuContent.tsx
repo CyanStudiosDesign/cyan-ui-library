@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 
-interface ContextMenuContentProps {
+export interface ContextMenuContentProps {
   children: React.ReactNode;
   x?: number;
   y?: number;

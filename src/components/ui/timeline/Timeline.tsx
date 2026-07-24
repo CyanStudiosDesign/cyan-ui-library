@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-interface TimelineProps {
+export interface TimelineProps {
   children: React.ReactNode;
   className?: string;
 }

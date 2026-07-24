@@ -1,6 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `import ScrollArea from "@/components/ui/scroll-area/ScrollArea";
+const defaultExampleCode = `import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function ScrollAreaDemo() {
   return (
@@ -36,7 +36,7 @@ export const scrollAreaDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import ScrollArea from "@/components/ui/scroll-area/ScrollArea";`,
+    importCode: `import { ScrollArea } from "@/components/ui/scroll-area";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -48,7 +48,7 @@ export const scrollAreaDoc: ComponentDoc = {
       title: "Default Version Tags List",
       description: "Standard base container displaying release tracking tag metrics inside a compact vertical layout.",
       previewKey: "scroll-area-default",
-      code: `import ScrollArea from "@/components/ui/scroll-area/ScrollArea";
+      code: `import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function ScrollAreaDefaultDemo() {
   return (
@@ -74,7 +74,7 @@ export default function ScrollAreaDefaultDemo() {
       title: "Release Production History",
       description: "An isolated logging stream showcasing historical semantic version benchmarks with explicit scrolling threshold metrics.",
       previewKey: "scroll-area-releases",
-      code: `import ScrollArea from "@/components/ui/scroll-area/ScrollArea";
+      code: `import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function ScrollAreaReleasesDemo() {
   return (
@@ -102,7 +102,7 @@ export default function ScrollAreaReleasesDemo() {
       title: "Package Dependency Tracking Matrix",
       description: "Demonstrates how text string list parameters render cleanly within dedicated box constraint structures.",
       previewKey: "scroll-area-dependencies",
-      code: `import ScrollArea from "@/components/ui/scroll-area/ScrollArea";
+      code: `import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function ScrollAreaDependenciesDemo() {
   return (

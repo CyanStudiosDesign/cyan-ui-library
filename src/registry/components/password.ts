@@ -28,7 +28,7 @@ export const passwordDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Password from "@/components/ui/password/Password";`,
+    importCode: `import { Password } from "@/components/ui/password";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -40,7 +40,7 @@ export const passwordDoc: ComponentDoc = {
       title: "Default Baseline Credentials",
       description: "Standard layout setting a minimum validation baseline attribute threshold of 6 characters.",
       previewKey: "password-default",
-      code: `import Password from "@/components/ui/password/Password";
+      code: `import { Password } from "@/components/ui/password";
 
 export default function PasswordDefaultDemo() {
   return (
@@ -60,7 +60,7 @@ export default function PasswordDefaultDemo() {
       title: "Secure Mid-Length Profile",
       description: "Stricter implementation enforcing a 12-character constraint rule ideal for robust profile management setups.",
       previewKey: "password-medium",
-      code: `import Password from "@/components/ui/password/Password";
+      code: `import { Password } from "@/components/ui/password";
 
 export default function PasswordMediumDemo() {
   return (
@@ -80,7 +80,7 @@ export default function PasswordMediumDemo() {
       title: "High-Security Generator Format",
       description: "Maximum complexity tier locking validation to an extended 20-character minimum enforcement constraint layout.",
       previewKey: "password-strong",
-      code: `import Password from "@/components/ui/password/Password";
+      code: `import { Password } from "@/components/ui/password";
 
 export default function PasswordStrongDemo() {
   return (

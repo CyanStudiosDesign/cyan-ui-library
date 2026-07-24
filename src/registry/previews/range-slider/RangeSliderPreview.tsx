@@ -5,7 +5,7 @@ import {
   RangeSlider,
   RangeSliderContent,
   RangeSliderThumb,
-} from "@/components/ui/range-slider/RangeSlider";
+} from "@/components/ui/range-slider";
 
 export function RangeSliderSinglePreview() {
   return (

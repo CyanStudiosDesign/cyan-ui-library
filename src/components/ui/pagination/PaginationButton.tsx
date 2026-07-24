@@ -1,4 +1,4 @@
-interface PaginationButtonProps {
+export interface PaginationButtonProps {
   page: number;
   isActive?: boolean;
   onClick: () => void;

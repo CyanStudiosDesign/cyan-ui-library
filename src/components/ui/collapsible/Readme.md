@@ -1,171 +1,68 @@
 # Collapsible
 
-A compound collapsible component with controlled and uncontrolled support. All three parts are built with `forwardRef` and share open/close state via React context.
+An expandable drawer box panel that lets users click to show or hide details, keeping busy dashboard layouts tidy and readable.
+
+## Installation
+
+```bash
+cyan add collapsible
+```
+
+Manual setup:
+
+- Copy the collapsible component files directly into your local components/ui directory.
+- Ensure lucide-react is installed in your setup to handle the toggle chevron arrows.
 
 ## Import
 
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
 ```tsx
-import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "@/components/ui/collapsible/Collapsible";
+import { Collapsible } from "@/components/ui/collapsible";
 ```
 
-## Basic Usage
-
-Uncontrolled — manages its own open/close state internally.
+## Usage
 
 ```tsx
-<Collapsible>
-  <div className="flex items-center justify-between">
-    <span>Section title</span>
-    <CollapsibleTrigger />
-  </div>
-  <CollapsibleContent>
-    <p>This content shows when expanded.</p>
-  </CollapsibleContent>
-</Collapsible>
-```
-
-## Default Open
-
-```tsx
-<Collapsible defaultOpen>
-  <CollapsibleTrigger />
-  <CollapsibleContent>
-    <p>Visible by default.</p>
-  </CollapsibleContent>
-</Collapsible>
-```
-
-## Controlled Usage
-
-Pass `open` and `onOpenChange` to control the state from outside.
-
-```tsx
-const [open, setOpen] = useState(false);
-
-<Collapsible open={open} onOpenChange={setOpen}>
-  <CollapsibleTrigger />
-  <CollapsibleContent>
-    <p>Controlled content.</p>
-  </CollapsibleContent>
-</Collapsible>;
-```
-
-## Always Visible Content
-
-Use `alwaysVisible` on `CollapsibleContent` to render content regardless of open state.
-
-```tsx
-<Collapsible>
-  <div className="flex items-center justify-between">
-    <span>Section title</span>
-    <CollapsibleTrigger />
-  </div>
-
-  <CollapsibleContent alwaysVisible>
-    <p>This is always shown.</p>
-  </CollapsibleContent>
-
-  <CollapsibleContent>
-    <p>This only shows when expanded.</p>
-  </CollapsibleContent>
-</Collapsible>
-```
-
-## Custom Trigger Content
-
-`CollapsibleTrigger` renders a `ChevronsUpDown` icon by default. Pass children to replace it.
-
-```tsx
-<CollapsibleTrigger>
-  <span className="text-sm">Toggle</span>
-</CollapsibleTrigger>
-```
-
-## Props
-
-## Collapsible
-
-| Prop           | Type                        | Default     | Description                                      |
-| -------------- | --------------------------- | ----------- | ------------------------------------------------ |
-| `children`     | `ReactNode`                 | Required    | Sub-components to render inside the collapsible. |
-| `open`         | `boolean`                   | `undefined` | Controlled open state. Use with `onOpenChange`.  |
-| `defaultOpen`  | `boolean`                   | `false`     | Initial open state for uncontrolled usage.       |
-| `onOpenChange` | `(open: boolean) => void`   | `undefined` | Callback fired when the open state changes.      |
-| `className`    | `string`                    | `undefined` | Adds custom classes to the root wrapper div.     |
-| `ref`          | `RefObject<HTMLDivElement>` | `undefined` | Forwards a ref to the root div element.          |
-
-`Collapsible` also accepts all standard `div` props.
-
-## CollapsibleTrigger
-
-| Prop        | Type                           | Default     | Description                                                                                     |
-| ----------- | ------------------------------ | ----------- | ----------------------------------------------------------------------------------------------- |
-| `children`  | `ReactNode`                    | `undefined` | Custom content for the trigger button. Falls back to the `ChevronsUpDown` icon if not provided. |
-| `className` | `string`                       | `undefined` | Adds custom classes to the trigger button.                                                      |
-| `ref`       | `RefObject<HTMLButtonElement>` | `undefined` | Forwards a ref to the button element.                                                           |
-
-`CollapsibleTrigger` also accepts all standard `button` props.
-
-## CollapsibleContent
-
-| Prop            | Type                        | Default     | Description                                     |
-| --------------- | --------------------------- | ----------- | ----------------------------------------------- |
-| `children`      | `ReactNode`                 | Required    | Content to show or hide.                        |
-| `alwaysVisible` | `boolean`                   | `false`     | Renders the content regardless of open state.   |
-| `className`     | `string`                    | `undefined` | Adds custom classes to the content wrapper div. |
-| `ref`           | `RefObject<HTMLDivElement>` | `undefined` | Forwards a ref to the content div element.      |
-
-`CollapsibleContent` also accepts all standard `div` props.
-
-## useCollapsible Hook
-
-Use `useCollapsible` to read or set open state from any custom component inside the tree.
-
-```tsx
-import { useCollapsible } from "@/components/ui/collapsible/Collapsible";
-
-function CustomToggle() {
-  const { isOpen, setIsOpen } = useCollapsible();
+export default function CollapsibleDemo() {
   return (
-    <button onClick={() => setIsOpen(!isOpen)}>
-      {isOpen ? "Close" : "Open"}
-    </button>
+    <Collapsible>
+      <div className="flex items-center justify-between p-3 bg-surface border border-border rounded-t-xl">
+        <span className="font-medium text-sm text-fg">Advanced Repository Settings</span>
+        <CollapsibleTrigger />
+      </div>
+      <CollapsibleContent>
+        <div className="p-4 border-x border-b border-border bg-subtle/50 text-xs text-fg-muted flex flex-col gap-2 rounded-b-xl">
+          <p>Configure internal deployment keys, environmental security tokens, and fallback webhook destinations.</p>
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
   );
 }
 ```
 
-`useCollapsible` throws if called outside a `<Collapsible>` provider.
+## API
 
-## Styling
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `CollapsibleContent.alwaysVisible` | `boolean` | `false` | When turned on, it ignores the toggle switch and keeps that container permanently visible on screen. |
+| `Collapsible.children` | `React.ReactNode` | — | The collection of trigger buttons and hidden details elements placed inside the wrapper layer. |
+| `CollapsibleTrigger.children` | `React.ReactNode` | — | An optional slot to swap out the default chevron graphics for your own custom icon or text indicators. |
 
-The component uses design tokens from `globals.css`, such as:
+## Accessibility
 
-- `--color-canvas`
-- `--color-surface`
-- `--color-border`
-- `--color-fg-muted`
-- `focus-ring-visible`
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-The root wrapper is always `w-full`. The trigger is `w-10 h-10 rounded-lg`. The `ChevronsUpDown` icon rotates 180° when open via `transition-transform duration-200`.
+## Dependencies
 
-```tsx
-// To change trigger size
-<CollapsibleTrigger className="w-8 h-8" />
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Collapsible.tsx`, `index.ts`
 
-// To animate content open/close, add transition classes
-<CollapsibleContent className="animate-in slide-in-from-top-1 duration-150">
-```
+## Examples
 
-## Notes
+- **Persistent Summary Layer Layout:** Features a permanent content preview summary row on display alongside conditional dropdown metadata.
+- **Standard Toggle Reveal Panel:** A clean header trigger component that expands directly down into structural system option layouts.
 
-- `Collapsible` is a `"use client"` component and must run in the browser.
-- All three sub-components must be rendered inside a `<Collapsible>` — they consume context via `useCollapsible()` and will throw if used outside.
-- The root `div` has a `data-state` attribute (`"open"` or `"closed"`) that can be used for CSS targeting.
-- `CollapsibleContent` unmounts from the DOM when closed (unless `alwaysVisible` is set). There is no CSS-only hide/show — content is conditionally rendered.
-- In controlled mode (`open` prop provided), internal state is bypassed. `onOpenChange` still fires on every toggle.
-- `lucide-react` is required for the default `ChevronsUpDown` icon in `CollapsibleTrigger`.
-- The `cn()` utility from `@/lib/cn` is required.
+Interactive examples: [Collapsible documentation](/docs/component/collapsible).

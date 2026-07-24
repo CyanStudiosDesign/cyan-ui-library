@@ -1,6 +1,6 @@
 "use client";
 
-import ScrollArea from "@/components/ui/scroll-area/ScrollArea";
+import ScrollArea from "@/components/ui/scroll-area";
 
 export function ScrollAreaDefaultPreview() {
   return (

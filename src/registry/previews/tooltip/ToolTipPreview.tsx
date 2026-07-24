@@ -1,6 +1,6 @@
 "use client";
 
-import Tooltip from "@/components/ui/tooltip/Tooltip";
+import Tooltip from "@/components/ui/tooltip";
 import { Heart, Share } from "lucide-react";
 
 export function TooltipDefaultPreview() {

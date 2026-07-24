@@ -25,7 +25,7 @@ export function useCollapsible() {
 // ==========================================
 // ROOT COMPONENT: Collapsible
 // ==========================================
-interface CollapsibleProps extends React.ComponentPropsWithRef<"div"> {
+export interface CollapsibleProps extends React.ComponentPropsWithRef<"div"> {
   children: React.ReactNode;
   open?: boolean;
   defaultOpen?: boolean;
@@ -75,7 +75,7 @@ Collapsible.displayName = "Collapsible";
 // ==========================================
 // SUB-COMPONENT: CollapsibleTrigger
 // ==========================================
-type CollapsibleTriggerProps = React.ComponentPropsWithRef<"button">;
+export type CollapsibleTriggerProps = React.ComponentPropsWithRef<"button">;
 
 export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(
   ({ className, children, ...props }, ref) => {
@@ -112,7 +112,7 @@ CollapsibleTrigger.displayName = "CollapsibleTrigger";
 // ==========================================
 // SUB-COMPONENT: CollapsibleContent
 // ==========================================
-interface CollapsibleContentProps extends React.ComponentPropsWithRef<"div"> {
+export interface CollapsibleContentProps extends React.ComponentPropsWithRef<"div"> {
   alwaysVisible?: boolean;
 }
 

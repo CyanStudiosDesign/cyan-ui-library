@@ -19,7 +19,7 @@ export const navigationMenuDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import NavigationMenu from "@/components/ui/navigation-menu";`,
+    importCode: `import { NavigationMenu } from "@/components/ui/navigation-menu";`,
     exampleCode: defaultExampleCode,
   },
 

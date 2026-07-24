@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   BookOpen,
@@ -23,28 +23,16 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@/components/ui/collapsible/Collapsible";
-import Sidebar from "@/components/ui/sidebar/Sidebar";
+} from "@/components/ui/collapsible";
+import Sidebar from "@/components/ui/sidebar";
 import { SidebarProvider } from "@/components/providers/sidebar";
 import { cn } from "@/lib/cn";
-import { sectionLinks } from "@/site/docs/components/index";
-import { componentDocs } from "@/registry/components";
-import { componentCategories } from "@/registry/categories";
+import type {
+  NavigationIcon,
+  NavigationSection,
+} from "@/registry/navigation";
 
 const SIDEBAR_SCROLL_KEY = "cyan-docs-sidebar-scroll";
-const blockLinks = [
-  {
-    title: "Terminal Code",
-    href: "/docs/component/terminal-code",
-    icon: FileCode2,
-  },
-  {
-    title: "Footer",
-    href: "/docs/component/footer",
-    icon: LayoutPanelTop,
-  },
-];
-const blockSlugs = new Set<string>(componentCategories.blocks);
 
 type DocsNavItem = {
   title: string;
@@ -57,67 +45,26 @@ type DocsNavSection = {
   items: DocsNavItem[];
 };
 
-export function DocsSidebar() {
+type DocsSidebarProps = {
+  sections: NavigationSection[];
+};
+
+export function DocsSidebar({ sections }: DocsSidebarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const sidebarRef = useRef<HTMLElement>(null);
-  const sidebarSections: DocsNavSection[] = [
-    {
-      title: "Sections",
-      items: sectionLinks.map((link) => ({
-        ...link,
-        icon: getSectionIcon(link.href),
-      })),
-    },
-    {
-      title: "TextAnimations",
-      items: [
-        {
-          title: "Split Text",
-          href: "/docs/text/split-text",
-          icon: Type,
-        },
-        {
-          title: "CountUp",
-          href: "/docs/text/count-up",
-          icon: Hash,
-        },
-        {
-          title: "Circular Text",
-          href: "/docs/text/circular-text",
-          icon: CircleDot,
-        },
-        {
-          title: "Rotating Text",
-          href: "/docs/text/rotating-text",
-          icon: RefreshCw,
-        },
-      ],
-    },
-    {
-      title: "Animations",
-      items: [
-        {
-          title: "Counter",
-          href: "/docs/animate/counter",
-          icon: ListOrdered,
-        },
-      ],
-    },
-    {
-      title: "Blocks",
-      items: blockLinks,
-    },
-    {
-      title: "Components",
-      items: componentDocs
-        .filter((doc) => !blockSlugs.has(doc.slug))
-        .map((doc) => ({
-          title: doc.title,
-          href: `/docs/component/${doc.slug}`,
+  const sidebarSections = useMemo<DocsNavSection[]>(
+    () =>
+      sections.map((section) => ({
+        title: section.title,
+        items: section.items.map((item) => ({
+          title: item.title,
+          href: item.href,
+          icon: getNavigationIcon(item.icon),
         })),
-    },
-  ];
+      })),
+    [sections],
+  );
 
   useEffect(() => {
     const savedScrollPosition = sessionStorage.getItem(SIDEBAR_SCROLL_KEY);
@@ -247,10 +194,21 @@ function getActiveTitle(
   return "Browse docs";
 }
 
-function getSectionIcon(href: string) {
-  if (href.includes("installation")) return Download;
-  if (href.includes("components")) return LayoutGrid;
-  if (href.includes("theming")) return Palette;
-  if (href.includes("cli")) return Terminal;
-  return BookOpen;
+function getNavigationIcon(icon?: NavigationIcon): LucideIcon | undefined {
+  const icons: Record<NavigationIcon, LucideIcon> = {
+    book: BookOpen,
+    circle: CircleDot,
+    download: Download,
+    "file-code": FileCode2,
+    hash: Hash,
+    "layout-grid": LayoutGrid,
+    "layout-panel": LayoutPanelTop,
+    list: ListOrdered,
+    palette: Palette,
+    refresh: RefreshCw,
+    terminal: Terminal,
+    type: Type,
+  };
+
+  return icon ? icons[icon] : undefined;
 }

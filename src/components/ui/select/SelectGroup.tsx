@@ -2,7 +2,7 @@
 
 import React from "react";
 
-type SelectGroupProps = {
+export type SelectGroupProps = {
   title: string;
   children: React.ReactNode;
   onSelect?: (value: string) => void;

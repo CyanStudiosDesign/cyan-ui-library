@@ -47,7 +47,7 @@ export const commandMenuDoc: ComponentDoc = {
   CommandEmpty,
   CommandShortcut,
   CommandSeparator,
-} from "@/components/ui/command-menu/CommandMenu";`,
+} from "@/components/ui/command-menu";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -93,7 +93,7 @@ export const commandMenuDoc: ComponentDoc = {
   CommandShortcut,
   CommandEmpty,
   CommandSeparator,
-} from "@/components/ui/command-menu/CommandMenu";
+} from "@/components/ui/command-menu";
 import {
   Plus,
   FileText,
@@ -182,7 +182,7 @@ export default function CommandDefaultDemo() {
   CommandShortcut,
   CommandEmpty,
   CommandSeparator,
-} from "@/components/ui/command-menu/CommandMenu";
+} from "@/components/ui/command-menu";
 import { Download, Database, Lightbulb, AlertTriangle, Sparkles } from "lucide-react";
 
 export default function CommandActionsHubDemo() {
@@ -239,7 +239,7 @@ import {
   CommandItem,
   CommandEmpty,
   CommandSeparator,
-} from "@/components/ui/command-menu/CommandMenu";
+} from "@/components/ui/command-menu";
 import { Search, Eye, Sliders } from "lucide-react";
 
 export default function CommandControlledDemo() {

@@ -1,1 +1,2 @@
-export { default as AvatarProfile } from "./AvatarProfile";
+export { default, default as AvatarProfile } from "./AvatarProfile";
+export type { AvatarProfileProps } from "./AvatarProfile";

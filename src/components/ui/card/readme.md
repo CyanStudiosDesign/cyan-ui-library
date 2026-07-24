@@ -1,583 +1,79 @@
-# Card Component
+# Card
 
-A highly composable, responsive, and design-system-friendly Card component built with React, TypeScript, and Tailwind CSS.
+A content box system built with simple modules like headers, media images, and custom footer action buttons to present structured text and visuals cleanly.
 
-The component follows a compound component architecture, allowing developers to build complex card layouts using reusable building blocks while maintaining consistency across applications.
-
----
-
-# Features
-
-* Compound Component Architecture
-* Multiple Card Sizes
-* Multiple Visual Variants
-* Vertical & Horizontal Layouts
-* Card Media Support
-* Hover Effects
-* Pressable Cards
-* Context-Based Styling
-* Responsive Design
-* Accessible Structure
-* Design System Integration
-
----
-
-# Installation
-
-No external dependencies are required.
+## Installation
 
 ```bash
-npm install react
+cyan add card
 ```
 
----
+Manual setup:
 
-# Import
+- Copy the card component file into your local components/ui directory.
+- Ensure you have configured your core background, surface, and border tokens inside your global CSS stylesheet.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-import {
-  Card,
-  CardMedia,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-  CardAction,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 ```
 
----
-
-# Basic Usage
+## Usage
 
 ```tsx
-<Card>
-  <CardHeader>
-    <CardTitle>Card Title</CardTitle>
-    <CardDescription>
-      Short description goes here.
-    </CardDescription>
-  </CardHeader>
-
-  <CardContent>
-    Main content area.
-  </CardContent>
-</Card>
+export default function CardDemo() {
+  return (
+    <Card size="md" variant="default">
+      <CardMedia
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60"
+        alt="Developer Workspace"
+      />
+      <CardHeader>
+        <CardTitle>Web Development 101</CardTitle>
+        <CardDescription>Master the fundamentals of modern frontend engineering architectures.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        Learn HTML, CSS, JavaScript, and responsive design patterns through practical step-by-step code modules.
+      </CardContent>
+      <CardFooter>
+        <CardAction>Get Started</CardAction>
+      </CardFooter>
+    </Card>
+  );
+}
 ```
 
----
+## API
 
-# Complete Example
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Controls max-width bounds, interior element padding scales, and nested typography size layouts. |
+| `variant` | `"default" \| "bordered" \| "ghost" \| "glass"` | `"default"` | Changes background styling matrices, ranging from solid sheets, minimalist outlines, clean empty borders, or translucent frosted surfaces. |
+| `layout` | `"vertical" \| "horizontal"` | `"vertical"` | Changes the layout direction. Set to vertical to stack items from top to bottom, or horizontal to align media and text side-by-side. |
+| `hoverEffect` | `"none" \| "lift" \| "zoom" \| "glow"` | `"none"` | Applies subtle cursor hover animations like vertical floating heights, inner zooming metrics, or edge glow borders. |
+| `isPressable` | `boolean` | `false` | Turns the card body into a click target, swapping pointer cursors and turning on compression shrink feedback transitions upon touch. |
+| `disabled` | `boolean` | `false` | Blocks click events, turns off hover behaviors, and overlays an opaque grayscale mask across structural contents. |
+| `CardMedia.aspectRatio` | `"video" \| "square" \| "auto"` | `"video"` | Configures the fixed bounding proportions of the graphic container (16:9 widescreen, 1:1 square, or natural content bounds). |
 
-```tsx
-<Card
-  size="lg"
-  variant="default"
-  hoverEffect="lift"
->
-  <CardMedia
-    src="/image.jpg"
-    alt="Card Image"
-  />
+## Accessibility
 
-  <CardHeader>
-    <CardTitle>
-      Product Card
-    </CardTitle>
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
 
-    <CardDescription>
-      Premium product description.
-    </CardDescription>
-  </CardHeader>
+## Dependencies
 
-  <CardContent>
-    Detailed content section.
-  </CardContent>
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Card.tsx`, `index.ts`
 
-  <CardFooter>
-    <CardAction>
-      Buy Now
-    </CardAction>
-  </CardFooter>
-</Card>
-```
+## Examples
 
----
+- **Default Card Content Showcase:** Standard layout stacking media layers perfectly on top of header text layouts and footer items.
+- **Interactive Pressable Frame:** Configures responsive micro-interactions introducing layout lifts alongside deep press spring feedback.
+- **Glassmorphism Display Panel:** Blends frosted translucent surfaces together with ambient container outline glows.
+- **Horizontal Feed Arrangement:** Swaps row alignment mechanics to sit visual media items flush alongside descriptive details.
 
-# Card Sizes
-
-The component supports four predefined sizes.
-
-## Small
-
-```tsx
-<Card size="sm">
-```
-
-Best for:
-
-* Compact layouts
-* Dashboards
-* Statistics cards
-
----
-
-## Medium
-
-```tsx
-<Card size="md">
-```
-
-Default size.
-
-Best for:
-
-* General-purpose cards
-* Product previews
-* User profiles
-
----
-
-## Large
-
-```tsx
-<Card size="lg">
-```
-
-Best for:
-
-* Featured content
-* Detailed information
-* Marketing sections
-
----
-
-## Extra Large
-
-```tsx
-<Card size="xl">
-```
-
-Best for:
-
-* Hero content
-* Rich media layouts
-* Landing page sections
-
----
-
-# Card Variants
-
-## Default
-
-```tsx
-<Card variant="default">
-```
-
-Appearance:
-
-* Surface background
-* Border
-* Shadow
-
----
-
-## Bordered
-
-```tsx
-<Card variant="bordered">
-```
-
-Appearance:
-
-* Transparent background
-* Visible border
-* No shadow
-
----
-
-## Ghost
-
-```tsx
-<Card variant="ghost">
-```
-
-Appearance:
-
-* No border
-* No shadow
-* Minimal styling
-
----
-
-## Glass
-
-```tsx
-<Card variant="glass">
-```
-
-Appearance:
-
-* Backdrop blur
-* Semi-transparent background
-* Modern glassmorphism effect
-
----
-
-# Layout Modes
-
-## Vertical Layout
-
-Default layout.
-
-```tsx
-<Card layout="vertical">
-```
-
-Structure:
-
-```text
-Media
-Title
-Description
-Content
-Footer
-```
-
----
-
-## Horizontal Layout
-
-```tsx
-<Card layout="horizontal">
-```
-
-Structure:
-
-```text
-Image | Content
-```
-
-Best for:
-
-* Product lists
-* User cards
-* Search results
-
----
-
-# Hover Effects
-
-## None
-
-```tsx
-<Card hoverEffect="none">
-```
-
-Default behavior.
-
----
-
-## Lift
-
-```tsx
-<Card hoverEffect="lift">
-```
-
-Effect:
-
-* Slight upward movement
-* Enhanced shadow
-
----
-
-## Zoom
-
-```tsx
-<Card hoverEffect="zoom">
-```
-
-Effect:
-
-* Subtle scaling animation
-
----
-
-## Glow
-
-```tsx
-<Card hoverEffect="glow">
-```
-
-Effect:
-
-* Highlighted border
-* Soft focus ring
-
----
-
-# Pressable Cards
-
-Cards can behave like interactive elements.
-
-```tsx
-<Card isPressable>
-```
-
-Features:
-
-* Pointer cursor
-* Active scaling feedback
-* Improved UX
-
-Applied styles:
-
-```txt
-cursor-pointer
-active:scale-[0.99]
-```
-
----
-
-# Card Media
-
-Supports responsive image rendering.
-
-```tsx
-<CardMedia
-  src="/image.jpg"
-  alt="Example"
-/>
-```
-
----
-
-## Video Aspect Ratio
-
-```tsx
-<CardMedia
-  aspectRatio="video"
-/>
-```
-
-Output:
-
-```txt
-16:9
-```
-
----
-
-## Square Aspect Ratio
-
-```tsx
-<CardMedia
-  aspectRatio="square"
-/>
-```
-
-Output:
-
-```txt
-1:1
-```
-
----
-
-## Auto Height
-
-```tsx
-<CardMedia
-  aspectRatio="auto"
-/>
-```
-
-Output:
-
-```txt
-Natural Image Dimensions
-```
-
----
-
-# Card Header
-
-Container for titles and descriptions.
-
-```tsx
-<CardHeader>
-  ...
-</CardHeader>
-```
-
-Responsibilities:
-
-* Structure content
-* Maintain spacing consistency
-
----
-
-# Card Title
-
-Primary heading element.
-
-```tsx
-<CardTitle>
-  Product Name
-</CardTitle>
-```
-
-Automatically scales based on card size.
-
----
-
-# Card Description
-
-Secondary text element.
-
-```tsx
-<CardDescription>
-  Product summary
-</CardDescription>
-```
-
-Uses semantic muted text styling.
-
----
-
-# Card Content
-
-Main content container.
-
-```tsx
-<CardContent>
-  Main content
-</CardContent>
-```
-
-Supports:
-
-* Text
-* Forms
-* Lists
-* Custom components
-
----
-
-# Card Footer
-
-Bottom action area.
-
-```tsx
-<CardFooter>
-  ...
-</CardFooter>
-```
-
-Typically contains:
-
-* Buttons
-* Actions
-* Metadata
-
----
-
-# Card Action
-
-Built-in card button component.
-
-```tsx
-<CardAction>
-  Learn More
-</CardAction>
-```
-
-Features:
-
-* Responsive sizing
-* Focus states
-* Disabled support
-
----
-
-# Responsive Design
-
-The card automatically adjusts using:
-
-```tsx
-max-w-sm
-max-w-md
-max-w-lg
-max-w-2xl
-```
-
-Benefits:
-
-* Mobile-friendly layouts
-* Better content scaling
-* Consistent spacing
-
----
-
-# Context Architecture
-
-The component uses React Context to share:
-
-```tsx
-size
-layout
-```
-
-with child components.
-
-Benefits:
-
-* No prop drilling
-* Consistent styling
-* Cleaner APIs
-
----
-
-# Accessibility
-
-Includes:
-
-* Semantic heading structure
-* Button accessibility
-* Focus-visible support
-* Disabled state handling
-
-Example:
-
-```tsx
-focus-ring-visible
-```
-
-Benefits:
-
-* Keyboard navigation support
-* Better accessibility compliance
-
----
-
-# Design System Integration
-
-Uses semantic design tokens:
-
-```txt
-bg-surface
-border-border
-text-fg
-text-fg-muted
-bg-primary
-text-primary-fg
-```
-
-Benefits:
-
-* Theme support
-* Dark mode compatibility
-* Consistent visual language
-
----
+Interactive examples: [Card documentation](/docs/component/card).

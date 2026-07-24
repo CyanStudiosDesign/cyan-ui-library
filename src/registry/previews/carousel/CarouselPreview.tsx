@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Carousel } from "@/components/ui/carousel/Carousel";
+import { Carousel } from "@/components/ui/carousel";
 
 // --- Shared Presentation Slides ---
 const basicSlides = [

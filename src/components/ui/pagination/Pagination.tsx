@@ -3,7 +3,7 @@ import PaginationPrevious from "./PaginationPrevious";
 import PaginationNext from "./PaginationNext";
 import { cn } from "@/lib/cn";
 
-interface PaginationProps {
+export interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;

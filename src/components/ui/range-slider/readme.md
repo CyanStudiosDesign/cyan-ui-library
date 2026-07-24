@@ -1,446 +1,65 @@
-# Range Slider Component
+# Range Slider
 
-A fully composable, accessible, and customizable Range Slider component built with React, TypeScript, and Tailwind CSS.
+An interactive track slider supporting single values or double-ended range boundaries. It features automated step snapping, mobile touch swipe support, and built-in handle overlap collision tracking.
 
-Unlike traditional slider libraries, this implementation follows a compound component architecture, giving complete control over layout, styling, behavior, and interaction while maintaining a clean API.
+## Installation
 
----
+```bash
+cyan add range-slider
+```
 
-# Features
+Manual setup:
 
-* Single Value Slider Support
-* Dual Thumb Range Selection
-* Compound Component Architecture
-* Click-to-Set Value
-* Drag-and-Drop Interaction
-* Touch Device Support
-* Disabled State Support
-* Custom Color Scheme
-* Configurable Min, Max, and Step
-* Accessibility Support
-* Design System Integration
+- Copy the range-slider component file directly into your local components/ui directory.
+- Verify that your global CSS setup exposes your core color variables (such as var(--color-primary)) correctly.
 
----
+## Import
 
-# Component Structure
-
-The slider is composed using separate building blocks:
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<RangeSlider>
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
+import { RangeSlider } from "@/components/ui/range-slider";
 ```
 
-This architecture provides complete flexibility while keeping logic centralized.
-
----
-
-# Import
+## Usage
 
 ```tsx
-import {
-  RangeSlider,
-  RangeSliderContent,
-  RangeSliderThumb,
-} from "@/components/ui/range-slider";
+import { RangeSlider, RangeSliderContent, RangeSliderThumb } from "@/components/ui/range-slider";
+
+export default function SliderDemo() {
+  return (
+    <RangeSlider min={0} max={100} defaultValue={[40]}>
+      <RangeSliderContent />
+      <RangeSliderThumb index={0} />
+    </RangeSlider>
+  );
+}
 ```
 
----
+## API
 
-# Basic Usage
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min` | `number` | `0` | The absolute lowest value possible, matching the far left edge boundary of the slider track. |
+| `max` | `number` | `100` | The highest possible threshold value, locking coordinates to the maximum rightmost point. |
+| `step` | `number` | `1` | The incremental numerical bracket snap constraint used to round cursor dragging coordinates to clean values. |
+| `defaultValue` | `number[]` | `[20, 80]` | An array tracking starting points. Passing one index renders a single thumb slider, while a two-item array instantiates a range slider. |
+| `colorScheme` | `string` | `"var(--color-primary)"` | The color rule applied across the active filled track area and the circular outline rings of the thumbs. |
+| `disabled` | `boolean` | `false` | Locks down adjustments, ignores clicks, turns off hover feedback transitions, and dims the entire component with an opacity overlay mask. |
+| `onChange` | `(values: number[]) => void` | — | A callback function triggered immediately upon dragging or tracking adjustments, returning an updated array containing the fresh number parameters. |
 
-## Single Value Slider
+## Accessibility
 
-```tsx
-<RangeSlider
-  min={0}
-  max={100}
-  defaultValue={[50]}
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-</RangeSlider>
-```
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
----
+## Dependencies
 
-## Range Selection Slider
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `RangeSlider.tsx`, `index.ts`
 
-```tsx
-<RangeSlider
-  min={0}
-  max={100}
-  defaultValue={[20, 80]}
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
-```
+## Examples
 
----
+- **Single Handle Control:** The classic horizontal track containing a single adjustment knob, ideal for general metrics like audio volume levels or lighting adjustments.
+- **Interval Bounds & Sliders:** Bundled layouts displaying standard linear single-knob pickers alongside a double-ended price bracket selector configuration.
 
-# Props
-
-## RangeSlider
-
-| Prop         | Type                    | Default              |
-| ------------ | ----------------------- | -------------------- |
-| min          | number                  | 0                    |
-| max          | number                  | 100                  |
-| step         | number                  | 1                    |
-| defaultValue | number[]                | [20, 80]             |
-| colorScheme  | string                  | var(--color-primary) |
-| disabled     | boolean                 | false                |
-| onChange     | (values:number) => void | undefined            |
-
----
-
-# RangeSliderContent
-
-| Prop      | Type   | Default               |
-| --------- | ------ | --------------------- |
-| className | string | Default Track Styling |
-
----
-
-# RangeSliderThumb
-
-| Prop      | Type   |
-| --------- | ------ |
-| index     | 0 | 1  |
-| className | string |
-
----
-
-# Single Thumb Example
-
-```tsx
-<RangeSlider
-  min={0}
-  max={100}
-  defaultValue={[30]}
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-</RangeSlider>
-```
-
-Use Cases:
-
-* Volume Controls
-* Brightness Controls
-* Percentage Inputs
-* Rating Systems
-
----
-
-# Dual Thumb Example
-
-```tsx
-<RangeSlider
-  min={0}
-  max={1000}
-  step={10}
-  defaultValue={[200, 800]}
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
-```
-
-Use Cases:
-
-* Price Filters
-* Salary Filters
-* Age Ranges
-* Search Filters
-
----
-
-# Disabled State
-
-The slider fully supports disabled mode.
-
-```tsx
-<RangeSlider
-  disabled
-  defaultValue={[20, 80]}
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
-```
-
-Disabled Behavior:
-
-* Dragging disabled
-* Clicking disabled
-* Touch interactions disabled
-* Keyboard focus removed
-* Visual disabled state applied
-
-Applied styles:
-
-```txt
-opacity-50
-pointer-events-none
-cursor-not-allowed
-```
-
----
-
-# Custom Color Scheme
-
-The active track and thumbs can use any color.
-
-```tsx
-<RangeSlider
-  colorScheme="#3b82f6"
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
-```
-
-Or:
-
-```tsx
-<RangeSlider
-  colorScheme="var(--color-success)"
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
-```
-
----
-
-# Step Configuration
-
-```tsx
-<RangeSlider
-  min={0}
-  max={100}
-  step={5}
->
-  <RangeSliderContent />
-  <RangeSliderThumb index={0} />
-  <RangeSliderThumb index={1} />
-</RangeSlider>
-```
-
-Benefits:
-
-* Predictable values
-* Better filtering systems
-* Improved form consistency
-
----
-
-# Click-to-Set Interaction
-
-Users can click directly on the track.
-
-```txt
-User Clicks Track
-       ↓
-Closest Thumb Selected
-       ↓
-Thumb Moves To Position
-```
-
-This creates a much smoother UX than dragging only.
-
----
-
-# Drag System
-
-Dragging is implemented using global listeners.
-
-```tsx
-mousemove
-mouseup
-touchmove
-touchend
-```
-
-Benefits:
-
-* Smooth dragging
-* Works outside slider bounds
-* Consistent desktop experience
-* Mobile support included
-
----
-
-# Touch Support
-
-The component supports:
-
-```txt
-touchstart
-touchmove
-touchend
-```
-
-Benefits:
-
-* Mobile compatibility
-* Tablet support
-* Touch-first interaction
-
----
-
-# Range Protection
-
-When using two thumbs:
-
-```txt
-Minimum Thumb
-cannot cross
-Maximum Thumb
-```
-
-Example:
-
-```txt
-20 ───────── 80
-```
-
-The minimum thumb cannot exceed the maximum thumb.
-
-The maximum thumb cannot go below the minimum thumb.
-
-This prevents invalid ranges.
-
----
-
-# Accessibility
-
-The slider includes:
-
-```tsx
-role="slider"
-aria-valuenow
-aria-disabled
-```
-
-Benefits:
-
-* Better screen reader support
-* Improved accessibility compliance
-* Semantic interaction model
-
----
-
-# Context Architecture
-
-The component uses React Context to share:
-
-```tsx
-min
-max
-step
-values
-disabled
-colorScheme
-trackRef
-```
-
-Benefits:
-
-* No prop drilling
-* Cleaner APIs
-* Better maintainability
-* Easier scalability
-
----
-
-# Internal Architecture
-
-The implementation is divided into three layers:
-
-### 1. Root Provider
-
-```tsx
-<RangeSlider />
-```
-
-Responsibilities:
-
-* State Management
-* Drag Logic
-* Value Calculations
-* Context Distribution
-
----
-
-### 2. Track Layer
-
-```tsx
-<RangeSliderContent />
-```
-
-Responsibilities:
-
-* Track Rendering
-* Active Range Rendering
-* Click Detection
-
----
-
-### 3. Thumb Layer
-
-```tsx
-<RangeSliderThumb />
-```
-
-Responsibilities:
-
-* Drag Interaction
-* Position Rendering
-* Accessibility
-
----
-
-# Design System Integration
-
-Uses semantic design tokens:
-
-```txt
---color-primary
---color-muted
---z-base
-```
-
-Benefits:
-
-* Theme Support
-* Dark Mode Compatibility
-* Consistent Styling
-* Centralized Design Control
-
----
-
-# Strengths
-
-1. Compound Component Architecture
-2. Single & Dual Thumb Support
-3. Touch Device Compatibility
-4. Click-to-Set Behavior
-5. Disabled State Support
-6. Custom Color Schemes
-7. Accessibility Features
-8. Range Protection Logic
-9. Design-System Friendly
-10. Production-Ready Foundation
-
----
+Interactive examples: [Range Slider documentation](/docs/component/range-slider).

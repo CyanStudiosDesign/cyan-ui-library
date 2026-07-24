@@ -1,98 +1,64 @@
 # Marquee
 
-A smooth, infinite scrolling band component. Supports left and right directions, scroll-reactive reversal, hover pause, angled rotation, and configurable speed and gap. Repeats content automatically to fill the container width.
+An infinite looping scrolling ribbon component used to draw animated announcement text banners, brand logo walls, or product tickers across the page window smoothly.
+
+## Installation
+
+```bash
+cyan add marquee
+```
+
+Manual setup:
+
+- Copy the marquee component file directly into your local components/ui directory.
+- Ensure you have mapped your background and surface text design variables cleanly within your global style sheet setup.
 
 ## Import
 
-```tsx
-import Marquee from "@/components/ui/marquee/Marquee";
-```
-
-## Basic Usage
-
-Wrap any content inside `Marquee`. It scrolls left by default.
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Marquee speed={1.5} gap={48} className="bg-zinc-200 py-6">
-  <h2 className="text-5xl font-bold uppercase">Web Developer</h2>
-  <img src="/star.svg" alt="" className="w-6" />
-  <h2 className="text-5xl font-bold uppercase">UI Designer</h2>
-  <img src="/star.svg" alt="" className="w-6" />
-</Marquee>
+import { Marquee } from "@/components/ui/marquee";
 ```
 
-## Scroll-reactive with Angle
-
-Reverses direction based on the page's scroll direction. Accepts a rotation angle for a slanted band effect.
+## Usage
 
 ```tsx
-<Marquee
-  reverseOnScroll
-  angle={-4}
-  speed={2}
-  pauseOnHover
-  gap={64}
-  className="bg-blue-600 text-white py-6"
->
-  <span className="text-4xl font-medium">Available for work</span>
-</Marquee>
+import Marquee from "@/components/ui/marquee";
+
+export default function MarqueeDemo() {
+  return (
+    <Marquee speed={1.5} gap={48} className="bg-surface border-y border-border py-6">
+      <span className="text-xl font-bold uppercase tracking-wider text-fg">Infinite Scrolling Strip</span>
+    </Marquee>
+  );
+}
 ```
 
-## Logo Strip Scrolling Right
+## API
 
-```tsx
-<Marquee direction="right" speed={0.8} gap={80}>
-  <img src="/logo1.svg" alt="" className="h-10" />
-  <img src="/logo2.svg" alt="" className="h-10" />
-</Marquee>
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `"left" \| "right"` | `"left"` | Controls whether the ribbon elements stream towards the left side or float towards the right side of the screen viewport. |
+| `speed` | `number` | `1` | The pixel displacement stride added per frame. Higher numbers make the banner loop zip by faster. |
+| `angle` | `number` | `0` | Rotates the entire banner bar container in degrees (such as -4 or 4) to produce slanting stylistic layouts. |
+| `gap` | `number` | `0` | The internal layout gutter spacing (in pixels) injected between repeated content groups inside the track. |
+| `reverseOnScroll` | `boolean` | `false` | When active, listens to the user's mouse scroll direction. Scrolling up flips the streaming trajectory path automatically. |
+| `pauseOnHover` | `boolean` | `false` | Freezes the loop animation movement temporarily whenever a user hovers their mouse pointer over the ribbon path. |
+| `respectReducedMotion` | `boolean` | `true` | When checked, halts loop transitions entirely for users who have enabled reduced motion options inside their operating system settings. |
 
-## Props
+## Accessibility
 
-## Marquee
+Respect `prefers-reduced-motion` for non-essential animation. Keep the final content readable when animation is disabled, and avoid using motion as the only way to communicate state.
 
-| Prop                   | Type                | Default     | Description                                                                                               |
-| ---------------------- | ------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `children`             | `ReactNode`         | Required    | Content to scroll. Repeated automatically to fill the track width.                                        |
-| `direction`            | `"left" \| "right"` | `"left"`    | Base scroll direction.                                                                                    |
-| `speed`                | `number`            | `1`         | Pixels moved per animation frame. Higher values scroll faster.                                            |
-| `reverseOnScroll`      | `boolean`           | `false`     | Flips the scroll direction based on the page's scroll direction.                                          |
-| `pauseOnHover`         | `boolean`           | `false`     | Pauses the animation while the marquee is hovered.                                                        |
-| `angle`                | `number`            | `0`         | Rotates the entire band in degrees (e.g. `-4` for a slanted marquee).                                     |
-| `gap`                  | `number`            | `0`         | Space between repeated copies of the content, in pixels.                                                  |
-| `minCopies`            | `number`            | `2`         | Minimum number of content copies to render. More are added automatically if needed to fill the container. |
-| `respectReducedMotion` | `boolean`           | `true`      | Renders the marquee as static when the user's OS "reduce motion" setting is on.                           |
-| `className`            | `string`            | `undefined` | Adds custom classes to the outer wrapper.                                                                 |
-| `style`                | `CSSProperties`     | `undefined` | Adds inline styles to the outer wrapper.                                                                  |
+## Dependencies
 
-## Direction
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Marquee.tsx`, `index.ts`
 
-Use `direction` to control which way the content scrolls.
+## Examples
 
-```tsx
-// Scrolls left (default)
-<Marquee direction="left" gap={48}>...</Marquee>
+- **Motion Layout Configurations:** Bundled layouts displaying flat horizontal scrolling ribbons alongside angled scroll-reactive display choices.
+- **Flow Alignment Directions:** Examples covering opposite streaming alignment directions in one clustered block.
 
-// Scrolls right
-<Marquee direction="right" gap={48}>...</Marquee>
-```
-
-## Styling
-
-`Marquee` has no built-in visual styles. Use `className` and `style` to control the appearance of the outer wrapper. Style the content inside directly via your own classes.
-
-```tsx
-<Marquee speed={1.5} gap={48} className="bg-zinc-950 py-8 overflow-hidden">
-  <span className="text-white text-4xl font-bold uppercase">Hello World</span>
-</Marquee>
-```
-
-## Notes
-
-- Content is automatically duplicated enough times to fill the container width — you only need to provide one set of items.
-- The animation runs via `requestAnimationFrame` and mutates the DOM directly, so it never causes React re-renders.
-- `respectReducedMotion` is `true` by default. The marquee renders as a static row when the user has enabled "reduce motion" in their OS settings.
-- When `angle` is set, the inner container is widened slightly (`108%`) to prevent rotated corners from revealing gaps at the edges.
-- `minCopies` is a floor — the component always renders at least this many copies, but may render more depending on container width.
-- The component is a `"use client"` component and must run in the browser.
-- `gap` is applied between copies of the content block, not between individual items inside a copy. Use margin or padding on your child elements for inner spacing.
+Interactive examples: [Marquee documentation](/docs/component/marquee).

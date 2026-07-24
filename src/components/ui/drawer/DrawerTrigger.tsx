@@ -4,7 +4,7 @@ import { cloneElement, isValidElement } from "react";
 import type { MouseEvent, ReactElement } from "react";
 import { useDrawer } from "./DrawerContext";
 
-interface DrawerTriggerProps {
+export interface DrawerTriggerProps {
   children: React.ReactNode;
 }
 

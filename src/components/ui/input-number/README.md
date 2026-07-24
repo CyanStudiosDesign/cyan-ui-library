@@ -1,124 +1,61 @@
-# InputNumber
+# Input Number
 
-A numeric input component with increment/decrement controls. Supports four layout variants — horizontal, vertical, compact, and labeled — all sharing the same props API. Enforces `min`/`max` bounds and a configurable `step` value.
+A number field component equipped with convenient plus and minus buttons. It helps users change quantities or values safely by enforcing minimum and maximum limits.
 
----
+## Installation
 
-## File Structure
-
-```
-components/ui/input-number/
-├── InputNumber.tsx          # Main component — handles logic, delegates to variants
-├── InputNumberVariants.tsx  # Four layout variants (Horizontal, Vertical, Compact, Labeled)
-└── InputNumberControls.tsx  # Shared primitives: InputNumberButton, InputNumberField
+```bash
+cyan add input-number
 ```
 
----
+Manual setup:
+
+- Copy the input-number core, variants, and control sub-files directly into your local components/ui directory.
+- Verify that focus-ring-visible is configured within your global utility rules for semantic keyboard accessibility.
 
 ## Import
 
-```tsx
-import { InputNumber } from "@/components/ui/input-number/InputNumber";
-```
-
----
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-const [qty, setQty] = useState(1);
-
-<InputNumber value={qty} onChange={setQty} />
+import { InputNumber } from "@/components/ui/input-number";
 ```
 
----
-
-## Variants
-
-### Horizontal *(default)*
-`− [  value  ] +` — controls on either side of the field.
+## Usage
 
 ```tsx
-<InputNumber value={qty} onChange={setQty} type="horizontal" />
+import * as React from "react";
+import { InputNumber } from "@/components/ui/input-number";
+
+export default function InputNumberHorizontalDemo() {
+  const [value, setValue] = React.useState(1);
+  return <InputNumber value={value} onChange={setValue} type="horizontal" />;
+}
 ```
 
-### Vertical
-`[ value ] [+]` — stacked `+` / `−` buttons to the right of the field.
-       `[-]`
+## API
 
-```tsx
-<InputNumber value={qty} onChange={setQty} type="vertical" />
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | The current controlled number value managed by your parent component state hook. |
+| `onChange` | `(value: number) => void` | — | A callback function triggered when the value updates, passing down the freshly adjusted and bounded number. |
+| `type` | `"horizontal" \| "vertical" \| "compact" \| "labeled"` | `"horizontal"` | Switches the overall design look to arrange buttons in rows, column stacks, small dense rows, or labeled text cards. |
+| `min` | `number` | `0` | The lowest allowed value. Reaching this number automatically freezes the minus button and blocks lower inputs. |
+| `max` | `number` | `10000` | The absolute highest allowed value. Reaching this number automatically locks down the plus button. |
+| `step` | `number` | `1` | The mathematical interval amount added or subtracted from your value every time a button is clicked. |
 
-### Compact
-Smaller buttons (`h-6 w-6`) and a narrower field (`w-14`). Good for dense UIs or tables.
+## Accessibility
 
-```tsx
-<InputNumber value={qty} onChange={setQty} type="compact" />
-```
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-### Labeled
-Adds a `"Quantity"` label above a horizontal layout.
+## Dependencies
 
-```tsx
-<InputNumber value={qty} onChange={setQty} type="labeled" />
-```
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `InputNumber.tsx`, `InputNumberControls.tsx`, `InputNumberVariants.tsx`, `index.ts`
 
----
+## Examples
 
-## Props
+- **Horizontal Layout:** The default row alignment placing symmetrical decrement and increment buttons directly on either side of the center text field.
+- **Display Layout Shapes:** Bundled layouts displaying space-saving stacked blocks, scaled-down compact elements, and pre-labeled headers.
 
-### `<InputNumber>`
-
-| Prop        | Type                                             | Default        | Description                                              |
-|-------------|--------------------------------------------------|----------------|----------------------------------------------------------|
-| `value`     | `number`                                         | —              | Current value. Required — this is a controlled component.|
-| `onChange`  | `(value: number) => void`                        | —              | Callback fired on increment, decrement, or direct input. |
-| `min`       | `number`                                         | `0`            | Minimum allowed value. Decrement button disables at min. |
-| `max`       | `number`                                         | `10000`        | Maximum allowed value. Increment button disables at max. |
-| `step`      | `number`                                         | `1`            | Amount to increment or decrement per click.              |
-| `type`      | `"horizontal" \| "vertical" \| "compact" \| "labeled"` | `"horizontal"` | Layout variant.                                  |
-| `className` | `string`                                         | —              | Extra classes merged onto the variant's wrapper element. |
-
----
-
-## Bounds Behaviour
-
-- `increment` clamps to `Math.min(value + step, max)` — the `+` button is disabled when `value >= max`.
-- `decrement` clamps to `Math.max(value - step, min)` — the `−` button is disabled when `value <= min`.
-- Direct keyboard input via `InputNumberField` is not clamped internally — the native `min`/`max` attributes are passed to the `<input>` but enforcement depends on the browser. Validate on `onChange` if strict clamping is needed for typed input.
-
----
-
-## Internal Components
-
-These are not exported for public use but are documented here for contributors.
-
-### `InputNumberButton`
-
-| Prop       | Type                    | Default | Description                             |
-|------------|-------------------------|---------|-----------------------------------------|
-| `onClick`  | `() => void`            | —       | Click handler.                          |
-| `disabled` | `boolean`               | —       | Disables the button and reduces opacity.|
-| `compact`  | `boolean`               | `false` | `h-6 w-6` when true, `h-8 w-8` otherwise.|
-| `children` | `React.ReactNode`       | —       | Button label (typically `+` or `−`).    |
-
-### `InputNumberField`
-
-| Prop       | Type                         | Default | Description                                      |
-|------------|------------------------------|---------|--------------------------------------------------|
-| `value`    | `number`                     | —       | Controlled value passed to `<input>`.            |
-| `onChange` | `(value: number) => void`    | —       | Fires with `Number(e.target.value)` on change.   |
-| `min`      | `number`                     | —       | Native `min` attribute on the input.             |
-| `max`      | `number`                     | —       | Native `max` attribute on the input.             |
-| `compact`  | `boolean`                    | `false` | `w-14 text-sm` when true, `w-20` otherwise.      |
-
----
-
-## Styling Notes
-
-- All variants use `bg-surface`, `border-border`, and `text-fg` design tokens — fully theme-aware.
-- The field uses `bg-canvas` to visually differentiate it from the surrounding container.
-- Disabled buttons use `opacity-50` via Tailwind; no extra disabled styles needed.
-- `focus-ring-visible` is applied to both the button and input for keyboard accessibility.
-- `className` is forwarded to each variant's outermost wrapper, so layout overrides (e.g. `w-full`) work as expected.
+Interactive examples: [Input Number documentation](/docs/component/input-number).

@@ -26,7 +26,7 @@ export const useField = () => {
   return context;
 };
 
-interface FieldProps {
+export interface FieldProps {
   id?: string;
   error?: string;
   className?: string;

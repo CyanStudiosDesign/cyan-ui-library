@@ -10,7 +10,7 @@ import {
   CardFooter,
   CardMedia,
   CardAction,
-} from "@/components/ui/card/Card";
+} from "@/components/ui/card";
 
 // --- Variant 1: Default Card (Standard Content Showcase) ---
 export function CardDefaultPreview() {

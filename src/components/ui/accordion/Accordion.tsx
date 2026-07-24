@@ -23,7 +23,7 @@ export const AccordionContext = createContext<AccordionContextValue | null>(
   null
 );
 
-type AccordionProps = {
+export type AccordionProps = {
   children: ReactNode;
   type?: AccordionType;
   defaultValue?: string | string[];

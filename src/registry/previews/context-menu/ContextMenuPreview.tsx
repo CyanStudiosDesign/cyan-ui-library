@@ -1,8 +1,8 @@
 "use client";
 
-import { ContextMenu } from "@/components/ui/context-menu/ContextMenu";
-import { ContextMenuContent } from "@/components/ui/context-menu/ContextMenuContent";
-import { ContextMenuItem } from "@/components/ui/context-menu/ContextMenuItem";
+import { ContextMenu } from "@/components/ui/context-menu";
+import { ContextMenuContent } from "@/components/ui/context-menu";
+import { ContextMenuItem } from "@/components/ui/context-menu";
 
 const deployments = [
   { id: "1", name: "production-edge-worker", status: "Live", variant: "success" },

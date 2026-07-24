@@ -3,7 +3,7 @@ import type { ComponentDoc } from "@/registry/types";
 const defaultExampleCode = `export default function OtpDemo() {
   return (
     <div className="w-full flex justify-center mx-auto">
-      <Container length={4} />
+      <InputOTP length={4} />
     </div>
   );
 }`;
@@ -23,7 +23,7 @@ export const otpInputDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Container from "@/components/ui/input-otp/Container";`,
+    importCode: `import { InputOTP } from "@/components/ui/input-otp";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -35,12 +35,12 @@ export const otpInputDoc: ComponentDoc = {
       title: "Default 4-Digit Layout",
       description: "The standard base configuration generating a four-slot entry layout for regular pin verifications.",
       previewKey: "container-default",
-      code: `import Container from "@/components/ui/input-otp/Container";
+      code: `import { InputOTP } from "@/components/ui/input-otp";
 
 export default function ContainerDefaultDemo() {
   return (
     <div className="w-full flex justify-center mx-auto">
-      <Container length={4} />
+      <InputOTP length={4} />
     </div>
   );
 }`,
@@ -50,7 +50,7 @@ export default function ContainerDefaultDemo() {
       title: "Secure 2FA Verification Card",
       description: "An extended six-slot secure layout wrapped inside an instructional verification interface.",
       previewKey: "container-verification",
-      code: `import Container from "@/components/ui/input-otp/Container";
+      code: `import { InputOTP } from "@/components/ui/input-otp";
 
 export default function ContainerVerificationDemo() {
   return (
@@ -59,7 +59,7 @@ export default function ContainerVerificationDemo() {
         <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-2">
           Secure 2FA Verification
         </span>
-        <Container length={6} />
+        <InputOTP length={6} />
         <p className="text-[11px] text-fg-subtle text-center mt-2">
           A secure 6-digit verification token was dispatched to your registered endpoint channel.
         </p>

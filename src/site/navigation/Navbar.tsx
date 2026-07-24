@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpen, Box, Boxes, Search, Sparkles, Type } from "lucide-react";
 
 import SearchCommand, {
   type SearchCommandItem,
-} from "@/components/ui/search-command/SearchCommand";
-import { componentLinks, sectionLinks } from "@/site/docs/components";
+} from "@/components/ui/search-command";
 import GooeyNav from "@/site/navigation/gooey-nav";
+import type { NavigationItem } from "@/registry/navigation";
 
 function CyanMark() {
   return (
@@ -65,7 +65,11 @@ const navigation = [
   { label: "Components", href: "/components" },
 ];
 
-const searchItems: SearchCommandItem[] = [
+function createSearchItems(
+  sectionLinks: NavigationItem[],
+  componentLinks: NavigationItem[],
+): SearchCommandItem[] {
+  return [
   ...sectionLinks.map((item) => ({
     id: `guide-${item.href}`,
     label: item.title,
@@ -138,12 +142,25 @@ const searchItems: SearchCommandItem[] = [
     keywords: ["component", "ui"],
     icon: <Box className="size-4" />,
   })),
-];
+  ];
+}
 
-export default function Navbar() {
+type NavbarProps = {
+  componentLinks: NavigationItem[];
+  sectionLinks: NavigationItem[];
+};
+
+export default function Navbar({
+  componentLinks,
+  sectionLinks,
+}: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
+  const searchItems = useMemo(
+    () => createSearchItems(sectionLinks, componentLinks),
+    [componentLinks, sectionLinks],
+  );
   const activeNavIndex = pathname.startsWith("/components")
     ? 1
     : pathname.startsWith("/docs")

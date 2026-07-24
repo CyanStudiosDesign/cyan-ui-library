@@ -3,7 +3,7 @@
 import { cn } from "@/lib/cn";
 import React from "react";
 
-type SelectItemProps = {
+export type SelectItemProps = {
   children: React.ReactNode;
   onSelect?: (value: string) => void;
 };

@@ -1,7 +1,7 @@
 import type { ComponentDoc } from "@/registry/types";
 
 const exampleCode = `import { useRouter } from "next/navigation";
-import SearchCommand from "@/components/ui/search-command/SearchCommand";
+import { SearchCommand } from "@/components/ui/search-command";
 
 const items = [
   {
@@ -48,7 +48,7 @@ export const searchCommandDoc: ComponentDoc = {
     ],
   },
   usage: {
-    importCode: `import SearchCommand from "@/components/ui/search-command/SearchCommand";`,
+    importCode: `import { SearchCommand } from "@/components/ui/search-command";`,
     exampleCode,
   },
   examples: [

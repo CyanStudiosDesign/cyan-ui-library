@@ -1,6 +1,6 @@
 "use client";
 
-import Password from "@/components/ui/password/Password";
+import Password from "@/components/ui/password";
 
 export function PasswordDefaultPreview() {
   return (

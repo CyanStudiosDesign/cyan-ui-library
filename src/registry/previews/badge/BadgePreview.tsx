@@ -12,7 +12,7 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import Badge from "@/components/ui/badge/Badge";
+import Badge from "@/components/ui/badge";
 
 const variants = [
   { id: "neutral", label: "Gray Info", variant: "neutral" },

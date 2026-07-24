@@ -1,95 +1,109 @@
 # Upload
 
-A file upload list component for React that displays upload progress, status, and per-item actions (retry, remove). Built with Tailwind CSS and [lucide-react](https://lucide.dev/) icons.
-
-## Features
-
-- Displays a list of files with status-specific icons and subtitles
-- Supports five upload states: `idle`, `uploading`, `processing`, `success`, `error`
-- Shows upload progress percentage while uploading
-- Retry action for failed uploads
-- Remove action for any file in the list
-- Error state styling (red border/icon/text) for failed uploads
+A reusable file upload list component supporting multiple upload states including ready, uploading, processing, success, and error with retry and remove actions.
 
 ## Installation
 
-This component depends on:
-
 ```bash
-npm install lucide-react
+cyan add upload
 ```
 
-It also expects a `cn` utility (typically a `clsx` + `tailwind-merge` helper) available at `@/lib/cn`. If you don't already have one:
+Manual setup:
 
-```ts
-// lib/utils.ts
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+- Copy the upload component into your local components/ui directory.
+- Ensure lucide-react is installed for the default icons.
+- Import the Upload component wherever file uploads need to be displayed.
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { Upload } from "@/components/ui/upload";
 ```
 
 ## Usage
 
 ```tsx
-import { Upload, type UploadFile } from "@/components/upload";
+import * as React from "react";
+import { Upload, UploadFile } from "@/components/ui/upload";
 
-const files: UploadFile[] = [
-  { id: "1", name: "invoice.pdf", status: "success", size: "1.2 MB" },
-  { id: "2", name: "contract.docx", status: "uploading", progress: 42 },
-  { id: "3", name: "photo.png", status: "error" },
-];
+export default function UploadDemo() {
+  const [files, setFiles] = React.useState<UploadFile[]>([
+    {
+      id: "1",
+      name: "selected-file.pdf",
+      status: "idle",
+    },
+    {
+      id: "2",
+      name: "design-system.zip",
+      status: "uploading",
+      progress: 64,
+    },
+    {
+      id: "3",
+      name: "market-research.pdf",
+      status: "processing",
+    },
+    {
+      id: "4",
+      name: "financial-model.xlsx",
+      status: "error",
+    },
+    {
+      id: "5",
+      name: "uploaded-report.pdf",
+      status: "success",
+      size: "1.8 MB",
+    },
+  ]);
 
-export default function Example() {
   return (
-    <Upload
-      files={files}
-      onRetry={(id) => console.log("retry", id)}
-      onRemove={(id) => console.log("remove", id)}
-    />
+    <div className="w-full max-w-lg mx-auto">
+      <Upload
+        files={files}
+        onRemove={(id) =>
+          setFiles((prev) => prev.filter((file) => file.id !== id))
+        }
+        onRetry={(id) => console.log("Retry:", id)}
+      />
+    </div>
   );
 }
 ```
 
 ## API
 
-### `Upload`
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `files` | `UploadFile[]` | — | An array of upload file objects rendered by the component. |
+| `files[].id` | `string` | — | Unique identifier used as the React key and callback reference. |
+| `files[].name` | `string` | — | The filename displayed to the user. |
+| `files[].status` | `"idle" \| "uploading" \| "processing" \| "success" \| "error"` | — | Controls the displayed icon, subtitle, and available actions. |
+| `files[].progress` | `number` | — | Current upload percentage shown while uploading. |
+| `files[].size` | `string` | — | Human-readable uploaded file size shown after completion. |
+| `onRemove` | `(id: string) => void` | — | Callback fired when the remove button is clicked. |
+| `onRetry` | `(id: string) => void` | — | Callback fired when the retry button is clicked for failed uploads. |
+| `className` | `string` | — | Additional CSS classes applied to the upload container. |
 
-| Prop        | Type                        | Required | Description                                  |
-|-------------|-----------------------------|----------|-----------------------------------------------|
-| `files`     | `UploadFile[]`               | Yes      | List of files to render.                      |
-| `onRemove`  | `(id: string) => void`      | No       | Called when a file's remove button is clicked. |
-| `onRetry`   | `(id: string) => void`      | No       | Called when a failed file's retry button is clicked. |
-| `className` | `string`                    | No       | Additional classes applied to the list container. |
+## Accessibility
 
-### `UploadFile`
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-| Field      | Type           | Required | Description                                      |
-|------------|----------------|----------|---------------------------------------------------|
-| `id`       | `string`       | Yes      | Unique identifier for the file.                    |
-| `name`     | `string`       | Yes      | File name displayed in the list.                   |
-| `status`   | `UploadStatus` | Yes      | Current upload state (see below).                  |
-| `progress` | `number`       | No       | Upload progress percentage, shown when `status` is `"uploading"`. |
-| `size`     | `string`       | No       | Human-readable file size, shown when `status` is `"success"`. |
+## Dependencies
 
-### `UploadStatus`
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Upload.tsx`, `index.ts`
 
-```ts
-type UploadStatus = "idle" | "uploading" | "processing" | "success" | "error";
-```
+## Examples
 
-| Status       | Icon           | Subtitle shown                          |
-|--------------|----------------|-------------------------------------------|
-| `idle`       | Clock          | "Ready to upload"                         |
-| `uploading`  | Spinner        | "Uploading · {progress}%"                 |
-| `processing` | Document       | "Processing document"                     |
-| `success`    | Checkmark      | "Uploaded · {size}" (size shown if provided) |
-| `error`      | Alert (red)    | "Upload failed. Try again."               |
+- **Ready to Upload:** Displays a file waiting to be uploaded with the default idle state.
+- **Uploading Progress:** Displays a file upload in progress with percentage completion.
+- **Processing Document:** Shows a document after upload while it is being processed.
+- **Upload Failed:** Displays an upload failure state with an optional retry action.
+- **Upload Complete:** Displays a completed upload including the uploaded file size.
 
-## Notes
-
-- This is a client component (`"use client"`) and is intended for use in Next.js App Router projects.
-- The component only renders UI and calls the provided callbacks — it does not perform uploads itself. Wire `onRemove`/`onRetry` up to your own upload logic (e.g. re-triggering an API call or removing the file from state).
-- The retry button only appears when `status` is `"error"`.
+Interactive examples: [Upload documentation](/docs/component/upload).

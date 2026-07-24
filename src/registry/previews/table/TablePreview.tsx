@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Badge from "@/components/ui/badge/Badge";
+import Badge from "@/components/ui/badge";
 import {
   Table,
   TableBody,

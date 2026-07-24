@@ -1,140 +1,80 @@
 # Drawer
 
-A compound drawer component with support for four sides, drag-to-dismiss, smooth animations, and backdrop click to close. Built across four files with shared state via React context.
+An overlay slide-out panel that can emerge from any edge of the viewport. Supports natural touch swiping and mouse dragging gestures so users can effortlessly drag them to dismiss.
+
+## Installation
+
+```bash
+cyan add drawer
+```
+
+Manual setup:
+
+- Copy the drawer, context, trigger, and content layout files directly into your components/ui directory.
+- Verify that your global CSS includes the semantic z-index, radius, color, and shadow tokens used by the drawer.
 
 ## Import
 
-```tsx
-import { Drawer, DrawerTrigger, DrawerContent } from "@/components/ui/drawer";
-```
-
-## Basic Usage
-
-Bottom drawer (default).
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Drawer>
-  <DrawerTrigger>
-    <button>Open Drawer</button>
-  </DrawerTrigger>
-  <DrawerContent>
-    <h2>Drawer Title</h2>
-    <p>Any content goes here.</p>
-  </DrawerContent>
-</Drawer>
+import { Drawer } from "@/components/ui/drawer";
 ```
 
-## Side Variants
-
-Pass a `side` prop to `Drawer` to control which edge the drawer slides in from.
+## Usage
 
 ```tsx
-// Bottom (default)
-<Drawer side="bottom">...</Drawer>
+export default function DrawerDemo() {
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger>
+        <button className="rounded-radius px-4 py-2.5 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible">
+          View Application Metrics
+        </button>
+      </DrawerTrigger>
 
-// Top
-<Drawer side="top">...</Drawer>
+      <DrawerContent>
+        <div className="space-y-4">
+          <div>
+            <h3 className="text-lg font-bold text-fg">Workspace Profile Data</h3>
+            <p className="text-xs text-fg-muted mt-1">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>
+          </div>
 
-// Right
-<Drawer side="right">...</Drawer>
-
-// Left
-<Drawer side="left">...</Drawer>
+          <div className="p-4 rounded-radius bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
+            <div className="flex justify-between"><span>Active Node:</span><span className="text-success-strong">edge-worker-asia</span></div>
+            <div className="flex justify-between"><span>SSL Matrix:</span><span className="text-fg font-medium">TLSv1.3 Certified</span></div>
+            <div className="flex justify-between"><span>Next Sync:</span><span>July 3, 2026</span></div>
+          </div>
+        </div>
+      </DrawerContent>
+    </Drawer>
+  );
+}
 ```
 
-## Props
+## API
 
-## Drawer
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Controls which side of the screen viewport boundary the sliding panel emerges from (top drops, bottom sheets, left shelves, or right sidebars). |
+| `Drawer.children` | `React.ReactNode` | — | Accepts your group of drawer trigger and layout content components, injecting the core interaction provider layer. |
+| `DrawerTrigger.children` | `React.ReactNode` | — | The clickable button or active wrapper element mapped to open the panel overlay layer. |
+| `DrawerContent.children` | `React.ReactNode` | — | The custom inner items, forms, descriptions, or layouts to render inside the slide-locked presentation frame. |
 
-| Prop       | Type                                     | Default    | Description                                     |
-| ---------- | ---------------------------------------- | ---------- | ----------------------------------------------- |
-| `children` | `ReactNode`                              | Required   | `DrawerTrigger` and `DrawerContent` components. |
-| `side`     | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | The edge the drawer slides in from.             |
+## Accessibility
 
-## DrawerTrigger
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-| Prop       | Type        | Default  | Description                                                                  |
-| ---------- | ----------- | -------- | ---------------------------------------------------------------------------- |
-| `children` | `ReactNode` | Required | The element that opens the drawer on click. Wrapped in an `inline-flex` div. |
+## Dependencies
 
-## DrawerContent
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Drawer.tsx`, `DrawerContent.tsx`, `DrawerContext.tsx`, `DrawerTrigger.tsx`, `index.ts`
 
-| Prop       | Type        | Default  | Description                               |
-| ---------- | ----------- | -------- | ----------------------------------------- |
-| `children` | `ReactNode` | Required | Content rendered inside the drawer panel. |
+## Examples
 
-## Close Behavior
+- **Default Bottom Drawer Metrics View:** Standard layout showing structural system profile logs sliding cleanly from the bottom sheet track.
+- **Positional Entry Side Options:** Demonstrates multiple distinct orientation modes across the screen view boundary, including bottom sheets, left shelves, and right sidebars.
 
-The drawer can be closed in two ways — clicking the backdrop overlay, or dragging the handle past the dismiss threshold.
-
-```tsx
-// Backdrop — clicking anywhere outside the panel
-<div onClick={() => setOpen(false)} className="absolute inset-0 ..." />;
-
-// Drag to dismiss — drag more than 100px in the closing direction
-if (absOffset > 100) setOpen(false);
-```
-
-Dragging in the wrong direction (e.g. dragging a bottom drawer upward) has no effect.
-
-## Drag Direction per Side
-
-| Side     | Drag direction to dismiss |
-| -------- | ------------------------- |
-| `bottom` | Drag down                 |
-| `top`    | Drag up                   |
-| `right`  | Drag right                |
-| `left`   | Drag left                 |
-
-Both mouse and touch events are supported.
-
-## Panel Dimensions
-
-| Side     | Panel size                                          |
-| -------- | --------------------------------------------------- |
-| `bottom` | `w-full`, max height `85vh`, rounded top corners    |
-| `top`    | `w-full`, max height `85vh`, rounded bottom corners |
-| `left`   | `h-full`, `w-full sm:w-96`, border on right         |
-| `right`  | `h-full`, `w-full sm:w-96`, border on left          |
-
-## Styling
-
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-surface`
-- `--color-border`
-- `--color-subtle`
-- `--color-overlay`
-- `--z-modal`
-- `--shadow-lg`
-
-The drag handle bar and backdrop use `bg-subtle/80` and `bg-overlay` respectively. Animations use `cubic-bezier(0.2, 0.8, 0.2, 1)` with a `300ms` duration. Transitions are paused during active drag.
-
-```tsx
-// To change the side panel width (left/right drawers)
-className = "h-full w-full sm:w-96 ...";
-
-// To change the max height (top/bottom drawers)
-className = "w-full max-h-[85vh] ...";
-```
-
-## File Structure
-
-```
-drawer/
-├── Drawer.tsx         // Root wrapper, passes side to DrawerProvider
-├── DrawerContext.tsx  // Shared state via React context
-├── DrawerContent.tsx  // Animated panel with drag handling
-├── DrawerTrigger.tsx  // Click target to open the drawer
-└── index.ts           // Re-exports all public components
-```
-
-## Notes
-
-- All drawer components are `"use client"` and must run in the browser.
-- `DrawerTrigger` and `DrawerContent` must be rendered inside a `<Drawer>` wrapper — they consume context via `useDrawer()` and will throw if used outside.
-- When the drawer is open, `document.body` overflow is set to `hidden` to prevent background scrolling. It is restored on close.
-- The panel mounts into the DOM when the drawer opens and unmounts `300ms` after it closes, matching the exit animation duration.
-- `DrawerTrigger` passes the open handler into a valid child element. Non-element children fall back to a button wrapper.
-- Content inside `DrawerContent` is rendered in a scrollable `flex-1 overflow-y-auto px-4 pb-4 pt-1` container.
-- The `cn()` utility from `@/lib/cn` is required.
+Interactive examples: [Drawer documentation](/docs/component/drawer).

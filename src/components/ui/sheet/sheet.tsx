@@ -48,7 +48,7 @@ const sideStyles: Record<SheetSide, { structural: string; openState: string; clo
 /* ==========================================================================
    Root Sheet Provider Component
    ========================================================================== */
-type SheetProps = {
+export type SheetProps = {
   children: React.ReactNode;
   side?: SheetSide;
 };
@@ -66,7 +66,7 @@ export const Sheet = ({ children, side = "right" }: SheetProps) => {
 /* ==========================================================================
    SheetTrigger Component
    ========================================================================== */
-interface SheetTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface SheetTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
 }
 
@@ -87,7 +87,7 @@ export const SheetTrigger = ({ children, className, ...props }: SheetTriggerProp
 /* ==========================================================================
    SheetContent Component
    ========================================================================== */
-interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
@@ -131,7 +131,7 @@ export const SheetContent = ({ children, className, ...props }: SheetContentProp
 /* ==========================================================================
    SheetHeader Component
    ========================================================================== */
-interface SheetHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SheetHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
@@ -146,7 +146,7 @@ export const SheetHeader = ({ children, className, ...props }: SheetHeaderProps)
 /* ==========================================================================
    SheetTitle Component
    ========================================================================== */
-interface SheetTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+export interface SheetTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   children: React.ReactNode;
 }
 
@@ -161,7 +161,7 @@ export const SheetTitle = ({ children, className, ...props }: SheetTitleProps) =
 /* ==========================================================================
    SheetDescription Component
    ========================================================================== */
-interface SheetDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {
+export interface SheetDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {
   children: React.ReactNode;
 }
 
@@ -176,7 +176,7 @@ export const SheetDescription = ({ children, className, ...props }: SheetDescrip
 /* ==========================================================================
    SheetFooter Component
    ========================================================================== */
-interface SheetFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SheetFooterProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 

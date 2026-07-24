@@ -1,165 +1,67 @@
 # Tooltip
 
-A lightweight, accessible React tooltip component with four directional positions, built with Tailwind CSS and your design-system CSS variables.
-
----
-
-## Preview
-
-```
-         ┌─────────────────┐
-         │  Tooltip text   │   ← top (default)
-         └────────┬────────┘
-                  │
-           [ Hover me ]
-```
-
----
+A small context information bubble that floats into view when a user hovers over an element, providing a helpful description or shortcut tip.
 
 ## Installation
 
-Copy `Tooltip.tsx` into your project's component directory.
-
 ```bash
-src/
-└── components/
-    └── Tooltip.tsx
+cyan add tooltip
 ```
 
-No additional dependencies are required beyond React and Tailwind CSS.
+Manual setup:
 
----
+- Copy the tooltip component file directly into your local components/ui directory.
+- Verify that your global CSS configurations declare target z-indices for popover layers seamlessly.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { Tooltip } from "@/components/ui/tooltip";
+```
 
 ## Usage
 
 ```tsx
-import Tooltip from "@/components/Tooltip";
+import * as React from "react";
+import Tooltip from "@/components/ui/tooltip";
 
-export default function Page() {
+export default function TooltipDemo() {
   return (
-    <Tooltip tooltipText="Add to library">
-      <button>Hover me</button>
-    </Tooltip>
-  );
-}
-```
-
----
-
-## Props
-
-| Prop          | Type                                       | Default | Description                              |
-|---------------|--------------------------------------------|---------|------------------------------------------|
-| `children`    | `React.ReactNode`                          | —       | The trigger element wrapped by the tooltip |
-| `tooltipText` | `string`                                   | —       | Text displayed inside the tooltip bubble |
-| `position`    | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | Which side of the trigger the tooltip appears on |
-| `duration`    | `75 \| 100 \| 150 \| 200 \| 300 \| 500`   | `200`   | Transition duration in milliseconds |
-| `className`   | `string`                                  | —       | Additional classes applied to the tooltip bubble |
-
----
-
-## Position Variants
-
-```tsx
-<Tooltip tooltipText="Appears above"  position="top">    <button>Top</button>    </Tooltip>
-<Tooltip tooltipText="Appears below"  position="bottom"> <button>Bottom</button> </Tooltip>
-<Tooltip tooltipText="Appears left"   position="left">   <button>Left</button>   </Tooltip>
-<Tooltip tooltipText="Appears right"  position="right">  <button>Right</button>  </Tooltip>
-```
-
-## Custom Duration
-
-```tsx
-<Tooltip tooltipText="Saved" duration={300}>
-  <button>Hover me</button>
-</Tooltip>
-```
-
----
-
-## Examples
-
-### Icon toolbar
-
-```tsx
-import Tooltip from "@/components/Tooltip";
-import { Heart, Share, Download } from "lucide-react";
-
-export function Toolbar() {
-  return (
-    <div className="flex items-center gap-2">
-      <Tooltip tooltipText="Like" position="top">
-        <button><Heart size={18} /></button>
-      </Tooltip>
-
-      <Tooltip tooltipText="Share" position="top">
-        <button><Share size={18} /></button>
-      </Tooltip>
-
-      <Tooltip tooltipText="Download" position="bottom">
-        <button><Download size={18} /></button>
+    <div className="flex justify-center p-12 bg-surface border border-border rounded-xl shadow-sm w-full max-w-sm mx-auto">
+      <Tooltip tooltipText="Add to workspace library" position="top" duration={200}>
+        <button className="px-4 py-2 bg-primary text-fg-inverse rounded-md text-sm font-medium shadow-sm hover:opacity-90 transition-opacity">
+          Hover Over Me
+        </button>
       </Tooltip>
     </div>
   );
 }
 ```
 
-### Info badge
+## API
 
-```tsx
-<Tooltip tooltipText="Billed every 30 days" position="left">
-  <span className="cursor-default">ⓘ</span>
-</Tooltip>
-```
-
-### CTA button
-
-```tsx
-<Tooltip tooltipText="Starts your 7-day free trial" position="top">
-  <button className="btn-primary">Get started</button>
-</Tooltip>
-```
-
----
-
-## Design Tokens
-
-The component reads from your CSS design system. Ensure these variables are defined globally (e.g. in `globals.css`):
-
-| Variable            | Role                          |
-|---------------------|-------------------------------|
-| `--color-border`    | Tooltip bubble border color   |
-| `--color-inverse`   | Default tooltip background    |
-| `--color-fg-inverse`| Default tooltip text color    |
-| `--shadow-sm`       | Subtle drop shadow            |
-| `--text-sm`         | Font size (`0.875rem`)        |
-| `--font-medium`     | Font weight (`500`)           |
-| `--z-popover`       | Z-index layer (`300`)         |
-
----
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tooltipText` | `string` | — | The description text message or short tip displayed inside the floating info bubble. |
+| `position` | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | Controls which cardinal side of the trigger element the popup bubble emerges from. |
+| `duration` | `75 \| 100 \| 150 \| 200 \| 300 \| 500` | `200` | The fade transition animation timing framework (measured in milliseconds) applied when toggling visibility. |
+| `className` | `string` | `undefined` | Custom style classes appended directly onto the popover bubble container layer via your cn() merge utility tool. |
 
 ## Accessibility
 
-- The tooltip `<div>` carries `role="tooltip"` so screen readers announce it correctly.
-- The tooltip is purely visual on hover — for keyboard accessibility, consider pairing with `onFocus` / `onBlur` handlers on the trigger element:
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-```tsx
-// Keyboard-accessible extension
-<div
-  className="relative inline-flex"
-  onMouseEnter={() => setShow(true)}
-  onMouseLeave={() => setShow(false)}
-  onFocus={() => setShow(true)}
-  onBlur={() => setShow(false)}
->
-```
+## Dependencies
 
----
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Tooltip.tsx`, `index.ts`
 
+## Examples
 
-## Changelog
+- **Placement Direction Layouts:** Bundled layouts displaying tooltips anchored above, below, or to the sides of active button triggers.
 
-| Version | Change                                      |
-|---------|---------------------------------------------|
-| 1.1.0   | Added `position` prop with four variants    |
-| 1.0.0   | Initial release with top-only tooltip       |
+Interactive examples: [Tooltip documentation](/docs/component/tooltip).

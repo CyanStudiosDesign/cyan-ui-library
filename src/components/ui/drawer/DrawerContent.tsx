@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { cn } from "@/lib/cn";
 import { useDrawer } from "./DrawerContext";
 
-interface DrawerContentProps {
+export interface DrawerContentProps {
   children: React.ReactNode;
 }
 

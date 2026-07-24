@@ -1,94 +1,63 @@
-# Password
+# Password Input
 
-A password input component with real-time strength feedback. Shows a five-segment strength bar, a strength level label, and a checklist of validation rules that update as the user types. Includes a show/hide password toggle.
+A secure text input field equipped with a show/hide visibility toggle, color-coded password strength indicator bars, and a live validation checklist that updates as you type.
+
+## Installation
+
+```bash
+cyan add password
+```
+
+Manual setup:
+
+- Copy the password component file directly into your local components/ui directory.
+- Ensure lucide-react is installed in your setup to handle the visibility eye icons and checklist markers.
 
 ## Import
 
-```tsx
-import Password from "@/components/ui/password/Password";
-```
-
-## Basic Usage
-
-`Password` is self-contained and works out of the box with no required props.
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Password />
+import { Password } from "@/components/ui/password";
 ```
 
-## Custom Minimum Length
-
-Pass `passwordLength` to change the minimum character requirement enforced by the input's `minLength` attribute.
+## Usage
 
 ```tsx
-<Password passwordLength={8} />
+export default function PasswordDemo() {
+  return (
+    <div className="w-full max-w-sm mx-auto">
+      <div className="p-6 bg-surface border border-border rounded-xl shadow-sm">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-3 block text-center">
+          Create Account Credentials
+        </span>
+        <Password passwordLength={6} />
+      </div>
+    </div>
+  );
+}
 ```
 
-## Props
+## API
 
-## Password
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `passwordLength` | `number` | `6` | Sets the native HTML minLength validation attribute on the underlying text field input element. |
 
-| Prop             | Type     | Default | Description                                                          |
-| ---------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `passwordLength` | `number` | `6`     | Minimum password length passed to the input's `minLength` attribute. |
+## Accessibility
 
-## Strength Levels
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-The strength score is calculated by counting how many of the 5 validation rules pass. Bars fill left to right — the first `score` bars are colored, the rest stay muted.
+## Dependencies
 
-| Score | Level       | Bar Color            |
-| ----- | ----------- | -------------------- |
-| `0`   | Empty       | Muted (all unfilled) |
-| `1`   | Weak        | Danger (red)         |
-| `2`   | Fair        | Warning (orange)     |
-| `3`   | Good        | Yellow               |
-| `4`   | Strong      | Success (green)      |
-| `5`   | Very Strong | Success (green)      |
+- Runtime packages: `lucide-react`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Password.tsx`, `index.ts`
 
-## Validation Rules
+## Examples
 
-The checklist evaluates these five rules in order:
+- **Default Baseline Credentials:** Standard layout setting a minimum validation baseline attribute threshold of 6 characters.
+- **Secure Mid-Length Profile:** Stricter implementation enforcing a 12-character constraint rule ideal for robust profile management setups.
+- **High-Security Generator Format:** Maximum complexity tier locking validation to an extended 20-character minimum enforcement constraint layout.
 
-```tsx
-{ label: "Minimum number of characters is 6.", test: (v) => v.length >= 6 }
-{ label: "Should contain lowercase.",          test: (v) => /[a-z]/.test(v) }
-{ label: "Should contain uppercase.",          test: (v) => /[A-Z]/.test(v) }
-{ label: "Should contain numbers.",            test: (v) => /[0-9]/.test(v) }
-{ label: "Should contain special characters.", test: (v) => /[^a-zA-Z0-9]/.test(v) }
-```
-
-Each rule shows a green `Check` icon when it passes, and a muted `X` icon when it does not.
-
-## Styling
-
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-canvas`
-- `--color-fg`
-- `--color-fg-muted`
-- `--color-fg-subtle`
-- `--color-border`
-- `--color-border-strong`
-- `--color-subtle`
-- `--color-danger`
-- `--color-warning`
-- `--color-success`
-
-The input container is always `w-100`. To make it fluid, replace that with `w-full` and wrap it in a sized container.
-
-```tsx
-// Fixed width (default)
-<div className="w-100 ...">
-
-// Full width
-<div className="w-full max-w-md ...">
-```
-
-## Notes
-
-- `Password` is a `"use client"` component and must run in the browser.
-- Input state is managed internally. There is no `value` or `onChange` prop — extend the component if you need to read the password value from outside.
-- `passwordLength` only sets the HTML `minLength` attribute on the input. It does not update the first validation rule, which is hardcoded to check for 6 characters.
-- The show/hide toggle uses `Eye` and `EyeOff` icons from `lucide-react`.
-- `Check` and `X` icons in the checklist are also from `lucide-react`.
-- Strength bar colors transition over `300ms` as rules pass or fail.
+Interactive examples: [Password Input documentation](/docs/component/password).

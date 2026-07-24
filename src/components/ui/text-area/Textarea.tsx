@@ -10,12 +10,12 @@ import React, {
 } from "react";
 import { cn } from "@/lib/cn";
 
-export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+export type TextAreaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
   autoResize?: boolean;
   maxAutoHeight?: number;
 };
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
+export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
   (
     {
       autoResize = true,
@@ -88,4 +88,4 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   }
 );
 
-Textarea.displayName = "Textarea";
+TextArea.displayName = "TextArea";

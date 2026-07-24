@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Spinner from "@/components/ui/spinner/Spinner";
+import Spinner from "@/components/ui/spinner";
 import { RefreshCw, Layers } from "lucide-react";
 
 export function SpinnerDefaultPreview() {

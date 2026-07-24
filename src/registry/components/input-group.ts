@@ -23,7 +23,7 @@ export const inputGroupDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import { Input } from "@/components/ui/input-group/InputGroup";`,
+    importCode: `import { Input } from "@/components/ui/input-group";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -37,7 +37,7 @@ export const inputGroupDoc: ComponentDoc = {
       previewKey: "input-group-default",
       code: `import React, { useState } from "react";
 import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input-group/InputGroup";
+import { Input } from "@/components/ui/input-group";
 
 export default function InputGroupDefaultDemo() {
   const [searchValue, setSearchValue] = useState("");
@@ -59,7 +59,7 @@ export default function InputGroupDefaultDemo() {
       title: "Visual Background Themes",
       description: "Demonstrates individual theme options covering classic outline profiles, solid backdrop tints, or clear transparent ghost inputs.",
       previewKey: "input-variants",
-      code: `import { Input } from "@/components/ui/input-group/InputGroup";
+      code: `import { Input } from "@/components/ui/input-group";
 import { Search, Mail, KeyRound } from "lucide-react";
 
 export default function InputVariantsDemo() {
@@ -91,7 +91,7 @@ export default function InputVariantsDemo() {
       title: "Sizing Frameworks & Error Handling",
       description: "Displays separate vertical blocks testing compact sizing dimensions alongside validation alerts and disabled layout nodes.",
       previewKey: "input-sizes-states",
-      code: `import { Input } from "@/components/ui/input-group/InputGroup";
+      code: `import { Input } from "@/components/ui/input-group";
 import { User, AlertCircle } from "lucide-react";
 
 export default function InputSizesStatesDemo() {

@@ -1,11 +1,11 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 
-type ContainerProps = {
+export type InputOTPProps = {
   length?: number;
 };
 
-const Container = ({ length = 4 }: ContainerProps) => {
+const InputOTP = ({ length = 4 }: InputOTPProps) => {
   const refArr = useRef<(HTMLInputElement | null)[]>([]);
   const [inputArray, setInputArray] = useState(new Array(length).fill(""));
 
@@ -86,4 +86,4 @@ const Container = ({ length = 4 }: ContainerProps) => {
   );
 };
 
-export default Container;
+export default InputOTP;

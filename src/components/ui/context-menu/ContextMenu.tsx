@@ -4,11 +4,11 @@ import React, { useEffect, useState } from "react";
 import { ContextMenuContent } from "./ContextMenuContent";
 import { cn } from "@/lib/cn";
 
-interface ContextMenuProps {
+export interface ContextMenuProps {
   children: React.ReactNode;
 }
 
-interface ContextMenuContentProps {
+export interface ContextMenuContentProps {
   children: React.ReactNode;
   x?: number;
   y?: number;

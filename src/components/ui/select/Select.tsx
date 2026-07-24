@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { ChevronDown } from "lucide-react";
 import React, { useState, useRef, useEffect } from "react";
 
-interface SelectProps {
+export interface SelectProps {
   title: string;
   children: React.ReactNode;
 }

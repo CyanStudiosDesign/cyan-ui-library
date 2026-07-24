@@ -3,7 +3,7 @@
 import React from "react";
 import { cn } from "@/lib/cn";
 
-type ScrollAreaProps = {
+export type ScrollAreaProps = {
   ariaLabel?: string;
   title?: string;
   items: string[];

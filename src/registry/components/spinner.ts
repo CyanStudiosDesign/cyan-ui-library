@@ -1,6 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `import Spinner from "@/components/ui/spinner";
+const defaultExampleCode = `import { Spinner } from "@/components/ui/spinner";
 
 export default function SpinnerDemo() {
   return (
@@ -25,7 +25,7 @@ export const spinnerDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Spinner from "@/components/ui/spinner";`,
+    importCode: `import { Spinner } from "@/components/ui/spinner";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -37,7 +37,7 @@ export const spinnerDoc: ComponentDoc = {
       title: "Loading State Layouts",
       description: "Bundled layouts displaying standard text-labeled loading lines beside a custom structural vector icon override.",
       previewKey: "spinner-variants",
-      code: `import Spinner from "@/components/ui/spinner";
+      code: `import { Spinner } from "@/components/ui/spinner";
 
 export default function SpinnerVariantsGroup() {
   return (
@@ -70,7 +70,7 @@ export default function SpinnerVariantsGroup() {
       title: "Sizing Scale Configurations",
       description: "Examples of varied preset loading ring footprints collected together inside one group wrapper.",
       previewKey: "spinner-scales",
-      code: `import Spinner from "@/components/ui/spinner";
+      code: `import { Spinner } from "@/components/ui/spinner";
 
 export default function SpinnerScalesGroup() {
   return (

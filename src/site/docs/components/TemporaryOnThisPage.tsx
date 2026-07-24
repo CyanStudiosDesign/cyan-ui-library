@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Text } from "@/components/ui/typography/Typography";
+import { Text } from "@/components/ui/typography";
 import { cn } from "@/lib/cn";
 
 interface PageSection {

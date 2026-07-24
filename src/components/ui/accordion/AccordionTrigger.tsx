@@ -12,7 +12,7 @@ import { Minus, Plus } from "lucide-react";
 
 type AccordionIconRenderer = (state: { isOpen: boolean }) => ReactNode;
 
-type AccordionTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type AccordionTriggerProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
   icon?: ReactNode | AccordionIconRenderer;
   openIcon?: ReactNode;

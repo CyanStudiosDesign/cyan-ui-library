@@ -32,7 +32,7 @@ function useCarousel() {
   return ctx;
 }
 
-interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
   slides?: React.ReactNode[];
   perView?: number;
   scrollBy?: number;

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Text } from "@/components/ui/typography/Typography";
+import { Text } from "@/components/ui/typography";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
 import { DocsNextLink } from "@/site/docs/markdown/components/DocsNextLink";
 import { componentDocs } from "@/registry/components";

@@ -1,109 +1,68 @@
 # Pagination
 
-A reusable Pagination component built with React, TypeScript, and Tailwind CSS.
-
----
-
-## File Structure
-
-```txt
-pagination/
-├── Pagination.tsx
-├── PaginationButton.tsx
-├── PaginationPrevious.tsx
-├── PaginationNext.tsx
-└── README.md
-```
-
----
+A clean row of navigation buttons that lists page numbers alongside previous and next selectors, allowing users to browse through large sets of data across multiple pages easily.
 
 ## Installation
 
-Copy the `pagination` folder into your project.
-
-```txt
-src/
-└── components/
-    └── ui/
-        └── pagination/
-            ├── Pagination.tsx
-            ├── PaginationButton.tsx
-            ├── PaginationPrevious.tsx
-            ├── PaginationNext.tsx
-            └── README.md
+```bash
+cyan add pagination
 ```
 
----
+Manual setup:
 
-## Basic Usage
+- Copy the pagination core sub-files directly into your local components/ui/pagination directory.
+- Ensure you verify that your core surface color mappings support selective high-emphasis active button variations cleanly.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-"use client";
-
-import { useState } from "react";
-import Pagination from "@/components/ui/pagination/Pagination";
-
-export default function Page() {
-  const [page, setPage] = useState(1);
-
-  return (
-    <Pagination
-      currentPage={page}
-      totalPages={10}
-      onPageChange={setPage}
-    />
-  );
-}
+import { Pagination } from "@/components/ui/pagination";
 ```
 
----
-
-## Props
-
-### Pagination
-
-| Prop         | Type                   |
-| ------------ | ---------------------- |
-| currentPage  | number                 |
-| totalPages   | number                 |
-| onPageChange | (page: number) => void |
-
----
-
-## Example
+## Usage
 
 ```tsx
-"use client";
-
-import { useState } from "react";
+import * as React from "react";
 import Pagination from "@/components/ui/pagination/Pagination";
 
-export default function Example() {
-  const [page, setPage] = useState(1);
-
+export default function PaginationDemo() {
+  const [currentPage, setCurrentPage] = React.useState(1);
   return (
-    <>
-      <p>Current Page: {page}</p>
-
+    <div className="flex w-full justify-center mx-auto">
       <Pagination
-        currentPage={page}
-        totalPages={5}
-        onPageChange={setPage}
+        currentPage={currentPage}
+        totalPages={10}
+        onPageChange={setCurrentPage}
       />
-    </>
+    </div>
   );
 }
 ```
 
----
+## API
 
-## Registry Example
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `currentPage` | `number` | — | The number of the page that is currently active and highlighted on the screen. |
+| `totalPages` | `number` | — | The total count of available pages. This decides how many button blocks are created in the row. |
+| `onPageChange` | `(page: number) => void` | — | A callback function triggered whenever a user clicks on any page number or navigation arrow, passing up the selected new page index. |
 
-```tsx
-{
-  id: "pagination",
-  name: "Pagination",
-  category: "UI",
-  preview: <Pagination />,
-}
-```
+## Accessibility
+
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
+
+## Dependencies
+
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Pagination.tsx`, `PaginationButton.tsx`, `PaginationNext.tsx`, `PaginationPrevious.tsx`, `index.ts`
+
+## Examples
+
+- **Default Navigation Layout:** Standard page layout tracking dead-center row alignments across a 10-page dataset.
+- **Compact Dataset Sizing:** An enclosed layout displaying a truncated 5-page setup paired with instructional status titles.
+
+Interactive examples: [Pagination documentation](/docs/component/pagination).

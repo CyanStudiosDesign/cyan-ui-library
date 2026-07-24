@@ -23,7 +23,7 @@ export const progressDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import { Progress } from "@/components/ui/progress/Progress";`,
+    importCode: `import { Progress } from "@/components/ui/progress";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -35,7 +35,7 @@ export const progressDoc: ComponentDoc = {
       title: "Default Static Baseline",
       description: "A standard base configuration showing a fixed, non-animated metric snapshot.",
       previewKey: "progress-default",
-      code: `import { Progress } from "@/components/ui/progress/Progress";
+      code: `import { Progress } from "@/components/ui/progress";
 
 export default function ProgressDefaultDemo() {
   return (
@@ -51,7 +51,7 @@ export default function ProgressDefaultDemo() {
       description: "An animated, interval-driven implementation displaying contextual text percentages paired with live loading increments.",
       previewKey: "progress-animated",
       code: `import { useEffect, useState } from "react";
-import { Progress } from "@/components/ui/progress/Progress";
+import { Progress } from "@/components/ui/progress";
 
 export default function ProgressAnimatedDemo() {
   const [progress, setProgress] = useState(15);

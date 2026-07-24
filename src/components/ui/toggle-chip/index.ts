@@ -1,2 +1,2 @@
-export { default as ToggleChip } from "./Toggle";
-export * from "./Toggle";
+export { default, default as ToggleChip } from "./ToggleChip";
+export * from "./ToggleChip";

@@ -3,7 +3,7 @@
 import TreeView, {
   TreeFolder,
   TreeItem,
-} from "@/components/ui/tree-view/TreeView";
+} from "@/components/ui/tree-view";
 
 export function TreeViewDefaultPreview() {
   return (

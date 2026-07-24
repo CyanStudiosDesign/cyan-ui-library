@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme";
 import Navbar from "@/site/navigation/Navbar";
+import { componentLinks, sectionLinks } from "@/registry/navigation";
 
 const appFont = Inter({
   subsets: ["latin"],
@@ -25,7 +26,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={appFont.variable}>
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
         <ThemeProvider>
-          <Navbar />
+          <Navbar
+            componentLinks={componentLinks}
+            sectionLinks={sectionLinks}
+          />
 
           <main className="relative bg-black pt-20">{children}</main>
         </ThemeProvider>

@@ -75,7 +75,7 @@ const secondaryTextStyles: Record<AlertVariant, Record<AlertSeverity, string>> =
 /* ==========================================================================
    Root Alert Component
    ========================================================================== */
-interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   severity?: AlertSeverity;
   variant?: AlertVariant;
   children: React.ReactNode;

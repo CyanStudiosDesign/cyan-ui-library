@@ -6,7 +6,7 @@ import Alert, {
   AlertTitle,
   AlertDescription,
   AlertAction,
-} from "@/components/ui/alert/Alert";
+} from "@/components/ui/alert";
 import { Terminal } from "lucide-react";
 
 export function AlertDefaultPreview() {

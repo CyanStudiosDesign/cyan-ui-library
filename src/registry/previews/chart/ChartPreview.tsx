@@ -6,7 +6,7 @@ import {
   BarChart, 
   Bar, 
   ChartTooltip 
-} from "@/components/ui/chart/Chart";
+} from "@/components/ui/chart";
 
 // Mock Data Arrays
 const singleSeriesData = [

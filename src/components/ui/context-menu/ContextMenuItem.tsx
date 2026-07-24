@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/cn";
 
-interface ContextMenuItemProps {
+export interface ContextMenuItemProps {
   children?: React.ReactNode;
   separator?: boolean;
   disabled?: boolean;

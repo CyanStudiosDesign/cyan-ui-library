@@ -2,7 +2,7 @@
 import { cn } from "@/lib/cn";
 import { useState } from "react";
 
-type ResizableProps = {
+export type ResizableProps = {
   leftPanel: React.ReactNode;
   rightPanel: React.ReactNode;
   defaultLeftWidth?: number;

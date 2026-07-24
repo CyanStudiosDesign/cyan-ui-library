@@ -1,69 +1,67 @@
-# Resizable
+# Resizable Layout
 
-A simple two-panel resizable layout component. It supports horizontal and vertical resizing, custom panel content, and nested layouts.
+A layout splitter component that divides space into adjustable side-by-side or stacked panels. Users can click and drag a central divider line to resize the panels dynamically.
+
+## Installation
+
+```bash
+cyan add resizable
+```
+
+Manual setup:
+
+- Copy the resizable component file directly into your local components/ui directory.
+- Ensure you apply clear height container constraints (such as h-screen or h-96) on the outer parent wrapper to provide an explicit dimensional frame.
 
 ## Import
 
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
 ```tsx
-import Resizable from "@/components/ui/resizable/Resizable";
+import { Resizable } from "@/components/ui/resizable";
 ```
 
-## Basic Usage
+## Usage
 
 ```tsx
-<Resizable
-  className="h-screen"
-  leftPanel={<div className="h-full p-4">Left panel</div>}
-  rightPanel={<div className="h-full p-4">Right panel</div>}
-/>
-```
+import Resizable from "@/components/ui/resizable";
 
-## Vertical Usage
-
-```tsx
-<Resizable
-  className="h-screen"
-  direction="vertical"
-  leftPanel={<div className="h-full p-4">Top panel</div>}
-  rightPanel={<div className="h-full p-4">Bottom panel</div>}
-/>
-```
-
-## Nested Usage
-
-Use nesting when you need more than two panels.
-
-```tsx
-<Resizable
-  className="h-screen"
-  leftPanel={<div className="h-full p-4">Sidebar</div>}
-  rightPanel={
+export default function ResizableDemo() {
+  return (
     <Resizable
-      direction="vertical"
-      leftPanel={<div className="h-full p-4">Editor</div>}
-      rightPanel={<div className="h-full p-4">Preview</div>}
+      className="h-96 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas"
+      leftPanel={<div className="h-full p-4 flex items-center justify-center bg-surface text-xs font-mono text-fg-muted">Left Panel View</div>}
+      rightPanel={<div className="h-full p-4 flex items-center justify-center bg-subtle/30 text-xs font-mono text-fg-muted">Right Panel View</div>}
     />
-  }
-/>
+  );
+}
 ```
 
-## Props
+## API
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `leftPanel` | `React.ReactNode` | Required | First panel content. In vertical mode, this becomes the top panel. |
-| `rightPanel` | `React.ReactNode` | Required | Second panel content. In vertical mode, this becomes the bottom panel. |
-| `direction` | `"horizontal" \| "vertical"` | `"horizontal"` | Resize direction. |
-| `defaultLeftWidth` | `number` | `50` | Initial size of the first panel in percent. |
-| `minLeftWidth` | `number` | `2` | Minimum size of the first panel in percent. |
-| `maxLeftWidth` | `number` | `98` | Maximum size of the first panel in percent. |
-| `className` | `string` | `undefined` | Classes for the outer wrapper. |
-| `leftClassName` | `string` | `undefined` | Classes for the first panel wrapper. |
-| `rightClassName` | `string` | `undefined` | Classes for the second panel wrapper. |
-| `dividerClassName` | `string` | `undefined` | Classes for the resize divider. |
+| `leftPanel` | `React.ReactNode` | — | The first panel component template content. This renders on the left side in horizontal mode or at the top slot in vertical mode. |
+| `rightPanel` | `React.ReactNode` | — | The second panel component template content. This renders on the right side in horizontal mode or at the bottom slot in vertical mode. |
+| `direction` | `"horizontal" \| "vertical"` | `"horizontal"` | Controls the split layout orientation vector, altering the mouse drag tracking coordinates to handle rows or columns. |
+| `defaultLeftWidth` | `number` | `50` | The initial sizing percentage allocated to the first panel upon mounting. |
+| `minLeftWidth` | `number` | `2` | The lowest threshold percentage the first panel can compress down to before the divider locks up. |
+| `maxLeftWidth` | `number` | `98` | The maximum threshold percentage the first panel can stretch up to before the divider locks up. |
 
-## Notes
+## Accessibility
 
-- The component uses `h-full` and `w-full` by default.
-- Make sure the parent or `className` gives it a real height, such as `h-screen` or `h-96`.
-- For more than two panels, nest another `Resizable` inside `leftPanel` or `rightPanel`.
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
+
+## Dependencies
+
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Resizable.tsx`, `index.ts`
+
+## Examples
+
+- **Resizing Axis Arrangements:** Bundled layouts showing horizontal left-to-right division bars alongside stacked top-to-bottom configurations.
+- **Multi-Pane Panel Nesting:** Demonstrates complex panel nesting layout configurations. Placing a secondary vertical Resizable block inside a primary horizontal slot builds a three-pane IDE workspace layout.
+
+Interactive examples: [Resizable Layout documentation](/docs/component/resizable).

@@ -23,7 +23,7 @@ interface CommandContextType {
   visibleItemsCount: number;
 }
 
-interface CommandProps {
+export interface CommandProps {
   children: ReactNode;
   className?: string;
   open?: boolean; 
@@ -31,23 +31,23 @@ interface CommandProps {
   enableGlobalShortcut?: boolean; // <-- NEW PROP ADDED HERE
   overlayClassName?: string;
 }
-interface TriggerProps {
+export interface CommandTriggerProps {
   children: ReactNode;
   className?: string;
 }
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface CommandInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   className?: string;
 }
-interface ListProps {
+export interface CommandListProps {
   children: ReactNode;
   className?: string;
 }
-interface GroupProps {
+export interface CommandGroupProps {
   children: ReactNode;
   heading?: string;
   className?: string;
 }
-interface ItemProps {
+export interface CommandItemProps {
   children: ReactNode;
   onSelect?: () => void;
   className?: string;
@@ -58,15 +58,15 @@ interface ItemProps {
   shortcut?: ReactNode;
   value?: string;
 }
-interface EmptyProps {
+export interface CommandEmptyProps {
   children: ReactNode;
   className?: string;
 }
-interface ShortcutProps {
+export interface CommandShortcutProps {
   children: ReactNode;
   className?: string;
 }
-interface SeparatorProps {
+export interface CommandSeparatorProps {
   className?: string;
 }
 
@@ -289,7 +289,7 @@ export function Command({
 // ==========================================
 // 2. Command Trigger Component
 // ==========================================
-export function CommandTrigger({ children, className = "" }: TriggerProps) {
+export function CommandTrigger({ children, className = "" }: CommandTriggerProps) {
   const { setIsOpen } = useCommand();
 
   return (
@@ -314,7 +314,7 @@ export function CommandInput({
   placeholder = "Type a command or search...",
   autoFocus = true,
   ...props
-}: InputProps) {
+}: CommandInputProps) {
   const { searchQuery, setSearchQuery } = useCommand();
   const isSearching = searchQuery.trim().length > 0;
 
@@ -361,7 +361,7 @@ export function CommandInput({
 // ==========================================
 // 4. Command List
 // ==========================================
-export function CommandList({ children, className = "" }: ListProps) {
+export function CommandList({ children, className = "" }: CommandListProps) {
   return (
     <div
       className={cn(
@@ -382,7 +382,7 @@ export function CommandGroup({
   children,
   heading,
   className = "",
-}: GroupProps) {
+}: CommandGroupProps) {
   const { searchQuery } = useCommand();
   const shouldShowHeading = heading && !searchQuery.trim();
 
@@ -418,7 +418,7 @@ export function CommandItem({
   keywords = [],
   shortcut,
   value,
-}: ItemProps) {
+}: CommandItemProps) {
   const { setIsOpen, searchQuery, registerItem, unregisterItem } = useCommand();
   const itemId = useId();
 
@@ -482,7 +482,7 @@ export function CommandItem({
 // ==========================================
 // 7. Command Empty
 // ==========================================
-export function CommandEmpty({ children, className = "" }: EmptyProps) {
+export function CommandEmpty({ children, className = "" }: CommandEmptyProps) {
   const { searchQuery, visibleItemsCount } = useCommand();
   if (!searchQuery.trim() || visibleItemsCount > 0) return null;
 
@@ -496,7 +496,7 @@ export function CommandEmpty({ children, className = "" }: EmptyProps) {
 // ==========================================
 // 8. Command Shortcut
 // ==========================================
-export function CommandShortcut({ children, className = "" }: ShortcutProps) {
+export function CommandShortcut({ children, className = "" }: CommandShortcutProps) {
   return (
     <span
       className={cn(
@@ -512,7 +512,7 @@ export function CommandShortcut({ children, className = "" }: ShortcutProps) {
 // ==========================================
 // 9. Command Separator (UPDATED)
 // ==========================================
-export function CommandSeparator({ className = "", alwaysVisible = false }: SeparatorProps & { alwaysVisible?: boolean }) {
+export function CommandSeparator({ className = "", alwaysVisible = false }: CommandSeparatorProps & { alwaysVisible?: boolean }) {
   const { searchQuery } = useCommand();
   if (searchQuery.trim() && !alwaysVisible) return null;
   

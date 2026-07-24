@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { FieldLabel } from "@/components/ui/field-label/FieldLabel";
+import { FieldLabel } from "@/components/ui/field-label";
 
 export function FieldLabelDefaultPreview() {
   return (

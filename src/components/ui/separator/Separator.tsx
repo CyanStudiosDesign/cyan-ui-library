@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-type SeparatorProps = {
+export type SeparatorProps = {
   variant?: "vertical" | "horizontal";
   className?: string;
   decorative?: boolean;

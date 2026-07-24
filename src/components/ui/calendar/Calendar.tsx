@@ -8,13 +8,13 @@ import {
   DropdownTrigger,
   DropdownContent,
   DropdownItem,
-} from "@/components/ui/dropdown-menu/DropdownMenu";
+} from "@/components/ui/dropdown-menu";
 
 type CalendarRange = { from?: Date; to?: Date };
 type SelectedCalendarRange = { from: Date; to?: Date };
 type CalendarValue = Date | Date[] | CalendarRange | undefined;
 
-type CalendarBaseProps = {
+export type CalendarBaseProps = {
   minDate?: Date;
   maxDate?: Date;
   showOutsideDays?: boolean;
@@ -35,21 +35,21 @@ type CalendarBaseProps = {
   };
 };
 
-type SingleCalendarProps = CalendarBaseProps & {
+export type SingleCalendarProps = CalendarBaseProps & {
   mode?: "single";
   value?: Date;
   onChange?: (value: Date | undefined) => void;
   defaultValue?: Date;
 };
 
-type MultipleCalendarProps = CalendarBaseProps & {
+export type MultipleCalendarProps = CalendarBaseProps & {
   mode: "multiple";
   value?: Date[];
   onChange?: (value: Date[]) => void;
   defaultValue?: Date[];
 };
 
-type RangeCalendarProps = CalendarBaseProps & {
+export type RangeCalendarProps = CalendarBaseProps & {
   mode: "range";
   value?: CalendarRange;
   onChange?: (value: SelectedCalendarRange) => void;

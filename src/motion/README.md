@@ -23,7 +23,7 @@ function Section() {
 Animated components can use the same Framer-like shape:
 
 ```tsx
-<TextSplit
+<SplitText
   text="Animate when visible"
   trigger="in-view"
   whileInView={{ opacity: 1, y: 0 }}
@@ -36,9 +36,9 @@ Animated components can use the same Framer-like shape:
 Available trigger modes:
 
 ```tsx
-<TextSplit text="Immediate" trigger="immediate" />
-<TextSplit text="In view" trigger="in-view" viewport={{ once: true }} />
-<TextSplit text="Manual" trigger="manual" startWhen={active} />
+<SplitText text="Immediate" trigger="immediate" />
+<SplitText text="In view" trigger="in-view" viewport={{ once: true }} />
+<SplitText text="Manual" trigger="manual" startWhen={active} />
 ```
 
 `whileInView` automatically makes the trigger `in-view` when no explicit

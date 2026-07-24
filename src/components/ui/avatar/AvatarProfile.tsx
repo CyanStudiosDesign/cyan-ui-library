@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-interface AvatarProfileProps {
+export interface AvatarProfileProps {
   imageUrl: string;
   imageAlt: string;
   fallbackText: string;

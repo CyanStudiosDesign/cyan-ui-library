@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-interface ToastProps {
+export interface ToastProps {
   toastMessage: string;
   toastDescription?: string;
   actionLabel?: string;
@@ -9,7 +9,7 @@ interface ToastProps {
   className?: string;
 }
 
-const ToastUi = ({
+const Toast = ({
   toastMessage,
   toastDescription,
   actionLabel,
@@ -63,4 +63,4 @@ const ToastUi = ({
   );
 };
 
-export default ToastUi;
+export default Toast;

@@ -40,7 +40,7 @@ const BreadcrumbItem = React.forwardRef<
 BreadcrumbItem.displayName = "BreadcrumbItem";
 
 // --- Breadcrumb Link (Interactive Anchor/Button) ---
-interface BreadcrumbLinkProps extends React.ComponentPropsWithoutRef<"a"> {
+export interface BreadcrumbLinkProps extends React.ComponentPropsWithoutRef<"a"> {
   asChild?: boolean;
 }
 const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(

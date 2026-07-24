@@ -1,6 +1,6 @@
 import React, { ReactNode } from "react";
 
-interface SpinnerProps {
+export interface SpinnerProps {
   size?: number | "sm" | "md" | "lg" | "xl";
   color?: string;
   thickness?: number | "sm" | "md" | "lg" | "xl";

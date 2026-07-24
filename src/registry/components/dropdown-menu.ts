@@ -36,7 +36,7 @@ export const dropdownMenuDoc: ComponentDoc = {
   DropdownShortcut, 
   DropdownSeparator, 
   DropdownSub 
-} from "@/components/ui/dropdown-menu/DropdownMenu";`,
+} from "@/components/ui/dropdown-menu";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -77,7 +77,7 @@ export const dropdownMenuDoc: ComponentDoc = {
   DropdownTrigger, 
   DropdownContent, 
   DropdownItem 
-} from "@/components/ui/dropdown-menu/DropdownMenu";
+} from "@/components/ui/dropdown-menu";
 
 export default function DropdownDefaultDemo() {
   return (
@@ -107,7 +107,7 @@ export default function DropdownDefaultDemo() {
   DropdownShortcut, 
   DropdownSeparator, 
   DropdownSub 
-} from "@/components/ui/dropdown-menu/DropdownMenu";
+} from "@/components/ui/dropdown-menu";
 
 export default function DropdownStandardDemo() {
   return (

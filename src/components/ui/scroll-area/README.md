@@ -1,151 +1,74 @@
-# ScrollArea
+# Scroll Area
 
-A reusable scroll container component for displaying long lists or overflowing content inside a styled scrollable area. It automatically handles vertical scrolling and uses the design tokens from `globals.css` for light and dark theme support.
+A clean vertical scroll container used to present densely packed text rows or list logs within a fixed-height box layout gracefully.
+
+## Installation
+
+```bash
+cyan add scroll-area
+```
+
+Manual setup:
+
+- Copy the scroll-area component file directly into your local components/ui directory.
+- Verify your theme tokens declare your base border styles and foreground text metrics cleanly.
 
 ## Import
 
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
+
+```tsx
+import { ScrollArea } from "@/components/ui/scroll-area";
+```
+
+## Usage
+
 ```tsx
 import ScrollArea from "@/components/ui/scroll-area/ScrollArea";
-```
 
-## Basic Usage
-
-```tsx
-const tags = [
-  "v1.2.0-beta.50",
-  "v1.2.0-beta.49",
-  "v1.2.0-beta.48",
-  "v1.2.0-beta.47",
-];
-
-<ScrollArea
-  title="Tags"
-  items={tags}
-/>
-```
-
-## Example
-
-```tsx
-const fruits = [
-  "Apple",
-  "Banana",
-  "Orange",
-  "Mango",
-  "Pineapple",
-  "Watermelon",
-  "Strawberry",
-  "Kiwi",
-];
-
-export default function Page() {
+export default function ScrollAreaDemo() {
   return (
-    <div className="min-h-screen bg-canvas flex items-center justify-center">
+    <div className="w-full max-w-sm mx-auto">
       <ScrollArea
-        title="Fruits"
-        items={fruits}
-        height="320px"
+        title="Tags"
+        items={[
+          "v1.2.0-beta.50",
+          "v1.2.0-beta.49",
+          "v1.2.0-beta.48",
+          "v1.2.0-beta.47",
+          "v1.2.0-beta.46",
+          "v1.2.0-beta.45"
+        ]}
+        height="240px"
       />
     </div>
   );
 }
 ```
 
-## Props
+## API
 
-| Prop     | Type       | Default     | Description                                                                                     |
-| -------- | ---------- | ----------- | ----------------------------------------------------------------------------------------------- |
-| `title`  | `string`   | `undefined` | Optional heading displayed at the top of the scroll area.                                       |
-| `items`  | `string[]` | Required    | Array of items rendered inside the scroll area.                                                 |
-| `height` | `string`   | `"300px"`   | Controls the height of the scroll container. Overflow content becomes scrollable automatically. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `string[]` | — | An array of text string options to load and display cleanly inside the scroll list grid matrix. |
+| `title` | `string` | — | An optional header descriptive label written in tiny capitals at the topmost margin line of the container box. |
+| `height` | `string` | `"300px"` | The strict physical height layout limit (such as 240px or 20rem) applied to the box container frame track before scroll bars show up. |
 
-## Component API
+## Accessibility
 
-```tsx
-type ScrollAreaProps = {
-  title?: string;
-  items: string[];
-  height?: string;
-};
-```
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
 
-## Styling
+## Dependencies
 
-The component uses semantic design tokens from `globals.css`.
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `ScrollArea.tsx`, `index.ts`
 
-### Tokens Used
+## Examples
 
-* `bg-surface`
-* `border-border`
-* `text-fg`
-* `text-fg-muted`
+- **Default Version Tags List:** Standard base container displaying release tracking tag metrics inside a compact vertical layout.
+- **Release Production History:** An isolated logging stream showcasing historical semantic version benchmarks with explicit scrolling threshold metrics.
+- **Package Dependency Tracking Matrix:** Demonstrates how text string list parameters render cleanly within dedicated box constraint structures.
 
-This allows the component to automatically adapt to both light and dark themes.
-
-## Custom Height
-
-You can control the scroll area height using the `height` prop.
-
-```tsx
-<ScrollArea
-  title="Versions"
-  items={versions}
-  height="400px"
-/>
-```
-
-## Light and Dark Theme Support
-
-The component automatically responds to:
-
-```html
-data-theme="dark"
-```
-
-No additional configuration is needed.
-
-## Notes
-
-* The component automatically enables vertical scrolling when content exceeds the container height.
-* Each item is rendered with a bottom border separator.
-* The component is designed for simple string-based lists.
-* Uses flexbox and overflow utilities only.
-* No external dependencies are required.
-
-## Example Use Cases
-
-### Tags
-
-```tsx
-<ScrollArea
-  title="Tags"
-  items={tags}
-/>
-```
-
-### Fruits
-
-```tsx
-<ScrollArea
-  title="Fruits"
-  items={fruits}
-/>
-```
-
-### Versions
-
-```tsx
-<ScrollArea
-  title="Versions"
-  items={versions}
-/>
-```
-
-### Usernames
-
-```tsx
-<ScrollArea
-  title="Users"
-  items={users}
-/>
-```
+Interactive examples: [Scroll Area documentation](/docs/component/scroll-area).

@@ -39,7 +39,7 @@ const useRangeSlider = () => {
 };
 
 // --- 2. ROOT PARENT COMPONENT ---
-interface RangeSliderProps {
+export interface RangeSliderProps {
   min?: number;
   max?: number;
   step?: number;
@@ -204,7 +204,7 @@ export function RangeSlider({
 }
 
 // --- 3. CONTENT (TRACK & FILL) COMPONENT ---
-interface RangeSliderContentProps {
+export interface RangeSliderContentProps {
   className?: string;
 }
 
@@ -255,7 +255,7 @@ export function RangeSliderContent({
 }
 
 // --- 4. THUMB (HANDLE) COMPONENT ---
-interface RangeSliderThumbProps {
+export interface RangeSliderThumbProps {
   index: 0 | 1;
   className?: string;
 }

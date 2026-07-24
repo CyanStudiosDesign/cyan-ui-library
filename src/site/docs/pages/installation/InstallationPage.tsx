@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Package, Terminal } from "lucide-react";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
 import { DocsNextLink } from "@/site/docs/markdown/components/DocsNextLink";
-import { Text } from "@/components/ui/typography/Typography";
+import { Text } from "@/components/ui/typography";
 
 const pageSections = [
   { id: "choose", title: "Choose" },

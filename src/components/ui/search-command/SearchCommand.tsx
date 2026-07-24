@@ -22,7 +22,7 @@ export type SearchCommandItem = {
   icon?: ReactNode;
 };
 
-type SearchCommandProps = {
+export type SearchCommandProps = {
   items: SearchCommandItem[];
   onSelect?: (item: SearchCommandItem) => void;
   placeholder?: string;

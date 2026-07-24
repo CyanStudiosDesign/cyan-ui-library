@@ -1,6 +1,6 @@
 "use client";
 
-import Pagination from "@/components/ui/pagination/Pagination";
+import Pagination from "@/components/ui/pagination";
 import * as React from "react";
 
 export function PaginationDefaultPreview() {

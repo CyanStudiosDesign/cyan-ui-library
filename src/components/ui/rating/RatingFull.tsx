@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-interface RatingFullProps {
+export interface RatingFullProps {
   totalStars?: number;
   value: number;
   onChange?: (value: number) => void;

@@ -1,401 +1,836 @@
-import type { ComponentType } from "react";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
-// Accordion Previews
-import {
-  AccordionCollapsedPreview,
-  AccordionDefaultPreview,
-  AccordionDisabledPreview,
-  AccordionMultiplePreview,
-  AccordionNestedPreview,
-} from "./previews/accordion/AccordionPreviews";
+type PreviewComponent = LazyExoticComponent<ComponentType>;
 
-// Alert Previews
-import {
-  AlertDefaultPreview,
-  AlertOutlineVariantsPreview,
-  AlertSeverityVariantsPreview,
-  AlertFeaturesPreview,
-  AlertVariantsPreview,
-} from "./previews/alert/AlertPreview";
+const AccordionCollapsedPreview = lazy(() =>
+  import("./previews/accordion/AccordionPreviews").then((module) => ({ default: module.AccordionCollapsedPreview })),
+);
 
-// Aspect Ratio Previews
-import {
-  AspectRatioCinemaPreview,
-  AspectRatioEmbedsPreview,
-  AspectRatioLandscapePreview,
-  AspectRatioMediaPreview,
-  AspectRatioSquarePreview,
-  AspectRatioStandardPreview,
-  AspectRatioVideoPreview,
-} from "./previews/aspect-ratio/AspectRatioPreview";
+const AccordionDefaultPreview = lazy(() =>
+  import("./previews/accordion/AccordionPreviews").then((module) => ({ default: module.AccordionDefaultPreview })),
+);
 
-// Avatar Previews
-import {
-  AvatarDefaultPreview,
-  AvatarDisplayStatesPreview,
-  AvatarFallbackPreview,
-  AvatarScalesPreview,
-} from "./previews/avatar/AvatarPreview";
+const AccordionDisabledPreview = lazy(() =>
+  import("./previews/accordion/AccordionPreviews").then((module) => ({ default: module.AccordionDisabledPreview })),
+);
 
-// Badge Previews
-import {
-  BadgeColorsStylesPreview,
-  BadgeCustomLoadingPreview,
-  BadgeDefaultPreview,
-  BadgeIconsLoadersPreview,
-  BadgeIconsPreview,
-  BadgeSeveritiesPreview,
-  BadgeSizesPreview,
-  BadgeSizesStatesPreview,
-  BadgeVariantsPreview,
-} from "./previews/badge/BadgePreview";
+const AccordionMultiplePreview = lazy(() =>
+  import("./previews/accordion/AccordionPreviews").then((module) => ({ default: module.AccordionMultiplePreview })),
+);
 
-// Button Previews
-import {
-  ButtonDangerPreview,
-  ButtonDefaultPreview,
-  ButtonDisabledPreview,
-  ButtonOutlinePreview,
-  ButtonSizesPreview,
-  ButtonSizesStatesPreview,
-  ButtonVariantsCorePreview,
-  ButtonVariantsPreview,
-  ButtonVariantsSemanticPreview,
-} from "./previews/button/ButtonPreview";
+const AccordionNestedPreview = lazy(() =>
+  import("./previews/accordion/AccordionPreviews").then((module) => ({ default: module.AccordionNestedPreview })),
+);
 
-// Calendar Previews
-import {
-  CalendarConstraintsPreview,
-  CalendarCustomConfigPreview,
-  CalendarDefaultPreview,
-  CalendarMinMaxPreview,
-  CalendarModesPreview,
-  CalendarMultipleMonthsPreview,
-  CalendarRangePreview,
-} from "./previews/calendar/CalendarPreview";
+const AlertDefaultPreview = lazy(() =>
+  import("./previews/alert/AlertPreview").then((module) => ({ default: module.AlertDefaultPreview })),
+);
 
-// Card Previews
-import {
-  CardDefaultPreview,
-  CardGlassPreview,
-  CardHorizontalPreview,
-  CardInteractivePreview,
-  CardLayoutsPreview,
-  CardStylesPreview,
-} from "./previews/card/CardPreview";
+const AlertOutlineVariantsPreview = lazy(() =>
+  import("./previews/alert/AlertPreview").then((module) => ({ default: module.AlertOutlineVariantsPreview })),
+);
 
-// Carousel Previews
-import {
-  CarouselArrangementsPreview,
-  CarouselAutoplayPreview,
-  CarouselDefaultPreview,
-  CarouselFeaturesPreview,
-  CarouselGalleryPreview,
-  CarouselMultiItemPreview,
-} from "./previews/carousel/CarouselPreview";
+const AlertSeverityVariantsPreview = lazy(() =>
+  import("./previews/alert/AlertPreview").then((module) => ({ default: module.AlertSeverityVariantsPreview })),
+);
 
-// Chart Previews
-import {
-  ChartArrangementsPreview,
-  ChartMultiPreview,
-  ChartSinglePreview,
-  ChartTooltipRightPreview,
-  ChartTooltipsPreview,
-} from "./previews/chart/ChartPreview";
+const AlertFeaturesPreview = lazy(() =>
+  import("./previews/alert/AlertPreview").then((module) => ({ default: module.AlertFeaturesPreview })),
+);
 
-// Checkbox Previews
-import {
-  CheckboxCardDefaultPreview,
-  CheckboxDisabledPreview,
-  CheckboxVariantsPreview,
-  CheckboxWithDescriptionPreview,
-} from "./previews/checkbox/CheckboxPreview";
+const AlertVariantsPreview = lazy(() =>
+  import("./previews/alert/AlertPreview").then((module) => ({ default: module.AlertVariantsPreview })),
+);
 
-// Collapsible Previews
-import {
-  CollapsibleArrangementsPreview,
-  CollapsibleDefaultPreview,
-  CollapsibleStandardPreview,
-} from "./previews/collapsible/CollapsiblePreview";
+const AspectRatioCinemaPreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioCinemaPreview })),
+);
 
-// Command Menu Previews
-import {
-  CommandActionsHubPreview,
-  CommandControlledPreview,
-  CommandDefaultPreview,
-  CommandLayoutsActionsPreview,
-} from "./previews/command-menu/CommandMenuPreview";
+const AspectRatioEmbedsPreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioEmbedsPreview })),
+);
 
-// Search Command Preview
-import { SearchCommandDefaultPreview } from "./previews/search-command/SearchCommandPreview";
+const AspectRatioLandscapePreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioLandscapePreview })),
+);
 
-// Context Menu Previews
-import {
-  ContextMenuArrangementsPreview,
-  ContextMenuDefaultPreview,
-  ContextMenuRowsPreview,
-} from "./previews/context-menu/ContextMenuPreview";
+const AspectRatioMediaPreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioMediaPreview })),
+);
 
-// Date Picker Previews
-import {
-  DatePickerConstraintsPreview,
-  DatePickerControlledPreview,
-  DatePickerDefaultPreview,
-} from "./previews/date-picker/DatePickerPreview";
+const AspectRatioSquarePreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioSquarePreview })),
+);
 
-// Dialog Previews
-import {
-  DialogArrangementsPreview,
-  DialogControlledPreview,
-  DialogUncontrolledPreview,
-} from "./previews/dialog/DialogPreview";
+const AspectRatioStandardPreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioStandardPreview })),
+);
 
-// Drawer Previews
-import {
-  DrawerDefaultPreview,
-  DrawerSidesPreview,
-} from "./previews/drawer/DrawerPreview";
+const AspectRatioVideoPreview = lazy(() =>
+  import("./previews/aspect-ratio/AspectRatioPreview").then((module) => ({ default: module.AspectRatioVideoPreview })),
+);
 
-// Dropdown Menu Previews
-import {
-  DropdownArrangementsPreview,
-  DropdownDefaultPreview,
-  DropdownStandardPreview,
-} from "./previews/dropdown-menu/DropdownMenuPreview";
+const AvatarDefaultPreview = lazy(() =>
+  import("./previews/avatar/AvatarPreview").then((module) => ({ default: module.AvatarDefaultPreview })),
+);
 
-// Field Label Previews
-import {
-  FieldLabelDefaultPreview,
-  FieldLabelPairingsPreview,
-} from "./previews/field-label/FieldLabelPreview";
+const AvatarDisplayStatesPreview = lazy(() =>
+  import("./previews/avatar/AvatarPreview").then((module) => ({ default: module.AvatarDisplayStatesPreview })),
+);
 
-// Footer Previews
-import {
-  FooterCustomPreview,
-  FooterDefaultPreview,
-} from "./previews/footer/FooterPreview";
+const AvatarFallbackPreview = lazy(() =>
+  import("./previews/avatar/AvatarPreview").then((module) => ({ default: module.AvatarFallbackPreview })),
+);
 
-// Input Group Previews
-import {
-  InputGroupDefaultPreview,
-  InputSizesStatesPreview,
-  InputVariantsPreview,
-} from "./previews/input-group/InputGroupPreview";
+const AvatarScalesPreview = lazy(() =>
+  import("./previews/avatar/AvatarPreview").then((module) => ({ default: module.AvatarScalesPreview })),
+);
 
-// Input Number Previews
-import {
-  InputNumberHorizontalPreview,
-  InputNumberVariantsPreview,
-} from "./previews/input-number/InputNumberPreview";
+const BadgeColorsStylesPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeColorsStylesPreview })),
+);
 
-// Input OTP Previews
-import {
-  ContainerDefaultPreview,
-  ContainerVerificationPreview,
-  OtpVariantsPreview,
-} from "./previews/input-otp/OtpInputPreview";
+const BadgeCustomLoadingPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeCustomLoadingPreview })),
+);
 
-// Marquee Previews
-import {
-  MarqueeAngledPreview,
-  MarqueeDefaultPreview,
-  MarqueeDirectionsPreview,
-  MarqueeVariantsPreview,
-} from "./previews/marquee/MarqueePreview";
+const BadgeDefaultPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeDefaultPreview })),
+);
 
-// Navigation Menu Previews
-import { NavigationMenuBasicPreview } from "./previews/navigation-menu/NavigationMenuPreview";
+const BadgeIconsLoadersPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeIconsLoadersPreview })),
+);
 
-// Pagination Previews
-import {
-  PaginationDefaultPreview,
-  PaginationLargePreview,
-  PaginationSmallPreview,
-  PaginationStatesPreview,
-} from "./previews/pagination/PaginationPreview";
+const BadgeIconsPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeIconsPreview })),
+);
 
-// Password Previews
-import {
-  PasswordDefaultPreview,
-  PasswordIndicatorsPreview,
-  PasswordMediumPreview,
-  PasswordStrongPreview,
-} from "./previews/password/PasswordPreview";
+const BadgeSeveritiesPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeSeveritiesPreview })),
+);
 
-// Progress Previews
-import {
-  ProgressAnimatedPreview,
-  ProgressDefaultPreview,
-  ProgressVariantsPreview,
-} from "./previews/progress/ProgressPreview";
+const BadgeSizesPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeSizesPreview })),
+);
 
-// Range Slider Previews
-import {
-  RangeSliderControlledPreview,
-  RangeSliderDualPreview,
-  RangeSliderSinglePreview,
-  RangeSliderVariantsPreview,
-} from "./previews/range-slider/RangeSliderPreview";
+const BadgeSizesStatesPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeSizesStatesPreview })),
+);
 
-// Rating Previews
-import {
-  RatingInteractivePreview,
-  RatingReadOnlyPreview,
-  RatingVariantsPreview,
-  RatingDefaultPreview,
-} from "./previews/rating/RatingPreview";
+const BadgeVariantsPreview = lazy(() =>
+  import("./previews/badge/BadgePreview").then((module) => ({ default: module.BadgeVariantsPreview })),
+);
 
-// Resizable Previews
-import {
-  ResizableHorizontalPreview,
-  ResizableNestedPreview,
-  ResizableVariantsPreview,
-  ResizableVerticalPreview,
-} from "./previews/resizable/ResizablePreview";
+const ButtonDangerPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonDangerPreview })),
+);
 
-// Scroll Area Previews
-import {
-  ScrollAreaDefaultPreview,
-  ScrollAreaDependenciesPreview,
-  ScrollAreaReleasesPreview,
-  ScrollAreaVariantsPreview,
-} from "./previews/scroll-area/ScrollAreaPreview";
+const ButtonDefaultPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonDefaultPreview })),
+);
 
-// Select Previews
-import {
-  SelectCountriesPreview,
-  SelectDefaultPreview,
-  SelectFrameworksPreview,
-  SelectVariantsPreview,
-} from "./previews/select/SelectPreview";
+const ButtonDisabledPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonDisabledPreview })),
+);
 
-// Separator Previews
-import {
-  SeparatorDefaultPreview,
-  SeparatorNavigationPreview,
-  SeparatorProfilePreview,
-  SeparatorVariantsPreview,
-} from "./previews/separator/SeparatorPreview";
+const ButtonOutlinePreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonOutlinePreview })),
+);
 
-// Sheet Previews
-import {
-  SheetDefaultPreview,
-  SheetProfilePreview,
-  SheetSettingsPreview,
-  SheetVariantsPreview,
-} from "./previews/sheet/SheetPreview";
+const ButtonSizesPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonSizesPreview })),
+);
 
-// Sidebar Previews
-import {
-  SidebarDefaultPreview,
-  SidebarWorkspacePreview,
-  SidebarDashboardPreview,
-  SidebarInteractivePreview,
-} from "./previews/sidebar/SidebarPreview";
+const ButtonSizesStatesPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonSizesStatesPreview })),
+);
 
-// Skeleton Previews
-import {
-  SkeletonCardPreview,
-  SkeletonDefaultPreview,
-  SkeletonListPreview,
-  SkeletonVariantsPreview,
-} from "./previews/skeleton/SkeletonPreview";
+const ButtonVariantsCorePreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonVariantsCorePreview })),
+);
 
-// Spinner Previews
-import {
-  SpinnerCustomIconPreview,
-  SpinnerDefaultPreview,
-  SpinnerScalesPreview,
-  SpinnerSizesPreview,
-  SpinnerVariantsPreview,
-} from "./previews/spinner/SpinnerPreview";
+const ButtonVariantsPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonVariantsPreview })),
+);
 
-// Switch Previews
-import {
-  SwitchDefaultPreview,
-  SwitchNotificationsPreview,
-  SwitchVariantsPreview,
-  SwitchWorkspacePreview,
-} from "./previews/switch/SwitchPreview";
+const ButtonVariantsSemanticPreview = lazy(() =>
+  import("./previews/button/ButtonPreview").then((module) => ({ default: module.ButtonVariantsSemanticPreview })),
+);
 
-// Table Previews
-import {
-  TableDefaultPreview,
-  TableInteractivePreview,
-} from "./previews/table/TablePreview";
+const CalendarConstraintsPreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarConstraintsPreview })),
+);
 
-// Tabs Previews
-import {
-  TabsDefaultPreview,
-  TabsManualPreview,
-  TabsVerticalPreview,
-} from "./previews/tabs/TabsPreview";
+const CalendarCustomConfigPreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarCustomConfigPreview })),
+);
 
-// Theme Toggle Previews
-import {
-  ThemeToggleDashboardPreview,
-  ThemeToggleDefaultPreview,
-  ThemeToggleSettingsPreview,
-  ThemeToggleVariantsPreview,
-} from "./previews/theme-toggle/ThemeTogglePreview";
+const CalendarDefaultPreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarDefaultPreview })),
+);
 
-// Timeline Previews
-import {
-  TimelineDefaultPreview,
-  TimelineEducationPreview,
-  TimelineProductPreview,
-  TimelineVariantsPreview,
-} from "./previews/timeline/TimelinePreview";
+const CalendarMinMaxPreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarMinMaxPreview })),
+);
 
-// Toggle Chip Previews
-import {
-  ToggleChipControlledPreview,
-  ToggleChipDefaultPreview,
-  ToggleChipStatusPreview,
-  ToggleChipVariantsPreview,
-} from "./previews/toggle-chip/ToggleChipPreview";
+const CalendarModesPreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarModesPreview })),
+);
 
-// Tooltip Previews
-import {
-  TooltipActionsPreview,
-  TooltipDefaultPreview,
-  TooltipPositionsPreview,
-  TooltipVariantsPreview,
-} from "./previews/tooltip/ToolTipPreview";
+const CalendarMultipleMonthsPreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarMultipleMonthsPreview })),
+);
 
-// Tree View Previews
-import {
-  TreeViewDefaultPreview,
-  TreeViewDocumentationPreview,
-  TreeViewProjectPreview,
-  TreeViewVariantsPreview,
-} from "./previews/tree-view/TreeViewPreview";
+const CalendarRangePreview = lazy(() =>
+  import("./previews/calendar/CalendarPreview").then((module) => ({ default: module.CalendarRangePreview })),
+);
 
-// Typography Previews
-import {
-  TextArticlePreview,
-  TextDefaultPreview,
-  TextDocumentationPreview,
-  TypographyVariantsPreview,
-} from "./previews/typography/TypographyPreview";
-import { TextareaVariantsPreview } from "./previews/text-area/TextAreaPreview";
-import { ToastControlledPreview, ToastUncontrolledPreview } from "./previews/toast/ToastPreview";
-import { BreadcrumbAsChildPreview, BreadcrumbCollapsedPreview, BreadcrumbCompletePreview, BreadcrumbDefaultPreview } from "./previews/breadcrumb/BreadcrumbsPreview";
-import FieldPreview from "./previews/field/FieldPreview";
-import {
-  TerminalCodeCustomPreview,
-  TerminalCodeDefaultPreview,
-} from "./previews/terminal-code/GetStartedPreview";
-import {
-  UploadDefaultPreview,
-  UploadProgressPreview,
-  UploadProcessingPreview,
-  UploadErrorPreview,
-  UploadSuccessPreview,
-  UploadAllStatesPreview,
-} from "./previews/upload/UploadPreview"; // adjust the path if needed
+const CardDefaultPreview = lazy(() =>
+  import("./previews/card/CardPreview").then((module) => ({ default: module.CardDefaultPreview })),
+);
 
-export const previewMap: Record<string, ComponentType> = {
+const CardGlassPreview = lazy(() =>
+  import("./previews/card/CardPreview").then((module) => ({ default: module.CardGlassPreview })),
+);
+
+const CardHorizontalPreview = lazy(() =>
+  import("./previews/card/CardPreview").then((module) => ({ default: module.CardHorizontalPreview })),
+);
+
+const CardInteractivePreview = lazy(() =>
+  import("./previews/card/CardPreview").then((module) => ({ default: module.CardInteractivePreview })),
+);
+
+const CardLayoutsPreview = lazy(() =>
+  import("./previews/card/CardPreview").then((module) => ({ default: module.CardLayoutsPreview })),
+);
+
+const CardStylesPreview = lazy(() =>
+  import("./previews/card/CardPreview").then((module) => ({ default: module.CardStylesPreview })),
+);
+
+const CarouselArrangementsPreview = lazy(() =>
+  import("./previews/carousel/CarouselPreview").then((module) => ({ default: module.CarouselArrangementsPreview })),
+);
+
+const CarouselAutoplayPreview = lazy(() =>
+  import("./previews/carousel/CarouselPreview").then((module) => ({ default: module.CarouselAutoplayPreview })),
+);
+
+const CarouselDefaultPreview = lazy(() =>
+  import("./previews/carousel/CarouselPreview").then((module) => ({ default: module.CarouselDefaultPreview })),
+);
+
+const CarouselFeaturesPreview = lazy(() =>
+  import("./previews/carousel/CarouselPreview").then((module) => ({ default: module.CarouselFeaturesPreview })),
+);
+
+const CarouselGalleryPreview = lazy(() =>
+  import("./previews/carousel/CarouselPreview").then((module) => ({ default: module.CarouselGalleryPreview })),
+);
+
+const CarouselMultiItemPreview = lazy(() =>
+  import("./previews/carousel/CarouselPreview").then((module) => ({ default: module.CarouselMultiItemPreview })),
+);
+
+const ChartArrangementsPreview = lazy(() =>
+  import("./previews/chart/ChartPreview").then((module) => ({ default: module.ChartArrangementsPreview })),
+);
+
+const ChartMultiPreview = lazy(() =>
+  import("./previews/chart/ChartPreview").then((module) => ({ default: module.ChartMultiPreview })),
+);
+
+const ChartSinglePreview = lazy(() =>
+  import("./previews/chart/ChartPreview").then((module) => ({ default: module.ChartSinglePreview })),
+);
+
+const ChartTooltipRightPreview = lazy(() =>
+  import("./previews/chart/ChartPreview").then((module) => ({ default: module.ChartTooltipRightPreview })),
+);
+
+const ChartTooltipsPreview = lazy(() =>
+  import("./previews/chart/ChartPreview").then((module) => ({ default: module.ChartTooltipsPreview })),
+);
+
+const CheckboxCardDefaultPreview = lazy(() =>
+  import("./previews/checkbox/CheckboxPreview").then((module) => ({ default: module.CheckboxCardDefaultPreview })),
+);
+
+const CheckboxDisabledPreview = lazy(() =>
+  import("./previews/checkbox/CheckboxPreview").then((module) => ({ default: module.CheckboxDisabledPreview })),
+);
+
+const CheckboxVariantsPreview = lazy(() =>
+  import("./previews/checkbox/CheckboxPreview").then((module) => ({ default: module.CheckboxVariantsPreview })),
+);
+
+const CheckboxWithDescriptionPreview = lazy(() =>
+  import("./previews/checkbox/CheckboxPreview").then((module) => ({ default: module.CheckboxWithDescriptionPreview })),
+);
+
+const CollapsibleArrangementsPreview = lazy(() =>
+  import("./previews/collapsible/CollapsiblePreview").then((module) => ({ default: module.CollapsibleArrangementsPreview })),
+);
+
+const CollapsibleDefaultPreview = lazy(() =>
+  import("./previews/collapsible/CollapsiblePreview").then((module) => ({ default: module.CollapsibleDefaultPreview })),
+);
+
+const CollapsibleStandardPreview = lazy(() =>
+  import("./previews/collapsible/CollapsiblePreview").then((module) => ({ default: module.CollapsibleStandardPreview })),
+);
+
+const CommandActionsHubPreview = lazy(() =>
+  import("./previews/command-menu/CommandMenuPreview").then((module) => ({ default: module.CommandActionsHubPreview })),
+);
+
+const CommandControlledPreview = lazy(() =>
+  import("./previews/command-menu/CommandMenuPreview").then((module) => ({ default: module.CommandControlledPreview })),
+);
+
+const CommandDefaultPreview = lazy(() =>
+  import("./previews/command-menu/CommandMenuPreview").then((module) => ({ default: module.CommandDefaultPreview })),
+);
+
+const CommandLayoutsActionsPreview = lazy(() =>
+  import("./previews/command-menu/CommandMenuPreview").then((module) => ({ default: module.CommandLayoutsActionsPreview })),
+);
+
+const SearchCommandDefaultPreview = lazy(() =>
+  import("./previews/search-command/SearchCommandPreview").then((module) => ({ default: module.SearchCommandDefaultPreview })),
+);
+
+const ContextMenuArrangementsPreview = lazy(() =>
+  import("./previews/context-menu/ContextMenuPreview").then((module) => ({ default: module.ContextMenuArrangementsPreview })),
+);
+
+const ContextMenuDefaultPreview = lazy(() =>
+  import("./previews/context-menu/ContextMenuPreview").then((module) => ({ default: module.ContextMenuDefaultPreview })),
+);
+
+const ContextMenuRowsPreview = lazy(() =>
+  import("./previews/context-menu/ContextMenuPreview").then((module) => ({ default: module.ContextMenuRowsPreview })),
+);
+
+const DatePickerConstraintsPreview = lazy(() =>
+  import("./previews/date-picker/DatePickerPreview").then((module) => ({ default: module.DatePickerConstraintsPreview })),
+);
+
+const DatePickerControlledPreview = lazy(() =>
+  import("./previews/date-picker/DatePickerPreview").then((module) => ({ default: module.DatePickerControlledPreview })),
+);
+
+const DatePickerDefaultPreview = lazy(() =>
+  import("./previews/date-picker/DatePickerPreview").then((module) => ({ default: module.DatePickerDefaultPreview })),
+);
+
+const DialogArrangementsPreview = lazy(() =>
+  import("./previews/dialog/DialogPreview").then((module) => ({ default: module.DialogArrangementsPreview })),
+);
+
+const DialogControlledPreview = lazy(() =>
+  import("./previews/dialog/DialogPreview").then((module) => ({ default: module.DialogControlledPreview })),
+);
+
+const DialogUncontrolledPreview = lazy(() =>
+  import("./previews/dialog/DialogPreview").then((module) => ({ default: module.DialogUncontrolledPreview })),
+);
+
+const DrawerDefaultPreview = lazy(() =>
+  import("./previews/drawer/DrawerPreview").then((module) => ({ default: module.DrawerDefaultPreview })),
+);
+
+const DrawerSidesPreview = lazy(() =>
+  import("./previews/drawer/DrawerPreview").then((module) => ({ default: module.DrawerSidesPreview })),
+);
+
+const DropdownArrangementsPreview = lazy(() =>
+  import("./previews/dropdown-menu/DropdownMenuPreview").then((module) => ({ default: module.DropdownArrangementsPreview })),
+);
+
+const DropdownDefaultPreview = lazy(() =>
+  import("./previews/dropdown-menu/DropdownMenuPreview").then((module) => ({ default: module.DropdownDefaultPreview })),
+);
+
+const DropdownStandardPreview = lazy(() =>
+  import("./previews/dropdown-menu/DropdownMenuPreview").then((module) => ({ default: module.DropdownStandardPreview })),
+);
+
+const FieldLabelDefaultPreview = lazy(() =>
+  import("./previews/field-label/FieldLabelPreview").then((module) => ({ default: module.FieldLabelDefaultPreview })),
+);
+
+const FieldLabelPairingsPreview = lazy(() =>
+  import("./previews/field-label/FieldLabelPreview").then((module) => ({ default: module.FieldLabelPairingsPreview })),
+);
+
+const FooterCustomPreview = lazy(() =>
+  import("./previews/footer/FooterPreview").then((module) => ({ default: module.FooterCustomPreview })),
+);
+
+const FooterDefaultPreview = lazy(() =>
+  import("./previews/footer/FooterPreview").then((module) => ({ default: module.FooterDefaultPreview })),
+);
+
+const InputGroupDefaultPreview = lazy(() =>
+  import("./previews/input-group/InputGroupPreview").then((module) => ({ default: module.InputGroupDefaultPreview })),
+);
+
+const InputSizesStatesPreview = lazy(() =>
+  import("./previews/input-group/InputGroupPreview").then((module) => ({ default: module.InputSizesStatesPreview })),
+);
+
+const InputVariantsPreview = lazy(() =>
+  import("./previews/input-group/InputGroupPreview").then((module) => ({ default: module.InputVariantsPreview })),
+);
+
+const InputNumberHorizontalPreview = lazy(() =>
+  import("./previews/input-number/InputNumberPreview").then((module) => ({ default: module.InputNumberHorizontalPreview })),
+);
+
+const InputNumberVariantsPreview = lazy(() =>
+  import("./previews/input-number/InputNumberPreview").then((module) => ({ default: module.InputNumberVariantsPreview })),
+);
+
+const ContainerDefaultPreview = lazy(() =>
+  import("./previews/input-otp/OtpInputPreview").then((module) => ({ default: module.ContainerDefaultPreview })),
+);
+
+const ContainerVerificationPreview = lazy(() =>
+  import("./previews/input-otp/OtpInputPreview").then((module) => ({ default: module.ContainerVerificationPreview })),
+);
+
+const OtpVariantsPreview = lazy(() =>
+  import("./previews/input-otp/OtpInputPreview").then((module) => ({ default: module.OtpVariantsPreview })),
+);
+
+const MarqueeAngledPreview = lazy(() =>
+  import("./previews/marquee/MarqueePreview").then((module) => ({ default: module.MarqueeAngledPreview })),
+);
+
+const MarqueeDefaultPreview = lazy(() =>
+  import("./previews/marquee/MarqueePreview").then((module) => ({ default: module.MarqueeDefaultPreview })),
+);
+
+const MarqueeDirectionsPreview = lazy(() =>
+  import("./previews/marquee/MarqueePreview").then((module) => ({ default: module.MarqueeDirectionsPreview })),
+);
+
+const MarqueeVariantsPreview = lazy(() =>
+  import("./previews/marquee/MarqueePreview").then((module) => ({ default: module.MarqueeVariantsPreview })),
+);
+
+const NavigationMenuBasicPreview = lazy(() =>
+  import("./previews/navigation-menu/NavigationMenuPreview").then((module) => ({ default: module.NavigationMenuBasicPreview })),
+);
+
+const PaginationDefaultPreview = lazy(() =>
+  import("./previews/pagination/PaginationPreview").then((module) => ({ default: module.PaginationDefaultPreview })),
+);
+
+const PaginationLargePreview = lazy(() =>
+  import("./previews/pagination/PaginationPreview").then((module) => ({ default: module.PaginationLargePreview })),
+);
+
+const PaginationSmallPreview = lazy(() =>
+  import("./previews/pagination/PaginationPreview").then((module) => ({ default: module.PaginationSmallPreview })),
+);
+
+const PaginationStatesPreview = lazy(() =>
+  import("./previews/pagination/PaginationPreview").then((module) => ({ default: module.PaginationStatesPreview })),
+);
+
+const PasswordDefaultPreview = lazy(() =>
+  import("./previews/password/PasswordPreview").then((module) => ({ default: module.PasswordDefaultPreview })),
+);
+
+const PasswordIndicatorsPreview = lazy(() =>
+  import("./previews/password/PasswordPreview").then((module) => ({ default: module.PasswordIndicatorsPreview })),
+);
+
+const PasswordMediumPreview = lazy(() =>
+  import("./previews/password/PasswordPreview").then((module) => ({ default: module.PasswordMediumPreview })),
+);
+
+const PasswordStrongPreview = lazy(() =>
+  import("./previews/password/PasswordPreview").then((module) => ({ default: module.PasswordStrongPreview })),
+);
+
+const ProgressAnimatedPreview = lazy(() =>
+  import("./previews/progress/ProgressPreview").then((module) => ({ default: module.ProgressAnimatedPreview })),
+);
+
+const ProgressDefaultPreview = lazy(() =>
+  import("./previews/progress/ProgressPreview").then((module) => ({ default: module.ProgressDefaultPreview })),
+);
+
+const ProgressVariantsPreview = lazy(() =>
+  import("./previews/progress/ProgressPreview").then((module) => ({ default: module.ProgressVariantsPreview })),
+);
+
+const RangeSliderControlledPreview = lazy(() =>
+  import("./previews/range-slider/RangeSliderPreview").then((module) => ({ default: module.RangeSliderControlledPreview })),
+);
+
+const RangeSliderDualPreview = lazy(() =>
+  import("./previews/range-slider/RangeSliderPreview").then((module) => ({ default: module.RangeSliderDualPreview })),
+);
+
+const RangeSliderSinglePreview = lazy(() =>
+  import("./previews/range-slider/RangeSliderPreview").then((module) => ({ default: module.RangeSliderSinglePreview })),
+);
+
+const RangeSliderVariantsPreview = lazy(() =>
+  import("./previews/range-slider/RangeSliderPreview").then((module) => ({ default: module.RangeSliderVariantsPreview })),
+);
+
+const RatingInteractivePreview = lazy(() =>
+  import("./previews/rating/RatingPreview").then((module) => ({ default: module.RatingInteractivePreview })),
+);
+
+const RatingReadOnlyPreview = lazy(() =>
+  import("./previews/rating/RatingPreview").then((module) => ({ default: module.RatingReadOnlyPreview })),
+);
+
+const RatingVariantsPreview = lazy(() =>
+  import("./previews/rating/RatingPreview").then((module) => ({ default: module.RatingVariantsPreview })),
+);
+
+const RatingDefaultPreview = lazy(() =>
+  import("./previews/rating/RatingPreview").then((module) => ({ default: module.RatingDefaultPreview })),
+);
+
+const ResizableHorizontalPreview = lazy(() =>
+  import("./previews/resizable/ResizablePreview").then((module) => ({ default: module.ResizableHorizontalPreview })),
+);
+
+const ResizableNestedPreview = lazy(() =>
+  import("./previews/resizable/ResizablePreview").then((module) => ({ default: module.ResizableNestedPreview })),
+);
+
+const ResizableVariantsPreview = lazy(() =>
+  import("./previews/resizable/ResizablePreview").then((module) => ({ default: module.ResizableVariantsPreview })),
+);
+
+const ResizableVerticalPreview = lazy(() =>
+  import("./previews/resizable/ResizablePreview").then((module) => ({ default: module.ResizableVerticalPreview })),
+);
+
+const ScrollAreaDefaultPreview = lazy(() =>
+  import("./previews/scroll-area/ScrollAreaPreview").then((module) => ({ default: module.ScrollAreaDefaultPreview })),
+);
+
+const ScrollAreaDependenciesPreview = lazy(() =>
+  import("./previews/scroll-area/ScrollAreaPreview").then((module) => ({ default: module.ScrollAreaDependenciesPreview })),
+);
+
+const ScrollAreaReleasesPreview = lazy(() =>
+  import("./previews/scroll-area/ScrollAreaPreview").then((module) => ({ default: module.ScrollAreaReleasesPreview })),
+);
+
+const ScrollAreaVariantsPreview = lazy(() =>
+  import("./previews/scroll-area/ScrollAreaPreview").then((module) => ({ default: module.ScrollAreaVariantsPreview })),
+);
+
+const SelectCountriesPreview = lazy(() =>
+  import("./previews/select/SelectPreview").then((module) => ({ default: module.SelectCountriesPreview })),
+);
+
+const SelectDefaultPreview = lazy(() =>
+  import("./previews/select/SelectPreview").then((module) => ({ default: module.SelectDefaultPreview })),
+);
+
+const SelectFrameworksPreview = lazy(() =>
+  import("./previews/select/SelectPreview").then((module) => ({ default: module.SelectFrameworksPreview })),
+);
+
+const SelectVariantsPreview = lazy(() =>
+  import("./previews/select/SelectPreview").then((module) => ({ default: module.SelectVariantsPreview })),
+);
+
+const SeparatorDefaultPreview = lazy(() =>
+  import("./previews/separator/SeparatorPreview").then((module) => ({ default: module.SeparatorDefaultPreview })),
+);
+
+const SeparatorNavigationPreview = lazy(() =>
+  import("./previews/separator/SeparatorPreview").then((module) => ({ default: module.SeparatorNavigationPreview })),
+);
+
+const SeparatorProfilePreview = lazy(() =>
+  import("./previews/separator/SeparatorPreview").then((module) => ({ default: module.SeparatorProfilePreview })),
+);
+
+const SeparatorVariantsPreview = lazy(() =>
+  import("./previews/separator/SeparatorPreview").then((module) => ({ default: module.SeparatorVariantsPreview })),
+);
+
+const SheetDefaultPreview = lazy(() =>
+  import("./previews/sheet/SheetPreview").then((module) => ({ default: module.SheetDefaultPreview })),
+);
+
+const SheetProfilePreview = lazy(() =>
+  import("./previews/sheet/SheetPreview").then((module) => ({ default: module.SheetProfilePreview })),
+);
+
+const SheetSettingsPreview = lazy(() =>
+  import("./previews/sheet/SheetPreview").then((module) => ({ default: module.SheetSettingsPreview })),
+);
+
+const SheetVariantsPreview = lazy(() =>
+  import("./previews/sheet/SheetPreview").then((module) => ({ default: module.SheetVariantsPreview })),
+);
+
+const SidebarDefaultPreview = lazy(() =>
+  import("./previews/sidebar/SidebarPreview").then((module) => ({ default: module.SidebarDefaultPreview })),
+);
+
+const SidebarWorkspacePreview = lazy(() =>
+  import("./previews/sidebar/SidebarPreview").then((module) => ({ default: module.SidebarWorkspacePreview })),
+);
+
+const SidebarDashboardPreview = lazy(() =>
+  import("./previews/sidebar/SidebarPreview").then((module) => ({ default: module.SidebarDashboardPreview })),
+);
+
+const SidebarInteractivePreview = lazy(() =>
+  import("./previews/sidebar/SidebarPreview").then((module) => ({ default: module.SidebarInteractivePreview })),
+);
+
+const SkeletonCardPreview = lazy(() =>
+  import("./previews/skeleton/SkeletonPreview").then((module) => ({ default: module.SkeletonCardPreview })),
+);
+
+const SkeletonDefaultPreview = lazy(() =>
+  import("./previews/skeleton/SkeletonPreview").then((module) => ({ default: module.SkeletonDefaultPreview })),
+);
+
+const SkeletonListPreview = lazy(() =>
+  import("./previews/skeleton/SkeletonPreview").then((module) => ({ default: module.SkeletonListPreview })),
+);
+
+const SkeletonVariantsPreview = lazy(() =>
+  import("./previews/skeleton/SkeletonPreview").then((module) => ({ default: module.SkeletonVariantsPreview })),
+);
+
+const SpinnerCustomIconPreview = lazy(() =>
+  import("./previews/spinner/SpinnerPreview").then((module) => ({ default: module.SpinnerCustomIconPreview })),
+);
+
+const SpinnerDefaultPreview = lazy(() =>
+  import("./previews/spinner/SpinnerPreview").then((module) => ({ default: module.SpinnerDefaultPreview })),
+);
+
+const SpinnerScalesPreview = lazy(() =>
+  import("./previews/spinner/SpinnerPreview").then((module) => ({ default: module.SpinnerScalesPreview })),
+);
+
+const SpinnerSizesPreview = lazy(() =>
+  import("./previews/spinner/SpinnerPreview").then((module) => ({ default: module.SpinnerSizesPreview })),
+);
+
+const SpinnerVariantsPreview = lazy(() =>
+  import("./previews/spinner/SpinnerPreview").then((module) => ({ default: module.SpinnerVariantsPreview })),
+);
+
+const SwitchDefaultPreview = lazy(() =>
+  import("./previews/switch/SwitchPreview").then((module) => ({ default: module.SwitchDefaultPreview })),
+);
+
+const SwitchNotificationsPreview = lazy(() =>
+  import("./previews/switch/SwitchPreview").then((module) => ({ default: module.SwitchNotificationsPreview })),
+);
+
+const SwitchVariantsPreview = lazy(() =>
+  import("./previews/switch/SwitchPreview").then((module) => ({ default: module.SwitchVariantsPreview })),
+);
+
+const SwitchWorkspacePreview = lazy(() =>
+  import("./previews/switch/SwitchPreview").then((module) => ({ default: module.SwitchWorkspacePreview })),
+);
+
+const TableDefaultPreview = lazy(() =>
+  import("./previews/table/TablePreview").then((module) => ({ default: module.TableDefaultPreview })),
+);
+
+const TableInteractivePreview = lazy(() =>
+  import("./previews/table/TablePreview").then((module) => ({ default: module.TableInteractivePreview })),
+);
+
+const TabsDefaultPreview = lazy(() =>
+  import("./previews/tabs/TabsPreview").then((module) => ({ default: module.TabsDefaultPreview })),
+);
+
+const TabsManualPreview = lazy(() =>
+  import("./previews/tabs/TabsPreview").then((module) => ({ default: module.TabsManualPreview })),
+);
+
+const TabsVerticalPreview = lazy(() =>
+  import("./previews/tabs/TabsPreview").then((module) => ({ default: module.TabsVerticalPreview })),
+);
+
+const ThemeToggleDashboardPreview = lazy(() =>
+  import("./previews/theme-toggle/ThemeTogglePreview").then((module) => ({ default: module.ThemeToggleDashboardPreview })),
+);
+
+const ThemeToggleDefaultPreview = lazy(() =>
+  import("./previews/theme-toggle/ThemeTogglePreview").then((module) => ({ default: module.ThemeToggleDefaultPreview })),
+);
+
+const ThemeToggleSettingsPreview = lazy(() =>
+  import("./previews/theme-toggle/ThemeTogglePreview").then((module) => ({ default: module.ThemeToggleSettingsPreview })),
+);
+
+const ThemeToggleVariantsPreview = lazy(() =>
+  import("./previews/theme-toggle/ThemeTogglePreview").then((module) => ({ default: module.ThemeToggleVariantsPreview })),
+);
+
+const TimelineDefaultPreview = lazy(() =>
+  import("./previews/timeline/TimelinePreview").then((module) => ({ default: module.TimelineDefaultPreview })),
+);
+
+const TimelineEducationPreview = lazy(() =>
+  import("./previews/timeline/TimelinePreview").then((module) => ({ default: module.TimelineEducationPreview })),
+);
+
+const TimelineProductPreview = lazy(() =>
+  import("./previews/timeline/TimelinePreview").then((module) => ({ default: module.TimelineProductPreview })),
+);
+
+const TimelineVariantsPreview = lazy(() =>
+  import("./previews/timeline/TimelinePreview").then((module) => ({ default: module.TimelineVariantsPreview })),
+);
+
+const ToggleChipControlledPreview = lazy(() =>
+  import("./previews/toggle-chip/ToggleChipPreview").then((module) => ({ default: module.ToggleChipControlledPreview })),
+);
+
+const ToggleChipDefaultPreview = lazy(() =>
+  import("./previews/toggle-chip/ToggleChipPreview").then((module) => ({ default: module.ToggleChipDefaultPreview })),
+);
+
+const ToggleChipStatusPreview = lazy(() =>
+  import("./previews/toggle-chip/ToggleChipPreview").then((module) => ({ default: module.ToggleChipStatusPreview })),
+);
+
+const ToggleChipVariantsPreview = lazy(() =>
+  import("./previews/toggle-chip/ToggleChipPreview").then((module) => ({ default: module.ToggleChipVariantsPreview })),
+);
+
+const TooltipActionsPreview = lazy(() =>
+  import("./previews/tooltip/ToolTipPreview").then((module) => ({ default: module.TooltipActionsPreview })),
+);
+
+const TooltipDefaultPreview = lazy(() =>
+  import("./previews/tooltip/ToolTipPreview").then((module) => ({ default: module.TooltipDefaultPreview })),
+);
+
+const TooltipPositionsPreview = lazy(() =>
+  import("./previews/tooltip/ToolTipPreview").then((module) => ({ default: module.TooltipPositionsPreview })),
+);
+
+const TooltipVariantsPreview = lazy(() =>
+  import("./previews/tooltip/ToolTipPreview").then((module) => ({ default: module.TooltipVariantsPreview })),
+);
+
+const TreeViewDefaultPreview = lazy(() =>
+  import("./previews/tree-view/TreeViewPreview").then((module) => ({ default: module.TreeViewDefaultPreview })),
+);
+
+const TreeViewDocumentationPreview = lazy(() =>
+  import("./previews/tree-view/TreeViewPreview").then((module) => ({ default: module.TreeViewDocumentationPreview })),
+);
+
+const TreeViewProjectPreview = lazy(() =>
+  import("./previews/tree-view/TreeViewPreview").then((module) => ({ default: module.TreeViewProjectPreview })),
+);
+
+const TreeViewVariantsPreview = lazy(() =>
+  import("./previews/tree-view/TreeViewPreview").then((module) => ({ default: module.TreeViewVariantsPreview })),
+);
+
+const TextArticlePreview = lazy(() =>
+  import("./previews/typography/TypographyPreview").then((module) => ({ default: module.TextArticlePreview })),
+);
+
+const TextDefaultPreview = lazy(() =>
+  import("./previews/typography/TypographyPreview").then((module) => ({ default: module.TextDefaultPreview })),
+);
+
+const TextDocumentationPreview = lazy(() =>
+  import("./previews/typography/TypographyPreview").then((module) => ({ default: module.TextDocumentationPreview })),
+);
+
+const TypographyVariantsPreview = lazy(() =>
+  import("./previews/typography/TypographyPreview").then((module) => ({ default: module.TypographyVariantsPreview })),
+);
+
+const TextareaVariantsPreview = lazy(() =>
+  import("./previews/text-area/TextAreaPreview").then((module) => ({ default: module.TextareaVariantsPreview })),
+);
+
+const ToastControlledPreview = lazy(() =>
+  import("./previews/toast/ToastPreview").then((module) => ({ default: module.ToastControlledPreview })),
+);
+
+const ToastUncontrolledPreview = lazy(() =>
+  import("./previews/toast/ToastPreview").then((module) => ({ default: module.ToastUncontrolledPreview })),
+);
+
+const BreadcrumbAsChildPreview = lazy(() =>
+  import("./previews/breadcrumb/BreadcrumbsPreview").then((module) => ({ default: module.BreadcrumbAsChildPreview })),
+);
+
+const BreadcrumbCollapsedPreview = lazy(() =>
+  import("./previews/breadcrumb/BreadcrumbsPreview").then((module) => ({ default: module.BreadcrumbCollapsedPreview })),
+);
+
+const BreadcrumbCompletePreview = lazy(() =>
+  import("./previews/breadcrumb/BreadcrumbsPreview").then((module) => ({ default: module.BreadcrumbCompletePreview })),
+);
+
+const BreadcrumbDefaultPreview = lazy(() =>
+  import("./previews/breadcrumb/BreadcrumbsPreview").then((module) => ({ default: module.BreadcrumbDefaultPreview })),
+);
+
+const FieldPreview = lazy(() =>
+  import("./previews/field/FieldPreview").then((module) => ({ default: module.default })),
+);
+
+const TerminalCodeCustomPreview = lazy(() =>
+  import("./previews/terminal-code/GetStartedPreview").then((module) => ({ default: module.TerminalCodeCustomPreview })),
+);
+
+const TerminalCodeDefaultPreview = lazy(() =>
+  import("./previews/terminal-code/GetStartedPreview").then((module) => ({ default: module.TerminalCodeDefaultPreview })),
+);
+
+const UploadDefaultPreview = lazy(() =>
+  import("./previews/upload/UploadPreview").then((module) => ({ default: module.UploadDefaultPreview })),
+);
+
+const UploadProgressPreview = lazy(() =>
+  import("./previews/upload/UploadPreview").then((module) => ({ default: module.UploadProgressPreview })),
+);
+
+const UploadProcessingPreview = lazy(() =>
+  import("./previews/upload/UploadPreview").then((module) => ({ default: module.UploadProcessingPreview })),
+);
+
+const UploadErrorPreview = lazy(() =>
+  import("./previews/upload/UploadPreview").then((module) => ({ default: module.UploadErrorPreview })),
+);
+
+const UploadSuccessPreview = lazy(() =>
+  import("./previews/upload/UploadPreview").then((module) => ({ default: module.UploadSuccessPreview })),
+);
+
+const UploadAllStatesPreview = lazy(() =>
+  import("./previews/upload/UploadPreview").then((module) => ({ default: module.UploadAllStatesPreview })),
+);
+
+export const previewMap: Record<string, PreviewComponent> = {
   // Accordion
   "accordion-default": AccordionDefaultPreview,
   "accordion-multiple": AccordionMultiplePreview,
@@ -707,10 +1142,10 @@ export const previewMap: Record<string, ComponentType> = {
   "typography-variants": TypographyVariantsPreview,
 
   // Upload
-"upload-default": UploadDefaultPreview,
-"upload-progress": UploadProgressPreview,
-"upload-processing": UploadProcessingPreview,
-"upload-error": UploadErrorPreview,
-"upload-success": UploadSuccessPreview,
-"upload-all-states": UploadAllStatesPreview,
+  "upload-default": UploadDefaultPreview,
+  "upload-progress": UploadProgressPreview,
+  "upload-processing": UploadProcessingPreview,
+  "upload-error": UploadErrorPreview,
+  "upload-success": UploadSuccessPreview,
+  "upload-all-states": UploadAllStatesPreview,
 };

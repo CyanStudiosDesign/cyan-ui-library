@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, type CSSProperties, type MouseEvent } from "react";
 
 import LaserFlow from "../laser-flow";
-import { TextSplit } from "@/components/text/split-text";
+import { SplitText } from "@/components/text/split-text";
 
 type RevealImageStyle = CSSProperties & {
   "--mx": string;
@@ -109,7 +109,7 @@ export default function Hero() {
           </div>
           <br />
 
-          <TextSplit
+          <SplitText
             text="Design sites in minutes"
             splitType="chars"
             trigger="in-view"
@@ -121,7 +121,7 @@ export default function Hero() {
           />
           <br />
           <div className="mt-4">
-            <TextSplit
+            <SplitText
               text="Cyan UI brings accessible components, thoughtful motion, and
             flexible patterns together in one developer-friendly library."
               splitType="lines"

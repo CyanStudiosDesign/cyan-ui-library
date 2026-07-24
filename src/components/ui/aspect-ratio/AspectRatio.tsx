@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/cn";
 
-interface AspectRatioProps {
+export interface AspectRatioProps {
   ratio?: number;
   children: React.ReactNode;
   className?: string;

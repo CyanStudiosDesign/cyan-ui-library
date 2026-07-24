@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useState } from "react";
-import { Calendar } from "@/components/ui/calendar/Calendar";
+import { Calendar } from "@/components/ui/calendar";
 
 // --- Variant 1: Default (Single Mode) ---
 export function CalendarDefaultPreview() {

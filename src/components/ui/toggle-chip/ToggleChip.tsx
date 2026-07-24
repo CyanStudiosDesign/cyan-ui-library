@@ -1,7 +1,7 @@
 import { useState, ReactElement } from "react";
 import { cloneElement, isValidElement } from "react";
 
-interface ToggleChipProps {
+export interface ToggleChipProps {
   ariaLabel: string;
   label?: string; 
   icon?: ReactElement<{ className?: string }>;

@@ -3,7 +3,7 @@ import type { ComponentDoc } from "@/registry/types";
 const defaultExampleCode = `export default function TextareaDemo() {
   return (
     <div className="w-full max-w-xl rounded-xl border border-border bg-surface p-6 mx-auto">
-      <Textarea />
+      <TextArea />
     </div>
   );
 }`;
@@ -23,7 +23,7 @@ export const textareaDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import { Textarea } from "@/components/ui/text-area/TextArea";`,
+    importCode: `import { TextArea } from "@/components/ui/text-area";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -35,12 +35,12 @@ export const textareaDoc: ComponentDoc = {
       title: "Default Text Area Box",
       description: "Standard multiline auto-expanding field framework embedded inside an enclosed surface panel canvas.",
       previewKey: "textarea-default",
-      code: `import { Textarea } from "@/components/ui/text-area/TextArea";
+      code: `import { TextArea } from "@/components/ui/text-area";
 
 export default function TextareaDefaultDemo() {
   return (
     <div className="w-full max-w-xl rounded-xl border border-border bg-surface p-6 mx-auto">
-      <Textarea />
+      <TextArea />
     </div>
   );
 }`,

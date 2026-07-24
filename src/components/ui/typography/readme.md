@@ -1,172 +1,70 @@
 # Typography
 
-A simple typography component for rendering consistent text styles. It uses the design tokens from `globals.css` for font size, color, weight, and line height.
+A clean design system text wrapper that matches variant keys to semantic HTML tags and corresponding typography tokens.
+
+## Installation
+
+```bash
+cyan add typography
+```
+
+Manual setup:
+
+- Copy the typography primitive component file into your components/ui directory structure.
+- Verify that your global CSS theme contains mappings for text weights, text sizes, and design system color tokens.
 
 ## Import
 
-```tsx
-import { Text } from "@/components/ui/typography/Typography";
-```
-
-
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Text variant="h1">Dashboard</Text>
-
-<Text variant="lead">
-  Build clean, consistent interfaces with shared typography styles.
-</Text>
-
-<Text variant="para">
-  This is normal paragraph text for body copy.
-</Text>
+import { Text } from "@/components/ui/typography";
 ```
 
-## Text Variants
-
-Use `variant` to choose the visual style and HTML tag.
+## Usage
 
 ```tsx
-<Text variant="h1">Heading 1</Text>
-<Text variant="h2">Heading 2</Text>
-<Text variant="h3">Heading 3</Text>
-<Text variant="h4">Heading 4</Text>
-<Text variant="lead">Lead text</Text>
-<Text variant="para">Paragraph text</Text>
-<Text variant="muted">Muted text</Text>
-<Text variant="small">Small text</Text>
-<Text variant="caption">Caption text</Text>
+import { Text } from "@/components/ui/typography";
+
+export default function TypographyDemo() {
+  return (
+    <div className="space-y-4 max-w-xl p-6 bg-surface border border-border rounded-xl shadow-sm mx-auto">
+      <Text variant="overline">Platform Architecture Documentation</Text>
+      <Text variant="h1">Typography Guide Matrix</Text>
+      <Text variant="lead">
+        Configure system text scales using central design tokens to enforce clean line-height and typographic hierarchies across layouts.
+      </Text>
+      <Text variant="para">
+        This standard paragraph supports embedded nodes such as <Text variant="code">cyan add typography</Text> or keyboard layout tags like <Text variant="kbd">⌘ K</Text> seamlessly inline.
+      </Text>
+      <Text variant="blockquote">
+        "Consistently structured text blocks drastically enhance developer scannability and user text comprehension."
+      </Text>
+    </div>
+  );
+}
 ```
 
-## Also if you want to peek what are the variant overall it has, then use ctrl+space bar for both mac and windows
-
-## Inline Text
-
-Some variants can be used inside paragraph text.
-
-```tsx
-<Text variant="para">
-  Run <Text variant="code">npm run dev</Text> to start the app.
-</Text>
-
-<Text variant="para">
-  Press <Text variant="kbd">Cmd K</Text> to open search.
-</Text>
-
-<Text variant="para">
-  This sentence has <Text variant="strong">medium emphasis</Text>.
-</Text>
-```
-
-## Status Text
-
-Use `success` and `error` for short feedback messages.
-
-```tsx
-<Text variant="success">
-  Your changes were saved successfully.
-</Text>
-
-<Text variant="error">
-  Something went wrong. Please try again.
-</Text>
-```
-
-## Props
-
-## Text
+## API
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | Required | The text or inline content to render. |
-| `variant` | `TextVariant` | `"para"` | Controls the typography style and HTML tag. |
-| `className` | `string` | `undefined` | Adds custom classes to the rendered element. |
+| --- | --- | --- | --- |
+| `variant` | `"h1" \| "h2" \| "h3" \| "h4" \| "lead" \| "para" \| "muted" \| "small" \| "caption" \| "label" \| "overline" \| "link" \| "code" \| "kbd" \| "strong" \| "error" \| "success" \| "blockquote"` | `"para"` | Controls the specific HTML tag mapping configuration and applies matching typographic line styles. |
+| `className` | `string` | `undefined` | Custom inline class names forwarded to adjust text alignments, responsive sizes, line limits, or color details via the cn() utility tool. |
 
-## TextVariant
+## Accessibility
 
-| Variant | HTML Tag | Description |
-|---|---|---|
-| `h1` | `h1` | Main page or section heading. |
-| `h2` | `h2` | Secondary heading. |
-| `h3` | `h3` | Smaller heading. |
-| `h4` | `h4` | Compact heading. |
-| `lead` | `p` | Larger introductory paragraph. |
-| `para` | `p` | Default paragraph text. |
-| `muted` | `p` | Secondary body text. |
-| `small` | `small` | Small supporting text. |
-| `caption` | `p` | Caption, helper text, or metadata. |
-| `label` | `label` | Form or field label text. |
-| `overline` | `p` | Small uppercase section label. |
-| `link` | `a` | Link-styled text. |
-| `code` | `code` | Inline code text. |
-| `kbd` | `kbd` | Keyboard shortcut text. |
-| `strong` | `strong` | Medium emphasis text. |
-| `success` | `p` | Success message text. |
-| `error` | `p` | Error message text. |
-| `blockquote` | `blockquote` | Quoted text. |
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
 
-## Heading vs Paragraph Text
+## Dependencies
 
-Use heading variants when the text is part of the page structure.
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Typography.tsx`, `index.ts`
 
-```tsx
-<Text variant="h1">Settings</Text>
-<Text variant="h2">Profile</Text>
-```
+## Examples
 
-Use paragraph variants for normal readable text.
+- **Typographic Layout Hierarchy:** Bundled layouts displaying composable structural text blocks pairing overlines, headings, paragraphs, and inline text variations.
 
-```tsx
-<Text variant="para">
-  Manage your account details and preferences.
-</Text>
-
-<Text variant="muted">
-  Last updated 2 hours ago.
-</Text>
-```
-
-## Styling
-
-The typography component uses the design tokens from `globals.css`, such as:
-
-- `text-fg`
-- `text-fg-muted`
-- `text-fg-subtle`
-- `text-primary`
-- `text-danger-strong`
-- `text-success-strong`
-- `bg-subtle`
-- `bg-surface`
-- `border-border`
-- `text-xs`
-- `text-sm`
-- `text-base`
-- `text-lg`
-- `text-xl`
-- `font-medium`
-- `leading-tight`
-- `leading-normal`
-
-You can customize the look by passing `className` to `Text`.
-
-```tsx
-<Text variant="h2" className="text-primary">
-  Custom heading
-</Text>
-
-<Text variant="muted" className="max-w-sm">
-  Muted text with custom width.
-</Text>
-```
-
-## Notes
-
-- `h1`, `h2`, `h3`, and `h4` should be used for real headings.
-- `lead`, `para`, `muted`, `caption`, `success`, and `error` render paragraph-style text.
-- `code`, `kbd`, and `strong` can be used inside paragraphs.
-- `link` renders an `a` tag, but the current component props do not include `href`.
-- `label` renders a `label` tag, but the current component props do not include `htmlFor`.
-- The current component accepts `children`, `variant`, and `className`.
+Interactive examples: [Typography documentation](/docs/component/typography).

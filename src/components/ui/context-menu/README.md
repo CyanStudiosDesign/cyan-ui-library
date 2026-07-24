@@ -1,137 +1,72 @@
-# ContextMenu
+# Context Menu
 
-A lightweight, accessible right-click context menu built with React. Composed of three primitives — `ContextMenu`, `ContextMenuContent`, and `ContextMenuItem` — that work together to render a positioned menu on right-click.
+A custom right-click menu system that overrides the browser's default menu to show a floating box of actions right where your mouse cursor clicked.
 
----
+## Installation
 
-## Components
-
-### `ContextMenu`
-
-The root wrapper. Listens for right-click events and manages open/close state.
-
-```tsx
-import { ContextMenu } from "@/components/ContextMenu";
-
-<ContextMenu>
-  {/* Trigger content and ContextMenuContent go here */}
-</ContextMenu>;
+```bash
+cyan add context-menu
 ```
 
-**Props**
+Manual setup:
 
-| Prop       | Type              | Description                         |
-| ---------- | ----------------- | ----------------------------------- |
-| `children` | `React.ReactNode` | Trigger area content + menu content |
+- Copy the context menu component files directly into your local components/ui directory.
+- Ensure you have mapped your background and text state tokens cleanly inside your global tailwind layers setup.
 
-**Behavior**
+## Import
 
-- Right-clicking anywhere inside the wrapper opens the menu at the cursor position.
-- Clicking anywhere on the page closes the menu.
-- Automatically injects `x` and `y` coordinates into any `ContextMenuContent` child.
-
----
-
-### `ContextMenuContent`
-
-The floating menu container. Rendered at a fixed position based on where the right-click occurred.
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-import { ContextMenuContent } from "@/components/ContextMenuContent";
-
-<ContextMenuContent>{/* ContextMenuItems go here */}</ContextMenuContent>;
+import { ContextMenu } from "@/components/ui/context-menu";
 ```
 
-**Props**
-
-| Prop       | Type              | Default | Description                              |
-| ---------- | ----------------- | ------- | ---------------------------------------- |
-| `children` | `React.ReactNode` | —       | Menu items to render inside the menu     |
-| `x`        | `number`          | `0`     | Horizontal position (injected by parent) |
-| `y`        | `number`          | `0`     | Vertical position (injected by parent)   |
-
-> **Note:** `x` and `y` are injected automatically by `ContextMenu`. You don't need to pass them manually.
-
----
-
-### `ContextMenuItem`
-
-An individual menu item. Can render as a clickable button, a disabled button, or a visual separator.
+## Usage
 
 ```tsx
-import { ContextMenuItem } from "@/components/ContextMenuItem";
-
-<ContextMenuItem>Open</ContextMenuItem>
-<ContextMenuItem disabled>Rename</ContextMenuItem>
-<ContextMenuItem separator />
-<ContextMenuItem>Delete</ContextMenuItem>
-```
-
-**Props**
-
-| Prop        | Type              | Default | Description                                        |
-| ----------- | ----------------- | ------- | -------------------------------------------------- |
-| `children`  | `React.ReactNode` | —       | Label content for the menu item                    |
-| `separator` | `boolean`         | `false` | Renders a horizontal divider instead of a button   |
-| `disabled`  | `boolean`         | `false` | Renders the item in a muted, non-interactive state |
-
----
-
-## Usage Example
-
-```tsx
-import { ContextMenu } from "@/components/ContextMenu";
-import { ContextMenuContent } from "@/components/ContextMenuContent";
-import { ContextMenuItem } from "@/components/ContextMenuItem";
-
-export default function App() {
+export default function ContextMenuDemo() {
   return (
     <ContextMenu>
-      <span>Right-click anywhere in this area</span>
+      <div className="flex w-full h-48 items-center justify-center rounded-xl bg-subtle/30 border border-dashed border-border text-xs text-fg-muted">
+        Right-click inside this canvas to trigger workspace file metrics.
+      </div>
 
       <ContextMenuContent>
-        <ContextMenuItem>Open</ContextMenuItem>
-        <ContextMenuItem>Copy</ContextMenuItem>
+        <ContextMenuItem>View Project Details</ContextMenuItem>
+        <ContextMenuItem>Duplicate Configuration</ContextMenuItem>
         <ContextMenuItem separator />
-        <ContextMenuItem disabled>Paste</ContextMenuItem>
+        <ContextMenuItem disabled>Download Source Logs</ContextMenuItem>
         <ContextMenuItem separator />
-        <ContextMenuItem>Delete</ContextMenuItem>
+        <ContextMenuItem className="text-danger hover:bg-danger-subtle">Archive Workspace</ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
   );
 }
 ```
 
----
+## API
 
-## File Structure
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ContextMenu.children` | `React.ReactNode` | — | The element block area (like a canvas or card row) that intercepts right-clicks, wrapping both the clickable target skin and the menu items panel. |
+| `ContextMenuContent.children` | `React.ReactNode` | — | The collection list of action choices or separator lines to build and draw inside the floating popover panel. |
+| `ContextMenuItem.separator` | `boolean` | `false` | When turned on, changes that item row into a thin horizontal line helper to split action blocks into clean visual categories. |
+| `ContextMenuItem.disabled` | `boolean` | `false` | Locks down the row option, fading it out visually, swapping the cursor symbol, and preventing mouse click triggers from firing. |
 
-```
-components/
-├── ContextMenu.tsx         # Root wrapper — handles event detection and state
-├── ContextMenuContent.tsx  # Floating container — renders at cursor position
-└── ContextMenuItem.tsx     # Individual item — button, disabled state, or separator
-```
+## Accessibility
 
----
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-## Styling
+## Dependencies
 
-Components use Tailwind CSS utility classes and reference the following CSS variables from your design system:
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `ContextMenu.tsx`, `ContextMenuContent.tsx`, `ContextMenuItem.tsx`, `index.ts`
 
-| Variable    | Usage                    |
-| ----------- | ------------------------ |
-| `border`    | Menu and item borders    |
-| `surface`   | Menu background          |
-| `fg`        | Default item text color  |
-| `fg-subtle` | Disabled item text color |
-| `subtle`    | Item hover background    |
-| `disabled`  | Disabled item background |
+## Examples
 
----
+- **Canvas Context Menu:** A standalone workspace testing area that overrides native browser menus across a broad layout surface.
+- **Data Row List Integration:** Shows context menu interactions bound individually across dynamic repeating feed items.
 
-## Notes
-
-- The `ContextMenu` wrapper renders with `aspect-2/1` and `max-w-md` by default — adjust these classes to fit your layout.
-- The menu closes on any left-click via a global `window` event listener.
-- Clicking inside `ContextMenuContent` stops click propagation to prevent the menu from immediately closing after opening.
+Interactive examples: [Context Menu documentation](/docs/component/context-menu).

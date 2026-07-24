@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Search, Mail, KeyRound, User, AlertCircle } from "lucide-react";
-import { Input } from "@/components/ui/input-group/InputGroup";
+import { Input } from "@/components/ui/input-group";
 
 export function InputGroupDefaultPreview() {
   const [searchValue, setSearchValue] = useState("");

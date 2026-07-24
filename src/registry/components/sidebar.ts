@@ -1,6 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `import Sidebar from "@/components/ui/sidebar";
+const defaultExampleCode = `import { Sidebar } from "@/components/ui/sidebar";
 import { SidebarProvider } from "@/components/providers/sidebar";
 
 export default function SidebarDemo() {
@@ -31,7 +31,7 @@ export const sidebarDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Sidebar from "@/components/ui/sidebar";\nimport { SidebarProvider } from "@/components/providers/sidebar";`,
+    importCode: `import { Sidebar } from "@/components/ui/sidebar";\nimport { SidebarProvider } from "@/components/providers/sidebar";`,
     exampleCode: defaultExampleCode,
   },
 

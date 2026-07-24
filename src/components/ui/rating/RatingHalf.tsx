@@ -1,6 +1,6 @@
 import React from "react";
 
-interface RatingHalfProps {
+export interface RatingHalfProps {
   totalStars?: number;
   value: number;
   className?: string;

@@ -3,7 +3,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ToastUi from "../toast/ToastUi";
+import Toast from "../toast/Toast";
 
 type ToastItem = {
   id: number;
@@ -66,7 +66,7 @@ const ToastVisibility = () => {
         </button>
 
         {toasts.map((toast, index) => (
-          <ToastUi
+          <Toast
             key={toast.id}
             toastMessage={toast.message}
             toastDescription={toast.description}

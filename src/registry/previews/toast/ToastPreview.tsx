@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import ToastUi from "@/components/ui/toast/ToastUi";
-import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+import { Toast, ToastVisibility } from "@/components/ui/toast";
 
 export function ToastUncontrolledPreview() {
   return (
@@ -40,7 +39,7 @@ export function ToastControlledPreview() {
       </button>
 
       {showToast && (
-        <ToastUi
+        <Toast
           toastMessage="Event has been created"
           toastDescription="Sunday, December 03, 2023 at 9:00 AM"
           actionLabel="Undo"
@@ -77,7 +76,7 @@ export function ToastVariantsPreview() {
           Fire Static Asset Banner
         </button>
         {showToast && (
-          <ToastUi
+          <Toast
             toastMessage="Event has been created"
             toastDescription="Sunday, December 03, 2023 at 9:00 AM"
             actionLabel="Undo"

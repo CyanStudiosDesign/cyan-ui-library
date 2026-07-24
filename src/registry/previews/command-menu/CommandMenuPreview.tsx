@@ -25,7 +25,7 @@ import {
   CommandShortcut,
   CommandEmpty,
   CommandSeparator,
-} from "@/components/ui/command-menu/CommandMenu";
+} from "@/components/ui/command-menu";
 
 function Spinner() {
   return <div className="animate-spin rounded-full border-2 border-t-transparent border-gray-400 h-4 w-4" />;

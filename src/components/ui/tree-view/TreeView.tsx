@@ -22,7 +22,7 @@ type TreeLevelContextValue = {
 
 const TreeLevelContext = createContext<TreeLevelContextValue>({ level: 0 });
 
-type TreeViewProps = {
+export type TreeViewProps = {
   label?: string;
   id?: string;
   defaultOpenIds?: string[];
@@ -30,14 +30,14 @@ type TreeViewProps = {
   children: ReactNode;
 };
 
-type TreeFolderProps = {
+export type TreeFolderProps = {
   label: string;
   id?: string;
   icon?: LucideIcon;
   children: ReactNode;
 };
 
-type TreeItemProps = Omit<
+export type TreeItemProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "children"
 > & {

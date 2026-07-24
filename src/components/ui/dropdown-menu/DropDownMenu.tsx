@@ -17,40 +17,40 @@ interface DropdownContextType {
   setIsOpen: (open: boolean) => void;
 }
 
-interface DropdownProps {
+export interface DropdownProps {
   children: ReactNode;
 }
-interface TriggerProps {
+export interface DropdownTriggerProps {
   children: ReactNode;
   className?: string;
   disabled?: boolean;
 }
-interface ContentProps {
+export interface DropdownContentProps {
   children: ReactNode;
   className?: string;
 }
-interface LabelProps {
+export interface DropdownLabelProps {
   children: ReactNode;
   className?: string;
 }
-interface ItemProps {
+export interface DropdownItemProps {
   children: ReactNode;
   href?: string;
   onClick?: () => void;
   className?: string;
   disabled?: boolean;
 }
-interface ShortcutProps {
+export interface DropdownShortcutProps {
   children: ReactNode;
   className?: string;
 }
-interface SubProps {
+export interface DropdownSubProps {
   children: ReactNode;
   className?: string;
   label: string;
   disabled?: boolean;
 }
-interface SeparatorProps {
+export interface DropdownSeparatorProps {
   className?: string;
 }
 
@@ -111,7 +111,7 @@ export function DropdownTrigger({
   children,
   className = "",
   disabled = false,
-}: TriggerProps) {
+}: DropdownTriggerProps) {
   const { isOpen, setIsOpen } = useDropdown();
   return (
     <button
@@ -136,7 +136,7 @@ export function DropdownTrigger({
 // ==========================================
 // 7. Dropdown Content (Wrapper)
 // ==========================================
-export function DropdownContent({ children, className = "" }: ContentProps) {
+export function DropdownContent({ children, className = "" }: DropdownContentProps) {
   const { isOpen } = useDropdown();
   if (!isOpen) return null;
 
@@ -157,7 +157,7 @@ export function DropdownContent({ children, className = "" }: ContentProps) {
 // ==========================================
 // 3. Dropdown Label
 // ==========================================
-export function DropdownLabel({ children, className = "" }: LabelProps) {
+export function DropdownLabel({ children, className = "" }: DropdownLabelProps) {
   return (
     <div
       className={cn(
@@ -179,7 +179,7 @@ export function DropdownItem({
   onClick,
   className = "",
   disabled = false,
-}: ItemProps) {
+}: DropdownItemProps) {
   const { setIsOpen } = useDropdown();
 
   const combinedStyles = cn(
@@ -228,7 +228,7 @@ export function DropdownItem({
 // ==========================================
 // 5. Dropdown Shortcut
 // ==========================================
-export function DropdownShortcut({ children, className = "" }: ShortcutProps) {
+export function DropdownShortcut({ children, className = "" }: DropdownShortcutProps) {
   return (
     <span
       className={cn(
@@ -244,7 +244,7 @@ export function DropdownShortcut({ children, className = "" }: ShortcutProps) {
 // ==========================================
 // Dropdown Separator
 // ==========================================
-export function DropdownSeparator({ className = "" }: SeparatorProps) {
+export function DropdownSeparator({ className = "" }: DropdownSeparatorProps) {
   return <hr className={cn("my-1 border-t border-border", className)} />;
 }
 
@@ -256,7 +256,7 @@ export function DropdownSub({
   label,
   className = "",
   disabled = false,
-}: SubProps) {
+}: DropdownSubProps) {
   const [isSubOpen, setIsSubOpen] = useState(false);
   const subRef = useRef<HTMLDivElement>(null);
 

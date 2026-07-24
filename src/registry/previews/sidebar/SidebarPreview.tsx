@@ -1,7 +1,7 @@
 "use client";
 
 import { SidebarProvider } from "@/components/providers/sidebar";
-import Sidebar from "@/components/ui/sidebar/Sidebar";
+import Sidebar from "@/components/ui/sidebar";
 
 export function SidebarDefaultPreview() {
   return (

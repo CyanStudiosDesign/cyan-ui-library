@@ -1,8 +1,44 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `export default function DialogDemo() {
+const defaultExampleCode = `import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+export default function DialogDemo() {
   return (
-    <DialogUi />
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Open dialog</Button>
+      </DialogTrigger>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Edit profile</DialogTitle>
+          <DialogDescription>
+            Make changes, then save when you are finished.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="px-6 py-4">Your content</div>
+
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button>Save changes</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }`;
 
@@ -10,69 +46,97 @@ export const dialogDoc: ComponentDoc = {
   slug: "dialog",
   title: "Dialog",
   description:
-    "A floating modal popover box overlay that interrupts the screen layout to display structured forms, confirmation steps, or multi-input workflow flows.",
+    "A composable modal dialog with controlled and uncontrolled state, portal rendering, focus management, and keyboard dismissal.",
 
   installation: {
     command: "cyan add dialog",
     manual: [
-      "Copy the dialog and modal component files directly into your local components/ui/dialog directory.",
-      "Ensure lucide-react is installed in your setup to display the header 'X' close action icon.",
+      "Use DialogTitle to give the dialog an accessible name.",
+      "Add DialogDescription when supporting context is useful.",
     ],
   },
 
   usage: {
-    importCode: `import DialogUi from "@/components/ui/dialog/DialogUi";\nimport ModalUi from "@/components/ui/dialog/ModalUi";`,
+    importCode: `import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";`,
     exampleCode: defaultExampleCode,
   },
 
-  /* COMPOSITION SECTION MISSING - LEFT BLANK AS REQUESTED */
+  composition: {
+    name: "Dialog",
+    children: [
+      { name: "DialogTrigger" },
+      {
+        name: "DialogContent",
+        children: [
+          {
+            name: "DialogHeader",
+            children: [
+              { name: "DialogTitle" },
+              { name: "DialogDescription" },
+            ],
+          },
+          { name: "Your content" },
+          {
+            name: "DialogFooter",
+            children: [{ name: "DialogClose" }],
+          },
+        ],
+      },
+    ],
+  },
 
   examples: [
     {
       id: "dialog-uncontrolled",
-      title: "Self-Contained Uncontrolled Trigger",
-      description: "A plug-and-play dialog setup containing its own internal button triggers and localized layout state loops.",
+      title: "Uncontrolled dialog",
+      description:
+        "Dialog manages its own state while trigger and close controls remain fully composable.",
       previewKey: "dialog-uncontrolled",
-      code: `import DialogUi from "@/components/ui/dialog/DialogUi";
-
-export default function DialogUncontrolledDemo() {
-  return (
-    <div className="max-w-xl mx-auto">
-      <DialogUi />
-    </div>
-  );
-}`,
+      code: defaultExampleCode,
     },
     {
       id: "dialog-controlled",
-      title: "Programmatic Controlled Framework",
-      description: "Demonstrates how to link the open state cleanly to navigation hooks or outer parent page layout containers.",
+      title: "Controlled dialog",
+      description:
+        "The parent owns the open state and can respond to every state change.",
       previewKey: "dialog-controlled",
-      code: `import * as React from "react";
-import ModalUi from "@/components/ui/dialog/ModalUi";
+      code: `import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-export default function DialogControlledDemo() {
-  const [isOpen, setIsOpen] = React.useState(false);
+export default function ControlledDialogDemo() {
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="w-full max-w-xl mx-auto">
-      <div className="flex flex-col items-center gap-4 p-6 bg-surface border border-border rounded-xl">
-        <p className="text-xs text-fg-muted text-center">
-          Drive modal presentation layer from any external navbar or profile dashboard action container.
-        </p>
-        
-        <button 
-          onClick={() => setIsOpen(true)} 
-          className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-hover transition-colors"
-        >
-          Trigger Custom Profile Form
-        </button>
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
 
-        {isOpen && (
-          <ModalUi handleClose={() => setIsOpen(false)} />
-        )}
-      </div>
-    </div>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Controlled dialog</DialogTitle>
+            <DialogDescription>
+              The parent component owns this dialog's state.
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }`,
     },
@@ -80,10 +144,44 @@ export default function DialogControlledDemo() {
 
   props: [
     {
-      name: "ModalUi.handleClose",
-      type: "() => void",
-      description:
-        "The mandatory operation function triggered when a user clicks the dimmed outer background layout sheet, tabs the top header 'X' button, or taps the Cancel option choice.",
+      name: "Dialog.open",
+      type: "boolean",
+      description: "Controls whether the dialog is open.",
+    },
+    {
+      name: "Dialog.defaultOpen",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Sets the initial state of an uncontrolled dialog.",
+    },
+    {
+      name: "Dialog.onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Runs whenever the requested open state changes.",
+    },
+    {
+      name: "DialogTrigger.asChild",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Merges trigger behavior into its child element.",
+    },
+    {
+      name: "DialogContent.closeOnEscape",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Allows Escape to dismiss the dialog.",
+    },
+    {
+      name: "DialogContent.closeOnInteractOutside",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Allows interaction with the overlay to dismiss the dialog.",
+    },
+    {
+      name: "DialogContent.showCloseButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Shows the accessible close button in the top-right corner.",
     },
   ],
 };

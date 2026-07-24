@@ -10,7 +10,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
-} from "@/components/ui/breadcrumb/Breadcrumb";
+} from "@/components/ui/breadcrumb";
 
 export function BreadcrumbDefaultPreview() {
   return (

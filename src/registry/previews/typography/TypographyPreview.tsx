@@ -1,6 +1,6 @@
 "use client";
 
-import { Text } from "@/components/ui/typography/Typography";
+import { Text } from "@/components/ui/typography";
 
 export function TextDefaultPreview() {
   return (

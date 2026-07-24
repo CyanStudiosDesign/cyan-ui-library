@@ -5,7 +5,7 @@ type TextVariant =
   | "h1"| "h2"| "h3"| "h4"| "lead"| "para"| "muted"| "small"| "caption"| "label"| "overline"| "link"| "code"| "kbd"| "strong"| "error"| "success"| "blockquote";
 
 
-type TextProps = {
+export type TextProps = {
   children: ReactNode;
   variant?: TextVariant;
   className?: string;

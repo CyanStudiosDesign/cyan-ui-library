@@ -2,7 +2,7 @@
 import React, { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 
-interface SwitchProps {
+export interface SwitchProps {
   switchText: string;
   checked?: boolean;
   defaultChecked?: boolean;

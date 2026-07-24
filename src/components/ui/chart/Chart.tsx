@@ -38,7 +38,7 @@ function useChart() {
 }
 
 // --- 2. CHART CONTAINER ---
-interface ChartContainerProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ChartContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   data: DataPoint[];
   height?: number;
 }
@@ -207,7 +207,7 @@ const SvgLayout = ({ children }: SvgLayoutProps) => {
 };
 
 // --- 4. STANDALONE CUSTOM TOOLTIP COMPONENT ---
-interface ChartTooltipProps {
+export interface ChartTooltipProps {
   enabled?: boolean;
   position?: "top" | "bottom" | "left" | "right";
 }
@@ -340,7 +340,7 @@ export const BarChart = ({ children }: { children: React.ReactNode }) => {
 BarChart.displayName = "BarChart";
 
 // --- 6. DATA RENDERING BAR COMPONENT ---
-interface BarProps {
+export interface BarProps {
   dataKey: string;
   color?: string;
   className?: string;

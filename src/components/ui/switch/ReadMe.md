@@ -1,74 +1,64 @@
 # Switch
 
-A simple toggle switch component with a text label. Clicking the switch flips between an on and off state with a smooth animated transition.
+A self-contained toggle button that flips between on and off selections with a smooth sliding animation, perfect for handling form settings or binary configurations.
+
+## Installation
+
+```bash
+cyan add switch
+```
+
+Manual setup:
+
+- Copy the switch component file directly into your local components/ui directory.
+- Verify that your layout configuration supports focus-ring-visible utility rules to secure native keyboard accessibility paths.
 
 ## Import
 
-```tsx
-import Switch from "@/components/ui/switch/Switch";
-```
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Switch switchText="Dark Mode" />
+import { Switch } from "@/components/ui/switch";
 ```
 
-## With Different Labels
-
-Pass any string as `switchText` to describe what the switch controls.
+## Usage
 
 ```tsx
-<Switch switchText="Enable Notifications" />
-<Switch switchText="Auto Save" />
-<Switch switchText="Show Preview" />
+export default function SwitchDemo() {
+  return (
+    <div className="w-full max-w-xs mx-auto">
+      <div className="flex flex-col gap-4 p-6 bg-surface border border-border rounded-xl shadow-sm">
+        <span className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-2 block text-center">
+          System Preferences
+        </span>
+        <Switch switchText="Dark Mode Option" />
+        <Switch switchText="Enable Real-Time Logs" />
+        <Switch switchText="Auto-Save Drafts" />
+      </div>
+    </div>
+  );
+}
 ```
 
-## Props
+## API
 
-## Switch
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `switchText` | `string` | — | The description text label displayed immediately to the right of the sliding button switch. |
 
-| Prop         | Type     | Default  | Description                                 |
-| ------------ | -------- | -------- | ------------------------------------------- |
-| `switchText` | `string` | Required | Label displayed to the right of the switch. |
+## Accessibility
 
-## On vs Off
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-The switch manages its own on/off state internally. The visual appearance changes based on the current state.
+## Dependencies
 
-```tsx
-// Off state — subtle track with border, canvas knob on the left
-// On state  — primary track, primary-fg knob shifted to the right
-```
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Switch.tsx`, `index.ts`
 
-Both states use a `200ms ease-in-out` transition for the track color and knob position.
+## Examples
 
-## Styling
+- **System Preferences Configuration:** Standard layout showcasing group settings parameters tracking core system operational defaults.
 
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-fg`
-- `--color-canvas`
-- `--color-subtle`
-- `--color-border`
-- `--color-primary`
-- `--color-primary-fg`
-
-The track is always `h-7 w-12` and the knob is `w-5 h-5`. Both are fully circular via `rounded-full`.
-
-```tsx
-// Off — subtle track with border, canvas knob on the left
-bg-[var(--color-subtle)] border border-[var(--color-border)] // track
-bg-[var(--color-canvas)] left-1 shadow-sm // knob
-
-// On — primary track, primary-fg knob on the right
-bg-[var(--color-primary)] // track
-bg-[var(--color-primary-fg)] left-6 // knob
-```
-
-## Notes
-
-- `Switch` is a `"use client"` component and must run in the browser.
-- The toggle state is managed internally via `useState`. There is no `checked` or `onChange` prop — extend the component if you need to control state from outside.
-- The switch is implemented as a `<button>` element and supports keyboard interaction and `focus-ring-visible` for accessibility.
-- `switchText` is not tied to the toggle state — it is always visible regardless of whether the switch is on or off.
+Interactive examples: [Switch documentation](/docs/component/switch).

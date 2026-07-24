@@ -1,4 +1,4 @@
-interface PaginationPreviousProps {
+export interface PaginationPreviousProps {
   disabled: boolean;
   onClick: () => void;
 }

@@ -8,7 +8,7 @@ import {
   SheetHeader, 
   SheetTitle, 
   SheetTrigger 
-} from "@/components/ui/sheet/Sheet";
+} from "@/components/ui/sheet";
 
 export function SheetDefaultPreview() {
   return (

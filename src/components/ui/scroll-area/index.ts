@@ -1,2 +1,2 @@
-export { default as ScrollArea } from "./ScrollArea";
+export { default, default as ScrollArea } from "./ScrollArea";
 export * from "./ScrollArea";

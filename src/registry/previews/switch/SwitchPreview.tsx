@@ -1,6 +1,6 @@
 "use client";
 
-import Switch from "@/components/ui/switch/Switch";
+import Switch from "@/components/ui/switch";
 
 export function SwitchDefaultPreview() {
   return (

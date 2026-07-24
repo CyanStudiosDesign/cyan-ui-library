@@ -1,3 +1,6 @@
+"use client";
+
+import { Suspense } from "react";
 import { previewMap } from "@/registry/previews";
 import { cn } from "@/lib/cn";
 
@@ -34,7 +37,20 @@ export function ComponentPreview({
         className,
       )}
     >
-      <Preview />
+      <Suspense fallback={<PreviewLoading />}>
+        <Preview />
+      </Suspense>
+    </div>
+  );
+}
+
+function PreviewLoading() {
+  return (
+    <div
+      role="status"
+      className="flex min-h-32 w-full animate-pulse items-center justify-center text-sm text-fg-muted"
+    >
+      Loading preview…
     </div>
   );
 }

@@ -30,7 +30,7 @@ export const switchDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Switch from "@/components/ui/switch/Switch";`,
+    importCode: `import { Switch } from "@/components/ui/switch";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -42,7 +42,7 @@ export const switchDoc: ComponentDoc = {
       title: "System Preferences Configuration",
       description: "Standard layout showcasing group settings parameters tracking core system operational defaults.",
       previewKey: "switch-default",
-      code: `import Switch from "@/components/ui/switch/Switch";
+      code: `import { Switch } from "@/components/ui/switch";
 
 export default function SwitchDefaultDemo() {
   return (

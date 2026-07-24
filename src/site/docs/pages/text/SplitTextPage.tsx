@@ -1,7 +1,7 @@
 import { CodeBlock } from "@/site/docs/components/CodeBlock";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
-import { Text } from "@/components/ui/typography/Typography";
-import { TextSplit } from "@/components/text/split-text";
+import { Text } from "@/components/ui/typography";
+import { SplitText } from "@/components/text/split-text";
 
 const pageSections = [
   { id: "preview", title: "Preview" },
@@ -11,9 +11,9 @@ const pageSections = [
   { id: "api-reference", title: "API Reference" },
 ];
 
-const importCode = `import { TextSplit } from "@/components/text/split-text";`;
+const importCode = `import { SplitText } from "@/components/text/split-text";`;
 
-const usageCode = `<TextSplit
+const usageCode = `<SplitText
   text="Design systems should feel alive"
   splitType="chars"
   trigger="in-view"
@@ -24,7 +24,7 @@ const usageCode = `<TextSplit
   className="text-3xl font-semibold text-fg"
 />`;
 
-const wordsCode = `<TextSplit
+const wordsCode = `<SplitText
   text="Animate by full words for calmer editorial motion."
   splitType="words"
   trigger="in-view"
@@ -35,7 +35,7 @@ const wordsCode = `<TextSplit
   className="text-xl text-fg-muted"
 />`;
 
-const linesCode = `<TextSplit
+const linesCode = `<SplitText
   text={"Interface motion\\nshould clarify state\\nwithout stealing focus"}
   splitType="lines"
   trigger="in-view"
@@ -161,7 +161,7 @@ export default function SplitTextPage() {
           <div className="flex flex-col gap-12">
             <section id="preview" className="scroll-mt-20">
               <div className="flex min-h-72 items-center justify-center rounded-b-none rounded-t-radius border border-border bg-canvas p-8">
-                <TextSplit
+                <SplitText
                   text="Design systems should feel alive"
                   splitType="chars"
                   trigger="in-view"
@@ -204,7 +204,7 @@ export default function SplitTextPage() {
 
               <div className="flex flex-col gap-4">
                 <div className="flex min-h-52 items-center justify-center rounded-b-none rounded-t-radius border border-border bg-canvas p-8">
-                  <TextSplit
+                  <SplitText
                     text="Animate by full words for calmer editorial motion."
                     splitType="words"
                     trigger="in-view"
@@ -225,7 +225,7 @@ export default function SplitTextPage() {
 
               <div className="flex flex-col gap-4">
                 <div className="flex min-h-56 items-center justify-center rounded-b-none rounded-t-radius border border-border bg-canvas p-8">
-                  <TextSplit
+                  <SplitText
                     text={
                       "Interface motion\nshould clarify state\nwithout stealing focus"
                     }

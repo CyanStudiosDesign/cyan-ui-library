@@ -2,7 +2,7 @@
 
 import { DrawerProvider, DrawerSide } from "./DrawerContext";
 
-interface DrawerProps {
+export interface DrawerProps {
   children: React.ReactNode;
   side?: DrawerSide;
 }

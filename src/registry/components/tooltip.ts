@@ -1,7 +1,7 @@
 import type { ComponentDoc } from "@/registry/types";
 
 const defaultExampleCode = `import * as React from "react";
-import Tooltip from "@/components/ui/tooltip";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export default function TooltipDemo() {
   return (
@@ -30,7 +30,7 @@ export const tooltipDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Tooltip from "@/components/ui/tooltip";`,
+    importCode: `import { Tooltip } from "@/components/ui/tooltip";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -42,7 +42,7 @@ export const tooltipDoc: ComponentDoc = {
       title: "Placement Direction Layouts",
       description: "Bundled layouts displaying tooltips anchored above, below, or to the sides of active button triggers.",
       previewKey: "tooltip-variants",
-      code: `import Tooltip from "@/components/ui/tooltip";
+      code: `import { Tooltip } from "@/components/ui/tooltip";
 import { Heart, Share } from "lucide-react";
 
 export default function TooltipVariantsGroup() {

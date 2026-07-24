@@ -1,44 +1,44 @@
-# TextSplit
+# Split Text
 
-Accessible split-text animation for short headings, labels, and hero copy.
+Text entrance animation with character, word, or line sequencing.
+
+## Installation
+
+This module is installed automatically with its consuming component or can be copied from the source directory.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-import { TextSplit } from "@/components/text/split-text";
+import { SplitText } from "@/components/text/split-text";
+```
 
-export default function Example() {
-  return (
-    <TextSplit
-      text="Animate text with a smooth stagger"
-      splitType="chars"
-      trigger="in-view"
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, staggerChildren: 0.055 }}
-      viewport={{ once: true, amount: 0.35 }}
-      className="text-2xl font-semibold text-fg"
-    />
-  );
+## Usage
+
+```tsx
+import { SplitText } from "@/components/text/split-text";
+
+export function Example() {
+  return <SplitText text="Build expressive interfaces." />;
 }
 ```
 
-## Props
+## API
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `text` | `string` | Required | Text to split and animate. |
-| `splitType` | `"chars" \| "words" \| "lines"` | `"chars"` | Split by characters, whole words, or newline-delimited lines. |
-| `mode` | `"chars" \| "words" \| "lines"` | `undefined` | Compatibility alias for `splitType`. |
-| `direction` | `"up" \| "down" \| "left" \| "right" \| "none"` | `"up"` | Entrance direction. |
-| `from` | `{ opacity?: number; x?: number \| string; y?: number \| string; scale?: number; filter?: string }` | Direction preset | Custom starting visual state. |
-| `to` | `{ opacity?: number; x?: number \| string; y?: number \| string; scale?: number; filter?: string }` | Visible state | Custom ending visual state. |
-| `trigger` | `"immediate" \| "in-view" \| "manual"` | `"immediate"` | Controls when the animation starts. |
-| `startWhen` | `boolean` | `undefined` | Manual trigger flag. Use with `trigger="manual"`. |
-| `initial / animate / whileInView` | `MotionState` | `undefined` | Framer-like motion states. |
-| `transition` | `{ duration?: number; delay?: number; staggerChildren?: number }` | Duration props | Framer-like timing controls. |
-| `viewport` | `{ once?: boolean; amount?: number \| "some" \| "all"; margin?: string }` | `{ once: true }` | In-view observer options. |
-| `delay` | `number` | `0` | Initial delay in seconds. |
-| `duration` | `number` | `0.7` | Duration of each animated part, in seconds. |
-| `staggerDelay` | `number` | `auto` | Delay between each animated character, word, or line, in seconds. |
-| `className` | `string` | `undefined` | Classes applied to the root text wrapper. |
+The public prop contract is exported as `SplitTextProps` when the component accepts props. Provider hooks and compound subcomponents are exported from the same directory barrel.
 
-The visual split spans are hidden from assistive technology and the full text is exposed once for screen readers.
+## Accessibility
+
+Respect `prefers-reduced-motion` for non-essential animation. Keep the final content readable when animation is disabled, and avoid using motion as the only way to communicate state.
+
+## Dependencies
+
+- Shared utilities: `cn`, `motion`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `SplitText.module.css`, `SplitText.tsx`, `index.ts`
+
+## Examples
+
+- See the usage example above and the source exports in `index.ts`.

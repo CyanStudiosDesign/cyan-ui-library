@@ -1,6 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `import Resizable from "@/components/ui/resizable";
+const defaultExampleCode = `import { Resizable } from "@/components/ui/resizable";
 
 export default function ResizableDemo() {
   return (
@@ -12,7 +12,7 @@ export default function ResizableDemo() {
   );
 }`;
 
-const nestedExampleCode = `import Resizable from "@/components/ui/resizable";
+const nestedExampleCode = `import { Resizable } from "@/components/ui/resizable";
 
 export default function NestedResizableDemo() {
   return (
@@ -45,7 +45,7 @@ export const resizableDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import Resizable from "@/components/ui/resizable";`,
+    importCode: `import { Resizable } from "@/components/ui/resizable";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -57,7 +57,7 @@ export const resizableDoc: ComponentDoc = {
       title: "Resizing Axis Arrangements",
       description: "Bundled layouts showing horizontal left-to-right division bars alongside stacked top-to-bottom configurations.",
       previewKey: "resizable-variants",
-      code: `import Resizable from "@/components/ui/resizable";
+      code: `import { Resizable } from "@/components/ui/resizable";
 
 export default function ResizableVariantsGroup() {
   return (

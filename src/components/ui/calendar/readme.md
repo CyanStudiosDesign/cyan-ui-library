@@ -1,152 +1,68 @@
 # Calendar
 
-A fully featured date picker component supporting single date, multiple date, and date range selection. Includes month/year navigation via dropdown menus, min/max date constraints, and extensive class name customization.
+An interactive date picker that lets users navigate months, jump to specific years, and click to select a single date, multiple dates, or a continuous date range.
+
+## Installation
+
+```bash
+cyan add calendar
+```
+
+Manual setup:
+
+- Install the icon library package by running: npm install lucide-react
+- Copy the calendar component files directly into your local components/ui directory.
 
 ## Import
 
-```tsx
-import { Calendar } from "@/components/ui/calendar/Calendar";
-```
-
-## Basic Usage
-
-Uncontrolled single date picker — manages its own state internally.
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Calendar />
+import { Calendar } from "@/components/ui/calendar";
 ```
 
-## Controlled Usage
-
-Pass `value` and `onChange` to control the selected date from outside.
+## Usage
 
 ```tsx
-const [date, setDate] = useState<Date>();
-
-<Calendar mode="single" value={date} onChange={(val) => setDate(val)} />;
+export default function CalendarDemo() {
+  return (
+    <Calendar mode="single" />
+  );
+}
 ```
 
-## Multiple Date Selection
+## API
 
-```tsx
-const [dates, setDates] = useState<Date[]>([]);
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"single" \| "multiple" \| "range"` | `"single"` | Controls how dates are highlighted and collected. Switch between a single item selection, scattered list updates, or continuous bounding pools. |
+| `value` | `Date \| Date[] \| { from: Date; to?: Date; }` | `undefined` | The current controlled date data snapshot passed into the engine. Its data shape must align with your chosen operation mode. |
+| `onChange` | `(value: any) => void` | `undefined` | A callback function triggered whenever a user highlights a square day node, returning the fresh selection values. |
+| `defaultValue` | `Date \| Date[] \| { from: Date; to?: Date; }` | `undefined` | Sets the initial state on first page render when operating in uncontrolled mode. |
+| `minDate` | `Date` | `undefined` | Locks down past selections. Any calendar dates earlier than this point turn gray and reject click entries. |
+| `maxDate` | `Date` | `undefined` | Locks down future selections. Any grid elements beyond this marker are labeled invalid and deactivated. |
+| `showOutsideDays` | `boolean` | `false` | When turned on, displays the trailing and leading edge tail days belonging to adjacent months in the current grid view. |
+| `weekStartsOn` | `0 \| 1` | `0` | Configures the index layout order of the weekday column row. Pass 0 to begin columns on Sunday, or 1 to begin on Monday. |
+| `classNames` | `object` | `undefined` | A comprehensive collection of styling slots (like months, day_selected, day_today, day_disabled) to inject custom CSS styles directly into targeted sub-nodes. |
 
-<Calendar mode="multiple" value={dates} onChange={(val) => setDates(val)} />;
-```
+## Accessibility
 
-## Date Range Selection
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-```tsx
-const [range, setRange] = useState<{ from: Date; to?: Date }>();
+## Dependencies
 
-<Calendar mode="range" value={range} onChange={(val) => setRange(val)} />;
-```
+- Components: `dropdown-menu`
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Calendar.tsx`, `index.ts`
 
-## With Min and Max Dates
+## Examples
 
-```tsx
-<Calendar
-  mode="single"
-  minDate={new Date(2024, 0, 1)}
-  maxDate={new Date(2024, 11, 31)}
-/>
-```
+- **Default Calendar Layout:** Standard base rendering configured for singular day tracking.
+- **Custom Week Transitions:** Calendar setup that starts the week structure on Mondays and hides external month trailing dates.
+- **Date Selection Constraints:** Restricts active interactions to a rolling timeline frame starting from today through the upcoming two months.
+- **Range Selection Format:** Enables continuous track highlights spanning custom starting and endpoint bounding ranges.
+- **Multiple Month Grids:** Expands the layout canvas horizontally to allow panoramic view selections over broad timelines.
 
-## Props
-
-## Calendar
-
-| Prop              | Type                                          | Default     | Description                                                                     |
-| ----------------- | --------------------------------------------- | ----------- | ------------------------------------------------------------------------------- |
-| `mode`            | `"single" \| "multiple" \| "range"`           | `"single"`  | Selection mode.                                                                 |
-| `value`           | `Date \| Date[] \| { from: Date; to?: Date }` | `undefined` | Controlled selected value. Type must match `mode`.                              |
-| `onChange`        | `(value: any) => void`                        | `undefined` | Callback fired when the selected value changes.                                 |
-| `defaultValue`    | `Date \| Date[] \| { from: Date; to?: Date }` | `undefined` | Initial value for uncontrolled usage.                                           |
-| `minDate`         | `Date`                                        | `undefined` | Dates before this are disabled. Also sets the start of the year dropdown range. |
-| `maxDate`         | `Date`                                        | `undefined` | Dates after this are disabled. Also sets the end of the year dropdown range.    |
-| `showOutsideDays` | `boolean`                                     | `true`      | Shows days from the previous and next month in the grid.                        |
-| `weekStartsOn`    | `0 \| 1`                                      | `0`         | Start of the week. `0` = Sunday, `1` = Monday.                                  |
-| `className`       | `string`                                      | `undefined` | Adds custom classes to the outer calendar wrapper.                              |
-| `classNames`      | `object`                                      | `undefined` | Per-element class overrides. See below.                                         |
-
-## classNames
-
-Use `classNames` to override styles on individual parts of the calendar.
-
-| Key                | Element                                    |
-| ------------------ | ------------------------------------------ |
-| `months`           | Outer months container                     |
-| `month_caption`    | Header row with month/year and nav buttons |
-| `weekdays`         | Weekday label row                          |
-| `weekday`          | Individual weekday label                   |
-| `grid`             | Day grid container                         |
-| `day`              | Every day button                           |
-| `day_selected`     | Selected day(s)                            |
-| `day_range_middle` | Days between range start and end           |
-| `day_today`        | Today's date                               |
-| `day_outside`      | Days outside the current month             |
-| `day_disabled`     | Disabled days (outside min/max range)      |
-
-```tsx
-<Calendar
-  classNames={{
-    day_today: "border-2 border-primary",
-    day_selected: "bg-primary text-primary-fg",
-  }}
-/>
-```
-
-## Selection Modes
-
-Use `mode` to control how dates are selected.
-
-```tsx
-// Single — one date at a time
-<Calendar mode="single" />
-
-// Multiple — click to select, click again to deselect
-<Calendar mode="multiple" />
-
-// Range — first click sets start, second click sets end
-<Calendar mode="range" />
-```
-
-Clicking an outside day in any mode navigates to that month automatically.
-
-## Styling
-
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-surface`
-- `--color-border`
-- `--color-fg`
-- `--color-fg-muted`
-- `--color-fg-subtle`
-- `--color-subtle`
-- `--color-primary`
-- `--color-primary-fg`
-- `--color-primary-hover`
-- `--color-info-subtle`
-- `--radius-lg`, `--radius-md`
-- `--shadow-md`
-- `focus-ring-visible`
-
-The calendar is always `max-w-sm` and `w-full`. Wrap it in a container to control positioning.
-
-```tsx
-<div className="flex justify-center p-8">
-  <Calendar mode="single" />
-</div>
-```
-
-## Notes
-
-- `Calendar` is a `"use client"` component and must run in the browser.
-- The component is hybrid — it works both controlled (`value` + `onChange`) and uncontrolled (`defaultValue`). If `value` is provided, internal state is bypassed entirely.
-- The year dropdown range is `current year ± 10` by default. Pass `minDate` and `maxDate` to constrain it.
-- `weekStartsOn={1}` shifts the grid so Monday is the first column.
-- The grid always renders 42 cells (6 rows × 7 columns). If the 6th row contains only outside days and `showOutsideDays` is `false`, it is trimmed to 35 cells.
-- Today's date is highlighted with a primary-colored border. It is independent of the selected state.
-- Disabled days have `pointer-events-none` and a strikethrough style.
-- The month/year header uses the `Dropdown`, `DropdownTrigger`, `DropdownContent`, and `DropdownItem` components from `@/components/ui/dropdown-menu/DropdownMenu`.
-- `lucide-react` is required for the `ChevronLeft` and `ChevronRight` navigation icons.
+Interactive examples: [Calendar documentation](/docs/component/calendar).

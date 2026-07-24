@@ -35,7 +35,9 @@ src/
 - Use kebab-case for component directories.
 - Use PascalCase for React component files and exported components.
 - Every public component directory contains `index.ts` and `README.md`.
-- Import public components through their directory barrel when possible.
+- Use named exports as the canonical public API and import through the
+  component directory barrel.
+- Export public prop types from the same barrel as their components.
 - Keep route implementation details out of `src/app`; route files should
   compose features from `src/site`.
 - Add component metadata once in `src/registry/components.ts`. Navigation and
@@ -47,7 +49,7 @@ src/
 
 1. Add the implementation under the appropriate `src/components` category.
 2. Export its public API from the local `index.ts`.
-3. Document usage in the local `README.md`.
+3. Document usage with `src/components/README.template.md`.
 4. Add its documentation record under `src/registry/components`.
 5. Add previews under `src/registry/previews` and register them in
    `src/registry/previews.ts`.

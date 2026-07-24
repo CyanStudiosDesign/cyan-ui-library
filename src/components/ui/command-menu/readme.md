@@ -1,218 +1,84 @@
-# Command Menu Component
+# Command Menu
 
-A compound command palette component with a modal overlay, live search filtering, grouped items, keyboard shortcuts, and an empty state. All sub-components share state via React context.
+A smart command search bar popover that opens with a keyboard shortcut. It filters items instantly using extra search words and features cleanly divided shortcut menus.
+
+## Installation
+
+```bash
+cyan add command-menu
+```
+
+Manual setup:
+
+- Copy the command component files directly into your local components/ui directory.
+- Ensure lucide-react is installed in your setup to display the loupe search glass icon.
 
 ## Import
 
-```tsx
-import {
-  Command,
-  CommandTrigger,
-  CommandInput,
-  CommandList,
-  CommandGroup,
-  CommandItem,
-  CommandEmpty,
-  CommandShortcut,
-  CommandSeparator,
-} from "@/components/ui/command-menu/CommandMenu";
-```
-
-## Basic Usage
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
-<Command>
-  <CommandTrigger>Open Command Palette</CommandTrigger>
-  <CommandInput placeholder="Search..." />
-  <CommandList>
-    <CommandGroup heading="Actions">
-      <CommandItem onSelect={() => console.log("New file")}>
-        New File
-      </CommandItem>
-      <CommandItem onSelect={() => console.log("Save")}>Save</CommandItem>
-    </CommandGroup>
-    <CommandEmpty>No results found.</CommandEmpty>
-  </CommandList>
-</Command>
+import { Command } from "@/components/ui/command-menu";
 ```
 
-## With Shortcuts and Separator
+## Usage
 
 ```tsx
-<Command>
-  <CommandTrigger>Search</CommandTrigger>
-  <CommandInput />
-  <CommandList>
-    <CommandGroup heading="Navigation">
-      <CommandItem onSelect={() => router.push("/dashboard")}>
-        Dashboard
-        <CommandShortcut>⌘D</CommandShortcut>
-      </CommandItem>
-      <CommandItem onSelect={() => router.push("/settings")}>
-        Settings
-        <CommandShortcut>⌘S</CommandShortcut>
-      </CommandItem>
-    </CommandGroup>
-    <CommandSeparator />
-    <CommandGroup heading="Account">
-      <CommandItem onSelect={() => signOut()}>Sign Out</CommandItem>
-    </CommandGroup>
-    <CommandEmpty>No results found.</CommandEmpty>
-  </CommandList>
-</Command>
+export default function CommandDemo() {
+  return (
+    <Command enableGlobalShortcut={true}>
+      <CommandTrigger>Search Dashboard... (⌘K)</CommandTrigger>
+      <CommandInput placeholder="Type a command or search..." />
+      <CommandList>
+        <CommandGroup heading="Quick Access">
+          <CommandItem keywords={["home", "main"]} onSelect={() => window.location.href = "/dashboard"}>
+            Go to Dashboard
+            <CommandShortcut>⌘D</CommandShortcut>
+          </CommandItem>
+          <CommandItem keywords={["account", "billing"]} onSelect={() => window.location.href = "/settings"}>
+            Manage Profile
+            <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
+        <CommandEmpty>No workspace commands match your criteria.</CommandEmpty>
+      </CommandList>
+    </Command>
+  );
+}
 ```
 
-## Controlled Usage
+## API
 
-Manage open state from outside the component using `open` and `onOpenChange`.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Manually forces the command search modal panel overlay to open or close when tying visibility to custom state triggers. |
+| `onOpenChange` | `(open: boolean) => void` | — | A callback event function that signals when the menu wants to close (like clicking outside the popup frame or tapping the Escape key). |
+| `enableGlobalShortcut` | `boolean` | `false` | When turned on, activates a global keyboard listener so users can hit Cmd+K or Ctrl+K anywhere on the page to toggle the modal. |
+| `className` | `string` | `undefined` | Adds custom classes to the command panel so projects can adjust width, surface, or border treatment without editing component internals. |
+| `overlayClassName` | `string` | `undefined` | Adds custom classes to the full-screen overlay behind the command panel. |
+| `CommandItem.keywords` | `string[]` | `[]` | Extra hidden lookup words associated with an option row. For example, adding 'home' enables typing 'home' to quickly find a row named 'Dashboard'. |
+| `CommandItem.value` | `string` | `undefined` | Plain text used for filtering when a command item has rich JSX content. |
+| `CommandItem.icon` | `React.ReactNode` | `undefined` | Optional icon rendered in the standard item icon slot. |
+| `CommandItem.shortcut` | `React.ReactNode` | `undefined` | Optional shortcut label rendered at the end of the item. |
+| `CommandItem.onSelect` | `() => void` | — | The custom operation function that executes immediately when a user clicks or taps that row item. |
+| `CommandItem.disabled` | `boolean` | `false` | Locks down the row button, graying it out visually, turning off hover states, and blocking mouse selection clicks. |
+| `CommandGroup.heading` | `string` | — | The category title string text written in small capital letters directly above a block group of choices. It hides automatically while filtering. |
 
-```tsx
-const [open, setOpen] = useState(false);
+## Accessibility
 
-<button onClick={() => setOpen(true)}>Open</button>
+Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
 
-<Command open={open} onOpenChange={setOpen}>
-  <CommandInput />
-  <CommandList>
-    <CommandItem onSelect={() => {}}>Option A</CommandItem>
-  </CommandList>
-</Command>
-```
+## Dependencies
 
-## Global Keyboard Shortcut
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `CommandMenu.tsx`, `index.ts`
 
-Enable `⌘K` / `Ctrl+K` to toggle the palette from anywhere on the page.
+## Examples
 
-```tsx
-<Command enableGlobalShortcut>
-  <CommandInput />
-  <CommandList>
-    <CommandItem onSelect={() => {}}>Option A</CommandItem>
-  </CommandList>
-</Command>
-```
+- **Master Command Menu:** A comprehensive control panel organizing quick actions, navigation links, and preference configurations.
+- **Productivity Actions Hub:** An administrative layout centered around utility triggers, database backups, and data stream exports.
+- **Controlled Override Selector:** A state-driven layout example demonstrating visibility control using custom outer trigger buttons.
 
-## Props
-
-## Command
-
-| Prop                   | Type                      | Default     | Description                                                          |
-| ---------------------- | ------------------------- | ----------- | -------------------------------------------------------------------- |
-| `children`             | `ReactNode`               | Required    | Sub-components to render inside the command palette.                 |
-| `className`            | `string`                  | `undefined` | Adds custom classes to the command panel.                            |
-| `open`                 | `boolean`                 | `undefined` | Controlled open state. Use with `onOpenChange` for controlled usage. |
-| `onOpenChange`         | `(open: boolean) => void` | `undefined` | Callback fired when the open state changes.                          |
-| `enableGlobalShortcut` | `boolean`                 | `false`     | Enables `⌘K` / `Ctrl+K` to toggle the palette globally.              |
-| `overlayClassName`     | `string`                  | `undefined` | Adds custom classes to the full-screen overlay.                      |
-
-## CommandTrigger
-
-| Prop        | Type        | Default     | Description                                |
-| ----------- | ----------- | ----------- | ------------------------------------------ |
-| `children`  | `ReactNode` | Required    | Content of the trigger button.             |
-| `className` | `string`    | `undefined` | Adds custom classes to the trigger button. |
-
-## CommandInput
-
-| Prop          | Type     | Default                         | Description                               |
-| ------------- | -------- | ------------------------------- | ----------------------------------------- |
-| `placeholder` | `string` | `"Type a command or search..."` | Placeholder text for the search input.    |
-| `className`   | `string` | `undefined`                     | Adds custom classes to the input element. |
-
-`CommandInput` also accepts all standard `input` props.
-
-## CommandList
-
-| Prop        | Type        | Default     | Description                                                   |
-| ----------- | ----------- | ----------- | ------------------------------------------------------------- |
-| `children`  | `ReactNode` | Required    | `CommandGroup`, `CommandItem`, and `CommandEmpty` components. |
-| `className` | `string`    | `undefined` | Adds custom classes to the list wrapper.                      |
-
-## CommandGroup
-
-| Prop        | Type        | Default     | Description                                                           |
-| ----------- | ----------- | ----------- | --------------------------------------------------------------------- |
-| `children`  | `ReactNode` | Required    | `CommandItem` components for this group.                              |
-| `heading`   | `string`    | `undefined` | Group label shown above the items. Hidden when the user is searching. |
-| `className` | `string`    | `undefined` | Adds custom classes to the group wrapper.                             |
-
-## CommandItem
-
-| Prop            | Type         | Default     | Description                                                                |
-| --------------- | ------------ | ----------- | -------------------------------------------------------------------------- |
-| `children`      | `ReactNode`  | Required    | Label or custom content for the item.                                      |
-| `onSelect`      | `() => void` | `undefined` | Callback fired when the item is clicked. The palette closes automatically. |
-| `disabled`      | `boolean`    | `false`     | Disables the item.                                                         |
-| `icon`          | `ReactNode`  | `undefined` | Optional icon rendered in the standard item icon slot.                     |
-| `iconClassName` | `string`     | `undefined` | Adds classes to the icon slot.                                             |
-| `shortcut`      | `ReactNode`  | `undefined` | Optional shortcut rendered at the end of the item.                         |
-| `value`         | `string`     | `undefined` | Searchable plain-text value for rich item content.                         |
-| `keywords`      | `string[]`   | `[]`        | Extra search terms to match against.                                       |
-| `className`     | `string`     | `undefined` | Adds custom classes to the item button.                                    |
-
-## CommandEmpty
-
-| Prop        | Type        | Default     | Description                                           |
-| ----------- | ----------- | ----------- | ----------------------------------------------------- |
-| `children`  | `ReactNode` | Required    | Message to show when no items match the search query. |
-| `className` | `string`    | `undefined` | Adds custom classes to the empty state wrapper.       |
-
-## CommandShortcut
-
-| Prop        | Type        | Default     | Description                                      |
-| ----------- | ----------- | ----------- | ------------------------------------------------ |
-| `children`  | `ReactNode` | Required    | Shortcut label to display (e.g. `⌘K`, `Ctrl+S`). |
-| `className` | `string`    | `undefined` | Adds custom classes to the shortcut span.        |
-
-## CommandSeparator
-
-| Prop            | Type      | Default     | Description                                                                                      |
-| --------------- | --------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| `className`     | `string`  | `undefined` | Adds custom classes to the separator element.                                                    |
-| `alwaysVisible` | `boolean` | `false`     | Forces the separator to show even when the user is searching. By default it hides during search. |
-
-## Search Behavior
-
-`CommandInput` filters `CommandItem` components in real time. An item is visible if its `value`, text children, or any `keywords` include the search query (case-insensitive). Use `value` when the item label is rich JSX, and `keywords` for hidden aliases.
-
-```tsx
-// Matches "new file", "create", and "add document"
-<CommandItem value="New File" keywords={["create", "add document"]}>
-  New File
-</CommandItem>
-```
-
-Group headings and `CommandSeparator` are hidden automatically while searching.
-
-## Styling
-
-The component uses design tokens from `globals.css`, such as:
-
-- `--color-surface`
-- `--color-border`
-- `--color-fg`
-- `--color-fg-muted`
-- `--color-fg-subtle`
-- `--color-subtle`
-- `--shadow-lg`
-- `focus-ring-visible`
-
-The modal panel is centered in the viewport and uses a compact `max-w-sm` width by default.
-
-```tsx
-// Default
-<div className="w-[calc(100vw-var(--spacing-8))] max-w-sm ...">
-
-// Wider
-<Command className="max-w-lg" />
-```
-
-## Notes
-
-- `Command` is a `"use client"` component and must run in the browser.
-- All sub-components must be rendered inside a `<Command>` wrapper — they read open state and search query via React context and will throw if used outside.
-- The palette closes automatically when an item is selected, when `Escape` is pressed, or when the user clicks outside the modal.
-- When the palette is open, `document.body` overflow is set to `hidden` to prevent background scrolling.
-- `CommandTrigger` must be a direct child of `Command` — it is extracted from children and rendered outside the modal overlay.
-- `CommandEmpty` only renders when the search query is non-empty and no items are visible.
-- `lucide-react` is required for the `Search` icon used in `CommandInput`.
+Interactive examples: [Command Menu documentation](/docs/component/command-menu).

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Eye, EyeOff, Check, X } from "lucide-react";
 
-interface PasswordProps {
+export interface PasswordProps {
   passwordLength?: number;
 }
 

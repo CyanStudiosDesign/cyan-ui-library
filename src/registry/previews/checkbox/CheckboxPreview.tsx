@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Checkbox } from "@/components/ui/checkbox/Checkbox";
+import { Checkbox } from "@/components/ui/checkbox";
 
 // --- Variant 1: Default Preview (Card Style) ---
 export function CheckboxCardDefaultPreview() {

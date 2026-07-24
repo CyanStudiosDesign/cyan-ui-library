@@ -6,7 +6,7 @@ const cn = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(" ");
 import { useField } from "./Field";
 
-interface FieldTitleProps {
+export interface FieldTitleProps {
   children: React.ReactNode;
   className?: string;
 }

@@ -4,7 +4,7 @@ import { ReactNode, type HTMLAttributes } from "react";
 import { useAccordionItem } from "./AccordionItem";
 import { cn } from "@/lib/cn";
 
-type AccordionContentProps = HTMLAttributes<HTMLDivElement> & {
+export type AccordionContentProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
 };
 

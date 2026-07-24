@@ -4,33 +4,33 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { useMotionTrigger } from "@/motion/useMotionTrigger";
 import type { MotionProps, MotionState } from "@/motion/types";
-import styles from "./TextSplit.module.css";
+import styles from "./SplitText.module.css";
 
-export type TextSplitType = "chars" | "words" | "lines" | "line";
-export type TextSplitDirection = "up" | "down" | "left" | "right" | "none";
-export type TextSplitMotionState = MotionState;
-type TextSplitOffset = {
+export type SplitTextType = "chars" | "words" | "lines" | "line";
+export type SplitTextDirection = "up" | "down" | "left" | "right" | "none";
+export type SplitTextMotionState = MotionState;
+type SplitTextOffset = {
   x: number | string;
   y: number | string;
 };
-type TextSplitResolvedMotionState = Required<
-  Pick<TextSplitMotionState, "opacity" | "x" | "y" | "scale" | "filter">
+type SplitTextResolvedMotionState = Required<
+  Pick<SplitTextMotionState, "opacity" | "x" | "y" | "scale" | "filter">
 >;
 
-export type TextSplitProps = MotionProps & {
+export type SplitTextProps = MotionProps & {
   text: string;
-  splitType?: TextSplitType;
-  mode?: TextSplitType;
-  direction?: TextSplitDirection;
-  from?: TextSplitMotionState;
-  to?: TextSplitMotionState;
+  splitType?: SplitTextType;
+  mode?: SplitTextType;
+  direction?: SplitTextDirection;
+  from?: SplitTextMotionState;
+  to?: SplitTextMotionState;
   delay?: number;
   duration?: number;
   staggerDelay?: number;
   className?: string;
 };
 
-type TextSplitStyle = CSSProperties & {
+type SplitTextStyle = CSSProperties & {
   "--text-split-duration": string;
   "--text-split-from-opacity": string;
   "--text-split-from-x": string;
@@ -54,7 +54,7 @@ type IndexedPartStyle = CSSProperties & {
   animationDelay: string;
 };
 
-const directionOffsets: Record<TextSplitDirection, TextSplitOffset> = {
+const directionOffsets: Record<SplitTextDirection, SplitTextOffset> = {
   up: { x: 0, y: "0.75em" },
   down: { x: 0, y: "-0.75em" },
   left: { x: "0.75em", y: 0 },
@@ -62,7 +62,7 @@ const directionOffsets: Record<TextSplitDirection, TextSplitOffset> = {
   none: { x: 0, y: 0 },
 };
 
-export function TextSplit({
+export function SplitText({
   text,
   splitType,
   mode,
@@ -83,7 +83,7 @@ export function TextSplit({
   duration = 0.7,
   staggerDelay,
   className,
-}: TextSplitProps) {
+}: SplitTextProps) {
   const [hasStarted, setHasStarted] = useState(false);
   const { ref: motionRef, shouldStart } = useMotionTrigger<HTMLSpanElement>({
     trigger,
@@ -161,7 +161,7 @@ export function TextSplit({
     targetMotion
   );
 
-  const rootStyle: TextSplitStyle = {
+  const rootStyle: SplitTextStyle = {
     "--text-split-duration": `${childDuration}s`,
     "--text-split-from-opacity": initialState.opacity,
     "--text-split-from-x": initialState.x,
@@ -240,7 +240,7 @@ export function TextSplit({
 
 function splitText(
   text: string,
-  splitType: Exclude<TextSplitType, "line">
+  splitType: Exclude<SplitTextType, "line">
 ): SplitPart[] {
   if (splitType === "lines") return splitLines(text);
   return splitType === "words" ? splitWords(text) : splitCharacters(text);
@@ -292,8 +292,8 @@ function countAnimatedParts(parts: SplitPart[]) {
 }
 
 function normalizeSplitType(
-  splitType: TextSplitType
-): Exclude<TextSplitType, "line"> {
+  splitType: SplitTextType
+): Exclude<SplitTextType, "line"> {
   return splitType === "line" ? "lines" : splitType;
 }
 
@@ -308,8 +308,8 @@ function getPartStyle(
 }
 
 function resolveMotionState(
-  defaults: TextSplitResolvedMotionState,
-  override?: TextSplitMotionState | string
+  defaults: SplitTextResolvedMotionState,
+  override?: SplitTextMotionState | string
 ) {
   const resolvedOverride = typeof override === "object" ? override : undefined;
 
@@ -326,4 +326,4 @@ function formatDistance(value: number | string) {
   return typeof value === "number" ? `${value}px` : value;
 }
 
-export default TextSplit;
+export default SplitText;

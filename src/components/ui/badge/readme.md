@@ -1,442 +1,95 @@
-# Badge Component
+# Badge
 
-A reusable, accessible, and design-system-friendly Badge component built with React, TypeScript, Tailwind CSS, and global design tokens.
+A small, compact label used to highlight statuses, tag items into categories, or show count updates at a quick glance.
 
-The component supports multiple semantic variants, visual severities, optional icons, and flexible positioning, making it suitable for status indicators, labels, tags, notifications, and metadata displays.
-
----
-
-# Features
-
-- Multiple Semantic Variants
-- Multiple Visual Styles
-- Optional Icon Support
-- Left & Right Icon Positioning
-- Fully Customizable
-- Design System Integration
-- Tailwind CSS Friendly
-- Accessible HTML Structure
-- Reusable Component Architecture
-
----
-
-# Installation
-
-No external dependencies are required.
+## Installation
 
 ```bash
-npm install react
+cyan add badge
 ```
 
----
+Manual setup:
 
-# Import
+- Copy the badge component file into your local components/ui directory.
+- Make sure your global CSS exposes the design system color tokens used by the badge variants.
+
+## Import
+
+Named exports are the canonical public API. Compatibility default exports remain available where documented.
 
 ```tsx
+import { Badge } from "@/components/ui/badge";
+```
+
+## Usage
+
+```tsx
+import {
+  Archive,
+  Check,
+  Circle,
+  ClipboardList,
+  Minus,
+  Plus,
+  X,
+} from "lucide-react";
 import Badge from "@/components/ui/badge/Badge";
-```
 
----
-
-# Basic Usage
-
-```tsx
-<Badge>Default Badge</Badge>
-```
-
----
-
-# Semantic Variants
-
-The component supports five semantic variants.
-
-## Neutral
-
-```tsx
-<Badge variant="neutral">Neutral</Badge>
-```
-
-Badges render as rounded status pills by default, using tokenized gradients, borders, text colors, and glow shadows built from `globals.css` variables so they remain readable in both light and dark themes.
-
-Use Cases:
-
-- Generic Labels
-- Categories
-- Metadata
-
----
-
-## Success
-
-```tsx
-<Badge variant="success">Active</Badge>
-```
-
-Use Cases:
-
-- Success Messages
-- Completed Tasks
-- Verified Status
-
----
-
-## Warning
-
-```tsx
-<Badge variant="warning">Pending</Badge>
-```
-
-Use Cases:
-
-- Pending Reviews
-- Warnings
-- Attention Required
-
----
-
-## Error
-
-```tsx
-<Badge variant="error">Failed</Badge>
-```
-
-Use Cases:
-
-- Failed Operations
-- Errors
-- Critical States
-
----
-
-## Info
-
-```tsx
-<Badge variant="info">New Feature</Badge>
-```
-
-Use Cases:
-
-- Announcements
-- Updates
-- Informational Labels
-
----
-
-# Visual Severities
-
-The component separates semantic meaning from visual appearance.
-
-## Solid
-
-```tsx
-<Badge variant="success" severity="solid">
-  Active
-</Badge>
-```
-
-Characteristics:
-
-- Strong emphasis
-- Filled background
-- High visibility
-
----
-
-## Subtle
-
-```tsx
-<Badge variant="success" severity="subtle">
-  Active
-</Badge>
-```
-
-Characteristics:
-
-- Soft appearance
-- Dashboard friendly
-- Default style
-
----
-
-## Outline
-
-```tsx
-<Badge variant="success" severity="outline">
-  Active
-</Badge>
-```
-
-Characteristics:
-
-- Transparent background
-- Minimal visual weight
-- Clean modern appearance
-
----
-
-# Icon Support
-
-The Badge component supports custom icons.
-
-## Left Icon
-
-```tsx
-import { Check } from "lucide-react";
-
-<Badge variant="success" icon={<Check size={14} />}>
-  Verified
-</Badge>;
-```
-
----
-
-## Right Icon
-
-```tsx
-import { ArrowRight } from "lucide-react";
-
-<Badge variant="info" icon={<ArrowRight size={14} />} iconPosition="right">
-  Learn More
-</Badge>;
-```
-
----
-
-# Multiple Usage Examples
-
-## Status Badges
-
-```tsx
-<div className="flex gap-2">
-  <Badge variant="success">Active</Badge>
-
-  <Badge variant="warning">Pending</Badge>
-
-  <Badge variant="error">Failed</Badge>
-</div>
-```
-
----
-
-## User Profile Labels
-
-```tsx
-<div className="flex gap-2">
-  <Badge variant="info">Premium</Badge>
-
-  <Badge variant="success">Verified</Badge>
-</div>
-```
-
----
-
-## Product Tags
-
-```tsx
-<div className="flex gap-2">
-  <Badge variant="info">New</Badge>
-
-  <Badge variant="warning">Limited</Badge>
-
-  <Badge variant="success">Bestseller</Badge>
-</div>
-```
-
----
-
-## Notification Indicators
-
-```tsx
-<Badge variant="error" severity="solid">
-  5 New Alerts
-</Badge>
-```
-
----
-
----
-
-## Using Spinner Component
-
-```tsx
-<Badge
-  variant="warning"
-  size="md"
-  icon={<Spinner size="md" thickness="lg" color="#f97316" />}
-  className="bg-warning-subtle dark:bg-warning-subtle/30 text-warning-strong border border-warning/20 font-semibold shadow-sm"
->
-  In Review
-</Badge>
-```
-
----
-
-# Props
-
-```ts
-interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  children: React.ReactNode;
-
-  variant?: "success" | "warning" | "error" | "info" | "neutral";
-
-  severity?: "solid" | "subtle" | "outline";
-
-  icon?: React.ReactNode;
-
-  iconPosition?: "left" | "right";
+export default function BadgeDemo() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Badge variant="info" icon={<Circle className="size-3" />}>
+        In progress
+      </Badge>
+      <Badge variant="info" severity="outline" icon={<Plus className="size-3" />}>
+        To-do
+      </Badge>
+      <Badge variant="warning" icon={<ClipboardList className="size-3" />}>
+        In Review
+      </Badge>
+      <Badge variant="success" icon={<Check className="size-3" />}>
+        Done
+      </Badge>
+      <Badge variant="error" icon={<Minus className="size-3" />}>
+        Not Started
+      </Badge>
+      <Badge variant="error" severity="outline" icon={<X className="size-3" />}>
+        Blocked
+      </Badge>
+      <Badge variant="neutral" severity="solid" icon={<Archive className="size-3" />}>
+        Archived
+      </Badge>
+    </div>
+  );
 }
 ```
 
----
+## API
 
-# Architecture Analysis
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"neutral" \| "info" \| "success" \| "warning" \| "error"` | `"neutral"` | Selects the color theme to reflect the status meaning (e.g., green for positive success, red for an alert error). |
+| `severity` | `"solid" \| "subtle" \| "outline"` | `"subtle"` | Controls the overall visual depth. Switch between full dark backgrounds, light pastel tones, or empty framed outlines. |
+| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Changes the height, width padding spaces, and font sizing of the label container. |
+| `icon` | `React.ReactNode` | — | Accepts a graphic image asset or custom SVG illustration to be rendered right beside your text label. |
+| `iconPosition` | `"left" \| "right"` | `"left"` | Chooses which side of the text label the icon asset should sit on. |
+| `disabled` | `boolean` | `false` | Turns the tag gray and switches off any hovering response or click properties. |
 
-## Variant System
+## Accessibility
 
-The component uses a centralized configuration object.
+Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.
 
-```tsx
-const variantStyles = {
-  ...
-}
-```
+## Dependencies
 
-Benefits:
+- Shared utilities: `cn`
+- Runtime packages: `clsx`, `tailwind-merge`
+- Peer requirements: `react`, `tailwindcss`
+- Source files: `Badge.tsx`, `index.ts`
 
-- Single source of truth
-- Easier maintenance
-- Better scalability
-- Cleaner component logic
+## Examples
 
-Instead of:
+- **Color Meanings and Style Weights:** A showcase grouping basic background colors next to their style variations (Solid fills, Subtle backgrounds, or clean Outlines).
+- **Sizing Options and Disabled State:** Bundled examples illustrating the small, medium, large, and extra-large layouts alongside the grayed-out locked view.
+- **Icons and Loading Indicators:** Shows how to tuck inside third-party graphical icons on either the left or right side, or inject custom animation loading spinners.
 
-```tsx
-if (variant === "success")
-```
-
-styles are resolved automatically.
-
----
-
-## Severity Layer
-
-The component separates:
-
-```txt
-Semantic Meaning
-```
-
-from
-
-```txt
-Visual Appearance
-```
-
-Example:
-
-```tsx
-variant = "success";
-severity = "outline";
-```
-
-This provides significantly more flexibility than coupling both concepts together.
-
----
-
-## Icon Architecture
-
-Icons are injected through composition.
-
-```tsx
-icon={<Check />}
-```
-
-Benefits:
-
-- Works with any icon library
-- No dependency on a specific icon package
-- Fully reusable
-
-Supported libraries:
-
-- Lucide React
-- Heroicons
-- Custom SVGs
-- Custom React Components
-
----
-
-# Accessibility
-
-The component uses:
-
-```html
-<span></span>
-```
-
-as a semantic label container.
-
-Benefits:
-
-- Lightweight
-- Accessible
-- Suitable for inline usage
-
-Because the component extends:
-
-```tsx
-React.HTMLAttributes<HTMLSpanElement>;
-```
-
-developers can add:
-
-```tsx
-aria-label
-title
-data-*
-role
-```
-
-and other accessibility attributes.
-
----
-
-# Design System Integration
-
-The component relies on semantic design tokens.
-
-Examples:
-
-```txt
-bg-success
-bg-info
-bg-danger
-
-text-success-strong
-text-info-strong
-
-border-success
-border-danger
-```
-
-Benefits:
-
-- Theme support
-- Dark mode compatibility
-- Consistent UI language
-- Centralized design control
-
----
-
-# Strengths
-
-1. Variant-driven architecture
-2. Multiple visual severities
-3. Icon support
-4. Flexible positioning
-5. Design-system friendly
-6. Accessible structure
-7. Easy to scale
-8. Production-ready organization
-
----
+Interactive examples: [Badge documentation](/docs/component/badge).

@@ -1,6 +1,6 @@
 import type { ComponentDoc } from "@/registry/types";
 
-const defaultExampleCode = `import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+const defaultExampleCode = `import { ToastVisibility } from "@/components/ui/toast";
 
 export default function ToastDemo() {
   return (
@@ -25,7 +25,7 @@ export const toastDoc: ComponentDoc = {
   },
 
   usage: {
-    importCode: `import ToastUi from "@/components/ui/toast/ToastUi";\nimport ToastVisibility from "@/components/ui/toast/ToastVisibility";`,
+    importCode: `import { Toast, ToastVisibility } from "@/components/ui/toast";`,
     exampleCode: defaultExampleCode,
   },
 
@@ -37,7 +37,7 @@ export const toastDoc: ComponentDoc = {
       title: "Self-Contained Uncontrolled Trigger",
       description: "A plug-and-play notification setup containing its own internal queue, auto-dismiss timers, and stacked overlay presentation.",
       previewKey: "toast-uncontrolled",
-      code: `import ToastVisibility from "@/components/ui/toast/ToastVisibility";
+      code: `import { ToastVisibility } from "@/components/ui/toast";
 
 export default function ToastUncontrolledDemo() {
   return (
@@ -53,7 +53,7 @@ export default function ToastUncontrolledDemo() {
       description: "Demonstrates how to manually track visibility timers and dispatch messages programmatically from state variables.",
       previewKey: "toast-controlled",
       code: `import * as React from "react";
-import ToastUi from "@/components/ui/toast/ToastUi";
+import { Toast } from "@/components/ui/toast";
 
 export default function ToastControlledDemo() {
   const [showToast, setShowToast] = React.useState(false);
@@ -83,7 +83,7 @@ export default function ToastControlledDemo() {
       </button>
 
       {showToast && (
-        <ToastUi
+        <Toast
           toastMessage="Event has been created"
           toastDescription="Sunday, December 03, 2023 at 9:00 AM"
           actionLabel="Undo"
@@ -98,22 +98,22 @@ export default function ToastControlledDemo() {
 
   props: [
     {
-      name: "ToastUi.toastMessage",
+      name: "Toast.toastMessage",
       type: "string",
       description: "The primary feedback text string displayed clearly inside the floating notification surface.",
     },
     {
-      name: "ToastUi.toastDescription",
+      name: "Toast.toastDescription",
       type: "string",
       description: "Optional secondary line shown below the primary feedback message.",
     },
     {
-      name: "ToastUi.actionLabel",
+      name: "Toast.actionLabel",
       type: "string",
       description: "Optional label for the action button rendered on the right side of the toast.",
     },
     {
-      name: "ToastUi.stackIndex",
+      name: "Toast.stackIndex",
       type: "number",
       description: "Controls the visual offset and layering when multiple toasts are rendered as an overlay stack.",
     },

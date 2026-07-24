@@ -1,6 +1,6 @@
 import React from "react";
 
-interface InputNumberButtonProps {
+export interface InputNumberButtonProps {
   children: React.ReactNode;
   onClick: () => void;
   disabled?: boolean;
@@ -27,7 +27,7 @@ export const InputNumberButton = ({
   );
 };
 
-interface InputNumberFieldProps {
+export interface InputNumberFieldProps {
   value: number;
   onChange: (value: number) => void;
   min?: number;
