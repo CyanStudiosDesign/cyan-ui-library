@@ -21,6 +21,11 @@
   white-space: nowrap;
 }
 
+.root[data-character-layout="flat"],
+.root[data-character-layout="flat"] .visual {
+  display: contents;
+}
+
 .space {
   white-space: pre-wrap;
 }

@@ -4,7 +4,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme";
 import Navbar from "@/site/navigation/Navbar";
-import { componentLinks, sectionLinks } from "@/registry/navigation";
+import { branchedDocsNavigation, componentLinks, sectionLinks } from "@/registry/navigation";
 
 const appFont = Inter({
   subsets: ["latin"],
@@ -29,6 +29,7 @@ export default function RootLayout({
           <Navbar
             componentLinks={componentLinks}
             sectionLinks={sectionLinks}
+            docsSections={branchedDocsNavigation}
           />
 
           <main className="relative bg-canvas pt-20 text-fg">{children}</main>

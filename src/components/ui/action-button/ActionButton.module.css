@@ -1,0 +1,73 @@
+.sweep {
+  position: fixed;
+  z-index: calc(var(--z-toast, 500) + 1);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout size;
+}
+
+.sweepLens,
+.sweepCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sweepLens {
+  --annulus: radial-gradient(
+    circle at var(--sweep-x) var(--sweep-y),
+    transparent max(0px, calc(var(--sweep-radius, 0px) - var(--sweep-band) * 1.5)),
+    #000 max(0px, calc(var(--sweep-radius, 0px) - var(--sweep-band) * .36)),
+    #000 var(--sweep-radius, 0px),
+    transparent calc(var(--sweep-radius, 0px) + var(--sweep-band) * .7)
+  );
+  opacity: var(--sweep-energy, 0);
+  mask-image: var(--annulus);
+}
+
+.sweepLens::before,
+.sweepLens::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.sweepLens::before {
+  background-image: conic-gradient(from 15deg at var(--sweep-x) var(--sweep-y), var(--sweep-colors));
+  opacity: .38;
+}
+
+.sweepLens::after {
+  background-image: radial-gradient(
+    circle at var(--sweep-x) var(--sweep-y),
+    transparent max(0px, calc(var(--sweep-radius, 0px) - 15px)),
+    rgb(200 247 255 / .22) max(0px, calc(var(--sweep-radius, 0px) - 2px)),
+    rgb(234 252 255 / .62) var(--sweep-radius, 0px),
+    transparent calc(var(--sweep-radius, 0px) + 13px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep { display: none; }
+}
+
+.action[data-phase="success"] {
+  animation: action-settle 760ms both;
+}
+
+@keyframes action-settle {
+  0%, 100% { scale: 1; }
+  26% { scale: 1.08 1.12; }
+  51% { scale: .985 .97; }
+  71% { scale: 1.012 1.035; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action, .action * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+  }
+}

@@ -1,4 +1,5 @@
 import type { ComponentDoc } from "@/registry/types";
+import type { ReactNode } from "react";
 import { Text } from "@/components/ui/typography";
 import { CodeBlock } from "./CodeBlock";
 import { ComponentPreview } from "./ComponentPreview";
@@ -6,9 +7,10 @@ import { CompositionTree } from "./CompositionTree";
 
 interface ComponentPageProps {
   doc: ComponentDoc;
+  playground?: ReactNode;
 }
 
-export function ComponentPage({ doc }: ComponentPageProps) {
+export function ComponentPage({ doc, playground }: ComponentPageProps) {
   const primaryExample = doc.examples[0];
 
   return (
@@ -18,7 +20,11 @@ export function ComponentPage({ doc }: ComponentPageProps) {
         <Text variant="muted">{doc.description}</Text>
       </header>
       <div className="flex flex-col gap-12">
-        {primaryExample ? (
+        {playground ? (
+          <div id="preview" className="scroll-mt-20">
+            {playground}
+          </div>
+        ) : primaryExample ? (
           <div id="preview" className="scroll-mt-20">
             <ComponentPreview
               previewKey={primaryExample.previewKey}
@@ -36,7 +42,9 @@ export function ComponentPage({ doc }: ComponentPageProps) {
         <div id="installation" className="flex scroll-mt-20 flex-col gap-4">
           <Text variant="h2">Installation</Text>
 
-          <CodeBlock code={doc.installation.command} language="terminal" />
+          {doc.installation.command ? (
+            <CodeBlock code={doc.installation.command} language="terminal" />
+          ) : null}
 
           {doc.installation.manual?.length ? (
             <div className="flex flex-col gap-3">
@@ -76,40 +84,39 @@ export function ComponentPage({ doc }: ComponentPageProps) {
           </div>
         ) : null}
 
-        <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
-          <Text variant="h2">Examples</Text>
+        {!playground && doc.examples.length > 0 ? (
+          <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
+            <Text variant="h2">Examples</Text>
 
-          <div className="flex flex-col gap-12">
-            {doc.examples.map((example) => (
-              <div
-                key={example.id}
-                id={`example-${example.id}`}
-                className="flex scroll-mt-20 flex-col gap-4"
-              >
-                <div className="flex flex-col gap-2">
-                  <Text variant="h3">{example.title}</Text>
-
-                  {example.description ? (
-                    <Text variant="muted">{example.description}</Text>
-                  ) : null}
+            <div className="flex flex-col gap-12">
+              {doc.examples.map((example) => (
+                <div
+                  key={example.id}
+                  id={`example-${example.id}`}
+                  className="flex scroll-mt-20 flex-col gap-4"
+                >
+                  <div className="flex flex-col gap-2">
+                    <Text variant="h3">{example.title}</Text>
+                    {example.description ? (
+                      <Text variant="muted">{example.description}</Text>
+                    ) : null}
+                  </div>
+                  <div>
+                    <ComponentPreview
+                      previewKey={example.previewKey}
+                      className="rounded-b-none"
+                    />
+                    <CodeBlock
+                      code={example.code}
+                      language="tsx"
+                      className="-mt-px rounded-t-none"
+                    />
+                  </div>
                 </div>
-
-                <div>
-                  <ComponentPreview
-                    previewKey={example.previewKey}
-                    className="rounded-b-none"
-                  />
-
-                  <CodeBlock
-                    code={example.code}
-                    language="tsx"
-                    className="-mt-px rounded-t-none"
-                  />
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div id="api-reference" className="flex scroll-mt-20 flex-col gap-4">
           <Text variant="h2">API Reference</Text>

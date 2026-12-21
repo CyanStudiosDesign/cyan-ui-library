@@ -1,0 +1,141 @@
+.root {
+  --key-reveal-icon-transition: 180ms ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.25rem;
+  padding-inline-start: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-fg);
+}
+
+.key {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--color-subtle);
+  color: var(--color-fg-muted);
+  transition: color var(--key-reveal-icon-transition);
+}
+
+.value {
+  min-width: 0;
+  flex: 1;
+  font: 500 0.875rem / 1.6 var(--font-mono);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 0.9em);
+  grid-auto-rows: 1.6em;
+  justify-items: center;
+  direction: ltr;
+  white-space: pre;
+  overflow: clip;
+}
+
+.empty,
+.root[data-disabled="true"] .value {
+  color: var(--color-fg-muted);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+}
+
+.button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: min(var(--radius), 0.5rem);
+  background: transparent;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    color var(--key-reveal-icon-transition),
+    background-color var(--key-reveal-icon-transition);
+}
+
+.eyeIcons {
+  display: grid;
+}
+
+.eyeIcons svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--key-reveal-icon-transition),
+    transform var(--key-reveal-icon-transition);
+}
+
+.eyeIcons svg:last-child,
+.root[data-revealed="true"] .eyeIcons svg:first-child {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.root[data-revealed="true"] .eyeIcons svg:last-child {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.button:not(:disabled):hover {
+  background: var(--color-subtle);
+}
+
+.root[data-revealed="true"] .key,
+.root[data-revealed="true"] .revealButton {
+  color: var(--color-link);
+}
+
+.button[data-copy="copied"] {
+  color: var(--color-success-strong);
+}
+
+.button[data-copy="failed"] {
+  color: var(--color-danger-strong);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.key svg,
+.button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --key-reveal-icon-transition: 0ms;
+  }
+}

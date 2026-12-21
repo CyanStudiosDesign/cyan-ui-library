@@ -43,6 +43,7 @@ export function ToastControlledPreview() {
           toastMessage="Event has been created"
           toastDescription="Sunday, December 03, 2023 at 9:00 AM"
           actionLabel="Undo"
+          onDismiss={() => setShowToast(false)}
           onAction={() => setShowToast(false)}
         />
       )}
@@ -80,7 +81,8 @@ export function ToastVariantsPreview() {
             toastMessage="Event has been created"
             toastDescription="Sunday, December 03, 2023 at 9:00 AM"
             actionLabel="Undo"
-            onAction={() => setShowToast(false)}
+            onDismiss={() => setShowToast(false)}
+          onAction={() => setShowToast(false)}
           />
         )}
       </div>

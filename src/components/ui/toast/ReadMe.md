@@ -44,6 +44,9 @@ export default function ToastDemo() {
 | `Toast.actionLabel` | `string` | — | Optional label for the action button rendered on the right side of the toast. |
 | `Toast.stackIndex` | `number` | — | Controls the visual offset and layering when multiple toasts are rendered as an overlay stack. |
 
+| `swipeToDismiss` | `boolean` | `true` | Allows the leading toast to dismiss with a sideways or upward swipe, or Escape. |
+| `onDismiss` | `() => void` | — | Runs after the swipe exit. Remove that toast from your queue here. |
+
 ## Accessibility
 
 Choose semantic surrounding markup, preserve sufficient color contrast, and provide meaningful labels or alternative text for content placed inside the component.

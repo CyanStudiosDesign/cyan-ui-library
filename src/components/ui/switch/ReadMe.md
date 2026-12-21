@@ -46,6 +46,21 @@ export default function SwitchDemo() {
 | --- | --- | --- | --- |
 | `switchText` | `string` | — | The description text label displayed immediately to the right of the sliding button switch. |
 
+| `pressAnimation` | `boolean` | `true` | Enables the thumb stretch, hover squish, and spring on toggle. |
+| `label` | `string` | — | Visible label. Also accepts the existing switchText prop. |
+| `onChange` | `(checked: boolean) => void` | — | Alias for onCheckedChange. |
+| `trackColor` | `string` | `Theme subtle` | Track color when off. |
+| `trackOnColor` | `string` | `Theme primary` | Track color when on. |
+| `thumbColor` | `string` | `Theme canvas` | Thumb color when off. |
+| `thumbOnColor` | `string` | `Theme primary foreground` | Thumb color when on. |
+| `width` | `number` | `48` | Track width in pixels. |
+| `height` | `number` | `28` | Track height in pixels. |
+| `radius` | `number` | `Theme pill` | Corner radius in pixels. |
+| `speed` | `number` | `50` | Higher values make the thumb settle faster. |
+| `stretch` | `number` | `36` | Extra thumb width on press, as a percentage. |
+| `hoverScale` | `number` | `1.035` | Track scale on hover. |
+| `colorDuration` | `number` | `200` | Color transition time in milliseconds. |
+
 ## Accessibility
 
 Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
@@ -55,7 +70,7 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 - Shared utilities: `cn`
 - Runtime packages: `clsx`, `tailwind-merge`
 - Peer requirements: `react`, `tailwindcss`
-- Source files: `Switch.tsx`, `index.ts`
+- Source files: `Switch.tsx`, `Switch.module.css`, `index.ts`
 
 ## Examples
 

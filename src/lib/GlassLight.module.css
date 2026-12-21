@@ -1,0 +1,36 @@
+.reflection {
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background-image: radial-gradient(
+    ellipse at center,
+    rgb(255 255 255 / .48) 0%,
+    rgb(216 246 255 / .19) 32%,
+    transparent 70%
+  );
+  background-size: 112px 88px;
+  background-repeat: no-repeat;
+  background-position:
+    calc(var(--cyan-glass-x, 50%) - var(--cyan-glass-offset, 0px) - 56px)
+    calc(var(--cyan-glass-y, 50%) - 44px);
+  transition: background-position 130ms ease-out, opacity 200ms ease;
+}
+
+[data-glass-active="true"] .reflection {
+  opacity: .8;
+}
+
+.button {
+  transition: scale 340ms linear(0, .5 19%, .86 41%, 1.035 63%, .993 82%, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:disabled):not([aria-disabled="true"]) {
+    scale: 1.045;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reflection, .button { transition: none; }
+}

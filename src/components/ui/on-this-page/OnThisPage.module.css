@@ -1,0 +1,75 @@
+.nav { width: 100%; }
+
+.title {
+  margin: 0 0 0.7rem;
+  color: var(--color-fg-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  --toc-direction: 1;
+  --toc-shift: calc(var(--toc-width) * 0.64 * var(--toc-weight));
+  --toc-ease: cubic-bezier(.22,.75,.24,1);
+  position: relative;
+  display: block;
+  padding-block: 0.38rem;
+  padding-inline-end: calc(var(--toc-width) * 0.64);
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--color-fg) calc(var(--toc-weight) * 100%), var(--color-fg-muted));
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transform-origin: left center;
+  transition: color 260ms var(--toc-ease), scale 230ms cubic-bezier(.25,1.3,.42,1);
+}
+
+.link:dir(rtl) { --toc-direction: -1; transform-origin: right center; }
+.link[aria-current="location"] { color: var(--color-fg); }
+.link:focus-visible:not([aria-current]) { --toc-weight: 0.82 !important; }
+.link:active { scale: 0.97 0.91; }
+.link:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.tick {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: var(--toc-width);
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(calc(0.36 + 0.64 * var(--toc-weight)));
+  transform-origin: left center;
+  opacity: calc(0.45 + var(--toc-weight) * 0.55);
+  transition: transform 260ms var(--toc-ease), opacity 260ms var(--toc-ease);
+}
+
+.tick:dir(rtl) { transform-origin: right center; }
+
+.content {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-inline-start: calc(0.5rem + var(--toc-width) * 0.36);
+  transform: translateX(calc(var(--toc-direction) * var(--toc-shift)));
+  transition: transform 260ms var(--toc-ease);
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72em;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .content, .tick { transition: none; }
+  .link:active { scale: 1; }
+}

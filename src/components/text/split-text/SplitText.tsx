@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { cn } from "@/lib/cn";
 import { useMotionTrigger } from "@/motion/useMotionTrigger";
 import type { MotionProps, MotionState } from "@/motion/types";
 import styles from "./SplitText.module.css";
@@ -20,6 +19,7 @@ type SplitTextResolvedMotionState = Required<
 export type SplitTextProps = MotionProps & {
   text: string;
   splitType?: SplitTextType;
+  characterLayout?: "words" | "flat";
   mode?: SplitTextType;
   direction?: SplitTextDirection;
   from?: SplitTextMotionState;
@@ -65,6 +65,7 @@ const directionOffsets: Record<SplitTextDirection, SplitTextOffset> = {
 export function SplitText({
   text,
   splitType,
+  characterLayout = "words",
   mode,
   direction = "up",
   from,
@@ -110,6 +111,7 @@ export function SplitText({
       cancelAnimationFrame(startFrame);
     };
   }, [
+    characterLayout,
     direction,
     duration,
     mode,
@@ -124,7 +126,10 @@ export function SplitText({
   }
 
   const resolvedSplitType = normalizeSplitType(splitType ?? mode ?? "chars");
-  const parts = splitText(text, resolvedSplitType);
+  const flatCharacters = resolvedSplitType === "chars" && characterLayout === "flat";
+  const parts: SplitPart[] = flatCharacters
+    ? Array.from(text, (value, index) => ({ kind: "animated", value, index }))
+    : splitText(text, resolvedSplitType);
   const animatedCount = countAnimatedParts(parts);
   const childDuration = Math.max(transition?.duration ?? duration, 0);
   const initialMotion = from ?? initial;
@@ -178,8 +183,9 @@ export function SplitText({
   return (
     <span
       ref={motionRef}
-      className={cn(styles.root, className)}
+      className={className ? `${styles.root} ${className}` : styles.root}
       data-started={hasStarted ? "true" : "false"}
+      data-character-layout={flatCharacters ? "flat" : undefined}
       style={rootStyle}
     >
       <span className={styles.srOnly}>{text}</span>
@@ -197,7 +203,7 @@ export function SplitText({
             return (
               <span
                 key={`${part.value}-${part.index}`}
-                className={cn(styles.part, styles.line)}
+                className={`${styles.part} ${styles.line}`}
                 style={getPartStyle(part.index, activeDelay, stagger)}
               >
                 {part.value || "\u00A0"}

@@ -1,0 +1,74 @@
+.track {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--switch-radius);
+  background: var(--switch-off, var(--color-subtle));
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  cursor: pointer;
+  transition: background-color var(--switch-color-duration), scale 180ms cubic-bezier(.24,1.32,.45,1);
+}
+
+.track[aria-checked="true"] {
+  background: var(--switch-on, var(--color-primary));
+  box-shadow: none;
+}
+
+.track:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.thumbPosition {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  aspect-ratio: 1;
+  transform: translateX(0px);
+  transition: transform 160ms ease;
+}
+
+.track[aria-checked="true"] .thumbPosition {
+  transform: translateX(var(--switch-travel));
+}
+
+.track:dir(rtl)[aria-checked="true"] .thumbPosition {
+  transform: translateX(calc(-1 * var(--switch-travel)));
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--switch-thumb-off, var(--color-canvas));
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--switch-color-duration), scale 160ms cubic-bezier(.24,1.3,.45,1);
+}
+
+.track[aria-checked="true"] .thumb {
+  background: var(--switch-thumb-on, var(--color-primary-fg));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-squish="true"] .thumbPosition {
+    transition: transform var(--switch-speed) cubic-bezier(.22,1.36,.4,1);
+  }
+
+  .track[data-squish="true"]:enabled:hover {
+    scale: var(--switch-hover);
+  }
+
+  .track[data-squish="true"]:enabled:active {
+    scale: 0.98 0.9;
+  }
+
+  .track[data-squish="true"]:enabled:active .thumb {
+    scale: var(--switch-stretch) 0.86;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track, .thumb, .thumbPosition { transition: none; }
+}

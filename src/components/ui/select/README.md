@@ -48,12 +48,17 @@ export default function SelectDemo() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `title` | `string` | — | The initial placeholder string written inside the box trigger button before any choice has been highlighted. |
+| `value` | `string` | — | Controls the selected option. |
+| `onValueChange` | `(value: string) => void` | — | Receives the new option value. |
+| `pressAnimation` | `boolean` | `true` | Adds a squish and rebound to the trigger when pressed. |
+| `id` | `string` | — | ID of the trigger, for associating an external label. |
+| `SelectItem.value` | `string` | Item text | The value returned when the item is selected. |
 | `SelectGroup.title` | `string` | — | The category header title text drawn in tiny capital letters to group and describe a nested sub-cluster of choices. |
 | `SelectGroup.showDivider` | `boolean` | `false` | When turned on, draws a thin horizontal divider line underneath that specific section block to separate it from following rows. |
 
 ## Accessibility
 
-Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
+Use the arrow keys to open the list and move between options, Enter or Space to select, and Escape to close. The trigger respects reduced motion. Set `pressAnimation={false}` to turn off its squish.
 
 ## Dependencies
 

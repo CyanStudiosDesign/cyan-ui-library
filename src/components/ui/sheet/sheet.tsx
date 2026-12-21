@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, createContext, useContext } from "react";
+import React, { useState, createContext, useContext, useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -51,10 +52,18 @@ const sideStyles: Record<SheetSide, { structural: string; openState: string; clo
 export type SheetProps = {
   children: React.ReactNode;
   side?: SheetSide;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
-export const Sheet = ({ children, side = "right" }: SheetProps) => {
-  const [open, setOpen] = useState(false);
+export const Sheet = ({ children, side = "right", open: controlledOpen, onOpenChange }: SheetProps) => {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+
+  function setOpen(next: boolean) {
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  }
 
   return (
     <SheetContext.Provider value={{ open, setOpen, side }}>
@@ -71,10 +80,13 @@ export interface SheetTriggerProps extends React.ButtonHTMLAttributes<HTMLButton
 }
 
 export const SheetTrigger = ({ children, className, ...props }: SheetTriggerProps) => {
-  const { setOpen } = useSheetContext();
+  const { open, setOpen } = useSheetContext();
 
   return (
     <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-expanded={open}
       onClick={() => setOpen(true)}
       className={cn("bg-primary text-fg-inverse px-4 py-2 rounded-md", className)}
       {...props}
@@ -91,40 +103,98 @@ export interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> 
   children: React.ReactNode;
 }
 
-export const SheetContent = ({ children, className, ...props }: SheetContentProps) => {
+const subscribe = () => () => {};
+
+export const SheetContent = ({ children, className, onKeyDown, ...props }: SheetContentProps) => {
   const { open, setOpen, side } = useSheetContext();
   const currentSide = sideStyles[side];
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const panel = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
-  return (
+  useEffect(() => {
+    if (!open || !mounted) return;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButton.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
+  }, [open, mounted]);
+
+  if (!mounted) return null;
+
+  return createPortal(
     <>
-      
       <div
+        aria-hidden="true"
         onClick={() => setOpen(false)}
         className={cn(
-          "fixed inset-0 z-40 bg-black/50 transition-opacity duration-200",
+          "fixed inset-0 z-[calc(var(--z-modal)_-_1)] bg-overlay transition-opacity duration-200 motion-reduce:transition-none",
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       />
 
       <div
+        ref={panel}
+        role="dialog"
+        aria-label={props["aria-labelledby"] ? undefined : "Sheet"}
+        aria-modal={open || undefined}
+        aria-hidden={!open}
+        inert={!open}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (event.defaultPrevented) return;
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+          } else if (event.key === "Tab") {
+            const focusable = [...(panel.current?.querySelectorAll<HTMLElement>(
+              'a[href], button, input, select, textarea, [tabindex]',
+            ) ?? [])].filter((element) => element.tabIndex >= 0
+              && !element.matches(":disabled")
+              && !element.closest("[inert]")
+              && element.getClientRects().length > 0);
+            const first = focusable[0];
+            const last = focusable.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }
+        }}
         className={cn(
-          "fixed z-50 bg-surface border-border shadow-md p-4 transition-transform duration-300 ease-out flex flex-col",
+          "fixed z-[var(--z-modal)] bg-surface border-border shadow-md p-4 transition-transform flex flex-col motion-reduce:transition-none",
           currentSide.structural,
           open ? currentSide.openState : currentSide.closedState,
+          open
+            ? "duration-[420ms] ease-[linear(0,.42_16%,.83_33%,1.035_56%,.99_78%,1)]"
+            : "duration-[210ms] ease-in",
           className
         )}
         {...props}
       >
         <button
+          ref={closeButton}
+          type="button"
+          aria-label="Close sheet"
           onClick={() => setOpen(false)}
-          className="ml-auto flex text-fg-muted hover:text-foreground transition-colors cursor-pointer"
+          className="focus-ring-visible ml-auto grid size-9 shrink-0 place-items-center rounded-radius text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
         >
           <X size={20} />
         </button>
 
-        <div className="flex-1 mt-4 overflow-y-auto">{children}</div>
+        <div className="mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
       </div>
-    </>
+    </>,
+    document.body,
   );
 };
 

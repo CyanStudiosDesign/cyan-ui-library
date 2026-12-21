@@ -72,6 +72,7 @@ const ToastVisibility = () => {
             toastDescription={toast.description}
             actionLabel="Undo"
             stackIndex={index}
+            onDismiss={() => setToasts((current) => current.filter((item) => item.id !== toast.id))}
             onAction={() =>
               setToasts((currentToasts) =>
                 currentToasts.filter((item) => item.id !== toast.id),

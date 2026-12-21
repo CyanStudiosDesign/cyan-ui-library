@@ -1,0 +1,52 @@
+import type { ComponentDoc } from "@/registry/types";
+
+const importCode = "import { Slider } from \"@/components/ui/slider\";";
+const exampleCode = "<Slider ariaLabel=\"Volume\" defaultValue={54} showValue />";
+
+export const sliderDoc: ComponentDoc = {
+  slug: "slider",
+  title: "Slider",
+  description: "Drag across a track of bars. Faster movement lifts a taller wake, which settles as you slow down.",
+  installation: {
+    manual: [
+      "Copy src/components/ui/slider into your project.",
+      "Use the Cyan theme tokens from src/app/globals.css.",
+    ],
+  },
+  usage: { importCode, exampleCode },
+  examples: [
+    {
+      id: "volume",
+      title: "Volume",
+      description: "Try dragging slowly, then flicking across the track. The slider also responds to the arrow keys.",
+      previewKey: "slider-default",
+      code: exampleCode,
+    },
+  ],
+  props: [
+    { name: "value", type: "number", defaultValue: "—", description: "Controlled value." },
+    { name: "defaultValue", type: "number", defaultValue: "50", description: "Initial uncontrolled value." },
+    { name: "onChange", type: "(value: number) => void", defaultValue: "—", description: "Called on each new snapped value from pointer or keyboard input." },
+    { name: "min", type: "number", defaultValue: "0", description: "Lowest value." },
+    { name: "max", type: "number", defaultValue: "100", description: "Upper limit for the snapping grid." },
+    { name: "step", type: "number", defaultValue: "1", description: "Snapping increment. Larger steps pulse the wake at each notch." },
+    { name: "bars", type: "number", defaultValue: "32", description: "Number of bars in the track." },
+    { name: "height", type: "number", defaultValue: "56", description: "Maximum bar height in pixels." },
+    { name: "restHeight", type: "number", defaultValue: "12", description: "Resting bar height in pixels." },
+    { name: "gap", type: "number", defaultValue: "4", description: "Gap between bars in pixels, reduced when space is tight." },
+    { name: "fillColor", type: "string", defaultValue: "var(--color-fg)", description: "Color of lit bars." },
+    { name: "trackColor", type: "string", defaultValue: "var(--color-border)", description: "Color of unlit bars." },
+    { name: "crestColor", type: "string", defaultValue: "\"\"", description: "Optional tint that blends into the raised bars as they lift." },
+    { name: "sensitivity", type: "number", defaultValue: "1", description: "How strongly drag speed raises the wake." },
+    { name: "reach", type: "number", defaultValue: "6", description: "Half-width of the wake at full speed, in bars." },
+    { name: "skew", type: "number", defaultValue: "0.6", description: "Makes the wake wider behind the drag. Zero is symmetric." },
+    { name: "glide", type: "number", defaultValue: "0.3", description: "How long the fill takes to settle, in seconds." },
+    { name: "smoothing", type: "number", defaultValue: "100", description: "Velocity smoothing in milliseconds." },
+    { name: "showValue", type: "boolean", defaultValue: "false", description: "Shows a fixed-width readout beside the track." },
+    { name: "formatValue", type: "(value: number) => string", defaultValue: "—", description: "Formats the readout and the value announced to assistive technology." },
+    { name: "disabled", type: "boolean", defaultValue: "false", description: "Dims the slider and disables interaction." },
+    { name: "ariaLabel", type: "string", defaultValue: "\"Value\"", description: "Accessible name for the slider." },
+    { name: "className", type: "string", defaultValue: "\"\"", description: "Classes applied to the slider root." },
+    { name: "id", type: "string", defaultValue: "—", description: "ID of the range input, for associating an external label." },
+  ],
+};

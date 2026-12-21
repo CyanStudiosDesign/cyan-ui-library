@@ -23,7 +23,7 @@ export interface ComponentDoc {
   title: string;
   description: string;
   installation: {
-    command: string;
+    command?: string;
     manual?: string[];
   };
   usage: {

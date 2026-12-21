@@ -1,4 +1,4 @@
-import { componentCategories } from "./categories";
+import { componentCategories, getComponentCategory } from "./categories";
 import { componentDocs } from "./components";
 
 export type NavigationIcon =
@@ -89,6 +89,22 @@ export const docsNavigation: NavigationSection[] = [
       (item) => !blockSlugs.has(getSlug(item.href)),
     ),
   },
+];
+
+const docsCategoryLabels = {
+  inputs: "Inputs",
+  navigation: "Navigation",
+  feedback: "Feedback",
+  layout: "Layout",
+  display: "Display",
+} as const;
+
+export const branchedDocsNavigation: NavigationSection[] = [
+  ...docsNavigation.filter(({ title }) => title !== "Components"),
+  ...Object.entries(docsCategoryLabels).map(([category, title]) => ({
+    title,
+    items: componentLinks.filter(({ href }) => getComponentCategory(getSlug(href)) === category),
+  })).filter(({ items }) => items.length > 0),
 ];
 
 function getSlug(href: string) {

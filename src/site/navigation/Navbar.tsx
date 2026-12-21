@@ -10,19 +10,36 @@ import SearchCommand, {
 } from "@/components/ui/search-command";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import GooeyNav from "@/site/navigation/gooey-nav";
-import type { NavigationItem } from "@/registry/navigation";
+import type { NavigationItem, NavigationSection } from "@/registry/navigation";
+import { MobileDocsNavigation } from "@/site/docs/components/DocsNavigation";
 
 function CyanMark() {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 32 32"
-      className="h-8 w-8 shrink-0"
+      className="size-9 shrink-0"
       fill="none"
     >
+      <circle cx="16" cy="16" r="16" fill="#17171a" />
       <path
-        d="M3 3h9v7H8v4H3V3Zm17 0h9v11h-5v4h-9v-7h5V3ZM3 22h5v-4h9v7h-5v4H3v-7Zm17 0h4v-4h5v11h-9v-7Z"
-        fill="currentColor"
+        d="M19.27 2.90a13.5 13.5 0 0 1 9.83 9.83"
+        stroke="#fff"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M29.10 19.27a13.5 13.5 0 0 1-9.83 9.83M12.73 29.10a13.5 13.5 0 0 1-9.83-9.83M2.90 12.73a13.5 13.5 0 0 1 9.83-9.83"
+        stroke="#4c4c53"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11.8 8.8v12l3.2-2.9 2.5 5.1 2.2-1.1-2.5-5 4.3-.1Z"
+        fill="#fff"
+        stroke="#070709"
+        strokeWidth="0.85"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -64,6 +81,15 @@ function MenuIcon() {
 const navigation = [
   { label: "Documentation", href: "/docs/introduction" },
   { label: "Components", href: "/components" },
+];
+
+const searchJumps: SearchCommandItem[] = [
+  { id: "jump-library", label: "Component library", href: "/docs/components", icon: <Boxes className="size-4" /> },
+  { id: "jump-start", label: "Installation", href: "/docs/installation", icon: <BookOpen className="size-4" /> },
+  { id: "jump-text", label: "Text animations", href: "/docs/text/split-text", icon: <Type className="size-4" /> },
+  { id: "jump-motion", label: "Animations", href: "/docs/animate/counter", icon: <Sparkles className="size-4" /> },
+  { id: "jump-theme", label: "Theming", href: "/docs/theming", icon: <Box className="size-4" /> },
+  { id: "jump-cli", label: "CLI", href: "/docs/cli", icon: <Search className="size-4" /> },
 ];
 
 function createSearchItems(
@@ -149,11 +175,13 @@ function createSearchItems(
 type NavbarProps = {
   componentLinks: NavigationItem[];
   sectionLinks: NavigationItem[];
+  docsSections: NavigationSection[];
 };
 
 export default function Navbar({
   componentLinks,
   sectionLinks,
+  docsSections,
 }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -215,6 +243,7 @@ export default function Navbar({
         <div className="ml-auto">
           <SearchCommand
             items={searchItems}
+            jumpItems={searchJumps}
             shortcut="/"
             triggerLabel="Search documentation"
             onSelect={(item) => {
@@ -247,6 +276,11 @@ export default function Navbar({
           <span>Star Us</span>
         </a>
 
+        {pathname === "/docs" || pathname.startsWith("/docs/") ? (
+          <div className="ml-2 xl:hidden">
+            <MobileDocsNavigation sections={docsSections} />
+          </div>
+        ) : (
         <div className="ml-2 lg:hidden">
           <details className="group relative">
             <summary
@@ -279,6 +313,7 @@ export default function Navbar({
             </div>
           </details>
         </div>
+        )}
       </div>
     </header>
   );

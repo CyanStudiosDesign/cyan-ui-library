@@ -2,13 +2,14 @@ export type RegistryDependencyMetadata = {
   sourceFiles: readonly string[];
   components: readonly string[];
   providers: readonly string[];
-  utilities: readonly ("cn" | "motion")[];
+  utilities: readonly ("cn" | "motion" | "glassLight")[];
   packages: readonly string[];
   peerDependencies: readonly string[];
 };
 
 export const utilitySourceFiles = {
   cn: ["src/lib/cn.ts"],
+  glassLight: ["src/lib/glass-light.ts", "src/lib/GlassLight.module.css"],
   motion: [
     "src/motion/index.ts",
     "src/motion/types.ts",
@@ -19,6 +20,14 @@ export const utilitySourceFiles = {
 } as const;
 
 export const componentDependencies = {
+  "action-button": {
+    sourceFiles: ["src/components/ui/action-button/ActionButton.tsx", "src/components/ui/action-button/ActionSweep.ts", "src/components/ui/action-button/ActionButton.module.css", "src/components/ui/action-button/index.ts"],
+    components: [],
+    providers: [],
+    utilities: ["glassLight"],
+    packages: [],
+    peerDependencies: ["react", "tailwindcss"],
+  },
   "accordion": {
     sourceFiles: ["src/components/ui/accordion/Accordion.tsx", "src/components/ui/accordion/AccordionContent.tsx", "src/components/ui/accordion/AccordionItem.tsx", "src/components/ui/accordion/AccordionTrigger.tsx", "src/components/ui/accordion/index.ts"],
     components: [],
@@ -108,7 +117,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "checkbox": {
-    sourceFiles: ["src/components/ui/checkbox/Checkbox.tsx", "src/components/ui/checkbox/index.ts"],
+    sourceFiles: ["src/components/ui/checkbox/CheckBox.tsx", "src/components/ui/checkbox/Checkbox.module.css", "src/components/ui/checkbox/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -188,7 +197,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "dropdown-menu": {
-    sourceFiles: ["src/components/ui/dropdown-menu/DropdownMenu.tsx", "src/components/ui/dropdown-menu/index.ts"],
+    sourceFiles: ["src/components/ui/dropdown-menu/DropDownMenu.tsx", "src/components/ui/dropdown-menu/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -204,7 +213,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "field-label": {
-    sourceFiles: ["src/components/ui/field-label/FieldLabel.tsx", "src/components/ui/field-label/index.ts"],
+    sourceFiles: ["src/components/ui/field-label/Fieldlabel.tsx", "src/components/ui/field-label/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -220,7 +229,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "input-group": {
-    sourceFiles: ["src/components/ui/input-group/InputGroup.tsx", "src/components/ui/input-group/index.ts"],
+    sourceFiles: ["src/components/ui/input-group/Inputgroup.tsx", "src/components/ui/input-group/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -250,6 +259,26 @@ export const componentDependencies = {
     utilities: [],
     packages: [],
     peerDependencies: ["react", "tailwindcss"],
+  },
+  "branched-menu": {
+    sourceFiles: [
+      "src/components/ui/branched-menu/BranchedMenu.tsx",
+      "src/components/ui/branched-menu/BranchedMenu.module.css",
+      "src/components/ui/branched-menu/index.ts",
+    ],
+    components: [],
+    providers: [],
+    utilities: [],
+    packages: [],
+    peerDependencies: ["react"],
+  },
+  "on-this-page": {
+    sourceFiles: ["src/components/ui/on-this-page/OnThisPage.tsx", "src/components/ui/on-this-page/OnThisPage.module.css", "src/components/ui/on-this-page/index.ts"],
+    components: [],
+    providers: [],
+    utilities: [],
+    packages: [],
+    peerDependencies: ["react"],
   },
   "navigation-menu": {
     sourceFiles: ["src/components/ui/navigation-menu/NavigationMenu.tsx", "src/components/ui/navigation-menu/NavigationMenuData.ts", "src/components/ui/navigation-menu/index.ts"],
@@ -348,7 +377,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "sheet": {
-    sourceFiles: ["src/components/ui/sheet/Sheet.tsx", "src/components/ui/sheet/index.ts"],
+    sourceFiles: ["src/components/ui/sheet/sheet.tsx", "src/components/ui/sheet/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -371,8 +400,20 @@ export const componentDependencies = {
     packages: [],
     peerDependencies: ["react", "tailwindcss"],
   },
+  "slider": {
+    sourceFiles: [
+      "src/components/ui/slider/Slider.tsx",
+      "src/components/ui/slider/Slider.module.css",
+      "src/components/ui/slider/index.ts",
+    ],
+    components: [],
+    providers: [],
+    utilities: [],
+    packages: [],
+    peerDependencies: ["react"],
+  },
   "skeleton": {
-    sourceFiles: ["src/components/ui/skeleton/Skeleton.tsx", "src/components/ui/skeleton/index.ts"],
+    sourceFiles: ["src/components/ui/skeleton/skeleton.tsx", "src/components/ui/skeleton/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -387,16 +428,28 @@ export const componentDependencies = {
     packages: [],
     peerDependencies: ["react", "tailwindcss"],
   },
+  "key-reveal": {
+    sourceFiles: [
+      "src/components/ui/key-reveal/KeyReveal.tsx",
+      "src/components/ui/key-reveal/KeyReveal.module.css",
+      "src/components/ui/key-reveal/index.ts",
+    ],
+    components: ["split-text", "tooltip"],
+    providers: [],
+    utilities: [],
+    packages: [],
+    peerDependencies: ["react"],
+  },
   "split-text": {
     sourceFiles: ["src/components/text/split-text/SplitText.module.css", "src/components/text/split-text/SplitText.tsx", "src/components/text/split-text/index.ts"],
     components: [],
     providers: [],
-    utilities: ["cn", "motion"],
-    packages: ["clsx", "tailwind-merge"],
-    peerDependencies: ["react", "tailwindcss"],
+    utilities: ["motion"],
+    packages: [],
+    peerDependencies: ["react"],
   },
   "switch": {
-    sourceFiles: ["src/components/ui/switch/Switch.tsx", "src/components/ui/switch/index.ts"],
+    sourceFiles: ["src/components/ui/switch/Switch.tsx", "src/components/ui/switch/Switch.module.css", "src/components/ui/switch/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -419,6 +472,22 @@ export const componentDependencies = {
     packages: ["clsx", "tailwind-merge"],
     peerDependencies: ["react", "tailwindcss"],
   },
+  "glass-button": {
+    sourceFiles: ["src/components/blocks/glass-button/GlassButton.tsx", "src/components/blocks/glass-button/GlassDemo.tsx", "src/components/blocks/glass-button/index.ts"],
+    components: [],
+    providers: [],
+    utilities: ["glassLight"],
+    packages: [],
+    peerDependencies: ["react", "tailwindcss"],
+  },
+  "terminal-play": {
+    sourceFiles: ["src/components/blocks/terminal-play/TerminalPlay.tsx", "src/components/blocks/terminal-play/index.ts"],
+    components: [],
+    providers: [],
+    utilities: [],
+    packages: [],
+    peerDependencies: ["react", "tailwindcss"],
+  },
   "terminal-code": {
     sourceFiles: ["src/components/blocks/terminal-code/TerminalCode.tsx", "src/components/blocks/terminal-code/index.ts"],
     components: [],
@@ -428,7 +497,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "text-area": {
-    sourceFiles: ["src/components/ui/text-area/TextArea.tsx", "src/components/ui/text-area/index.ts"],
+    sourceFiles: ["src/components/ui/text-area/Textarea.tsx", "src/components/ui/text-area/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],
@@ -476,7 +545,7 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "tooltip": {
-    sourceFiles: ["src/components/ui/tooltip/Tooltip.tsx", "src/components/ui/tooltip/index.ts"],
+    sourceFiles: ["src/components/ui/tooltip/tooltip.tsx", "src/components/ui/tooltip/index.ts"],
     components: [],
     providers: [],
     utilities: ["cn"],

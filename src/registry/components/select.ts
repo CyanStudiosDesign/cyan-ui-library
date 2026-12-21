@@ -142,6 +142,33 @@ export default function SelectFrameworksDemo() {
       description: "The initial placeholder string written inside the box trigger button before any choice has been highlighted.",
     },
     {
+      name: "value",
+      type: "string",
+      description: "Controls the selected option.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Receives the new option value.",
+    },
+    {
+      name: "pressAnimation",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Squishes the trigger on press and lets it rebound on release. Pass false to turn it off.",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "ID of the trigger, for associating an external label.",
+    },
+    {
+      name: "SelectItem.value",
+      type: "string",
+      defaultValue: "Item text",
+      description: "The value returned when the item is selected.",
+    },
+    {
       name: "SelectGroup.title",
       type: "string",
       description: "The category header title text drawn in tiny capital letters to group and describe a nested sub-cluster of choices.",

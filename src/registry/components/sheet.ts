@@ -243,6 +243,8 @@ export default function SheetProfileDemo() {
   ],
 
   props: [
+    { name: "open", type: "boolean", description: "Controls whether the sheet is open." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Receives open and close requests from the trigger, close button, backdrop, and Escape key." },
     {
       name: "side",
       type: '"top" | "bottom" | "left" | "right"',

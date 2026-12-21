@@ -87,6 +87,7 @@ export default function ToastControlledDemo() {
           toastMessage="Event has been created"
           toastDescription="Sunday, December 03, 2023 at 9:00 AM"
           actionLabel="Undo"
+          onDismiss={() => setShowToast(false)}
           onAction={() => setShowToast(false)}
         />
       )}
@@ -97,6 +98,8 @@ export default function ToastControlledDemo() {
   ],
 
   props: [
+    {name: "swipeToDismiss",type: "boolean",defaultValue: "true",description: "Allows the leading toast to dismiss with a sideways or upward swipe, or Escape."},
+    {name: "onDismiss",type: "() => void",description: "Runs after the swipe exit. Remove that toast from your queue here."},
     {
       name: "Toast.toastMessage",
       type: "string",

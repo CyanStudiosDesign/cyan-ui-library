@@ -61,6 +61,12 @@ const props = [
       "Controls whether characters, words, or newline-delimited lines are animated.",
   },
   {
+    name: "characterLayout",
+    type: '"words" | "flat"',
+    defaultValue: '"words"',
+    description: 'With splitType="chars", flat layout lets a parent flex or grid container position individual characters, including spaces.',
+  },
+  {
     name: "mode",
     type: '"chars" | "words" | "lines"',
     defaultValue: "undefined",
@@ -188,8 +194,8 @@ export default function SplitTextPage() {
               <CodeBlock code="cyan add split-text" language="terminal" />
               <Text variant="muted">
                 Copy `components/text/split-text` into your project. The
-                component uses CSS modules and the shared `cn` helper from
-                `@/lib/cn`.
+                component uses CSS modules and the shared motion helpers from
+                `@/motion`.
               </Text>
             </section>
 

@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Search, X } from "lucide-react";
+import { ChevronRight, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export type SearchCommandItem = {
@@ -24,6 +24,7 @@ export type SearchCommandItem = {
 
 export type SearchCommandProps = {
   items: SearchCommandItem[];
+  jumpItems?: SearchCommandItem[];
   onSelect?: (item: SearchCommandItem) => void;
   placeholder?: string;
   emptyMessage?: string;
@@ -53,6 +54,7 @@ function searchableValue(item: SearchCommandItem) {
 
 export function SearchCommand({
   items,
+  jumpItems,
   onSelect,
   placeholder = "Search documentation...",
   emptyMessage = "No results found.",
@@ -67,17 +69,19 @@ export function SearchCommand({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const showJumps = !query.trim() && Boolean(jumpItems?.length);
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
-    if (!normalizedQuery) return items;
+    if (!normalizedQuery) return jumpItems?.length ? jumpItems : items;
 
     return items.filter((item) =>
       searchableValue(item).includes(normalizedQuery),
     );
-  }, [items, query]);
+  }, [items, jumpItems, query]);
 
   const groupedItems = useMemo(() => {
     const groups = new Map<string, SearchCommandItem[]>();
@@ -87,6 +91,8 @@ export function SearchCommand({
     }
     return [...groups.entries()];
   }, [filteredItems]);
+  const results = useMemo(() => groupedItems.flatMap(([, groupItems]) => groupItems), [groupedItems]);
+  const resultIndexes = useMemo(() => new Map(results.map(({ id }, index) => [id, index])), [results]);
 
   function close() {
     setOpen(false);
@@ -128,12 +134,14 @@ export function SearchCommand({
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
+    const triggerButton = triggerRef.current;
     document.body.style.overflow = "hidden";
     const focusFrame = window.requestAnimationFrame(() => inputRef.current?.focus());
 
     return () => {
       window.cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previousOverflow;
+      triggerButton?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -167,17 +175,16 @@ export function SearchCommand({
       );
     }
 
-    if (event.key === "Enter" && filteredItems[activeIndex]) {
+    if (event.key === "Enter" && results[activeIndex]) {
       event.preventDefault();
-      selectItem(filteredItems[activeIndex]);
+      selectItem(results[activeIndex]);
     }
   }
-
-  let itemIndex = 0;
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
@@ -185,6 +192,8 @@ export function SearchCommand({
           triggerClassName,
         )}
         aria-label={`Open ${triggerLabel}`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
       >
         {trigger ?? (
           <>
@@ -202,7 +211,7 @@ export function SearchCommand({
       {open ? (
         <div
           className={cn(
-            "fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-4 pt-[16vh] backdrop-blur-md",
+            "fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-3 pt-[12dvh] backdrop-blur-sm sm:px-6 sm:pt-[16dvh]",
             overlayClassName,
           )}
           onMouseDown={(event) => {
@@ -214,13 +223,31 @@ export function SearchCommand({
             role="dialog"
             aria-modal="true"
             aria-label={triggerLabel}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && !event.defaultPrevented) {
+                event.preventDefault();
+                close();
+              }
+              if (event.key !== "Tab") return;
+              const focusable = panelRef.current?.querySelectorAll<HTMLElement>('input, button:not([tabindex="-1"])');
+              if (!focusable?.length) return;
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+              }
+            }}
             className={cn(
-              "w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-black/50",
+              "w-full max-w-2xl overflow-hidden rounded-[calc(var(--radius)+0.5rem)] border border-border bg-surface p-2 shadow-2xl shadow-black/40 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-[.98] duration-150",
               panelClassName,
             )}
           >
-            <div className="flex h-16 items-center gap-3 border-b border-border px-4 sm:px-5">
-              <Search aria-hidden="true" className="size-5 shrink-0 text-fg-subtle" />
+            <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
+              <Search aria-hidden="true" className="size-5 shrink-0 text-fg-muted" />
               <input
                 ref={inputRef}
                 value={query}
@@ -230,10 +257,14 @@ export function SearchCommand({
                 }}
                 onKeyDown={handleInputKeyDown}
                 placeholder={placeholder}
+                role="combobox"
+                aria-label={triggerLabel}
+                aria-expanded="true"
+                aria-autocomplete="list"
                 aria-controls={listId}
                 aria-activedescendant={
-                  filteredItems[activeIndex]
-                    ? `${listId}-${filteredItems[activeIndex].id}`
+                  results[activeIndex]
+                    ? `${listId}-${results[activeIndex].id}`
                     : undefined
                 }
                 className="min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle"
@@ -241,7 +272,7 @@ export function SearchCommand({
               <button
                 type="button"
                 onClick={close}
-                className="flex h-8 items-center gap-1 rounded-lg border border-border bg-canvas px-2 font-mono text-[0.65rem] text-fg-subtle transition-colors hover:text-fg"
+                className="focus-ring-visible flex size-8 items-center justify-center rounded-md bg-subtle font-mono text-xs text-fg-muted transition-colors hover:text-fg sm:w-auto sm:px-2"
                 aria-label="Close search"
               >
                 <span className="hidden sm:inline">esc</span>
@@ -253,16 +284,17 @@ export function SearchCommand({
               id={listId}
               role="listbox"
               aria-label="Search results"
-              className="no-scrollbar max-h-[min(25rem,55vh)] overflow-y-auto p-2"
+              className="max-h-[min(23rem,58dvh)] overflow-y-auto overscroll-contain rounded-radius border border-border bg-canvas p-2 sm:p-3"
             >
               {filteredItems.length ? (
                 groupedItems.map(([group, groupItems]) => (
-                  <section key={group} className="py-1">
-                    <h2 className="px-3 py-2 text-[0.65rem] font-semibold tracking-[0.14em] text-fg-subtle uppercase">
-                      {group}
+                  <section key={group} role="group" aria-label={showJumps ? "Jump to" : group} className="py-1">
+                    <h2 className="px-2 pb-2 pt-1 text-xs font-medium text-fg-muted">
+                      {showJumps ? "Jump to" : group}
                     </h2>
+                    <div className={cn("grid gap-1", showJumps && "sm:grid-cols-2 sm:gap-2")}>
                     {groupItems.map((item) => {
-                      const currentIndex = itemIndex++;
+                      const currentIndex = resultIndexes.get(item.id);
                       const active = currentIndex === activeIndex;
 
                       return (
@@ -271,19 +303,22 @@ export function SearchCommand({
                           id={`${listId}-${item.id}`}
                           type="button"
                           role="option"
+                          tabIndex={-1}
                           aria-selected={active}
                           data-search-index={currentIndex}
-                          onMouseEnter={() => setActiveIndex(currentIndex)}
+                          onMouseEnter={() => {
+                            if (currentIndex !== undefined) setActiveIndex(currentIndex);
+                          }}
                           onClick={() => selectItem(item)}
                           className={cn(
-                            "flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors",
+                            "flex min-w-0 w-full items-center gap-3 rounded-radius px-2.5 py-2 text-left transition-colors sm:px-3",
                             active
-                              ? "bg-secondary/10 text-fg"
-                              : "text-fg-muted hover:bg-subtle hover:text-fg",
+                              ? "bg-subtle text-fg"
+                              : "text-fg",
                           )}
                         >
                           {item.icon ? (
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-canvas text-fg-muted">
+                            <span className={cn("grid size-9 shrink-0 place-items-center rounded-md text-fg-muted", active ? "bg-surface text-fg" : "bg-subtle")}>
                               {item.icon}
                             </span>
                           ) : null}
@@ -297,14 +332,13 @@ export function SearchCommand({
                               </span>
                             ) : null}
                           </span>
-                          {item.href ? (
-                            <span className="hidden max-w-40 truncate font-mono text-[0.65rem] text-fg-subtle sm:block">
-                              {item.href}
-                            </span>
+                          {item.href && active ? (
+                            <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
                           ) : null}
                         </button>
                       );
                     })}
+                    </div>
                   </section>
                 ))
               ) : (
@@ -314,10 +348,10 @@ export function SearchCommand({
               )}
             </div>
 
-            <div className="hidden items-center gap-4 border-t border-border px-5 py-2.5 text-[0.65rem] text-fg-subtle sm:flex">
-              <span>↑↓ Navigate</span>
-              <span>↵ Open</span>
-              <span className="ml-auto">esc Close</span>
+            <div className="hidden items-center gap-4 px-3 pt-3 pb-1 text-xs text-fg-muted sm:flex">
+              <span><kbd className="rounded-sm bg-subtle px-1.5 py-0.5">↑ ↓</kbd> Navigate</span>
+              <span><kbd className="rounded-sm bg-subtle px-1.5 py-0.5">↵</kbd> Open</span>
+              <span className="ml-auto">{showJumps ? "Quick links" : `${results.length} results`}</span>
             </div>
           </div>
         </div>

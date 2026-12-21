@@ -386,6 +386,26 @@ const InputVariantsPreview = lazy(() =>
   import("./previews/input-group/InputGroupPreview").then((module) => ({ default: module.InputVariantsPreview })),
 );
 
+const GlassButtonPreview = lazy(() =>
+  import("./previews/glass-button/GlassButtonPreview").then((module) => ({ default: module.GlassButtonPreview })),
+);
+
+const TerminalPlayDefaultPreview = lazy(() =>
+  import("./previews/terminal-play/TerminalPlayPreview").then((module) => ({ default: module.TerminalPlayDefaultPreview })),
+);
+
+const ActionButtonDefaultPreview = lazy(() =>
+  import("./previews/action-button/ActionButtonPreview").then((module) => ({ default: module.ActionButtonDefaultPreview })),
+);
+
+const BranchedMenuDefaultPreview = lazy(() =>
+  import("./previews/branched-menu/BranchedMenuPreview").then((module) => ({ default: module.BranchedMenuDefaultPreview })),
+);
+
+const KeyRevealTogglePreview = lazy(() =>
+  import("./previews/key-reveal/KeyRevealPreview").then((module) => ({ default: module.KeyRevealTogglePreview })),
+);
+
 const InputNumberHorizontalPreview = lazy(() =>
   import("./previews/input-number/InputNumberPreview").then((module) => ({ default: module.InputNumberHorizontalPreview })),
 );
@@ -484,6 +504,10 @@ const RangeSliderSinglePreview = lazy(() =>
 
 const RangeSliderVariantsPreview = lazy(() =>
   import("./previews/range-slider/RangeSliderPreview").then((module) => ({ default: module.RangeSliderVariantsPreview })),
+);
+
+const SliderPreview = lazy(() =>
+  import("./previews/slider/SliderPreview").then((module) => ({ default: module.SliderPreview })),
 );
 
 const RatingInteractivePreview = lazy(() =>
@@ -774,6 +798,10 @@ const ToastControlledPreview = lazy(() =>
   import("./previews/toast/ToastPreview").then((module) => ({ default: module.ToastControlledPreview })),
 );
 
+const OnThisPageDefaultPreview = lazy(() =>
+  import("./previews/on-this-page/OnThisPagePreview").then((module) => ({ default: module.OnThisPageDefaultPreview })),
+);
+
 const ToastUncontrolledPreview = lazy(() =>
   import("./previews/toast/ToastPreview").then((module) => ({ default: module.ToastUncontrolledPreview })),
 );
@@ -977,6 +1005,13 @@ export const previewMap: Record<string, PreviewComponent> = {
   "input-variants": InputVariantsPreview,
   "input-sizes-states": InputSizesStatesPreview,
 
+  // Key Reveal
+  "key-reveal-toggle": KeyRevealTogglePreview,
+  "glass-button-default": GlassButtonPreview,
+  "terminal-play-default": TerminalPlayDefaultPreview,
+  "action-button-default": ActionButtonDefaultPreview,
+  "branched-menu-default": BranchedMenuDefaultPreview,
+
   // Input Number
   "input-number-horizontal": InputNumberHorizontalPreview,
   "input-number-variants": InputNumberVariantsPreview,
@@ -1008,6 +1043,7 @@ export const previewMap: Record<string, PreviewComponent> = {
   "password-indicators": PasswordIndicatorsPreview,
 
   // Toast
+  "on-this-page-default": OnThisPageDefaultPreview,
   "toast-uncontrolled": ToastUncontrolledPreview,
   "toast-controlled": ToastControlledPreview,
 
@@ -1031,6 +1067,7 @@ export const previewMap: Record<string, PreviewComponent> = {
   "slider-dual": RangeSliderDualPreview,
   "slider-controlled": RangeSliderControlledPreview,
   "slider-variants": RangeSliderVariantsPreview,
+  "slider-default": SliderPreview,
 
   // Rating
   "rating-interactive": RatingInteractivePreview,

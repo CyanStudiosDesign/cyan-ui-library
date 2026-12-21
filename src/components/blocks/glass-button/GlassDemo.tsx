@@ -1,31 +1,21 @@
 "use client";
 
-import { GlassButton } from "./GlassButton";
+import { useState } from "react";
+import { GlassButton, type GlassButtonProps } from "./GlassButton";
 
-export default function GlassDemo() {
+type GlassDemoProps = Pick<GlassButtonProps, "size" | "material" | "pull" | "tempo">;
+
+export default function GlassDemo({ material = "clear", ...props }: GlassDemoProps = {}) {
+  const [saved, setSaved] = useState(false);
   return (
-    <div
-      className="
-      min-h-screen
-      flex
-      items-center
-      justify-center
-      gap-6
-      bg-gradient-to-br
-      from-cyan-500
-      via-violet-600
-      to-pink-500
-      p-10
-    "
-    >
-      <GlassButton>hiiii</GlassButton>
-
-      <GlassButton>
-        hahaha
-      </GlassButton>
-
-      <GlassButton>
-      hehehehehehe
+    <div className="grid min-h-52 w-full max-w-md place-items-center rounded-radius border border-border bg-linear-to-br from-[#081524] via-[#265779] to-[#152735] p-6">
+      <GlassButton
+        {...props}
+        material={material}
+        className={material === "tinted" ? "bg-primary text-primary-fg" : undefined}
+        onClick={() => setSaved((current) => !current)}
+      >
+        {saved ? "Saved" : "Save changes"}
       </GlassButton>
     </div>
   );

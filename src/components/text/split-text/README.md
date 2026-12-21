@@ -28,15 +28,19 @@ export function Example() {
 
 The public prop contract is exported as `SplitTextProps` when the component accepts props. Provider hooks and compound subcomponents are exported from the same directory barrel.
 
+With `splitType="chars"`, use `characterLayout="flat"` to lay out each
+character, including spaces, as an individual item in a parent grid or flex
+container. The default `"words"` layout groups characters by word.
+
 ## Accessibility
 
 Respect `prefers-reduced-motion` for non-essential animation. Keep the final content readable when animation is disabled, and avoid using motion as the only way to communicate state.
 
 ## Dependencies
 
-- Shared utilities: `cn`, `motion`
-- Runtime packages: `clsx`, `tailwind-merge`
-- Peer requirements: `react`, `tailwindcss`
+- Shared utilities: `motion`
+- Runtime packages: none
+- Peer requirements: `react`
 - Source files: `SplitText.module.css`, `SplitText.tsx`, `index.ts`
 
 ## Examples

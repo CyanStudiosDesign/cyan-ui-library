@@ -47,6 +47,18 @@ export default function CheckboxDemo() {
 | `disabled` | `boolean` | `false` | Blocks user click streams, updating visual parameters to match deactivated layout states. |
 | `className` | `string` | `undefined` | Custom styling token targets injected onto the container box outline wrapper. |
 
+| `label` | `string` | — | Optional text label beside the box. |
+| `color` | `string` | — | Label and resting outline color. |
+| `fillColor` | `string` | — | Checked box fill. |
+| `checkColor` | `string` | — | Color of the checkmark. |
+| `boxSize` | `number` | `20` | Box size in pixels. |
+| `boxRadius` | `number` | `Theme radius` | Corner radius in pixels. |
+| `fontSize` | `number` | — | Optional label size in pixels. |
+| `bounce` | `number` | `0.2` | Amount of overshoot on the checkmark spring. |
+| `strikeLag` | `number` | `0.12` | Delay before the strike, in seconds. |
+| `doneOpacity` | `number` | `0.55` | Checked label opacity when it has a strike. |
+| `strike` | `"left" \| "right" \| "center" \| "none"` | `"none"` | Direction of the optional label strike. |
+
 ## Accessibility
 
 Provide an accessible name, preserve visible focus, and verify the complete interaction with keyboard and screen-reader navigation. Do not remove built-in roles or state attributes when styling the component.
@@ -56,7 +68,7 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 - Shared utilities: `cn`
 - Runtime packages: `clsx`, `lucide-react`, `tailwind-merge`
 - Peer requirements: `react`, `tailwindcss`
-- Source files: `Checkbox.tsx`, `index.ts`
+- Source files: `CheckBox.tsx`, `Checkbox.module.css`, `index.ts`
 
 ## Examples
 

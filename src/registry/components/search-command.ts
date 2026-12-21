@@ -59,6 +59,7 @@ export const searchCommandDoc: ComponentDoc = {
     },
   ],
   props: [
+    { name: "jumpItems", type: "SearchCommandItem[]", description: "Optional quick links displayed before a query is entered." },
     {
       name: "items",
       type: "SearchCommandItem[]",

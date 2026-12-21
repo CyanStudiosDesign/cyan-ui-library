@@ -95,6 +95,17 @@ export default function CheckboxWithDescriptionDemo() {
   ],
 
   props: [
+    {name: "label",type: "string",description: "Optional text label beside the box."},
+    {name: "color",type: "string",description: "Label and resting outline color."},
+    {name: "fillColor",type: "string",description: "Checked box fill."},
+    {name: "checkColor",type: "string",description: "Color of the checkmark."},
+    {name: "boxSize",type: "number",defaultValue: "20",description: "Box size in pixels."},
+    {name: "boxRadius",type: "number",defaultValue: "Theme radius",description: "Corner radius in pixels."},
+    {name: "fontSize",type: "number",description: "Optional label size in pixels."},
+    {name: "bounce",type: "number",defaultValue: "0.2",description: "Amount of overshoot on the checkmark spring."},
+    {name: "strikeLag",type: "number",defaultValue: "0.12",description: "Delay before the strike, in seconds."},
+    {name: "doneOpacity",type: "number",defaultValue: "0.55",description: "Checked label opacity when it has a strike."},
+    { name: "strike", type: '"left" | "right" | "center" | "none"', defaultValue: '"none"', description: "Direction of the optional label strike." },
     {
       name: "id",
       type: "string",

@@ -1,5 +1,5 @@
 export const componentCategories = {
-  blocks: ["footer", "terminal-code"],
+  blocks: ["footer", "terminal-code", "terminal-play", "glass-button"],
   inputs: [
     "calendar",
     "checkbox",
@@ -11,6 +11,7 @@ export const componentCategories = {
     "input-otp",
     "password",
     "range-slider",
+    "slider",
     "rating",
     "select",
     "switch",
@@ -19,10 +20,12 @@ export const componentCategories = {
     "upload",
   ],
   navigation: [
+    "branched-menu",
     "breadcrumb",
     "command-menu",
     "dropdown-menu",
     "navigation-menu",
+    "on-this-page",
     "pagination",
     "search-command",
     "sidebar",
@@ -54,7 +57,7 @@ export const componentCategories = {
     "timeline",
     "tree-view",
   ],
-  display: ["avatar", "badge", "button", "chart", "theme-toggle", "typography"],
+  display: ["action-button", "avatar", "badge", "button", "chart", "key-reveal", "theme-toggle", "typography"],
 } as const;
 
 export type ComponentCategory = keyof typeof componentCategories;

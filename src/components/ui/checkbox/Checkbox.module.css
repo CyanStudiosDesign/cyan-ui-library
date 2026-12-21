@@ -1,0 +1,77 @@
+.box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--check-size, 1.25rem);
+  height: var(--check-size, 1.25rem);
+  padding: 0;
+  border: 2px solid var(--check-color, var(--color-border));
+  border-radius: var(--check-radius, var(--radius-md));
+  color: var(--check-mark, var(--color-fg-inverse));
+  background: var(--color-canvas);
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms, scale 220ms cubic-bezier(.23, var(--check-bounce), .4, 1);
+}
+
+.box[aria-checked="true"] {
+  background: var(--check-fill, var(--color-inverse));
+  border-color: var(--check-fill, var(--color-inverse));
+}
+
+.box:enabled:active { scale: 0.88; }
+.box:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.mark {
+  width: 85%;
+  height: 85%;
+  stroke-width: 3;
+  opacity: 0;
+  transform: scale(0.35) rotate(-16deg);
+  transition: opacity 120ms, transform 280ms cubic-bezier(.23, var(--check-bounce), .4, 1);
+}
+
+.box[aria-checked="true"] .mark {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--check-color, var(--color-fg));
+}
+
+.label {
+  position: relative;
+  cursor: pointer;
+  transition: opacity 180ms;
+}
+
+.field[data-disabled="true"] .label { cursor: not-allowed; opacity: 0.55; }
+.field[data-checked="true"] .label:not([data-strike="none"]) { opacity: var(--check-done-opacity); }
+
+.label:not([data-strike="none"])::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 180ms ease;
+}
+
+.label[data-strike="right"]::after { transform-origin: right; }
+.label[data-strike="center"]::after { transform-origin: center; }
+
+.field[data-checked="true"] .label::after {
+  transform: scaleX(1);
+  transition-delay: var(--check-strike-lag);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box, .mark, .label, .label::after { transition: none; }
+  .box:enabled:active { scale: 1; }
+}

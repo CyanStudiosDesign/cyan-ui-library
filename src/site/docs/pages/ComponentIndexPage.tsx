@@ -93,9 +93,13 @@ function ComponentGroup({
               />
             </span>
 
-            <code className="font-mono text-xs text-fg-subtle">
-              {component.installation.command}
-            </code>
+            {component.installation.command ? (
+              <code className="font-mono text-xs text-fg-subtle">
+                {component.installation.command}
+              </code>
+            ) : (
+              <span className="text-xs text-fg-muted">Manual installation</span>
+            )}
           </Link>
         ))}
       </div>

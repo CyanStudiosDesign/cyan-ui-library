@@ -64,6 +64,20 @@ export default function SwitchDefaultDemo() {
   ],
 
   props: [
+    {name: "pressAnimation",type: "boolean",defaultValue: "true",description: "Enables the thumb stretch, hover squish, and spring on toggle."},
+    {name: "label",type: "string",description: "Visible label. Also accepts the existing switchText prop."},
+    {name: "onChange",type: "(checked: boolean) => void",description: "Alias for onCheckedChange."},
+    {name: "trackColor",type: "string",defaultValue: "Theme subtle",description: "Track color when off."},
+    {name: "trackOnColor",type: "string",defaultValue: "Theme primary",description: "Track color when on."},
+    {name: "thumbColor",type: "string",defaultValue: "Theme canvas",description: "Thumb color when off."},
+    {name: "thumbOnColor",type: "string",defaultValue: "Theme primary foreground",description: "Thumb color when on."},
+    {name: "width",type: "number",defaultValue: "48",description: "Track width in pixels."},
+    {name: "height",type: "number",defaultValue: "28",description: "Track height in pixels."},
+    {name: "radius",type: "number",defaultValue: "Theme pill",description: "Corner radius in pixels."},
+    {name: "speed",type: "number",defaultValue: "50",description: "Higher values make the thumb settle faster."},
+    {name: "stretch",type: "number",defaultValue: "36",description: "Extra thumb width on press, as a percentage."},
+    {name: "hoverScale",type: "number",defaultValue: "1.035",description: "Track scale on hover."},
+    {name: "colorDuration",type: "number",defaultValue: "200",description: "Color transition time in milliseconds."},
     {
       name: "switchText",
       type: "string",

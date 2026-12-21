@@ -65,6 +65,10 @@ export default function SheetDemo() {
 
 ## API
 
+Pass `open` and `onOpenChange` to control the sheet. It opens with a spring
+from the chosen side and respects reduced motion. A controlled sheet can
+close when a link inside it is selected.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | Controls which screen viewport edge boundary line the slide-out box emerges from. |

@@ -48,6 +48,8 @@ src/
 
 ## Adding a component
 
+See the [contributor guide](docs/adding-a-component.md) for the component layout, docs registry, Customize panel, and verification steps.
+
 1. Add the implementation under the appropriate `src/components` category.
 2. Export its public API from the local `index.ts`.
 3. Document usage with `src/components/README.template.md`.
@@ -55,3 +57,9 @@ src/
 5. Add previews under `src/registry/previews` and register them in
    `src/registry/previews.ts`.
 6. Add category and dependency metadata when applicable.
+7. Add a Customize panel using `ComponentPlayground` and register it in
+   `src/site/docs/components/playgrounds.ts`. The component's `controls`
+   array lists the props visitors can edit and share in the URL.
+
+For components inspired by React Bits, start with the
+[reusable component prompt](docs/react-bits-component-prompt.md).
