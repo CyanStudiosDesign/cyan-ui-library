@@ -1,0 +1,40 @@
+.rimLayers,
+.hoverLight,
+.pressTint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.rimLayers {
+  mask-image: var(--glass-merge-rim-mask, none);
+  mask-composite: intersect;
+}
+
+.hoverLight {
+  padding: 2px;
+  background: radial-gradient(
+    ellipse 58px 38px at var(--gb-light-x, 50%) var(--gb-light-y, 38%),
+    rgb(255 255 255 / .75),
+    rgb(255 255 255 / .30) 42%,
+    transparent 100%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: calc(var(--gb-reflection, 1) * var(--gb-light-energy, 0));
+}
+
+.pressTint {
+  background: var(--gb-press-color);
+  opacity: 0;
+}
+
+[data-glass-held] .pressTint {
+  opacity: .56;
+  transition: opacity 85ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-held] .pressTint { transition-duration: 0ms; }
+}

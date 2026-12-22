@@ -2,7 +2,7 @@ export type RegistryDependencyMetadata = {
   sourceFiles: readonly string[];
   components: readonly string[];
   providers: readonly string[];
-  utilities: readonly ("cn" | "motion" | "glassLight")[];
+  utilities: readonly ("cn" | "motion" | "glassLight" | "glassMaterial")[];
   packages: readonly string[];
   peerDependencies: readonly string[];
 };
@@ -10,6 +10,13 @@ export type RegistryDependencyMetadata = {
 export const utilitySourceFiles = {
   cn: ["src/lib/cn.ts"],
   glassLight: ["src/lib/glass-light.ts", "src/lib/GlassLight.module.css"],
+  glassMaterial: [
+    "src/lib/GlassEffects.module.css",
+    "src/lib/GlassMergeGroup.tsx",
+    "src/lib/glass-optics.tsx",
+    "src/lib/glass-tempo.ts",
+    "src/lib/useGlassMotion.ts",
+  ],
   motion: [
     "src/motion/index.ts",
     "src/motion/types.ts",
@@ -24,7 +31,7 @@ export const componentDependencies = {
     sourceFiles: ["src/components/ui/action-button/ActionButton.tsx", "src/components/ui/action-button/ActionSweep.ts", "src/components/ui/action-button/ActionButton.module.css", "src/components/ui/action-button/index.ts"],
     components: [],
     providers: [],
-    utilities: ["glassLight"],
+    utilities: ["glassMaterial"],
     packages: [],
     peerDependencies: ["react", "tailwindcss"],
   },
@@ -473,10 +480,16 @@ export const componentDependencies = {
     peerDependencies: ["react", "tailwindcss"],
   },
   "glass-button": {
-    sourceFiles: ["src/components/blocks/glass-button/GlassButton.tsx", "src/components/blocks/glass-button/GlassDemo.tsx", "src/components/blocks/glass-button/index.ts"],
+    sourceFiles: [
+      "src/components/blocks/glass-button/GlassButton.tsx",
+      "src/components/blocks/glass-button/GlassButton.module.css",
+      "src/components/blocks/glass-button/GlassLens.tsx",
+      "src/components/blocks/glass-button/GlassDemo.tsx",
+      "src/components/blocks/glass-button/index.ts",
+    ],
     components: [],
     providers: [],
-    utilities: ["glassLight"],
+    utilities: ["glassMaterial"],
     packages: [],
     peerDependencies: ["react", "tailwindcss"],
   },

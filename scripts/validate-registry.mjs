@@ -79,14 +79,16 @@ for (const [name, metadata] of Object.entries(dependencies)) {
   }
 
   const componentDirectory = path.dirname(metadata.sourceFiles[0]);
-  const readmePath = path.join(componentDirectory, "README.md");
+  const directory = path.join(root, componentDirectory);
+  const readmeFile = fs.existsSync(directory) && fs.readdirSync(directory, { withFileTypes: true })
+    .find((entry) => entry.isFile() && entry.name.toLowerCase() === "readme.md");
 
-  if (!fs.existsSync(path.join(root, readmePath))) {
+  if (!readmeFile) {
     issues.push(`Missing README for "${name}".`);
     continue;
   }
 
-  const readme = read(readmePath);
+  const readme = read(path.join(componentDirectory, readmeFile.name));
   for (const section of requiredReadmeSections) {
     if (!readme.includes(`## ${section}`)) {
       issues.push(`README for "${name}" is missing "${section}".`);
