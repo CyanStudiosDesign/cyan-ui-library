@@ -61,6 +61,7 @@ import { treeViewDoc } from "./components/tree-view";
 import { typographyDoc } from "./components/typography";
 import { breadcrumbDoc } from "./components/breadcrumb";
 import { uploadDoc } from "./components/upload";
+import { wavyNavbarDoc } from "./components/wavy-navbar";
 export const componentDocs: ComponentDoc[] = [
   branchedMenuDoc,
   accordionDoc,
@@ -94,6 +95,7 @@ export const componentDocs: ComponentDoc[] = [
   otpInputDoc,
   keyRevealDoc,
   marqueeDoc,
+  wavyNavbarDoc,
   navigationMenuDoc,
   onThisPageDoc,
   paginationDoc,

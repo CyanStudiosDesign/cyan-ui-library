@@ -1,9 +1,27 @@
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
+import { useEffect, useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 
 export const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
 
-export function advanceGlassSpring(
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const subscribeStatic = () => () => {};
+const noPreference = () => false;
+
+function subscribeMotion(listener: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
+export function useReducedMotion(active = true) {
+  return useSyncExternalStore(
+    active ? subscribeMotion : subscribeStatic,
+    active ? () => window.matchMedia(motionQuery).matches : noPreference,
+    noPreference,
+  );
+}
+
+export function stepWavySpring(
   value: number, velocity: number, target: number, frequency: number, damping: number, elapsed: number,
 ) {
   const speed = velocity + (frequency ** 2 * (target - value) - 2 * damping * frequency * velocity) * elapsed;
@@ -31,28 +49,31 @@ function createMotion() {
   };
 }
 
-export function useGlassMotion(
+export interface WavyMotionOptions {
+  enabled?: boolean;
+  canPress?: boolean;
+  pull?: boolean;
+  follow?: boolean;
+  smoothness?: number;
+  wobble?: number;
+}
+
+export function useWavyMotion(
   root: RefObject<HTMLElement | null>,
-  redraw: RefObject<(() => void) | null>,
-  { enabled, canPress = enabled, pull, follow, smoothness, wobble }: {
-    enabled: boolean;
-    canPress?: boolean;
-    pull: boolean;
-    follow: boolean;
-    smoothness: number;
-    wobble: number;
-  },
+  { enabled = true, canPress = enabled, pull = false, follow = false, smoothness = .5, wobble = .5 }: WavyMotionOptions = {},
+  redraw?: RefObject<(() => void) | null>,
 ) {
   const motion = useRef(createMotion());
 
   useEffect(() => {
     const state = motion.current;
     const element = root.current;
-    const refreshLens = () => redraw.current?.();
+    const refreshLens = () => redraw?.current?.();
     return () => {
       cancelAnimationFrame(state.frame);
       Object.assign(state, createMotion());
-      for (const name of ["transform", "light-x", "light-y", "light-energy"]) {
+      element?.style.removeProperty("--wavy-transform");
+      for (const name of ["light-x", "light-y", "light-energy"]) {
         element?.style.removeProperty(`--gb-${name}`);
       }
       element?.removeAttribute("data-glass-held");
@@ -66,20 +87,22 @@ export function useGlassMotion(
     const steps = Math.max(1, Math.ceil(elapsed * 180));
     const dt = elapsed / steps;
     state.last = now;
-    const frequency = 30 - 16 * smoothness;
+    const softness = clamp(smoothness);
+    const rippleAmount = clamp(wobble);
+    const frequency = 30 - 16 * softness;
 
     for (let step = 0; step < steps; step++) {
       for (let i = 0; i < state.values.length; i++) {
         const scale = i === 2;
-        const omega = scale ? 19 - 8 * smoothness : i === 3 ? frequency * .7 : frequency;
-        const damping = scale ? .47 - .22 * wobble : i <= 3 ? .76 : 1;
-        const next = advanceGlassSpring(state.values[i], state.velocity[i], state.goals[i], omega, damping, dt);
+        const omega = scale ? 19 - 8 * softness : i === 3 ? frequency * .7 : frequency;
+        const damping = scale ? .47 - .22 * rippleAmount : i <= 3 ? .76 : 1;
+        const next = stepWavySpring(state.values[i], state.velocity[i], state.goals[i], omega, damping, dt);
         state.values[i] = next.value;
         state.velocity[i] = next.velocity;
       }
       const speed = Math.hypot(state.velocity[0], state.velocity[1]);
       if (speed > 12) state.angle = Math.atan2(state.velocity[1], state.velocity[0]);
-      state.goals[3] = clamp(speed / 950, 0, .24) * wobble;
+      state.goals[3] = clamp(speed / 950, 0, .24) * rippleAmount;
     }
 
     const settled = state.values.every((value, i) =>
@@ -93,17 +116,17 @@ export function useGlassMotion(
     const [x, y, scale, stretch, lx, ly, energy] = state.values;
     const element = root.current;
     if (element) {
-      const ripple = clamp(state.velocity[2] * .015, -.012, .012) * wobble;
+      const ripple = clamp(state.velocity[2] * .015, -.012, .012) * rippleAmount;
       const along = (scale - ripple) * (1 + stretch);
       const across = (scale + ripple) * (1 - .63 * stretch);
-      element.style.setProperty("--gb-transform",
+      element.style.setProperty("--wavy-transform",
         `translate(${x}px, ${y}px) rotate(${state.angle}rad) scale(${along}, ${across}) rotate(${-state.angle}rad)`);
       element.style.setProperty("--gb-light-x", `${lx}%`);
       element.style.setProperty("--gb-light-y", `${ly}%`);
       element.style.setProperty("--gb-light-energy", String(clamp(energy)));
-      redraw.current?.();
+      redraw?.current?.();
       if (element.closest("[data-glass-merge-group]")) {
-        element.dispatchEvent(new Event("cyan-glass-motion", { bubbles: true }));
+        element.dispatchEvent(new Event("cyan-wavy-motion", { bubbles: true }));
       }
     }
 

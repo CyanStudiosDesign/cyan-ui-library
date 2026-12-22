@@ -5,7 +5,8 @@ A glass button with a refractive rim, spring motion, and a reflection that follo
 ## Installation
 
 Copy `src/components/blocks/glass-button`, `src/lib/glass-optics.tsx`,
-`src/lib/glass-tempo.ts`, `src/lib/GlassEffects.module.css`, `src/lib/GlassMergeGroup.tsx`, and `src/lib/useGlassMotion.ts`. Use Cyan’s Tailwind
+`src/lib/glass-tempo.ts`, `src/lib/GlassEffects.module.css`, and the
+[wavy motion files](../../../motion/README.md#wavy-motion). Use Cyan’s Tailwind
 CSS setup and configure the `@/` alias to resolve to `src/`.
 
 ## Import
@@ -40,17 +41,18 @@ WebGL path samples the image itself, so foreground DOM stays outside the lens.
 
 ## Merging nearby buttons
 
-Wrap nearby glass controls in `GlassMergeGroup`. The group blends the
+Wrap nearby glass controls in `WavyMergeGroup`. The group blends the
 buttons’ metaball fields within `mergeDistance` pixels (12 by default,
 0 to turn it off). Each button retains its own click and keyboard behavior.
 
 ```tsx
-import { GlassButton, GlassMergeGroup } from "@/components/blocks/glass-button";
+import { GlassButton } from "@/components/blocks/glass-button";
+import { WavyMergeGroup } from "@/motion/wavy";
 
-<GlassMergeGroup className="flex gap-[18px]">
+<WavyMergeGroup className="flex gap-[18px]">
   <GlassButton>Save changes</GlassButton>
   <GlassButton>Preview</GlassButton>
-</GlassMergeGroup>
+</WavyMergeGroup>
 ```
 
 Pull either button toward the other to bring the surfaces together. The

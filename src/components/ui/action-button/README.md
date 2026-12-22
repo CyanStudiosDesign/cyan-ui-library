@@ -6,7 +6,8 @@ on activation, followed by a spinner and a success check.
 ## Installation
 
 Copy `src/components/ui/action-button` and `src/lib/glass-optics.tsx`,
-`src/lib/glass-tempo.ts`, `src/lib/GlassEffects.module.css`, `src/lib/GlassMergeGroup.tsx`, and `src/lib/useGlassMotion.ts`.
+`src/lib/glass-tempo.ts`, `src/lib/GlassEffects.module.css`, and the
+[wavy motion files](../../../motion/README.md#wavy-motion).
 Use Cyan’s Tailwind CSS setup and configure the `@/` alias to resolve to `src/`.
 
 ## Import
@@ -40,7 +41,7 @@ Use `tempo="quick"` for a 250 ms label transition, or omit it to follow
 Hovering or pressing either part animates both. Each part can still be
 pulled independently, and the surfaces join as they get close. Clicking
 either activates the same action and completes the merge. Keyboard users reach a single control.
-Wrap adjacent glass controls in `GlassMergeGroup` from Glass Button to let
+Wrap adjacent glass controls in `WavyMergeGroup` from `@/motion/wavy` to let
 their surfaces join during a pull.
 
 Clear glass exposes `tint`, `refraction`, and `frost`. It bends the live

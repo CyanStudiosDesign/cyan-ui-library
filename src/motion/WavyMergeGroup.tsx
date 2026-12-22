@@ -136,16 +136,16 @@ function createBridge(layer: HTMLElement) {
   return { fill, rim, edge };
 }
 
-export interface GlassMergeGroupProps extends HTMLAttributes<HTMLDivElement> {
+export interface WavyMergeGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** Distance between surfaces, in pixels, at which the glass begins to join. */
   mergeDistance?: number;
   as?: "div" | "span";
 }
 
 /** Lets nearby glass buttons join visually while keeping each action independent. */
-export function GlassMergeGroup({
+export function WavyMergeGroup({
   children, className, mergeDistance = 12, as: Element = "div", ...props
-}: GlassMergeGroupProps) {
+}: WavyMergeGroupProps) {
   const groupRef = useRef<HTMLElement>(null);
   const layerRef = useRef<HTMLElement>(null);
 
@@ -239,7 +239,7 @@ export function GlassMergeGroup({
     });
     mutations.observe(group, { childList: true, subtree: true });
     observeMembers();
-    group.addEventListener("cyan-glass-motion", schedule);
+    group.addEventListener("cyan-wavy-motion", schedule);
     group.addEventListener("transitionend", schedule);
     window.addEventListener("resize", schedule);
 
@@ -247,7 +247,7 @@ export function GlassMergeGroup({
       cancelAnimationFrame(frame);
       observer.disconnect();
       mutations.disconnect();
-      group.removeEventListener("cyan-glass-motion", schedule);
+      group.removeEventListener("cyan-wavy-motion", schedule);
       group.removeEventListener("transitionend", schedule);
       window.removeEventListener("resize", schedule);
       for (const owner of masked) setRimMask(owner, layer);

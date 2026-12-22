@@ -62,5 +62,7 @@ See the [contributor guide](docs/adding-a-component.md) for the component layout
    `src/site/docs/components/playgrounds.ts`. The component's `controls`
    array lists the props visitors can edit and share in the URL.
 
+For an AI implementation brief, use the [Cyan UI component metaprompt](docs/cyan-ui-component-metaprompt.md).
+
 For components inspired by React Bits, start with the
 [reusable component prompt](docs/react-bits-component-prompt.md).

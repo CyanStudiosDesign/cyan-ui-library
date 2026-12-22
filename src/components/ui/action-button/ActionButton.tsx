@@ -17,13 +17,12 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { GlassMergeGroup } from "@/lib/GlassMergeGroup";
 import type { SweepOptions } from "./ActionSweep";
 import { useGlassTempo, type GlassTempo } from "@/lib/glass-tempo";
 import {
-  buildDisplacementMap, DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT, GlassDisplacementFilter, useGlassReducedMotion, useGlassRefraction,
+  buildDisplacementMap, DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT, GlassDisplacementFilter, useGlassRefraction,
 } from "@/lib/glass-optics";
-import { clamp, useGlassMotion } from "@/lib/useGlassMotion";
+import { clamp, WavyMergeGroup, useWavyMotion, useReducedMotion } from "@/motion/wavy";
 import styles from "./ActionButton.module.css";
 import effects from "@/lib/GlassEffects.module.css";
 
@@ -306,7 +305,7 @@ export const GlassActionButton = forwardRef<
   const pillRef = useRef<HTMLSpanElement>(null);
   const dropletRef = useRef<HTMLSpanElement>(null);
   const redraw = useRef<(() => void) | null>(null);
-  const reduced = useGlassReducedMotion();
+  const reduced = useReducedMotion();
   const canRefract = useGlassRefraction() && material === "clear" && refraction > 0;
   const duration = useGlassTempo(tempo);
   const motionOptions = {
@@ -317,8 +316,8 @@ export const GlassActionButton = forwardRef<
     smoothness: clamp(smoothness),
     wobble: clamp(wobble),
   };
-  const pillMotion = useGlassMotion(pillRef, redraw, motionOptions);
-  const dropletMotion = useGlassMotion(dropletRef, redraw, motionOptions);
+  const pillMotion = useWavyMotion(pillRef, motionOptions, redraw);
+  const dropletMotion = useWavyMotion(dropletRef, motionOptions, redraw);
 
   const probeRef = useRef<HTMLSpanElement>(null);
   const measureRefs = useRef<Record<LabelKey, HTMLSpanElement | null>>({
@@ -737,7 +736,7 @@ export const GlassActionButton = forwardRef<
           }}
         />
 
-        <GlassMergeGroup as="span" mergeDistance={Math.min(9, clamp(gap, 2, 32) * .35)}
+        <WavyMergeGroup as="span" mergeDistance={Math.min(9, clamp(gap, 2, 32) * .35)}
           className="block" style={{ position: "absolute", inset: 0 }}>
           <span ref={pillRef} data-action-part="pill" data-glass-button="" data-material={material}
             className={styles.part} style={piece(0, bodyW)}
@@ -767,7 +766,7 @@ export const GlassActionButton = forwardRef<
               <span style={iconLayer(phase === "success")}>{phase === "success" && <Check />}</span>
             </span>
           </span>
-        </GlassMergeGroup>
+        </WavyMergeGroup>
 
         {hiddenMeasure("idle", idleLabel)}
         {hiddenMeasure("pending", pendingLabel ?? idleLabel)}

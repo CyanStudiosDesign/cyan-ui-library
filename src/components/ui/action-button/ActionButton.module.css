@@ -73,7 +73,7 @@
 }
 
 .part {
-  transform: var(--gb-transform, none);
+  transform: var(--wavy-transform, none);
 }
 
 @media (prefers-reduced-transparency: reduce) {

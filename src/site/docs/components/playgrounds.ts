@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import { WavyNavbarPlayground } from "./WavyNavbarPlayground";
+import { ButtonPlayground } from "./ButtonPlayground";
 import { ActionButtonPlayground } from "./ActionButtonPlayground";
 import { BranchedMenuPlayground } from "./BranchedMenuPlayground";
 import { OnThisPagePlayground } from "./OnThisPagePlayground";
@@ -11,6 +13,8 @@ export const componentPlaygrounds: Partial<Record<string, ComponentType<{ import
   "action-button": ActionButtonPlayground,
   "branched-menu": BranchedMenuPlayground,
   "glass-button": GlassButtonPlayground,
+  button: ButtonPlayground,
+  "wavy-navbar": WavyNavbarPlayground,
   "terminal-play": TerminalPlayPlayground,
   "key-reveal": KeyRevealPlayground,
   "on-this-page": OnThisPagePlayground,

@@ -14,7 +14,7 @@ export const actionButtonDoc: ComponentDoc = {
   slug: "action-button",
   title: "Action Button",
   description: "Two glass surfaces share hover and press feedback, pull independently, and join as they draw close. Activate either to run the same action.",
-  installation: { manual: ["Copy src/components/ui/action-button and src/lib/GlassEffects.module.css, src/lib/GlassMergeGroup.tsx, src/lib/glass-optics.tsx, src/lib/glass-tempo.ts, and src/lib/useGlassMotion.ts. Use Cyan’s Tailwind CSS setup."] },
+  installation: { manual: ["Copy src/components/ui/action-button and src/lib/GlassEffects.module.css, src/lib/glass-optics.tsx, src/lib/glass-tempo.ts, and src/motion/{wavy.ts,useWavyMotion.ts,WavyMergeGroup.tsx}. Use Cyan’s Tailwind CSS setup."] },
   usage: { importCode, exampleCode },
   examples: [{
     id: "default",

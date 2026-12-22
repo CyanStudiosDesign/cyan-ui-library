@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { GlassButton, type GlassButtonProps } from "./GlassButton";
-import { GlassMergeGroup } from "@/lib/GlassMergeGroup";
+import { WavyMergeGroup } from "@/motion/wavy";
 
 type GlassDemoProps = Pick<GlassButtonProps,
   "size" | "material" | "pull" | "tempo" | "refraction" | "frost" | "reflection" | "smoothness" | "color" | "highlightColor"
@@ -19,7 +19,7 @@ export default function GlassDemo({ material = "clear", imageLens = true, mergeD
       className="grid min-h-52 w-full max-w-md place-items-center overflow-hidden rounded-radius bg-surface bg-cover bg-center p-6 ring-1 ring-border"
       style={{ backgroundImage: `url(${image})` }}
     >
-      <GlassMergeGroup mergeDistance={mergeDistance} className="flex flex-wrap items-center justify-center gap-[18px]">
+      <WavyMergeGroup mergeDistance={mergeDistance} className="flex flex-wrap items-center justify-center gap-[18px]">
         <GlassButton
           {...props}
           src={imageLens ? image : undefined}
@@ -38,7 +38,7 @@ export default function GlassDemo({ material = "clear", imageLens = true, mergeD
         >
           Reset
         </GlassButton>
-      </GlassMergeGroup>
+      </WavyMergeGroup>
     </div>
   );
 }

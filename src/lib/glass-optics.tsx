@@ -8,18 +8,6 @@ export const DEFAULT_GLASS_PRESS_TINT = "#00bbff";
  * Everywhere else we fall back to a frosted blur so the button still looks like glass.
  */
 const getServerBoolean = () => false;
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-
-function subscribeMotion(listener: () => void) {
-  const query = window.matchMedia(reducedMotionQuery);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia(reducedMotionQuery).matches;
-}
-
 function supportsRefraction() {
   if (typeof navigator === "undefined") return false;
   // Edge, Opera and Brave also report "Chrome/".
@@ -30,10 +18,6 @@ const subscribeStatic = () => () => {};
 
 export function useGlassRefraction() {
   return useSyncExternalStore(subscribeStatic, supportsRefraction, getServerBoolean);
-}
-
-export function useGlassReducedMotion() {
-  return useSyncExternalStore(subscribeMotion, prefersReducedMotion, getServerBoolean);
 }
 
 /**

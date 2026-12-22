@@ -6,8 +6,8 @@ const exampleCode = "<GlassButton>Save changes</GlassButton>";
 export const glassButtonDoc: ComponentDoc = {
   slug: "glass-button",
   title: "Glass Button",
-  description: "A refractive glass button with pointer lighting, a water-like spring, and proximity merging through GlassMergeGroup.",
-  installation: { manual: ["Copy src/components/blocks/glass-button, src/lib/GlassEffects.module.css, src/lib/GlassMergeGroup.tsx, src/lib/glass-optics.tsx, src/lib/glass-tempo.ts, and src/lib/useGlassMotion.ts. Use Cyan’s Tailwind CSS setup."] },
+  description: "A refractive glass button with pointer lighting, a water-like spring, and proximity merging through WavyMergeGroup.",
+  installation: { manual: ["Copy src/components/blocks/glass-button, src/lib/GlassEffects.module.css, src/lib/glass-optics.tsx, src/lib/glass-tempo.ts, and src/motion/{wavy.ts,useWavyMotion.ts,WavyMergeGroup.tsx}. Use Cyan’s Tailwind CSS setup."] },
   usage: { importCode, exampleCode },
   examples: [{ id: "default", title: "Default preview", previewKey: "glass-button-default", code: exampleCode }],
   props: [

@@ -1,4 +1,7 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+"use client";
+
+import { useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useWavyMotion, useReducedMotion } from "@/motion/wavy";
 import { cn } from "@/lib/cn";
 
 type ButtonVariant = "primary"| "outline"| "ghost"| "subtle"| "danger"| "link"| "info"| "success"| "warning";
@@ -9,6 +12,8 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Adds the shared spring for hover, press, and pull. */
+  wavy?: boolean;
 };
 
 const variants: Record<ButtonVariant, string> = {
@@ -36,15 +41,70 @@ export function Button({
   size = "md",
   className,
   disabled,
+  wavy = false,
+  onPointerEnter,
+  onPointerLeave,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onLostPointerCapture,
+  onClick,
   ...props
 }: ButtonProps) {
+  const button = useRef<HTMLButtonElement>(null);
+  const reduced = useReducedMotion(wavy);
+  const enabled = wavy && !disabled && !reduced &&
+    props["aria-disabled"] !== true && props["aria-disabled"] !== "true";
+  const motion = useWavyMotion(button, { enabled, pull: enabled });
+
   return (
     <button
+      ref={button}
       disabled={disabled}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        if (!event.defaultPrevented) motion.enter(event);
+      }}
+      onPointerLeave={(event) => {
+        motion.leave();
+        onPointerLeave?.(event);
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        if (!event.defaultPrevented) motion.down(event);
+      }}
+      onPointerMove={(event) => {
+        motion.move(event);
+        onPointerMove?.(event);
+      }}
+      onPointerUp={(event) => {
+        motion.release(event);
+        onPointerUp?.(event);
+      }}
+      onPointerCancel={(event) => {
+        motion.leave();
+        motion.release(event);
+        onPointerCancel?.(event);
+      }}
+      onLostPointerCapture={(event) => {
+        motion.release(event);
+        onLostPointerCapture?.(event);
+      }}
+      onClick={(event) => {
+        const dragged = motion.consumeDrag();
+        if (event.detail !== 0 && dragged) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-radius font-medium leading-tight transition-colors duration-base focus-ring-visible disabled:cursor-not-allowed disabled:bg-disabled disabled:text-fg-subtle disabled:border-border-disabled",
         variants[variant],
         sizes[size],
+        wavy && "active:scale-100 [transform:var(--wavy-transform,none)]",
+        enabled && "touch-none",
         className,
       )}
       type="button"

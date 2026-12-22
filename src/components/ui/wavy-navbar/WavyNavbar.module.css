@@ -1,0 +1,82 @@
+.navbar {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 999px;
+  vertical-align: middle;
+  scrollbar-width: none;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: .125rem;
+  padding: .25rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg) 18%, transparent);
+  border-radius: inherit;
+  color: var(--color-fg);
+  background: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  isolation: isolate;
+}
+
+.pill {
+  position: absolute;
+  inset-block: .25rem;
+  left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--color-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary-fg) 16%, transparent);
+}
+
+.item {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem clamp(.85rem, 3vw, 1.45rem);
+  border-radius: inherit;
+  color: inherit;
+  font-size: .9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.item[data-highlight] {
+  color: var(--color-primary-fg);
+  transition-delay: 50ms;
+}
+
+.track:not([data-measured]) .item[data-highlight] {
+  background: var(--color-primary);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -3px;
+}
+
+.item:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .track {
+    background: var(--color-canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item { transition: none; }
+}

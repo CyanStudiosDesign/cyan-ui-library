@@ -24,6 +24,7 @@ export const componentCategories = {
     "breadcrumb",
     "command-menu",
     "dropdown-menu",
+    "wavy-navbar",
     "navigation-menu",
     "on-this-page",
     "pagination",

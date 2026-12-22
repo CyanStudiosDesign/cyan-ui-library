@@ -13,9 +13,8 @@ export const buttonDoc: ComponentDoc = {
     "An interactive button used to submit forms, open dialogs, or trigger standalone operations across your application.",
 
   installation: {
-    command: "cyan add button",
     manual: [
-      "Copy the button component file into your local components/ui directory.",
+      "Copy src/components/ui/button, src/lib/cn.ts, and src/motion/{wavy.ts,useWavyMotion.ts,WavyMergeGroup.tsx}.",
       "Ensure your global CSS file includes your design system tokens (e.g., focus-ring-visible, bg-primary).",
     ],
   },
@@ -130,6 +129,12 @@ export default function ButtonSizesStatesGroup() {
       type: "React.ReactNode",
       description:
         "The string content labels, icons, or custom layout elements placed inside the clickable frame.",
+    },
+    {
+      name: "wavy",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Adds the shared hover, press, pull, and release spring. Respects reduced motion.",
     },
     {
       name: "disabled",

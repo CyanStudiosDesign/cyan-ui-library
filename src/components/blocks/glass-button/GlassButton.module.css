@@ -1,5 +1,5 @@
 .button {
-  transform: var(--gb-transform, none);
+  transform: var(--wavy-transform, none);
 }
 
 .surface,

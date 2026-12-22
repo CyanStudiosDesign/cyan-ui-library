@@ -19,10 +19,10 @@ import {
   type RefObject,
 } from "react";
 
-import { buildDisplacementMap, DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT, GlassDisplacementFilter, useGlassReducedMotion, useGlassRefraction } from "@/lib/glass-optics";
+import { buildDisplacementMap, DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT, GlassDisplacementFilter, useGlassRefraction } from "@/lib/glass-optics";
 import { useGlassTempo, type GlassTempo } from "@/lib/glass-tempo";
 import { GlassLens } from "./GlassLens";
-import { clamp, useGlassMotion } from "@/lib/useGlassMotion";
+import { clamp, useWavyMotion, useReducedMotion } from "@/motion/wavy";
 import styles from "./GlassButton.module.css";
 import effects from "@/lib/GlassEffects.module.css";
 
@@ -265,18 +265,18 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
     const [box, setBox] = useState({ w: 0, h: 0 });
     const refract = useGlassRefraction() && material === "clear" && refraction > 0;
     const duration = useGlassTempo(tempo);
-    const reducedMotion = useGlassReducedMotion();
+    const reducedMotion = useReducedMotion();
     const canPress = !disabled && rest["aria-disabled"] !== true && rest["aria-disabled"] !== "true";
     const motionEnabled = canPress && !reducedMotion;
     const canPull = interaction === "drag" && motionEnabled;
-    const motion = useGlassMotion(rootRef, redraw, {
+    const motion = useWavyMotion(rootRef, {
       enabled: motionEnabled,
       canPress,
       pull: canPull,
       follow: interaction !== "static",
       smoothness: clamp(smoothness),
       wobble: clamp(wobble),
-    });
+    }, redraw);
 
     const materialStyle = {
       "--gb-reflection": clamp(reflection),

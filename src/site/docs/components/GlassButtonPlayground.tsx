@@ -57,14 +57,15 @@ export function GlassButtonPlayground({ importCode }: { importCode: string }) {
   const code = `"use client";
 
 import { ${imageLens ? "useRef, " : ""}useState } from "react";
-${importCode.replace("{ GlassButton }", "{ GlassButton, GlassMergeGroup }")}
+${importCode}
+import { WavyMergeGroup } from "@/motion/wavy";
 
 export function GlassPair() {
   const [saved, setSaved] = useState(false);
   ${imageLens ? "const backdropRef = useRef<HTMLDivElement>(null);\n  " : ""}return (
     <div${imageLens ? " ref={backdropRef}" : ""} className="grid min-h-52 place-items-center bg-cover bg-center"
       style={{ backgroundImage: "url(/studio.jpg)" }}>
-      <GlassMergeGroup mergeDistance={${mergeDistance}} className="flex flex-wrap justify-center gap-[18px]">
+      <WavyMergeGroup mergeDistance={${mergeDistance}} className="flex flex-wrap justify-center gap-[18px]">
         <GlassButton material="${material}" size="${size}" pull={${pull}} tint={0.38}
           refraction={${optics.refraction}} frost={${optics.frost}}
           reflection={${optics.reflection}} smoothness={${optics.smoothness}}${colorProps}${imageLens ? '\n          src="/studio.jpg" backdropRef={backdropRef}' : ""}
@@ -77,7 +78,7 @@ export function GlassPair() {
           onClick={() => setSaved(false)}>
           Reset
         </GlassButton>
-      </GlassMergeGroup>
+      </WavyMergeGroup>
     </div>
   );
 }`;

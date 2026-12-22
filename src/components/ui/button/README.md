@@ -4,14 +4,9 @@ An interactive button used to submit forms, open dialogs, or trigger standalone 
 
 ## Installation
 
-```bash
-cyan add button
-```
-
-Manual setup:
-
-- Copy the button component file into your local components/ui directory.
-- Ensure your global CSS file includes your design system tokens (e.g., focus-ring-visible, bg-primary).
+Copy the Button component, `src/lib/cn.ts`, and the shared
+[wavy motion files](../../../motion/README.md#wavy-motion).
+Use Cyan’s theme tokens and install `clsx` and `tailwind-merge`.
 
 ## Import
 
@@ -31,6 +26,9 @@ export default function ButtonDemo() {
 }
 ```
 
+Use `<Button wavy>Save changes</Button>` to add the same hover, compression,
+pull, and release spring as Glass Button. A pull does not trigger a click.
+
 ## API
 
 | Prop | Type | Default | Description |
@@ -38,6 +36,7 @@ export default function ButtonDemo() {
 | `variant` | `"primary" \| "outline" \| "ghost" \| "subtle" \| "danger" \| "link" \| "info" \| "success" \| "warning"` | `"primary"` | Selects the background layout style, outer frame outline, and text accent color parameters. |
 | `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Controls component proportions, shifting structural values between compact, default medium, large, or square icon paddings. |
 | `children` | `React.ReactNode` | — | The string content labels, icons, or custom layout elements placed inside the clickable frame. |
+| `wavy` | `boolean` | `false` | Adds the shared hover and press spring, including pull and release. Respects reduced motion. |
 | `disabled` | `boolean` | `false` | Stops all click interactions, blocks element focus tabs, and locks the visual presentation in an inactive state. |
 | `className` | `string` | `undefined` | Custom style rules appended to the element wrapper layer using the standard cn() template utility. |
 
@@ -47,7 +46,7 @@ Provide an accessible name, preserve visible focus, and verify the complete inte
 
 ## Dependencies
 
-- Shared utilities: `cn`
+- Shared utilities: `cn` and wavy motion
 - Runtime packages: `clsx`, `tailwind-merge`
 - Peer requirements: `react`, `tailwindcss`
 - Source files: `Button.tsx`, `index.ts`

@@ -386,6 +386,10 @@ const InputVariantsPreview = lazy(() =>
   import("./previews/input-group/InputGroupPreview").then((module) => ({ default: module.InputVariantsPreview })),
 );
 
+const WavyNavbarPreview = lazy(() =>
+  import("./previews/wavy-navbar/WavyNavbarPreview").then((module) => ({ default: module.WavyNavbarPreview })),
+);
+
 const GlassButtonPreview = lazy(() =>
   import("./previews/glass-button/GlassButtonPreview").then((module) => ({ default: module.GlassButtonPreview })),
 );
@@ -1008,6 +1012,7 @@ export const previewMap: Record<string, PreviewComponent> = {
   // Key Reveal
   "key-reveal-toggle": KeyRevealTogglePreview,
   "glass-button-default": GlassButtonPreview,
+  "wavy-navbar-default": WavyNavbarPreview,
   "terminal-play-default": TerminalPlayDefaultPreview,
   "action-button-default": ActionButtonDefaultPreview,
   "branched-menu-default": BranchedMenuDefaultPreview,
