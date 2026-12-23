@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { BranchedMenu } from "@/components/ui/branched-menu";
+import Badge from "@/components/ui/badge";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import type { NavigationSection } from "@/registry/navigation";
@@ -18,7 +19,21 @@ export function DocsNavigationTree({ sections, visible = true, width = 264, onNa
   const nav = useRef<HTMLElement>(null);
   const items = useMemo(() => sections.map(({ title, items }) => ({
     label: title,
-    children: items.map(({ title, href }) => ({ label: title, value: href, href })),
+    children: items.map(({ title, href, isNew }) => ({
+      label: title,
+      badge: isNew ? (
+        <Badge
+          variant="info"
+          severity="subtle"
+          size="sm"
+          className="px-1.5 py-0.5 text-[10px] leading-none"
+        >
+          NEW
+        </Badge>
+      ) : undefined,
+      value: href,
+      href,
+    })),
   })), [sections]);
   const activeValue = items
     .flatMap(({ children }) => children)

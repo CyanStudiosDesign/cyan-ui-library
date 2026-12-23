@@ -1,10 +1,9 @@
 "use client";
 
-import { Code, Eye, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useId, type ReactNode } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CodeBlock } from "./CodeBlock";
+import { PreviewCodeTabs } from "./PreviewCodeTabs";
 
 export function usePlaygroundSettings<Name extends string, Control extends { name: Name }>(
   defaults: Record<Name, string>,
@@ -47,27 +46,12 @@ export function ComponentPlayground({ title, preview, code, reset, changed, desc
   const headingId = useId();
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <Tabs defaultValue="preview">
-        <TabsList aria-label={`${title} viewer`}>
-          <TabsTrigger value="preview" className="gap-2">
-            <Eye aria-hidden="true" className="size-4" />
-            Preview
-          </TabsTrigger>
-          <TabsTrigger value="code" className="gap-2">
-            <Code aria-hidden="true" className="size-4" />
-            Code
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent
-          value="preview"
-          className="grid min-h-72 place-items-center bg-canvas p-4 shadow-none sm:min-h-88 sm:p-8"
-        >
-          {preview}
-        </TabsContent>
-        <TabsContent value="code" className="border-0 bg-transparent p-0 shadow-none">
-          <CodeBlock code={code} />
-        </TabsContent>
-      </Tabs>
+      <PreviewCodeTabs
+        title={title}
+        preview={preview}
+        code={code}
+        previewClassName="grid min-h-72 place-items-center rounded-radius border border-border bg-canvas p-4 sm:min-h-88 sm:p-8"
+      />
 
       <section id="customize" aria-labelledby={headingId} className="scroll-mt-20 rounded-radius border border-border bg-surface p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">

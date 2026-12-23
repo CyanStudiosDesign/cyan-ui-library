@@ -22,11 +22,16 @@ const dependencies = loadTypeScriptModule(
 const categories = loadTypeScriptModule(
   "src/registry/categories.ts",
 ).componentCategories;
-const previewKeys = new Set(
-  [...read("src/registry/previews.ts").matchAll(
+const previewKeys = new Set([
+  ...[...read("src/registry/previews.ts").matchAll(
     /^[ ]{2}"([^"]+)": [A-Za-z_$][\w$]*,/gm,
   )].map((match) => match[1]),
-);
+  ...(fs.existsSync(path.join(root, "src/registry/_generated/meta-previews.ts"))
+    ? [...read("src/registry/_generated/meta-previews.ts").matchAll(
+        /^[ ]{2}"([^"]+)": [A-Za-z_$][\w$]*,/gm,
+      )].map((match) => match[1])
+    : []),
+]);
 const categorizedSlugs = new Set(Object.values(categories).flat());
 
 for (const doc of docs) {
@@ -114,37 +119,65 @@ console.log(
 );
 
 function loadComponentDocs() {
-  const directory = path.join(root, "src/registry/components");
-  const records = [];
+  const recordsBySlug = new Map();
 
-  for (const file of fs.readdirSync(directory).filter((name) =>
+  const legacyDir = path.join(root, "src/registry/components");
+  for (const file of fs.readdirSync(legacyDir).filter((name) =>
     name.endsWith(".ts"),
   )) {
-    let source = fs.readFileSync(path.join(directory, file), "utf8");
-    const variable = source.match(/export const (\w+Doc)\s*:/)?.[1];
-
-    if (!variable) continue;
-
-    source = source
-      .replace(/^import type[^\n]*\n/gm, "")
-      .replace(/export const /g, "const ");
-    source = ts.transpileModule(
-      `${source}\nglobalThis.result = ${variable};`,
-      {
-        compilerOptions: {
-          module: ts.ModuleKind.None,
-          target: ts.ScriptTarget.ES2020,
-        },
-      },
-    ).outputText;
-
-    const context = {};
-    vm.createContext(context);
-    vm.runInContext(source, context);
-    records.push(context.result);
+    const doc = evalTsConst(path.join(legacyDir, file), /export const (\w+Doc)\s*:/);
+    if (doc) recordsBySlug.set(doc.slug, doc);
   }
 
-  return records;
+  for (const metaFile of findFiles(path.join(root, "src/components"), (name) =>
+    name.endsWith(".meta.ts"),
+  )) {
+    const meta = evalTsConst(metaFile, /export const (\w+Meta)\s*:/);
+    if (!meta) continue;
+    recordsBySlug.set(meta.slug, {
+      ...meta,
+      examples: (meta.examples ?? []).map(({ demo, ...rest }) => ({
+        ...rest,
+        previewKey: `${meta.slug}--${demo}`,
+      })),
+    });
+  }
+
+  return [...recordsBySlug.values()];
+}
+
+function findFiles(dir, predicate) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...findFiles(full, predicate));
+    else if (entry.isFile() && predicate(entry.name)) results.push(full);
+  }
+  return results;
+}
+
+function evalTsConst(filePath, pattern) {
+  let source = fs.readFileSync(filePath, "utf8");
+  const variable = source.match(pattern)?.[1];
+  if (!variable) return null;
+
+  source = source
+    .replace(/^import type[^\n]*\n/gm, "")
+    .replace(/export const /g, "const ");
+  source = ts.transpileModule(
+    `${source}\nglobalThis.result = ${variable};`,
+    {
+      compilerOptions: {
+        module: ts.ModuleKind.None,
+        target: ts.ScriptTarget.ES2020,
+      },
+    },
+  ).outputText;
+
+  const context = {};
+  vm.createContext(context);
+  vm.runInContext(source, context);
+  return context.result;
 }
 
 function loadTypeScriptModule(file) {
@@ -155,8 +188,17 @@ function loadTypeScriptModule(file) {
     },
   }).outputText;
   const moduleExports = {};
-  const evaluate = new Function("exports", source);
-  evaluate(moduleExports);
+  const localRequire = (specifier) => {
+    if (specifier.startsWith(".")) {
+      const resolved = path
+        .relative(root, path.resolve(root, path.dirname(file), `${specifier}.ts`))
+        .replaceAll(path.sep, "/");
+      return loadTypeScriptModule(resolved);
+    }
+    throw new Error(`Unsupported import "${specifier}" in ${file}`);
+  };
+  const evaluate = new Function("exports", "require", source);
+  evaluate(moduleExports, localRequire);
   return moduleExports;
 }
 

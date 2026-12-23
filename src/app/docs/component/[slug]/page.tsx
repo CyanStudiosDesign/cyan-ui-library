@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { ComponentPage } from "@/site/docs/components/ComponentPage";
 import { componentPlaygrounds } from "@/site/docs/components/playgrounds";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
+import { UniversalPlayground } from "@/site/docs/components/UniversalPlayground";
+import { getInstallationData } from "@/site/docs/components/installation-files";
+import { playgroundConfigMap } from "@/registry/_generated/playground-configs";
 import { componentDocs, getComponentDoc } from "@/registry/components";
 
 interface ComponentRouteProps {
@@ -21,8 +24,8 @@ const pageSections = [
   { id: "preview", title: "Preview" },
   { id: "installation", title: "Installation" },
   { id: "usage", title: "Usage" },
-  { id: "examples", title: "Examples" },
   { id: "api-reference", title: "API Reference" },
+  { id: "examples", title: "Examples" },
 ];
 
 export default async function DocsComponentRoute({ params }: ComponentRouteProps) {
@@ -33,24 +36,38 @@ export default async function DocsComponentRoute({ params }: ComponentRouteProps
     notFound();
   }
 
-  const Playground = componentPlaygrounds[slug];
-  const sections = Playground
+  const installation = getInstallationData(slug);
+  const CustomPlayground = componentPlaygrounds[slug];
+  const hasPlayground = Boolean(CustomPlayground || playgroundConfigMap[slug]);
+  const sections = hasPlayground
     ? [
         pageSections[0],
         { id: "customize", title: "Customize" },
         ...pageSections.filter(({ id }) => id !== "preview" && id !== "examples"),
+        ...(doc.examples.length > 0 ? [{ id: "examples", title: "Examples" }] : []),
       ]
-    : pageSections;
+    : doc.examples.length > 0
+      ? pageSections
+      : pageSections.filter(({ id }) => id !== "examples");
 
   return (
     <>
-      <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
-        <div className={Playground ? "mx-auto w-full max-w-4xl" : "mx-auto w-full max-w-2xl"}>
+      <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain px-6 py-12 md:px-8 lg:px-12">
+        <div className={hasPlayground ? "mx-auto w-full max-w-4xl" : "mx-auto w-full max-w-2xl"}>
           <ComponentPage
             doc={doc}
-            playground={Playground ? (
+            installation={installation}
+            playground={hasPlayground ? (
               <Suspense fallback={<div role="status" className="grid min-h-72 place-items-center text-sm text-fg-muted">Loading preview…</div>}>
-                <Playground importCode={doc.usage.importCode} />
+                {CustomPlayground ? (
+                  <CustomPlayground importCode={doc.usage.importCode} />
+                ) : (
+                  <UniversalPlayground
+                    slug={doc.slug}
+                    title={doc.title}
+                    importCode={doc.usage.importCode}
+                  />
+                )}
               </Suspense>
             ) : undefined}
           />

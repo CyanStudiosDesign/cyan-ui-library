@@ -8,7 +8,7 @@ type DocsLayoutProps = {
 
 export default function DocsLayout({ children }: DocsLayoutProps) {
   return (
-    <div className="flex h-[calc(100dvh-5rem)] w-full flex-col overflow-hidden bg-canvas text-fg xl:flex-row">
+    <div className="sticky top-20 flex h-[calc(100dvh-5rem)] w-full flex-col overflow-hidden bg-canvas text-fg xl:flex-row">
       <aside className="m-4 hidden w-64 shrink-0 overflow-y-auto overscroll-contain rounded-radius border border-border bg-surface p-4 xl:block">
         <DocsNavigationTree sections={branchedDocsNavigation} />
       </aside>

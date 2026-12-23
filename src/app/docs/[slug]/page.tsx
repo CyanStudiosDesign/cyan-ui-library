@@ -29,7 +29,7 @@ export default async function DocsRoute({ params }: DocsRouteProps) {
   }
   return (
     <>
-      <main className="no-scrollbar h-full min-w-0 overflow-y-auto px-6 py-12 md:px-8 lg:px-12">
+      <main className="no-scrollbar h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain px-6 py-12 md:px-8 lg:px-12">
         <div className="mx-auto max-w-xl">
           <MarkdownPage doc={doc} />
         </div>

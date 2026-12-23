@@ -7,6 +7,7 @@ export type BranchedMenuChild = {
   value: string;
   label: string;
   icon?: ReactNode;
+  badge?: ReactNode;
   href?: string;
 };
 
@@ -199,6 +200,7 @@ export function BranchedMenu({
                         <>
                           {child.icon != null && <span aria-hidden="true" className={styles.icon}>{child.icon}</span>}
                           <span className={styles.label}>{child.label}</span>
+                          {child.badge != null && <span className="ml-auto shrink-0">{child.badge}</span>}
                         </>
                       );
                       return (

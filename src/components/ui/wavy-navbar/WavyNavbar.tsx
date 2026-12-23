@@ -22,11 +22,12 @@ export interface WavyNavbarProps extends Omit<ComponentPropsWithoutRef<"nav">, "
   hoverPreview?: boolean;
   /** Higher values give the pill a slower spring, from 0 to 1. */
   smoothness?: number;
+  size?: "md" | "sm";
 }
 
 export function WavyNavbar({
   items, value, defaultValue, onValueChange,
-  hoverPreview = true, smoothness = .5, className, ...props
+  hoverPreview = true, smoothness = .5, size = "md", className, ...props
 }: WavyNavbarProps) {
   const [selection, setSelection] = useState(defaultValue);
   const [hovered, setHovered] = useState<string>();
@@ -122,6 +123,7 @@ export function WavyNavbar({
 
   return (
     <nav {...props} aria-label={props["aria-label"] ?? "Navigation"}
+      data-size={size}
       className={[styles.navbar, className].filter(Boolean).join(" ")}>
       <div ref={trackRef} className={styles.track}
         onPointerLeave={() => setHovered(undefined)}>

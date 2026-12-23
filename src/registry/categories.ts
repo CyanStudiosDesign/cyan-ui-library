@@ -1,65 +1,6 @@
-export const componentCategories = {
-  blocks: ["footer", "terminal-code", "terminal-play", "glass-button"],
-  inputs: [
-    "calendar",
-    "checkbox",
-    "date-picker",
-    "field",
-    "field-label",
-    "input-group",
-    "input-number",
-    "input-otp",
-    "password",
-    "range-slider",
-    "slider",
-    "rating",
-    "select",
-    "switch",
-    "text-area",
-    "toggle-chip",
-    "upload",
-  ],
-  navigation: [
-    "branched-menu",
-    "breadcrumb",
-    "command-menu",
-    "dropdown-menu",
-    "wavy-navbar",
-    "navigation-menu",
-    "on-this-page",
-    "pagination",
-    "search-command",
-    "sidebar",
-    "tabs",
-  ],
-  feedback: [
-    "alert",
-    "dialog",
-    "drawer",
-    "progress",
-    "sheet",
-    "skeleton",
-    "spinner",
-    "toast",
-    "tooltip",
-  ],
-  layout: [
-    "accordion",
-    "aspect-ratio",
-    "card",
-    "carousel",
-    "collapsible",
-    "context-menu",
-    "marquee",
-    "resizable",
-    "scroll-area",
-    "separator",
-    "table",
-    "timeline",
-    "tree-view",
-  ],
-  display: ["action-button", "avatar", "badge", "button", "chart", "key-reveal", "theme-toggle", "typography"],
-} as const;
+import { metaComponentCategories } from "./_generated/meta-categories";
+
+export const componentCategories = metaComponentCategories;
 
 export type ComponentCategory = keyof typeof componentCategories;
 

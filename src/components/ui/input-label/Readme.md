@@ -4,13 +4,25 @@ Outlined text field with a floating label. The label rests inside the field like
 placeholder, then glides onto the top border (cutting a notch in it) when the field is
 focused or has a value.
 
-```tsx
-import { InputLabel } from "@/components/<category>/input-label";
+## Installation
 
+Copy `src/components/ui/input-label` and `src/lib/cn.ts`. Use Cyan’s
+Tailwind CSS setup and install `clsx` and `tailwind-merge`. Configure
+the `@/` alias to resolve to `src/`.
+
+## Import
+
+```tsx
+import { InputLabel } from "@/components/ui/input-label";
+```
+
+## Usage
+
+```tsx
 <InputLabel label="Email" type="email" autoComplete="email" />;
 ```
 
-## Props
+## API
 
 Everything a native `<input>` accepts, plus:
 
@@ -37,3 +49,19 @@ Everything a native `<input>` accepts, plus:
 - **Accessibility:** a real `<label htmlFor>` and `<input>`; focus is shown by the border
   going to full contrast and thickening to 2px. Motion is removed under
   `prefers-reduced-motion`.
+
+## Accessibility
+
+The label is connected to the input through its ID. `invalid` sets
+`aria-invalid`, and `disabled` uses native input behavior. Label motion
+respects reduced motion.
+
+## Dependencies
+
+React, Tailwind CSS, Cyan theme tokens, and the `cn` utility with `clsx`
+and `tailwind-merge`.
+
+## Examples
+
+The docs preview includes email, placeholder, invalid, and disabled fields.
+Open `/docs/component/input-label`.

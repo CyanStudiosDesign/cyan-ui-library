@@ -6,6 +6,9 @@ import {
   KeyboardEvent,
   ReactNode,
   useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
 } from "react";
 import { FileText, Folder, type LucideIcon } from "lucide-react";
 import {
@@ -15,6 +18,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/cn";
+import styles from "./TreeView.module.css";
 
 type TreeLevelContextValue = {
   level: number;
@@ -53,6 +57,134 @@ function slug(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+function TreeBranchLines({
+  centers,
+  height,
+  selected,
+  indent = 16,
+  lineWidth = 1.5,
+  duration = 280,
+}: {
+  centers: number[];
+  height: number;
+  selected: number;
+  indent?: number;
+  lineWidth?: number;
+  duration?: number;
+}) {
+  const activeRef = useRef<SVGPathElement>(null);
+  const animation = useRef<Animation>(null);
+  const previous = useRef<{ shape: string; length: number; bend: number }>(null);
+
+  const count = centers.length;
+  const x = lineWidth / 2;
+  const end = Math.max(x, indent - 4);
+  const radius = Math.max(0, Math.min(8, end - x));
+
+  const bendStart = (index: number) => Math.max(0, centers[index] - radius);
+  const elbow = (index: number) =>
+    `Q ${x} ${centers[index]} ${x + radius} ${centers[index]} H ${end}`;
+
+  const base =
+    count > 0
+      ? `M ${x} 0 V ${bendStart(count - 1)} ${centers
+          .map((_, index) => `M ${x} ${bendStart(index)} ${elbow(index)}`)
+          .join(" ")}`
+      : "";
+
+  const bend = selected >= 0 && selected < count ? bendStart(selected) : 0;
+  const shape =
+    selected >= 0 && selected < count
+      ? `M ${x} 0 V ${bend} ${elbow(selected)}`
+      : "";
+
+  useLayoutEffect(() => {
+    const path = activeRef.current;
+    if (!path) return;
+    const from = previous.current;
+    const remaining = from
+      ? Number.parseFloat(getComputedStyle(path).strokeDashoffset) || 0
+      : 0;
+    animation.current?.cancel();
+
+    if (!shape) {
+      path.removeAttribute("d");
+      previous.current = null;
+      return;
+    }
+
+    const shared = from
+      ? Math.min(Math.max(0, from.length - remaining), from.bend, bend)
+      : 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function draw(start: number) {
+      if (!path) return;
+      path.setAttribute("d", shape);
+      const length = path.getTotalLength();
+      previous.current = { shape, length, bend };
+      path.style.strokeDasharray = `${length} ${length}`;
+      path.style.strokeDashoffset = "0";
+      if (reduced || duration <= 0) return;
+      animation.current = path.animate(
+        [
+          { strokeDashoffset: Math.max(0, length - start) },
+          { strokeDashoffset: 0 },
+        ],
+        { duration, easing: "cubic-bezier(.2,.8,.25,1)" },
+      );
+    }
+
+    if (
+      !reduced &&
+      duration > 0 &&
+      from &&
+      from.bend > bend &&
+      from.length - remaining > shared
+    ) {
+      animation.current = path.animate(
+        [
+          { strokeDashoffset: remaining },
+          { strokeDashoffset: from.length - shared },
+        ],
+        { duration: duration * 0.55, easing: "ease-in-out" },
+      );
+      animation.current.onfinish = () => draw(shared);
+    } else {
+      draw(shared);
+    }
+
+    return () => {
+      if (animation.current) animation.current.onfinish = null;
+    };
+  }, [shape, bend, duration]);
+
+  useLayoutEffect(() => () => animation.current?.cancel(), []);
+
+  if (count === 0 || height <= 0) return null;
+
+  return (
+    <span className={styles.lines} aria-hidden="true">
+      <svg width={indent} height={height} aria-hidden="true" focusable="false">
+        <path
+          className={styles.restingLine}
+          d={base}
+          fill="none"
+          strokeWidth={lineWidth}
+          strokeLinecap="round"
+        />
+        <path
+          ref={activeRef}
+          className={styles.activeLine}
+          fill="none"
+          strokeWidth={lineWidth}
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export function TreeFolder({
   label,
   id,
@@ -61,25 +193,101 @@ export function TreeFolder({
 }: TreeFolderProps) {
   const { level } = useContext(TreeLevelContext);
   const value = id ?? slug(label);
-  const paddingLeft = `${level * 24 + 12}px`;
+  const branchRef = useRef<HTMLDivElement>(null);
+  const [metrics, setMetrics] = useState<{
+    centers: number[];
+    height: number;
+    selected: number;
+  }>({ centers: [], height: 0, selected: -1 });
+
+  useLayoutEffect(() => {
+    const branch = branchRef.current;
+    if (!branch) return;
+
+    function measure() {
+      if (!branch) return;
+      const branchRect = branch.getBoundingClientRect();
+      if (branchRect.height === 0) return;
+
+      const nodes = Array.from(branch.children).filter((el): el is HTMLElement =>
+        el.hasAttribute("data-tree-node"),
+      );
+
+      const centers: number[] = [];
+      let selected = -1;
+
+      nodes.forEach((node, index) => {
+        const row = node.matches("[data-tree-row]")
+          ? node
+          : node.querySelector<HTMLElement>("[data-tree-row]");
+        if (row) {
+          const rowRect = row.getBoundingClientRect();
+          centers.push(rowRect.top - branchRect.top + rowRect.height / 2);
+        } else {
+          const nodeRect = node.getBoundingClientRect();
+          centers.push(nodeRect.top - branchRect.top + 16);
+        }
+
+        if (
+          node.getAttribute("aria-selected") === "true" ||
+          node.querySelector('[aria-selected="true"]')
+        ) {
+          selected = index;
+        }
+      });
+
+      setMetrics((prev) => {
+        if (
+          prev.height === branchRect.height &&
+          prev.selected === selected &&
+          prev.centers.length === centers.length &&
+          prev.centers.every((c, i) => Math.abs(c - centers[i]) < 0.5)
+        ) {
+          return prev;
+        }
+        return { centers, height: branchRect.height, selected };
+      });
+    }
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(branch);
+    const mutationObserver = new MutationObserver(measure);
+    mutationObserver.observe(branch, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["aria-selected", "data-state"],
+      childList: true,
+    });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, [children]);
 
   return (
-    <AccordionItem value={value} className="border-b-0">
+    <AccordionItem value={value} data-tree-node="" className="border-b-0">
       <AccordionTrigger
         data-level={level}
+        data-tree-row=""
         role="treeitem"
-        className="tree-view-row rounded-radius border-0 py-2 text-sm"
-        style={{ paddingLeft }}
+        className={cn(styles.row, "border-0 font-medium text-fg")}
       >
-        <span className="flex items-center gap-2">
+        <span className="flex min-w-0 items-center gap-2">
           <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          {label}
+          <span className="truncate">{label}</span>
         </span>
       </AccordionTrigger>
 
-      <AccordionContent className="px-0 pb-1 pt-0">
+      <AccordionContent className="px-0 pb-0.5 pt-0">
         <TreeLevelContext.Provider value={{ level: level + 1 }}>
-          <div className="tree-view-branch space-y-1" role="group">
+          <div ref={branchRef} className={styles.branch} role="group">
+            <TreeBranchLines
+              centers={metrics.centers}
+              height={metrics.height}
+              selected={metrics.selected}
+            />
             {children}
           </div>
         </TreeLevelContext.Provider>
@@ -97,25 +305,26 @@ export function TreeItem({
   ...props
 }: TreeItemProps) {
   const { level } = useContext(TreeLevelContext);
-  const paddingLeft = `${level * 24 + 12}px`;
 
   return (
     <button
       {...props}
       data-level={level}
+      data-tree-node=""
+      data-tree-row=""
+      data-selected={selected ? "true" : undefined}
       aria-selected={selected}
       className={cn(
-        "tree-view-row flex w-full items-center gap-2 rounded-radius px-3 py-2 text-left text-sm text-fg-muted transition-colors  focus-ring-visible disabled:cursor-not-allowed disabled:opacity-50",
-        selected && "bg-subtle text-fg",
-        className
+        styles.row,
+        "focus-ring-visible disabled:cursor-not-allowed disabled:opacity-50",
+        className,
       )}
       disabled={disabled}
       role="treeitem"
-      style={{ paddingLeft }}
       type="button"
     >
       <Icon className="size-4 shrink-0 text-fg-subtle" aria-hidden="true" />
-      <span>{label}</span>
+      <span className="truncate">{label}</span>
     </button>
   );
 }
@@ -141,8 +350,8 @@ export default function TreeView({
 
     const treeItems = Array.from(
       event.currentTarget.querySelectorAll<HTMLElement>(
-        `[role="treeitem"]:not(:disabled)`
-      )
+        `[role="treeitem"]:not(:disabled)`,
+      ),
     );
 
     if (treeItems.length === 0) return;
@@ -150,7 +359,7 @@ export default function TreeView({
     event.preventDefault();
 
     const currentIndex = treeItems.indexOf(
-      document.activeElement as HTMLElement
+      document.activeElement as HTMLElement,
     );
     const nextIndex = (() => {
       if (event.key === "Home") return 0;
@@ -172,7 +381,7 @@ export default function TreeView({
     >
       <div
         aria-label={label ?? "Tree view"}
-        className="tree-view space-y-1"
+        className={styles.tree}
         onKeyDown={handleKeyDown}
         role="tree"
       >

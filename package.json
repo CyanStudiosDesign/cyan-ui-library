@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run validate:registry && npm run typecheck:components && next build",
+    "build": "npm run gen:registry && npm run validate:registry && npm run typecheck:components && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck:components": "tsc --project tsconfig.components.json",
+    "gen:registry": "node scripts/generate-registry.mjs",
     "validate:registry": "node scripts/validate-registry.mjs"
   },
   "dependencies": {

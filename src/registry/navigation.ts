@@ -19,6 +19,7 @@ export type NavigationItem = {
   title: string;
   href: string;
   icon?: NavigationIcon;
+  isNew?: boolean;
 };
 
 export type NavigationSection = {
@@ -35,41 +36,41 @@ export const sectionLinks: NavigationItem[] = [
 ];
 
 export const componentLinks: NavigationItem[] = componentDocs.map(
-  ({ slug, title }) => ({
+  ({ slug, title, isNew }) => ({
     title,
     href: `/docs/component/${slug}`,
+    isNew,
   }),
 );
 
+const newlyAddedLinks: NavigationItem[] = componentLinks.filter(
+  (item) => item.isNew,
+);
+
 const blockSlugs = new Set<string>(componentCategories.blocks);
+const textSlugs = new Set<string>(componentCategories.text);
+const animateSlugs = new Set<string>(componentCategories.animate);
 
 export const docsNavigation: NavigationSection[] = [
   {
     title: "Sections",
     items: sectionLinks,
   },
+  ...(newlyAddedLinks.length > 0
+    ? [
+        {
+          title: "Newly Added",
+          items: newlyAddedLinks,
+        },
+      ]
+    : []),
   {
     title: "Text animations",
-    items: [
-      { title: "Split Text", href: "/docs/text/split-text", icon: "type" },
-      { title: "CountUp", href: "/docs/text/count-up", icon: "hash" },
-      {
-        title: "Circular Text",
-        href: "/docs/text/circular-text",
-        icon: "circle",
-      },
-      {
-        title: "Rotating Text",
-        href: "/docs/text/rotating-text",
-        icon: "refresh",
-      },
-    ],
+    items: componentLinks.filter((item) => textSlugs.has(getSlug(item.href))),
   },
   {
     title: "Animations",
-    items: [
-      { title: "Counter", href: "/docs/animate/counter", icon: "list" },
-    ],
+    items: componentLinks.filter((item) => animateSlugs.has(getSlug(item.href))),
   },
   {
     title: "Blocks",
@@ -86,7 +87,10 @@ export const docsNavigation: NavigationSection[] = [
   {
     title: "Components",
     items: componentLinks.filter(
-      (item) => !blockSlugs.has(getSlug(item.href)),
+      (item) =>
+        !blockSlugs.has(getSlug(item.href)) &&
+        !textSlugs.has(getSlug(item.href)) &&
+        !animateSlugs.has(getSlug(item.href)),
     ),
   },
 ];

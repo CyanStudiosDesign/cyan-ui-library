@@ -87,7 +87,7 @@ export default function Spinner({
               stroke={color}
               strokeWidth={lineThickness}
               strokeLinecap="round"
-              opacity="0.87"
+              opacity="0.12"
             />
             <line
               x1="19.5"
@@ -97,7 +97,7 @@ export default function Spinner({
               stroke={color}
               strokeWidth={lineThickness}
               strokeLinecap="round"
-              opacity="0.75"
+              opacity="0.25"
             />
             <line
               x1="17.3"
@@ -107,7 +107,7 @@ export default function Spinner({
               stroke={color}
               strokeWidth={lineThickness}
               strokeLinecap="round"
-              opacity="0.62"
+              opacity="0.37"
             />
             <line
               x1="12"
@@ -127,7 +127,7 @@ export default function Spinner({
               stroke={color}
               strokeWidth={lineThickness}
               strokeLinecap="round"
-              opacity="0.37"
+              opacity="0.62"
             />
             <line
               x1="4.5"
@@ -137,7 +137,7 @@ export default function Spinner({
               stroke={color}
               strokeWidth={lineThickness}
               strokeLinecap="round"
-              opacity="0.25"
+              opacity="0.75"
             />
             <line
               x1="6.7"
@@ -147,7 +147,7 @@ export default function Spinner({
               stroke={color}
               strokeWidth={lineThickness}
               strokeLinecap="round"
-              opacity="0.12"
+              opacity="0.87"
             />
           </svg>
         )}

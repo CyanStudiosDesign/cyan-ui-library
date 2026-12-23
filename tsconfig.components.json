@@ -14,5 +14,12 @@
     "src/motion/**/*.tsx",
     "src/types/**/*.d.ts"
   ],
-  "exclude": ["node_modules", "src/app", "src/site", "src/registry"]
+  "exclude": [
+    "node_modules",
+    "src/app",
+    "src/site",
+    "src/registry",
+    "src/components/**/*.meta.ts",
+    "src/components/**/*.demo.tsx"
+  ]
 }

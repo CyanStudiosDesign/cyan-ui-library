@@ -4,14 +4,55 @@ import { Text } from "@/components/ui/typography";
 import { CodeBlock } from "./CodeBlock";
 import { ComponentPreview } from "./ComponentPreview";
 import { CompositionTree } from "./CompositionTree";
+import { InstallationSection } from "./InstallationSection";
+import type { InstallationData } from "./installation-files";
+import { PreviewCodeTabs } from "./PreviewCodeTabs";
 
 interface ComponentPageProps {
   doc: ComponentDoc;
   playground?: ReactNode;
+  installation?: InstallationData;
 }
 
-export function ComponentPage({ doc, playground }: ComponentPageProps) {
+function formatBreakableType(type: string): ReactNode {
+  const tokens = type.split(/(?=<)|(?<=\.)|(?<=\| )|(?<=, )/);
+  return tokens.map((token, index) => (
+    <span key={index}>
+      {index > 0 ? <wbr /> : null}
+      {token}
+    </span>
+  ));
+}
+
+export function ComponentPage({ doc, playground, installation }: ComponentPageProps) {
   const primaryExample = doc.examples[0];
+  const examplesSection = doc.examples.length > 0 ? (
+    <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
+      <Text variant="h2">Examples</Text>
+
+      <div className="flex flex-col gap-12">
+        {doc.examples.map((example) => (
+          <div
+            key={example.id}
+            id={`example-${example.id}`}
+            className="flex scroll-mt-20 flex-col gap-4"
+          >
+            <div className="flex flex-col gap-2">
+              <Text variant="h3">{example.title}</Text>
+              {example.description ? (
+                <Text variant="muted">{example.description}</Text>
+              ) : null}
+            </div>
+            <PreviewCodeTabs
+              title={example.title}
+              preview={<ComponentPreview previewKey={example.previewKey} />}
+              code={example.code}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : null;
 
   return (
     <article className="flex min-w-0 flex-col gap-8">
@@ -26,15 +67,10 @@ export function ComponentPage({ doc, playground }: ComponentPageProps) {
           </div>
         ) : primaryExample ? (
           <div id="preview" className="scroll-mt-20">
-            <ComponentPreview
-              previewKey={primaryExample.previewKey}
-              className="rounded-b-none"
-            />
-
-            <CodeBlock
+            <PreviewCodeTabs
+              title={doc.title}
+              preview={<ComponentPreview previewKey={primaryExample.previewKey} />}
               code={primaryExample.code}
-              language="tsx"
-              className="-mt-px rounded-t-none"
             />
           </div>
         ) : null}
@@ -42,23 +78,12 @@ export function ComponentPage({ doc, playground }: ComponentPageProps) {
         <div id="installation" className="flex scroll-mt-20 flex-col gap-4">
           <Text variant="h2">Installation</Text>
 
-          {doc.installation.command ? (
-            <CodeBlock code={doc.installation.command} language="terminal" />
-          ) : null}
-
-          {doc.installation.manual?.length ? (
-            <div className="flex flex-col gap-3">
-              <Text variant="h3">Manual setup</Text>
-
-              <ol className="flex list-decimal flex-col gap-2 pl-6">
-                {doc.installation.manual.map((step) => (
-                  <li key={step} className="text-fg-muted">
-                    <Text variant="muted">{step}</Text>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ) : null}
+          <InstallationSection
+            cliCommand={doc.installation.command ?? `cyan add ${doc.slug}`}
+            files={installation?.files ?? []}
+            packages={installation?.packages}
+            manualSteps={doc.installation.manual}
+          />
         </div>
 
         <div id="usage" className="flex scroll-mt-20 flex-col gap-4">
@@ -80,40 +105,6 @@ export function ComponentPage({ doc, playground }: ComponentPageProps) {
 
             <div className="rounded-lg border border-border p-6 bg-surface bg-muted/20">
               <CompositionTree node={doc.composition} />
-            </div>
-          </div>
-        ) : null}
-
-        {!playground && doc.examples.length > 0 ? (
-          <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
-            <Text variant="h2">Examples</Text>
-
-            <div className="flex flex-col gap-12">
-              {doc.examples.map((example) => (
-                <div
-                  key={example.id}
-                  id={`example-${example.id}`}
-                  className="flex scroll-mt-20 flex-col gap-4"
-                >
-                  <div className="flex flex-col gap-2">
-                    <Text variant="h3">{example.title}</Text>
-                    {example.description ? (
-                      <Text variant="muted">{example.description}</Text>
-                    ) : null}
-                  </div>
-                  <div>
-                    <ComponentPreview
-                      previewKey={example.previewKey}
-                      className="rounded-b-none"
-                    />
-                    <CodeBlock
-                      code={example.code}
-                      language="tsx"
-                      className="-mt-px rounded-t-none"
-                    />
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         ) : null}
@@ -153,8 +144,8 @@ export function ComponentPage({ doc, playground }: ComponentPageProps) {
                       <Text variant="code">{prop.name}</Text>
                     </td>
 
-                    <td className="px-4 py-3 align-top">
-                      <Text variant="small">{prop.type}</Text>
+                    <td className="max-w-xs px-4 py-3 align-top break-words">
+                      <Text variant="small">{formatBreakableType(prop.type)}</Text>
                     </td>
 
                     <td className="px-4 py-3 align-top">
@@ -170,6 +161,8 @@ export function ComponentPage({ doc, playground }: ComponentPageProps) {
             </table>
           </div>
         </div>
+
+        {examplesSection}
       </div>
     </article>
   );

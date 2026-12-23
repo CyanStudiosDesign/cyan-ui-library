@@ -36,6 +36,7 @@
 .item {
   position: relative;
   display: inline-flex;
+  gap: .375rem;
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;
@@ -48,6 +49,20 @@
   text-decoration: none;
   cursor: pointer;
   transition: color 140ms ease;
+}
+
+.navbar[data-size="sm"] .track {
+  padding: .2rem;
+}
+
+.navbar[data-size="sm"] .pill {
+  inset-block: .2rem;
+}
+
+.navbar[data-size="sm"] .item {
+  min-height: 1.875rem;
+  padding: .25rem .85rem;
+  font-size: .8125rem;
 }
 
 .item[data-highlight] {
