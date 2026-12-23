@@ -74,5 +74,7 @@ export const metaComponentCategories = {
     "key-reveal",
     "theme-toggle",
     "typography"
-  ]
+  ],
+  "text": [],
+  "animate": []
 } as const;

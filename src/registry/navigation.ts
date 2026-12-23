@@ -51,6 +51,16 @@ const blockSlugs = new Set<string>(componentCategories.blocks);
 const textSlugs = new Set<string>(componentCategories.text);
 const animateSlugs = new Set<string>(componentCategories.animate);
 
+const textAnimationLinks: NavigationItem[] = [
+  { title: "Split Text", href: "/docs/text/split-text", icon: "type" },
+  { title: "CountUp", href: "/docs/text/count-up", icon: "hash" },
+  { title: "Circular Text", href: "/docs/text/circular-text", icon: "circle" },
+  { title: "Rotating Text", href: "/docs/text/rotating-text", icon: "refresh" },
+];
+const animationLinks: NavigationItem[] = [
+  { title: "Counter", href: "/docs/animate/counter", icon: "list" },
+];
+
 export const docsNavigation: NavigationSection[] = [
   {
     title: "Sections",
@@ -65,12 +75,18 @@ export const docsNavigation: NavigationSection[] = [
       ]
     : []),
   {
-    title: "Text animations",
-    items: componentLinks.filter((item) => textSlugs.has(getSlug(item.href))),
+    title: "Text Animations",
+    items: [
+      ...componentLinks.filter((item) => textSlugs.has(getSlug(item.href))),
+      ...textAnimationLinks.filter((item) => !componentLinks.some((link) => getSlug(link.href) === getSlug(item.href))),
+    ],
   },
   {
     title: "Animations",
-    items: componentLinks.filter((item) => animateSlugs.has(getSlug(item.href))),
+    items: [
+      ...componentLinks.filter((item) => animateSlugs.has(getSlug(item.href))),
+      ...animationLinks.filter((item) => !componentLinks.some((link) => getSlug(link.href) === getSlug(item.href))),
+    ],
   },
   {
     title: "Blocks",
