@@ -1,6 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+import { GlassLayer } from "@/lib/liquid-glass/glass-layer";
+import { WavyMergeGroup } from "@/motion/WavyMergeGroup";
 import { ChevronDown } from "lucide-react";
 import React, { useState, useRef, useEffect } from "react";
 
@@ -131,58 +133,87 @@ export function Select({
       }}
       className="relative flex w-full max-w-sm flex-col gap-2"
     >
-      <button
-        ref={triggerRef}
-        id={id}
-        type="button"
-        onClick={() => setOpen((currentOpen) => !currentOpen)}
-        onKeyDown={handleKeyDown}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-controls={open ? listId : undefined}
-        className={cn(
-          "flex h-10 w-full items-center justify-between px-3 text-sm font-medium text-fg transition-colors outline-none",
-          "bg-surface border border-border rounded-radius shadow-sm hover:bg-subtle focus-ring-visible",
-          pressAnimation && "motion-safe:transition-[scale,background-color] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.22,1.35,.45,1)] motion-safe:active:scale-x-[.97] motion-safe:active:scale-y-[.9] motion-safe:active:duration-75"
-        )}
-      >
-        <span className="truncate">
-          {options.find((option) => option.value === selected)?.label ?? selected ?? title}
-        </span>
-        <ChevronDown
+      <WavyMergeGroup mergeDistance={24} className="relative w-full">
+        <button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          data-glass-host=""
+          data-glass-merge-surface=""
+          style={{ isolation: "isolate" }}
+          onClick={() => setOpen((currentOpen) => !currentOpen)}
+          onKeyDown={handleKeyDown}
+          aria-expanded={open}
+          aria-haspopup="listbox"
+          aria-controls={open ? listId : undefined}
           className={cn(
-            "h-4 w-4 shrink-0 text-fg-subtle transition-transform duration-200",
-            open && "rotate-180"
+            "relative z-20 flex h-10 w-full items-center justify-between overflow-hidden px-3 text-sm font-medium text-fg transition-colors outline-none",
+            "bg-surface border border-border rounded-radius shadow-sm hover:bg-subtle focus-ring-visible",
+            pressAnimation && "motion-safe:transition-[scale,background-color] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.22,1.35,.45,1)] motion-safe:active:scale-x-[.97] motion-safe:active:scale-y-[.9] motion-safe:active:duration-75"
           )}
-        />
-      </button>
+        >
+          <GlassLayer
+            material="clear"
+            tint={0.35}
+            pull={false}
+            swell={true}
+            optics={{ cursorLight: true, shadow: 0.3 }}
+          />
+          <span className="relative z-10 truncate">
+            {options.find((option) => option.value === selected)?.label ?? selected ?? title}
+          </span>
+          <ChevronDown
+            className={cn(
+              "relative z-10 h-4 w-4 shrink-0 text-fg-subtle transition-transform duration-200",
+              open && "rotate-180"
+            )}
+          />
+        </button>
 
-      {/* Floating Dropdown Panel Box */}
-      {open && (
+        {/* Floating Dropdown Panel Box */}
         <div
           role="listbox"
           ref={listRef}
           id={listId}
           aria-label={title}
+          aria-hidden={!open}
+          inert={!open}
+          data-glass-host=""
+          data-glass-merge-surface=""
+          style={{ isolation: "isolate" }}
           onKeyDown={handleListKeyDown}
           className={cn(
-            "absolute left-0 top-[calc(100%+var(--spacing-2))] w-full max-h-60 overflow-y-auto no-scrollbar z-[var(--z-dropdown)] flex flex-col gap-1",
-            "bg-surface border border-border rounded-radius p-2 shadow-lg",
-            "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 duration-100 origin-top"
+            "absolute left-0 top-[calc(100%+var(--spacing-2))] z-[var(--z-dropdown)] w-full overflow-hidden",
+            "bg-surface border border-border rounded-radius shadow-lg origin-top",
+            "transition-[opacity,transform,filter] duration-300 ease-[cubic-bezier(0.22,1.25,0.36,1)] motion-reduce:transition-none",
+            open
+              ? "pointer-events-auto translate-y-0 scale-100 opacity-100 blur-0"
+              : "pointer-events-none -translate-y-4 scale-y-75 scale-x-95 opacity-0 blur-[4px]"
           )}
         >
-          {React.Children.map(children, (child) => {
-            if (!React.isValidElement<{ onSelect?: (value: string) => void; selectedValue?: string }>(child)) {
-              return child;
-            }
+          <GlassLayer
+            material="clear"
+            tint={0.55}
+            blur={12}
+            pull={false}
+            swell={false}
+            disabled={!open}
+            optics={{ cursorLight: false, shadow: 0.6 }}
+          />
+          <div className="relative z-10 flex max-h-60 flex-col gap-1 overflow-y-auto p-2 no-scrollbar">
+            {React.Children.map(children, (child) => {
+              if (!React.isValidElement<{ onSelect?: (value: string) => void; selectedValue?: string }>(child)) {
+                return child;
+              }
 
-            return React.cloneElement(child, {
-              onSelect: handleSelect,
-              selectedValue: selected,
-            });
-          })}
+              return React.cloneElement(child, {
+                onSelect: handleSelect,
+                selectedValue: selected,
+              });
+            })}
+          </div>
         </div>
-      )}
+      </WavyMergeGroup>
     </div>
   );
 }

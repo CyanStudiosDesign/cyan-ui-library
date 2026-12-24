@@ -39,14 +39,15 @@ export default async function DocsComponentRoute({ params }: ComponentRouteProps
   const installation = getInstallationData(slug);
   const CustomPlayground = componentPlaygrounds[slug];
   const hasPlayground = Boolean(CustomPlayground || playgroundConfigMap[slug]);
+  const hasBottomExamples = doc.examples.length > 1;
   const sections = hasPlayground
     ? [
         pageSections[0],
         { id: "customize", title: "Customize" },
         ...pageSections.filter(({ id }) => id !== "preview" && id !== "examples"),
-        ...(doc.examples.length > 0 ? [{ id: "examples", title: "Examples" }] : []),
+        ...(hasBottomExamples ? [{ id: "examples", title: "Examples" }] : []),
       ]
-    : doc.examples.length > 0
+    : hasBottomExamples
       ? pageSections
       : pageSections.filter(({ id }) => id !== "examples");
 

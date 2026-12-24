@@ -9,6 +9,7 @@ export type RegistryDependencyMetadata = {
     | "motion"
     | "glassLight"
     | "glassMaterial"
+    | "liquidGlass"
     | "wavyMotion"
   )[];
   packages: readonly string[];
@@ -22,6 +23,16 @@ export const utilitySourceFiles = {
     "src/lib/GlassEffects.module.css",
     "src/lib/glass-optics.tsx",
     "src/lib/glass-tempo.ts",
+  ],
+  liquidGlass: [
+    "src/lib/liquid-glass/index.ts",
+    "src/lib/liquid-glass/glass-layer.tsx",
+    "src/lib/liquid-glass/glass-surface.tsx",
+    "src/lib/liquid-glass/glass-adapt.ts",
+    "src/lib/liquid-glass/engine.ts",
+    "src/lib/liquid-glass/dom-snapshot.ts",
+    "src/lib/liquid-glass/LICENSE",
+    "src/lib/liquid-glass/THIRD_PARTY_NOTICES.md",
   ],
   wavyMotion: [
     "src/motion/wavy.ts",

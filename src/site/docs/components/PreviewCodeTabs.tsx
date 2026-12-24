@@ -22,6 +22,7 @@ export function PreviewCodeTabs({
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const contentRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number | undefined>(undefined);
+  const [animating, setAnimating] = useState(false);
 
   useEffect(() => {
     const node = contentRef.current;
@@ -46,7 +47,10 @@ export function PreviewCodeTabs({
           size="sm"
           value={tab}
           onValueChange={(next) => {
-            if (next === "preview" || next === "code") setTab(next);
+            if (next === "preview" || next === "code") {
+              setAnimating(true);
+              setTab(next);
+            }
           }}
           items={[
             {
@@ -72,7 +76,13 @@ export function PreviewCodeTabs({
       </div>
 
       <div
-        className="overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        onTransitionEnd={(event) => {
+          if (event.propertyName === "height") setAnimating(false);
+        }}
+        className={cn(
+          "transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          animating ? "overflow-hidden" : "overflow-visible",
+        )}
         style={height !== undefined ? { height } : undefined}
       >
         <div ref={contentRef}>

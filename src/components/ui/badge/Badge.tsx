@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { cn } from "@/lib/cn";
+import { GlassLayer } from "@/lib/liquid-glass/glass-layer";
 
 type BadgeVariant = "success" | "warning" | "error" | "info" | "neutral";
 type BadgeSeverity = "solid" | "subtle" | "outline";
@@ -24,6 +27,7 @@ export default function Badge({
   icon,
   iconPosition = "left",
   className,
+  style,
   ...props
 }: BadgeProps) {
   const variantStyles: Record<BadgeVariant, Record<BadgeSeverity, string>> = {
@@ -82,6 +86,8 @@ export default function Badge({
   return (
     <span
       {...props}
+      data-glass-host=""
+      style={{ isolation: "isolate", ...style }}
       className={cn(
         "relative inline-flex items-center rounded-full border font-medium leading-none select-none transition-colors",
         sizeStyles[size],
@@ -89,16 +95,29 @@ export default function Badge({
         className
       )}
     >
+      <GlassLayer
+        material={severity === "solid" ? "tinted" : "clear"}
+        tint={severity === "solid" ? undefined : severity === "subtle" ? 0.25 : 0.08}
+        swell={false}
+        pull={false}
+        disabled={disabled}
+        optics={{
+          cursorLight: false,
+          shadow: 0.25,
+          ...(severity === "outline" ? { borderAlpha: 0.55 } : {}),
+        }}
+      />
+
       {icon && iconPosition === "left" && (
-        <span className="inline-flex shrink-0 items-center justify-center text-current">
+        <span className="relative z-10 inline-flex shrink-0 items-center justify-center text-current">
           {icon}
         </span>
       )}
 
-      <span className="leading-none">{children}</span>
+      <span className="relative z-10 leading-none">{children}</span>
 
       {icon && iconPosition === "right" && (
-        <span className="inline-flex shrink-0 items-center justify-center text-current">
+        <span className="relative z-10 inline-flex shrink-0 items-center justify-center text-current">
           {icon}
         </span>
       )}

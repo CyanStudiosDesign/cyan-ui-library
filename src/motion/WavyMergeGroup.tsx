@@ -7,6 +7,7 @@ type Surface = {
   scope: Element | null;
   rect: DOMRect;
   color: string;
+  image: string;
   clear: boolean;
 };
 
@@ -21,8 +22,14 @@ type Bridge = {
 };
 
 function capsuleDistance(rect: DOMRect, radius: number, x: number, y: number) {
-  const centerX = Math.min(rect.right - radius, Math.max(rect.left + radius, x));
-  const centerY = Math.min(rect.bottom - radius, Math.max(rect.top + radius, y));
+  const centerX = Math.min(
+    rect.right - radius,
+    Math.max(rect.left + radius, x)
+  );
+  const centerY = Math.min(
+    rect.bottom - radius,
+    Math.max(rect.top + radius, y)
+  );
   return Math.hypot(x - centerX, y - centerY);
 }
 
@@ -52,17 +59,19 @@ function getBridge(a: DOMRect, b: DOMRect, range: number): Bridge | undefined {
   function field(x: number, y: number) {
     const px = ax + ux * x - uy * y;
     const py = ay + uy * x + ux * y;
-    return (ar / Math.max(.01, capsuleDistance(a, ar, px, py))) ** falloff +
-      (br / Math.max(.01, capsuleDistance(b, br, px, py))) ** falloff;
+    return (
+      (ar / Math.max(0.01, capsuleDistance(a, ar, px, py))) ** falloff +
+      (br / Math.max(0.01, capsuleDistance(b, br, px, py))) ** falloff
+    );
   }
 
   const balance = (ar / br) ** (falloff / (falloff + 1));
-  const neck = distance * balance / (1 + balance);
+  const neck = (distance * balance) / (1 + balance);
   const neckField = field(neck, 0);
   if (neckField <= 1) return;
 
-  const start = Math.max(0, ar - Math.min(ar * .68, range + 4));
-  const end = distance - br + Math.min(br * .68, range + 4);
+  const start = Math.max(0, ar - Math.min(ar * 0.68, range + 4));
+  const end = distance - br + Math.min(br * 0.68, range + 4);
   if (end <= start) return;
   const rows = Math.max(8, Math.ceil((end - start) / 1.45));
   const bound = Math.max(ar, br) + range + 3;
@@ -77,12 +86,16 @@ function getBridge(a: DOMRect, b: DOMRect, range: number): Bridge | undefined {
       if (field(x, y * direction) >= 1) inside = y;
       else outside = y;
     }
-    const y = direction * (inside + outside) / 2;
-    return `${(ax + ux * x - uy * y).toFixed(2)} ${(ay + uy * x + ux * y).toFixed(2)}`;
+    const y = (direction * (inside + outside)) / 2;
+    return `${(ax + ux * x - uy * y).toFixed(2)} ${(
+      ay +
+      uy * x +
+      ux * y
+    ).toFixed(2)}`;
   }
 
   for (let i = 0; i <= rows; i++) {
-    const x = start + (end - start) * i / rows;
+    const x = start + ((end - start) * i) / rows;
     top.push(contour(x, -1));
     bottom.push(contour(x, 1));
   }
@@ -98,7 +111,10 @@ function getBridge(a: DOMRect, b: DOMRect, range: number): Bridge | undefined {
       { x: ax + ux * ar, y: ay + uy * ar },
       { x: ax + ux * (distance - br), y: ay + uy * (distance - br) },
     ],
-    rimRadius: Math.min(ar, br) * .7 + 3,
+    // Reaches the points where the bridge meets each surface.
+    rimRadius: Math.sqrt(
+      2 * Math.min(ar, br) * Math.min(Math.min(ar, br) * 0.68, range + 4)
+    ),
   };
 }
 
@@ -113,7 +129,10 @@ function setRimMask(owner: HTMLElement, group: HTMLElement, value?: string) {
 
   if (masks.size) {
     rimMasks.set(owner, masks);
-    owner.style.setProperty("--glass-merge-rim-mask", [...masks.values()].join(", "));
+    owner.style.setProperty(
+      "--glass-merge-rim-mask",
+      [...masks.values()].join(", ")
+    );
   } else {
     rimMasks.delete(owner);
     owner.style.removeProperty("--glass-merge-rim-mask");
@@ -127,9 +146,10 @@ function createBridge(layer: HTMLElement) {
   const rim = document.createElementNS(svgNamespace, "svg");
   const edge = document.createElementNS(svgNamespace, "path");
   fill.style.cssText = "position:absolute;inset:0";
-  rim.style.cssText = "position:absolute;inset:0;width:100%;height:100%;overflow:visible";
+  rim.style.cssText =
+    "position:absolute;inset:0;width:100%;height:100%;overflow:visible";
   edge.setAttribute("fill", "none");
-  edge.setAttribute("stroke", "rgb(255 255 255 / .36)");
+  edge.setAttribute("stroke", "rgb(255 255 255 / .24)");
   edge.setAttribute("stroke-width", "1");
   rim.append(edge);
   layer.append(fill, rim);
@@ -144,7 +164,11 @@ export interface WavyMergeGroupProps extends HTMLAttributes<HTMLDivElement> {
 
 /** Lets nearby glass buttons join visually while keeping each action independent. */
 export function WavyMergeGroup({
-  children, className, mergeDistance = 12, as: Element = "div", ...props
+  children,
+  className,
+  mergeDistance = 12,
+  as: Element = "div",
+  ...props
 }: WavyMergeGroupProps) {
   const groupRef = useRef<HTMLElement>(null);
   const layerRef = useRef<HTMLElement>(null);
@@ -163,28 +187,59 @@ export function WavyMergeGroup({
       if (!group || !layer) return;
       frame = 0;
       const origin = layer.getBoundingClientRect();
+      // The group may be scaled while pressed; draw in its own, unscaled pixels.
+      const scale = layer.offsetWidth ? origin.width / layer.offsetWidth : 1;
       const surfaces: Surface[] = [];
-      const members = group.querySelectorAll<HTMLElement>("[data-glass-merge-surface]");
+      const members = group.querySelectorAll<HTMLElement>(
+        "[data-glass-merge-surface]"
+      );
       for (const member of members) {
         const scope = member.closest("[data-glass-merge-group]");
         const owner = member.closest<HTMLElement>("[data-glass-button]");
         if (!owner) continue;
         const style = getComputedStyle(member);
         const { left, top, width, height } = member.getBoundingClientRect();
-        if (!width || !height || style.visibility === "hidden" || Number(style.opacity) < .8) continue;
+        if (
+          !width ||
+          !height ||
+          style.visibility === "hidden" ||
+          Number(style.opacity) < 0.8
+        )
+          continue;
         const clear = owner.getAttribute("data-material") === "clear";
-        const color = (clear || member !== owner)
-          ? style.getPropertyValue("--glass-merge-color").trim() || style.backgroundColor
-          : style.backgroundColor;
-        surfaces.push({ owner, scope, color, clear, rect: new DOMRect(left - origin.left, top - origin.top, width, height) });
+        const color =
+          clear || member !== owner
+            ? style.getPropertyValue("--glass-merge-color").trim() ||
+              style.backgroundColor
+            : style.backgroundColor;
+        surfaces.push({
+          owner,
+          scope,
+          color,
+          clear,
+          image: style.backgroundImage,
+          rect: new DOMRect(
+            (left - origin.left) / scale,
+            (top - origin.top) / scale,
+            width / scale,
+            height / scale
+          ),
+        });
       }
 
       const masks = new Map<HTMLElement, string[]>();
-      function maskRim(surface: Surface, point: Point, radius: number, opacity: number) {
+      function maskRim(
+        surface: Surface,
+        point: Point,
+        radius: number,
+        opacity: number
+      ) {
         const { x, y, width, height } = surface.rect;
-        const cx = ((point.x - x) / width * 100).toFixed(1);
-        const cy = ((point.y - y) / height * 100).toFixed(1);
-        const mask = `radial-gradient(circle ${radius.toFixed(1)}px at ${cx}% ${cy}%, rgba(0,0,0,${1 - opacity}) 64%, #000 100%)`;
+        const cx = (((point.x - x) / width) * 100).toFixed(1);
+        const cy = (((point.y - y) / height) * 100).toFixed(1);
+        const mask = `radial-gradient(circle ${radius.toFixed(
+          1
+        )}px at ${cx}% ${cy}%, rgba(0,0,0,${1 - opacity}) 90%, #000 100%)`;
         const regions = masks.get(surface.owner) ?? [];
         regions.push(mask);
         masks.set(surface.owner, regions);
@@ -195,7 +250,8 @@ export function WavyMergeGroup({
         const a = surfaces[i];
         for (let j = i + 1; j < surfaces.length; j++) {
           const b = surfaces[j];
-          if (a.owner === b.owner || (a.scope === b.scope && a.scope !== group)) continue;
+          if (a.owner === b.owner || (a.scope === b.scope && a.scope !== group))
+            continue;
           const bridge = getBridge(a.rect, b.rect, range);
           if (!bridge) continue;
           const bridgeNodes = bridges[visible] ?? createBridge(layer);
@@ -205,8 +261,14 @@ export function WavyMergeGroup({
           rim.style.display = "";
           fill.style.opacity = rim.style.opacity = String(bridge.opacity);
           fill.style.clipPath = `path("${bridge.path}")`;
-          fill.style.background = `linear-gradient(${bridge.angle}rad, ${a.color}, ${b.color})`;
-          fill.style.backdropFilter = a.clear || b.clear ? "blur(3px) saturate(1.25)" : "";
+          // Same shading as the surfaces it joins, lined up with them, so no band shows.
+          const sameShade =
+            !a.clear && !b.clear && a.image !== "none" && a.image === b.image;
+          fill.style.background = sameShade
+            ? `${a.image} 0 ${a.rect.top}px / 100% ${a.rect.height}px`
+            : `linear-gradient(${bridge.angle}rad, ${a.color}, ${b.color})`;
+          fill.style.backdropFilter =
+            a.clear || b.clear ? "blur(3px) saturate(1.25)" : "";
           edge.setAttribute("d", bridge.outline);
           maskRim(a, bridge.joins[0], bridge.rimRadius, bridge.opacity);
           maskRim(b, bridge.joins[1], bridge.rimRadius, bridge.opacity);
@@ -215,7 +277,8 @@ export function WavyMergeGroup({
       for (const owner of masked) {
         if (!masks.has(owner)) setRimMask(owner, layer);
       }
-      for (const [owner, regions] of masks) setRimMask(owner, layer, regions.join(", "));
+      for (const [owner, regions] of masks)
+        setRimMask(owner, layer, regions.join(", "));
       masked = new Set(masks.keys());
       for (const { fill, rim } of bridges.slice(visible)) {
         fill.hidden = true;
@@ -231,11 +294,14 @@ export function WavyMergeGroup({
     const observeMembers = () => {
       observer.disconnect();
       observer.observe(group);
-      group.querySelectorAll("[data-glass-button]").forEach((button) => observer.observe(button));
+      group
+        .querySelectorAll("[data-glass-button]")
+        .forEach((button) => observer.observe(button));
       schedule();
     };
     const mutations = new MutationObserver((records) => {
-      if (records.some((record) => !layer.contains(record.target))) observeMembers();
+      if (records.some((record) => !layer.contains(record.target)))
+        observeMembers();
     });
     mutations.observe(group, { childList: true, subtree: true });
     observeMembers();
@@ -256,8 +322,19 @@ export function WavyMergeGroup({
   }, [mergeDistance]);
 
   return (
-    <Element {...props} ref={(element) => { groupRef.current = element; }} data-glass-merge-group="" className={`relative isolate ${className ?? ""}`}>
-      <span ref={layerRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10" />
+    <Element
+      {...props}
+      ref={(element) => {
+        groupRef.current = element;
+      }}
+      data-glass-merge-group=""
+      className={`relative isolate ${className ?? ""}`}
+    >
+      <span
+        ref={layerRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+      />
       {children}
     </Element>
   );

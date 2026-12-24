@@ -26,12 +26,13 @@ function formatBreakableType(type: string): ReactNode {
 
 export function ComponentPage({ doc, playground, installation }: ComponentPageProps) {
   const primaryExample = doc.examples[0];
-  const examplesSection = doc.examples.length > 0 ? (
+  const bottomExamples = doc.examples.slice(1);
+  const examplesSection = bottomExamples.length > 0 ? (
     <div id="examples" className="flex scroll-mt-20 flex-col gap-6">
       <Text variant="h2">Examples</Text>
 
       <div className="flex flex-col gap-12">
-        {doc.examples.map((example) => (
+        {bottomExamples.map((example) => (
           <div
             key={example.id}
             id={`example-${example.id}`}

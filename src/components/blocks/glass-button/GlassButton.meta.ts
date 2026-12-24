@@ -4,6 +4,7 @@ export const glassButtonMeta: ComponentMeta = {
   "slug": "glass-button",
   "title": "Glass Button",
   "category": "blocks",
+  "isNew": true,
   "description": "A refractive glass button with pointer lighting, a water-like spring, and proximity merging through WavyMergeGroup.",
   "installation": {
     "manual": [
@@ -20,6 +21,43 @@ export const glassButtonMeta: ComponentMeta = {
       "title": "Default preview",
       "demo": "GlassButtonPreview",
       "code": "<GlassButton>Save changes</GlassButton>"
+    },
+    {
+      "id": "variations",
+      "title": "Colors, Sizes & Interactions",
+      "description": "Clear and tinted color options, size scales from sm to xl, and drag, follow, or static pointer interactions.",
+      "demo": "GlassButtonVariations",
+      "code": `import { GlassButton } from "@/components/blocks/glass-button";
+
+export default function GlassButtonVariations() {
+  return (
+    <div className="flex w-full flex-col items-center gap-6 rounded-radius border border-border bg-surface p-6">
+      {/* Colors & Materials */}
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <GlassButton material="clear">Clear</GlassButton>
+        <GlassButton material="clear" color="#6366f1" tint={0.35}>Clear Indigo</GlassButton>
+        <GlassButton material="tinted" color="#0284c7">Tinted Sky</GlassButton>
+        <GlassButton material="tinted" color="#e11d48">Tinted Rose</GlassButton>
+        <GlassButton material="tinted" color="#059669">Tinted Emerald</GlassButton>
+      </div>
+
+      {/* Sizes */}
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <GlassButton size="sm">Small</GlassButton>
+        <GlassButton size="md">Medium</GlassButton>
+        <GlassButton size="lg">Large</GlassButton>
+        <GlassButton size="xl">Extra Large</GlassButton>
+      </div>
+
+      {/* Pointer Interaction */}
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <GlassButton interaction="drag">Pointer Drag</GlassButton>
+        <GlassButton interaction="follow">Pointer Follow</GlassButton>
+        <GlassButton interaction="static">Static Light</GlassButton>
+      </div>
+    </div>
+  );
+}`
     }
   ],
   "props": [

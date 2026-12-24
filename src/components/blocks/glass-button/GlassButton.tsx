@@ -7,8 +7,7 @@ import {
   isValidElement,
   useCallback,
   useEffect,
-  useId,
-  useMemo,
+  useLayoutEffect,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -19,12 +18,12 @@ import {
   type RefObject,
 } from "react";
 
-import { buildDisplacementMap, DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT, GlassDisplacementFilter, useGlassRefraction } from "@/lib/glass-optics";
+import { Slot } from "@radix-ui/react-slot";
+import { DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT } from "@/lib/glass-optics";
 import { useGlassTempo, type GlassTempo } from "@/lib/glass-tempo";
-import { GlassLens } from "./GlassLens";
-import { clamp, useWavyMotion, useReducedMotion } from "@/motion/wavy";
+import { GlassLayer } from "@/lib/liquid-glass/glass-layer";
+import { clamp } from "@/motion/wavy";
 import styles from "./GlassButton.module.css";
-import effects from "@/lib/GlassEffects.module.css";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                     */
@@ -52,14 +51,15 @@ export interface GlassButtonProps
   pull?: boolean;
   /** Follow tracks pointer light. Drag also pulls the glass. Static holds the light still. */
   interaction?: "follow" | "drag" | "static";
-  /** Image used as the source for WebGL refraction in clear mode. */
+  /** @deprecated Handled automatically by GlassLayer DOM snapshot. */
   src?: string;
-  /** Element displaying the same centered image. Defaults to the button's parent. */
+  /** @deprecated Handled automatically by GlassLayer DOM snapshot. */
   backdropRef?: RefObject<HTMLElement | null>;
+  /** @deprecated Handled automatically by GlassLayer DOM snapshot. */
   fit?: "cover" | "contain";
   /** Strength of optical displacement (0–2). */
   refraction?: number;
-  /** Color separation at the refracted rim (0–1, sampled image only). */
+  /** Color separation at the refracted rim (0–1). */
   dispersion?: number;
   /** Strength of the directional reflections (0–1). */
   reflection?: number;
@@ -81,57 +81,11 @@ export interface GlassButtonProps
 /* -------------------------------------------------------------------------- */
 
 const SIZES = {
-  sm: { h: "h-8 px-4 text-xs gap-1.5", icon: "size-3.5" },
-  md: { h: "h-10 px-5 text-sm gap-2", icon: "size-4" },
-  lg: { h: "h-12 px-6 text-base gap-2", icon: "size-[18px]" },
-  xl: { h: "h-16 px-8 text-lg gap-3", icon: "size-6" },
+  sm: { h: "h-8 px-4 text-xs gap-1.5", icon: "size-3.5", padX: 32 },
+  md: { h: "h-10 px-5 text-sm gap-2", icon: "size-4", padX: 40 },
+  lg: { h: "h-12 px-6 text-base gap-2", icon: "size-[18px]", padX: 48 },
+  xl: { h: "h-16 px-8 text-lg gap-3", icon: "size-6", padX: 64 },
 } as const;
-
-/* -------------------------------------------------------------------------- */
-/*  Glass layers (shared by <button> and asChild)                             */
-/* -------------------------------------------------------------------------- */
-
-function GlassLayers({
-  filterId, width, height, mapUrl, material, refraction, frost, shadow, elevation, lens,
-}: {
-  filterId: string;
-  width: number;
-  height: number;
-  mapUrl: string;
-  material: "clear" | "tinted";
-  refraction: number;
-  frost: number;
-  shadow: number;
-  elevation: number;
-  lens: ReactNode;
-}) {
-  const bezel = Math.min(height / 2, 14 + height * 0.18);
-  const blur = mapUrl ? 0.8 + frost * 9 : material === "tinted" ? 7 + frost * 12 : 3 + frost * 12;
-  const backdrop = `${mapUrl ? `url(#${filterId}) ` : ""}blur(${blur}px) saturate(1.25)`;
-
-  return (
-    <span
-      aria-hidden
-      className={styles.surface}
-      style={{ boxShadow: `0 ${2 + elevation * 9}px ${6 + elevation * 16}px -3px rgb(0 0 0 / ${shadow * .65})` }}
-    >
-      {mapUrl && (
-        <GlassDisplacementFilter id={filterId} map={mapUrl} width={width} height={height}
-          scale={bezel * 1.75 * refraction * (0.75 + elevation * 0.65)} />
-      )}
-      <span
-        className="absolute inset-0 rounded-[inherit]"
-        style={{ backdropFilter: backdrop, WebkitBackdropFilter: backdrop }}
-      />
-      {lens}
-      {material === "clear" && <span className={styles.tint} />}
-      <span className={effects.rimLayers}>
-        <span className={styles.rim} />
-        <span className={effects.hoverLight} />
-      </span>
-    </span>
-  );
-}
 
 /* -------------------------------------------------------------------------- */
 /*  Label with a crossfade when its text changes                              */
@@ -160,7 +114,6 @@ function Label({
     n: 0,
   });
 
-  // Derive state during render: when the text changes, keep the old one around to fade out.
   if (key !== null && key !== shown.key) {
     setShown({ cur: children, key, prev: shown.key === null ? null : shown.cur, n: shown.n + 1 });
   } else if (key === null && shown.cur !== children) {
@@ -225,58 +178,80 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       asChild = false,
       pull = true,
       interaction = pull ? "drag" : "follow",
-      src,
-      backdropRef,
-      fit = "cover",
+      src: _src,
+      backdropRef: _backdropRef,
+      fit: _fit,
       refraction = 1,
-      dispersion = .35,
+      dispersion = 0.35,
       reflection = 1,
       frost = 0,
       color,
       highlightColor,
-      shadow = .5,
-      elevation = .4,
-      smoothness = .5,
-      wobble = .5,
-      maxDevicePixelRatio = 2,
+      shadow = 0.5,
+      elevation: _elevation,
+      smoothness = 0.5,
+      wobble = 0.5,
+      maxDevicePixelRatio: _maxDevicePixelRatio,
       className,
       style,
       children,
       onClick,
-      onPointerEnter,
-      onPointerLeave,
       onPointerDown,
-      onPointerMove,
       onPointerUp,
+      onPointerLeave,
       onPointerCancel,
-      onLostPointerCapture,
-      onKeyDown,
-      onKeyUp,
-      onBlur,
       disabled,
       ...rest
     },
     forwardedRef
   ) {
-    const rawId = useId();
-    const filterId = `gb-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+    void _src;
+    void _backdropRef;
+    void _fit;
+    void _elevation;
+    void _maxDevicePixelRatio;
+
     const rootRef = useRef<HTMLElement | null>(null);
-    const redraw = useRef<(() => void) | null>(null);
-    const [box, setBox] = useState({ w: 0, h: 0 });
-    const refract = useGlassRefraction() && material === "clear" && refraction > 0;
+    const innerRef = useRef<HTMLSpanElement | null>(null);
+    const dragStart = useRef({ x: 0, y: 0 });
+    const dragged = useRef(false);
+    const [holding, setHolding] = useState(false);
+    const [measuredWidth, setMeasuredWidth] = useState<number | undefined>(undefined);
+
+    const sz = SIZES[size];
+
+    useLayoutEffect(() => {
+      const inner = innerRef.current;
+      if (!inner) return;
+      const next = Math.ceil(inner.getBoundingClientRect().width + sz.padX);
+      setMeasuredWidth((prev) => (prev === next ? prev : next));
+    }, [children, icon, iconPosition, sz.padX]);
+
+    useEffect(() => {
+      const root = rootRef.current;
+      if (!root || measuredWidth === undefined) return;
+      let frame = 0;
+      const start = performance.now();
+      const tick = (now: number) => {
+        root.dispatchEvent(new Event("glass-measure"));
+        if (now - start < 420) {
+          frame = requestAnimationFrame(tick);
+        }
+      };
+      frame = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(frame);
+    }, [measuredWidth]);
+
     const duration = useGlassTempo(tempo);
-    const reducedMotion = useReducedMotion();
-    const canPress = !disabled && rest["aria-disabled"] !== true && rest["aria-disabled"] !== "true";
-    const motionEnabled = canPress && !reducedMotion;
-    const canPull = interaction === "drag" && motionEnabled;
-    const motion = useWavyMotion(rootRef, {
-      enabled: motionEnabled,
-      canPress,
-      pull: canPull,
-      follow: interaction !== "static",
-      smoothness: clamp(smoothness),
-      wobble: clamp(wobble),
-    }, redraw);
+    const blockedByProps =
+      Boolean(disabled) ||
+      rest["aria-disabled"] === true ||
+      rest["aria-disabled"] === "true";
+    const canPull = interaction === "drag" && !blockedByProps;
+    const swell = interaction !== "static" && !blockedByProps;
+
+    const baseFill = color || DEFAULT_GLASS_TINT;
+    const pressTint = highlightColor || DEFAULT_GLASS_PRESS_TINT;
 
     const materialStyle = {
       "--gb-reflection": clamp(reflection),
@@ -284,8 +259,20 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       "--glass-merge-color": `color-mix(in srgb, ${color || "#000"} ${clamp(tint) * 100}%, transparent)`,
       "--gb-color": color,
       "--gb-default-tint": DEFAULT_GLASS_TINT,
-      "--gb-press-color": highlightColor || DEFAULT_GLASS_PRESS_TINT,
-      ...(material === "tinted" && color ? { backgroundColor: color } : {}),
+      "--gb-press-color": pressTint,
+      backgroundColor:
+        material === "clear"
+          ? "transparent"
+          : holding && highlightColor
+          ? `color-mix(in srgb, ${highlightColor} 56%, ${baseFill})`
+          : baseFill,
+      ...(measuredWidth !== undefined && style?.width === undefined
+        ? {
+            width: measuredWidth,
+            transition: "width 380ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }
+        : {}),
+      isolation: "isolate",
       ...style,
     } as CSSProperties;
 
@@ -298,30 +285,6 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       [forwardedRef]
     );
 
-    useEffect(() => {
-      const el = rootRef.current;
-      if (!el) return;
-      const measure = () => {
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
-        setBox((b) => (b.w === w && b.h === h ? b : { w, h }));
-      };
-      measure();
-      const ro = new ResizeObserver(measure);
-      ro.observe(el);
-      return () => ro.disconnect();
-    }, []);
-
-    const mapUrl = useMemo(() => {
-      if (!refract || !box.w) return "";
-      return buildDisplacementMap(
-        box.w,
-        box.h,
-        Math.min(box.h / 2, 14 + box.h * 0.18)
-      );
-    }, [refract, box.w, box.h]);
-
-    const sz = SIZES[size];
     const iconEl = icon ? (
       <span
         aria-hidden
@@ -333,28 +296,27 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
 
     const content = (inner: ReactNode) => (
       <>
-        <GlassLayers
-          filterId={filterId}
-          width={box.w}
-          height={box.h}
-          mapUrl={mapUrl}
+        <GlassLayer
           material={material}
-          refraction={clamp(refraction, 0, 2)}
-          frost={clamp(frost)}
-          shadow={clamp(shadow)}
-          elevation={clamp(elevation)}
-          lens={src && material === "clear" && (
-            <GlassLens
-              root={rootRef} backdropRef={backdropRef} redraw={redraw}
-              src={src} fit={fit} refraction={clamp(refraction, 0, 2)}
-              dispersion={clamp(dispersion)} reflection={clamp(reflection)} frost={clamp(frost)}
-              elevation={clamp(elevation)} pixelRatio={clamp(maxDevicePixelRatio, 1, 3)}
-            />
-          )}
+          tint={material === "clear" ? clamp(tint) : undefined}
+          blur={frost > 0 ? clamp(frost) * 12 : undefined}
+          pull={canPull}
+          swell={swell}
+          smoothness={clamp(smoothness)}
+          wobble={clamp(wobble)}
+          disabled={blockedByProps}
+          optics={{
+            refraction: clamp(refraction, 0, 2),
+            dispersion: clamp(dispersion),
+            reflection: clamp(reflection),
+            shadow: clamp(shadow),
+            cursorLight: interaction !== "static",
+            ...(material === "clear" && color ? { tintColor: color } : {}),
+          }}
         />
-        <span aria-hidden className={effects.pressTint} />
         <span
-          className={`relative z-10 inline-flex items-center justify-center ${sz.h
+          ref={innerRef}
+          className={`relative z-10 inline-flex items-center justify-center whitespace-nowrap ${sz.h
             .split(" ")
             .filter((c) => c.startsWith("gap"))
             .join(" ")}`}
@@ -379,51 +341,31 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
     ].join(" ");
 
     const handlers = {
-      onPointerEnter: (e: ReactPointerEvent<never>) => {
-        motion.enter(e);
-        onPointerEnter?.(e);
-      },
-      onPointerLeave: (e: ReactPointerEvent<never>) => {
-        motion.leave();
-        onPointerLeave?.(e);
-      },
       onPointerDown: (e: ReactPointerEvent<never>) => {
-        if (disabled) return;
+        if (blockedByProps) return;
+        dragStart.current = { x: e.clientX, y: e.clientY };
+        dragged.current = false;
+        if (e.button === 0) setHolding(true);
         onPointerDown?.(e);
-        if (!e.defaultPrevented) motion.down(e);
-      },
-      onPointerMove: (e: ReactPointerEvent<never>) => {
-        motion.move(e);
-        (onPointerMove as ((e: unknown) => void) | undefined)?.(e);
       },
       onPointerUp: (e: ReactPointerEvent<never>) => {
-        motion.release(e);
-        (onPointerUp as ((e: unknown) => void) | undefined)?.(e);
+        setHolding(false);
+        dragged.current =
+          Math.hypot(e.clientX - dragStart.current.x, e.clientY - dragStart.current.y) > 8;
+        onPointerUp?.(e);
+      },
+      onPointerLeave: (e: ReactPointerEvent<never>) => {
+        setHolding(false);
+        onPointerLeave?.(e);
       },
       onPointerCancel: (e: ReactPointerEvent<never>) => {
-        motion.leave();
-        motion.release(e);
-        (onPointerCancel as ((e: unknown) => void) | undefined)?.(e);
-      },
-      onLostPointerCapture: (e: ReactPointerEvent<never>) => {
-        motion.release(e);
-        onLostPointerCapture?.(e);
-      },
-      onKeyDown: (e: React.KeyboardEvent<never>) => {
-        onKeyDown?.(e);
-        if (!e.defaultPrevented) motion.keyDown(e);
-      },
-      onKeyUp: (e: React.KeyboardEvent<never>) => {
-        motion.keyUp(e);
-        onKeyUp?.(e);
-      },
-      onBlur: (e: React.FocusEvent<never>) => {
-        motion.blur();
-        onBlur?.(e);
+        setHolding(false);
+        onPointerCancel?.(e);
       },
       onClick: (e: React.MouseEvent<never>) => {
-        const dragged = motion.consumeDrag();
-        if (disabled || rest["aria-disabled"] === true || rest["aria-disabled"] === "true" || (e.detail !== 0 && dragged)) {
+        const wasDragged = dragged.current;
+        dragged.current = false;
+        if (blockedByProps || (e.detail !== 0 && wasDragged)) {
           e.preventDefault();
           return;
         }
@@ -433,56 +375,25 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
 
     if (asChild) {
       if (!isValidElement(children)) return null;
-      const only = Children.only(children);
-      const child = only as ReactElement<{
-        className?: string;
-        style?: CSSProperties;
+      const only = Children.only(children) as ReactElement<{
         children?: ReactNode;
-        ref?: React.Ref<HTMLElement>;
-        tabIndex?: number;
-        onClick?: React.MouseEventHandler<HTMLElement>;
-        onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
-        onKeyUp?: React.KeyboardEventHandler<HTMLElement>;
-        onBlur?: React.FocusEventHandler<HTMLElement>;
       }>;
-      return cloneElement(child, {
-        ...(rest as object),
-        ...handlers,
-        onClick: (event: React.MouseEvent<HTMLElement>) => {
-          if (disabled) {
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-          }
-          handlers.onClick(event as React.MouseEvent<never>);
-          if (!event.defaultPrevented) child.props.onClick?.(event);
-        },
-        onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
-          child.props.onKeyDown?.(event);
-          handlers.onKeyDown(event as React.KeyboardEvent<never>);
-        },
-        onKeyUp: (event: React.KeyboardEvent<HTMLElement>) => {
-          child.props.onKeyUp?.(event);
-          handlers.onKeyUp(event as React.KeyboardEvent<never>);
-        },
-        onBlur: (event: React.FocusEvent<HTMLElement>) => {
-          child.props.onBlur?.(event);
-          handlers.onBlur(event as React.FocusEvent<never>);
-        },
-        ref: (node: HTMLElement | null) => {
-          setRefs(node);
-          const ref = child.props.ref;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        },
-        ...(disabled ? { "aria-disabled": true, tabIndex: -1 } : {}),
-        className: `${classes} ${child.props.className ?? ""}`,
-        "data-material": material,
-        "data-glass-button": "",
-        "data-glass-merge-surface": "",
-        style: { ...materialStyle, ...child.props.style },
-        children: content(child.props.children),
-      } as never);
+      return (
+        <Slot
+          {...(rest as object)}
+          {...handlers}
+          ref={setRefs}
+          className={classes}
+          data-material={material}
+          data-glass-host=""
+          data-glass-button=""
+          data-glass-merge-surface=""
+          style={materialStyle}
+          {...(blockedByProps ? { "aria-disabled": true, tabIndex: -1 } : {})}
+        >
+          {cloneElement(only, undefined, content(only.props.children))}
+        </Slot>
+      );
     }
 
     return (
@@ -494,6 +405,7 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
         disabled={disabled}
         className={classes}
         data-material={material}
+        data-glass-host=""
         data-glass-button=""
         data-glass-merge-surface=""
         style={materialStyle}

@@ -5,9 +5,7 @@ import {
   isValidElement,
   useCallback,
   useEffect,
-  useId,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -19,12 +17,9 @@ import {
 } from "react";
 import type { SweepOptions } from "./ActionSweep";
 import { useGlassTempo, type GlassTempo } from "@/lib/glass-tempo";
-import {
-  buildDisplacementMap, DEFAULT_GLASS_PRESS_TINT, DEFAULT_GLASS_TINT, GlassDisplacementFilter, useGlassRefraction,
-} from "@/lib/glass-optics";
-import { clamp, WavyMergeGroup, useWavyMotion, useReducedMotion } from "@/motion/wavy";
-import styles from "./ActionButton.module.css";
-import effects from "@/lib/GlassEffects.module.css";
+import { DEFAULT_GLASS_TINT } from "@/lib/glass-optics";
+import { clamp, useReducedMotion } from "@/motion/wavy";
+import { GlassLayer } from "@/lib/liquid-glass/glass-layer";
 
 export { SWEEP, type SweepFrom, type SweepOptions } from "./ActionSweep";
 
@@ -95,15 +90,16 @@ const SIZES = {
   xl: { h: 64, pad: 28, icon: 24, gap: 10, text: "text-lg" },
 } as const;
 
-const IDLE_GAP = 10; // px between body and droplet
 const MERGE_HOLD = 360; // ms to finish merging before showing pending
 const MIN_PENDING = 280; // ms pending is shown at least, so it never flashes
 const SUCCESS_SETTLE = 740; // ms the success swell lasts
 
-const LIQUID = "linear(0, .46 20%, .88 41%, 1.055 61%, .985 83%, 1.005 93%, 1)"; // slight overshoot: the shapes wobble into place
 const SETTLE = "cubic-bezier(.2,.8,.2,1)";
 
-function assignRef(ref: Ref<HTMLElement> | undefined, node: HTMLElement | null) {
+function assignRef(
+  ref: Ref<HTMLElement> | undefined,
+  node: HTMLElement | null
+) {
   if (typeof ref === "function") return ref(node);
   if (ref) ref.current = node;
 }
@@ -126,7 +122,15 @@ function wait(duration: number, signal: AbortSignal): Promise<void> {
 /* -------------------------------------------------------------------------- */
 
 /** Crossfades whenever `id` changes (label swap). */
-function Crossfade({ id, children, duration }: { id: string; children: ReactNode; duration: number }) {
+function Crossfade({
+  id,
+  children,
+  duration,
+}: {
+  id: string;
+  children: ReactNode;
+  duration: number;
+}) {
   const [s, setS] = useState<{
     id: string;
     cur: ReactNode;
@@ -138,7 +142,12 @@ function Crossfade({ id, children, duration }: { id: string; children: ReactNode
     prev: null,
     n: 0,
   });
-  if (s.id !== id || ((typeof children === "string" || typeof children === "number") && s.cur !== children)) setS({ id, cur: children, prev: s.cur, n: s.n + 1 });
+  if (
+    s.id !== id ||
+    ((typeof children === "string" || typeof children === "number") &&
+      s.cur !== children)
+  )
+    setS({ id, cur: children, prev: s.cur, n: s.n + 1 });
   else if (s.cur !== children && s.prev === null) setS({ ...s, cur: children });
 
   return (
@@ -147,7 +156,9 @@ function Crossfade({ id, children, duration }: { id: string; children: ReactNode
         key={s.n}
         style={
           s.n > 0
-            ? { animation: `gab-in ${duration}ms cubic-bezier(.2,.8,.2,1) both` }
+            ? {
+                animation: `gab-in ${duration}ms cubic-bezier(.2,.8,.2,1) both`,
+              }
             : undefined
         }
       >
@@ -158,7 +169,9 @@ function Crossfade({ id, children, duration }: { id: string; children: ReactNode
           key={`p${s.n}`}
           aria-hidden
           className="absolute inset-0 inline-flex items-center justify-center"
-          style={{ animation: `gab-out ${duration * .67}ms cubic-bezier(.4,0,1,1) both` }}
+          style={{
+            animation: `gab-out ${Math.min(140, Math.round(duration * 0.35))}ms cubic-bezier(.4,0,1,1) both`,
+          }}
           onAnimationEnd={() =>
             setS((x) => (x.prev !== null ? { ...x, prev: null } : x))
           }
@@ -236,15 +249,16 @@ export const GlassActionButton = forwardRef<
     iconPosition = "end",
     asChild = false,
     pull = true,
-    tint = .6,
+    tint = 0.6,
     color,
     highlightColor,
-    refraction = 1,
+    // The glass engine bends by its own settings; taken here so it doesn't reach the DOM.
+    refraction: _refraction,
     frost = 0,
     reflection = 1,
-    smoothness = .5,
-    wobble = .5,
-    gap = IDLE_GAP,
+    smoothness = 0.5,
+    wobble = 0.5,
+    gap,
     pendingAnnouncement,
     focusableWhenDisabled = false,
     disabled,
@@ -265,8 +279,6 @@ export const GlassActionButton = forwardRef<
   },
   forwardedRef
 ) {
-  const rawId = useId();
-  const gooId = `gab-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const { h, pad, icon: iconS, gap: iconGap, text } = SIZES[size];
 
   const [phase, setPhase] = useState<Phase>("idle");
@@ -277,48 +289,46 @@ export const GlassActionButton = forwardRef<
     error: 0,
   });
   const [measured, setMeasured] = useState(false);
+  const [holding, setHolding] = useState(false);
+  // Counts successes: each one makes the glass swell once.
+  const [landed, setLanded] = useState(0);
   const [fill, setFill] = useState(DEFAULT_GLASS_TINT);
 
-  const child = asChild && isValidElement(children)
-    ? children as ReactElement<{
-      children?: ReactNode;
-      className?: string;
-      style?: CSSProperties;
-      ref?: Ref<HTMLElement>;
-      onClick?: (event: React.MouseEvent<HTMLElement>) => unknown;
-      onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
-      onKeyUp?: React.KeyboardEventHandler<HTMLElement>;
-      onBlur?: React.FocusEventHandler<HTMLElement>;
-      disabled?: boolean;
-      tabIndex?: number;
-      type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
-      "aria-disabled"?: React.AriaAttributes["aria-disabled"];
-      "aria-label"?: string;
-    }>
-    : null;
+  const child =
+    asChild && isValidElement(children)
+      ? (children as ReactElement<{
+          children?: ReactNode;
+          className?: string;
+          style?: CSSProperties;
+          ref?: Ref<HTMLElement>;
+          onClick?: (event: React.MouseEvent<HTMLElement>) => unknown;
+          onKeyDown?: React.KeyboardEventHandler<HTMLElement>;
+          onKeyUp?: React.KeyboardEventHandler<HTMLElement>;
+          onBlur?: React.FocusEventHandler<HTMLElement>;
+          disabled?: boolean;
+          tabIndex?: number;
+          type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
+          "aria-disabled"?: React.AriaAttributes["aria-disabled"];
+          "aria-label"?: string;
+        }>)
+      : null;
   const idleLabel = child ? child.props.children : children;
-  const customClass = [className, child?.props.className].filter(Boolean).join(" ");
-  const backgroundColor = color ?? child?.props.style?.backgroundColor ?? style?.backgroundColor;
+  const customClass = [className, child?.props.className]
+    .filter(Boolean)
+    .join(" ");
+  const backgroundColor =
+    color ?? child?.props.style?.backgroundColor ?? style?.backgroundColor;
   const ariaDisabled = rest["aria-disabled"] ?? child?.props["aria-disabled"];
-  const blockedByProps = !!disabled || !!child?.props.disabled ||
-    ariaDisabled === true || ariaDisabled === "true";
-  const pillRef = useRef<HTMLSpanElement>(null);
-  const dropletRef = useRef<HTMLSpanElement>(null);
-  const redraw = useRef<(() => void) | null>(null);
+  const blockedByProps =
+    !!disabled ||
+    !!child?.props.disabled ||
+    ariaDisabled === true ||
+    ariaDisabled === "true";
   const reduced = useReducedMotion();
-  const canRefract = useGlassRefraction() && material === "clear" && refraction > 0;
+  // Where a press began, so a drag does not count as a click.
+  const start = useRef({ x: 0, y: 0 });
+  const dragged = useRef(false);
   const duration = useGlassTempo(tempo);
-  const motionOptions = {
-    enabled: !blockedByProps && !reduced,
-    canPress: !blockedByProps,
-    pull,
-    follow: true,
-    smoothness: clamp(smoothness),
-    wobble: clamp(wobble),
-  };
-  const pillMotion = useWavyMotion(pillRef, motionOptions, redraw);
-  const dropletMotion = useWavyMotion(dropletRef, motionOptions, redraw);
-
   const probeRef = useRef<HTMLSpanElement>(null);
   const measureRefs = useRef<Record<LabelKey, HTMLSpanElement | null>>({
     idle: null,
@@ -349,14 +359,18 @@ export const GlassActionButton = forwardRef<
   );
 
   const childRef = child?.props.ref;
-  const setChildRef = useCallback((node: HTMLElement | null) => {
-    setRefs(node);
-    const cleanup = assignRef(childRef, node);
-    if (cleanup) return () => {
-      cleanup();
-      setRefs(null);
-    };
-  }, [childRef, setRefs]);
+  const setChildRef = useCallback(
+    (node: HTMLElement | null) => {
+      setRefs(node);
+      const cleanup = assignRef(childRef, node);
+      if (cleanup)
+        return () => {
+          cleanup();
+          setRefs(null);
+        };
+    },
+    [childRef, setRefs]
+  );
 
   /* ---------------------------- colour from class --------------------------- */
 
@@ -411,10 +425,13 @@ export const GlassActionButton = forwardRef<
 
   /* -------------------------------- lifecycle ------------------------------- */
 
-  useLayoutEffect(() => () => {
-    run.current?.abort();
-    run.current = null;
-  }, [resetKey]);
+  useLayoutEffect(
+    () => () => {
+      run.current?.abort();
+      run.current = null;
+    },
+    [resetKey]
+  );
 
   const press = async (clickResult: unknown) => {
     if (run.current || phase === "success" || blockedByProps) return;
@@ -422,15 +439,16 @@ export const GlassActionButton = forwardRef<
     const { signal } = controller;
     run.current = controller;
 
-    leaveParts();
     setPhase("merging");
 
     const settled = Promise.all([
       clickResult,
-      Promise.resolve().then(() => signal.aborted ? undefined : latest.current.onAction?.()),
+      Promise.resolve().then(() =>
+        signal.aborted ? undefined : latest.current.onAction?.()
+      ),
     ]).then(
       () => ({ ok: true } as const),
-      (error: unknown) => ({ ok: false, error } as const),
+      (error: unknown) => ({ ok: false, error } as const)
     );
 
     try {
@@ -438,11 +456,15 @@ export const GlassActionButton = forwardRef<
       if (signal.aborted) return;
       setPhase("pending");
 
-      const [result] = await Promise.all([settled, wait(reduced ? 0 : MIN_PENDING, signal)]);
+      const [result] = await Promise.all([
+        settled,
+        wait(reduced ? 0 : MIN_PENDING, signal),
+      ]);
       if (signal.aborted) return;
       if (!result.ok) throw result.error;
 
       setPhase("success");
+      setLanded((n) => n + 1);
       // Keep the post-action callback available while the viewport sweep is paused.
       const wave = latest.current.sweep;
       if (typeof wave === "object") await wave.change?.();
@@ -478,16 +500,19 @@ export const GlassActionButton = forwardRef<
   const merged =
     phase === "merging" || phase === "pending" || phase === "success";
 
+  // The engine leaves a quarter of the height between the body and the droplet.
   const idleBody = lw + pad * 2;
   const mergedW = pad + lw + iconGap + iconS + pad;
-  const splitWidth = idleBody + clamp(gap, 2, 32) + h;
-  const total = phase === "merging" ? splitWidth : merged ? mergedW : splitWidth;
+  const splitWidth = idleBody + (gap === undefined ? h * 0.25 : clamp(gap, 2, 32)) + h;
+  const total = phase === "merging" || !merged ? splitWidth : mergedW;
   const bodyW = merged ? total : idleBody;
-  const dropX = phase === "merging" ? total - h - 5 : total - h;
 
   const labelLeft = merged ? pad : 0;
   const labelW = merged ? lw : idleBody;
-  const iconLeft = merged && phase !== "merging" ? pad + lw + iconGap + iconS / 2 - h / 2 : dropX;
+  const iconLeft =
+    merged && phase !== "merging"
+      ? pad + lw + iconGap + iconS / 2 - h / 2
+      : total - h;
 
   const labelNode: ReactNode =
     labelKey === "pending"
@@ -497,49 +522,9 @@ export const GlassActionButton = forwardRef<
       : labelKey === "error"
       ? errorLabel ?? idleLabel
       : idleLabel;
-
-  const moveT = `${phase === "merging" ? MERGE_HOLD : 560}ms ${LIQUID}`;
-  const position = (left: number, width: number) => iconPosition === "start" ? total - left - width : left;
-  const piece = (left: number, width: number): CSSProperties => ({
-    position: "absolute",
-    top: 0,
-    height: h,
-    left: position(left, width),
-    width,
-    borderRadius: 9999,
-    transition: `left ${moveT}, width ${moveT}`,
-  });
-
-  const fillBg = `linear-gradient(180deg, color-mix(in srgb, ${fill} 82%, white) 0%, ${fill} 55%, color-mix(in srgb, ${fill} 88%, black) 100%)`;
-  const bezel = Math.min(h / 2, 14 + h * .18);
-  const bodyMap = useMemo(() => canRefract ? buildDisplacementMap(bodyW, h, bezel) : "", [canRefract, bodyW, h, bezel]);
-  const dropMap = useMemo(() => canRefract ? buildDisplacementMap(h, h, bezel) : "", [canRefract, h, bezel]);
-  const optics = (map: string, filter: string) =>
-    `${map ? `url(#${filter}) ` : ""}blur(${(map ? .8 : 3) + clamp(frost) * 12}px) saturate(1.25)`;
-  const paint = (map: string, suffix: string, drop = false) => (
-    <span
-      data-glass-merge-surface=""
-      aria-hidden
-      className={`pointer-events-none absolute inset-0 rounded-[inherit] ${material === "clear" ? styles.clearSurface : ""}`}
-      style={{
-        background: material === "clear" ? "var(--gab-clear-fill)" : fillBg,
-        backdropFilter: material === "clear" ? optics(map, `${gooId}-${suffix}`) : undefined,
-        WebkitBackdropFilter: material === "clear" ? optics(map, `${gooId}-${suffix}`) : undefined,
-        boxShadow: "0 6px 15px -6px rgb(0 0 0 / .35)",
-        opacity: drop && merged ? 0 : 1,
-        transition: `opacity 240ms ease${drop && phase === "merging" ? " 100ms" : ""}`,
-      }}
-    >
-      <span className={effects.pressTint} />
-      <span className={effects.rimLayers}>
-        <span
-          className="absolute inset-0 rounded-[inherit]"
-          style={{ boxShadow: `inset 0 0 0 1px rgb(255 255 255 / ${clamp(reflection) * .24})` }}
-        />
-        <span className={effects.hoverLight} />
-      </span>
-    </span>
-  );
+  const moveT = "420ms cubic-bezier(.2,.8,.2,1)";
+  const position = (left: number, width: number) =>
+    iconPosition === "start" ? total - left - width : left;
 
   const iconLayer = (visible: boolean): CSSProperties => ({
     position: "absolute",
@@ -577,17 +562,12 @@ export const GlassActionButton = forwardRef<
     </span>
   );
 
-  function partFor(target: EventTarget | null) {
-    if (!(target instanceof Element)) return;
-    const part = target.closest("[data-action-part]");
-    if (part === pillRef.current) return pillMotion;
-    if (part === dropletRef.current) return dropletMotion;
-  }
-
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    const pillDragged = pillMotion.consumeDrag();
-    const dropletDragged = dropletMotion.consumeDrag();
-    const blockedPointer = event.detail !== 0 && (pillDragged || dropletDragged || !partFor(event.target));
+    const wasDragged = dragged.current;
+    dragged.current = false;
+    const blockedPointer =
+      event.detail !== 0 &&
+      wasDragged;
     if (run.current || blocked || blockedByProps || blockedPointer) {
       event.preventDefault();
       return;
@@ -596,182 +576,176 @@ export const GlassActionButton = forwardRef<
     const tasks: unknown[] = [];
     try {
       tasks.push(child?.props.onClick?.(event));
-      if (!event.defaultPrevented) tasks.push(onClick?.(event as React.MouseEvent<HTMLButtonElement>));
+      if (!event.defaultPrevented)
+        tasks.push(onClick?.(event as React.MouseEvent<HTMLButtonElement>));
     } catch (error) {
       tasks.push(Promise.reject(error));
     }
     const clicks = Promise.all(tasks);
-    if (event.defaultPrevented) void clicks.catch((error: unknown) => onActionError?.(error));
+    if (event.defaultPrevented)
+      void clicks.catch((error: unknown) => onActionError?.(error));
     else void press(clicks);
   };
-
-  function hoverParts(event: React.PointerEvent<HTMLElement>) {
-    if (blocked) return;
-    pillMotion.enter(event);
-    dropletMotion.enter(event);
-  }
-
-  function leaveParts() {
-    pillMotion.leave();
-    dropletMotion.leave();
-  }
-
-  function releaseParts(event: React.PointerEvent<HTMLElement>) {
-    pillMotion.release(event);
-    dropletMotion.release(event);
-  }
 
   const rootProps = {
     ...rest,
     "data-phase": phase,
     "data-material": material,
     "data-glass-button": "",
-    "aria-label": rest["aria-label"] ?? child?.props["aria-label"] ?? (typeof idleLabel === "string" ? idleLabel : undefined),
+    "aria-label":
+      rest["aria-label"] ??
+      child?.props["aria-label"] ??
+      (typeof idleLabel === "string" ? idleLabel : undefined),
     "aria-busy": busy || rest["aria-busy"],
     "aria-disabled": blocked || blockedByProps || undefined,
     onClick: handleClick,
-    onPointerEnter: (e: React.PointerEvent<HTMLButtonElement>) => {
-      onPointerEnter?.(e);
-    },
-    onPointerLeave: (e: React.PointerEvent<HTMLButtonElement>) => {
-      leaveParts();
-      onPointerLeave?.(e);
-    },
-    onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
-      if (!blocked) {
-        pillMotion.move(e);
-        dropletMotion.move(e);
-      }
-      onPointerMove?.(e);
-    },
     onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+      start.current = { x: e.clientX, y: e.clientY };
+      dragged.current = false;
+      if (e.button === 0 && !blockedByProps) setHolding(true);
       onPointerDown?.(e);
-      const part = partFor(e.target);
-      if (blocked || !part || e.defaultPrevented) return;
-      pillMotion.down(e, part === pillMotion);
-      dropletMotion.down(e, part === dropletMotion);
     },
     onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => {
-      releaseParts(e);
+      setHolding(false);
+      dragged.current = Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 8;
       onPointerUp?.(e);
     },
+    onPointerEnter,
+    onPointerLeave: (e: React.PointerEvent<HTMLButtonElement>) => {
+      setHolding(false);
+      onPointerLeave?.(e);
+    },
+    onPointerMove,
     onPointerCancel: (e: React.PointerEvent<HTMLButtonElement>) => {
-      leaveParts();
-      releaseParts(e);
+      setHolding(false);
       onPointerCancel?.(e);
     },
-    onLostPointerCapture: (e: React.PointerEvent<HTMLButtonElement>) => {
-      releaseParts(e);
-      onLostPointerCapture?.(e);
-    },
+    onLostPointerCapture,
     onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
       child?.props.onKeyDown?.(e);
       onKeyDown?.(e);
-      if (!blocked && !e.defaultPrevented) {
-        pillMotion.keyDown(e);
-        dropletMotion.keyDown(e);
-      }
     },
     onKeyUp: (e: React.KeyboardEvent<HTMLButtonElement>) => {
-      pillMotion.keyUp(e);
-      dropletMotion.keyUp(e);
       child?.props.onKeyUp?.(e);
       onKeyUp?.(e);
     },
     onBlur: (e: React.FocusEvent<HTMLButtonElement>) => {
-      pillMotion.blur();
-      dropletMotion.blur();
       child?.props.onBlur?.(e);
       onBlur?.(e);
     },
+    "data-glass-host": "",
     className: [
       "relative inline-block shrink-0 select-none rounded-full font-medium tracking-[-0.01em] text-white outline-none",
       "focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-      blockedByProps ? "cursor-not-allowed opacity-50" : blocked ? "cursor-default" : "cursor-pointer",
-      pull && !reduced && !blockedByProps ? "touch-none" : "",
-      styles.action,
+      blockedByProps
+        ? "cursor-not-allowed opacity-50"
+        : blocked
+        ? "cursor-default"
+        : "cursor-pointer",
+      pull && !blockedByProps ? "touch-none" : "",
       text,
       customClass,
     ].join(" "),
     style: {
       ...style,
       ...child?.props.style,
-      backgroundColor: "transparent",
-      "--gb-reflection": clamp(reflection),
-      "--gb-press-color": highlightColor || DEFAULT_GLASS_PRESS_TINT,
-      "--gab-clear-fill": `rgb(0 0 0 / ${clamp(tint)})`,
-      "--glass-merge-color": material === "clear" ? `rgb(0 0 0 / ${clamp(tint)})` : fill,
+      // While held, tinted glass takes on the highlight colour, if one is given.
+      backgroundColor:
+        material === "clear"
+          ? "transparent"
+          : holding && highlightColor && !(phase === "pending" || phase === "success")
+          ? `color-mix(in srgb, ${highlightColor} 56%, ${fill})`
+          : fill,
       width: total,
       height: h,
       visibility: measured ? undefined : "hidden",
-      transition: `width ${moveT.replace(LIQUID, SETTLE)}`,
+      transition: `width ${moveT}`,
       isolation: "isolate",
     } as CSSProperties,
   };
 
   const content = (
     <>
-        <style>{`
+      <style>{`
             @keyframes gab-in{from{opacity:0;filter:blur(4px);transform:translateY(40%) scale(.95)}to{opacity:1;filter:blur(0);transform:none}}
-            @keyframes gab-out{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(4px);transform:translateY(-40%) scale(.95)}}
+            @keyframes gab-out{from{opacity:1;filter:blur(0);transform:scale(1)}to{opacity:0;filter:blur(4px);transform:scale(.68)}}
             @keyframes gab-spin{to{transform:rotate(360deg)}}
             @keyframes gab-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
           `}</style>
+      <span
+        ref={probeRef}
+        aria-hidden
+        className={customClass}
+        style={{
+          position: "absolute",
+          width: 0,
+          height: 0,
+          visibility: "hidden",
+          pointerEvents: "none",
+          backgroundColor,
+          border: 0,
+          padding: 0,
+        }}
+      />
 
-        {bodyMap && <GlassDisplacementFilter id={`${gooId}-body`} map={bodyMap} width={bodyW} height={h} scale={bezel * 1.75 * clamp(refraction, 0, 2)} />}
-        {dropMap && <GlassDisplacementFilter id={`${gooId}-drop`} map={dropMap} width={h} height={h} scale={bezel * 1.75 * clamp(refraction, 0, 2)} />}
-        <span
-          ref={probeRef}
-          aria-hidden
-          className={customClass}
-          style={{
-            position: "absolute",
-            width: 0,
-            height: 0,
-            visibility: "hidden",
-            pointerEvents: "none",
-            backgroundColor,
-            border: 0,
-            padding: 0,
-          }}
-        />
+      <GlassLayer
+        material={material}
+        droplet={merged ? "merged" : "apart"}
+        tint={material === "clear" ? clamp(tint) : undefined}
+        blur={frost > 0 ? clamp(frost) * 12 : undefined}
+        pull={pull}
+        gap={gap === undefined ? undefined : clamp(gap, 2, 32)}
+        smoothness={clamp(smoothness)}
+        wobble={clamp(wobble)}
+        swell={!blockedByProps}
+        pulse={landed}
+        pulseHold={0.6}
+        optics={{ reflection: clamp(reflection) }}
+      />
 
-        <WavyMergeGroup as="span" mergeDistance={Math.min(9, clamp(gap, 2, 32) * .35)}
-          className="block" style={{ position: "absolute", inset: 0 }}>
-          <span ref={pillRef} data-action-part="pill" data-glass-button="" data-material={material}
-            className={styles.part} style={piece(0, bodyW)}
-            onPointerEnter={hoverParts}>
-            {paint(bodyMap, "body")}
-            <span className="pointer-events-none absolute top-0 flex items-center justify-center"
-              style={{
-                left: position(labelLeft, labelW) - position(0, bodyW),
-                width: labelW,
-                height: h,
-                transition: `left ${moveT}, width ${moveT}`,
-              }}>
-              <Crossfade id={labelKey} duration={duration}>{labelNode}</Crossfade>
-            </span>
+      {/* The label. */}
+      <span
+        className="pointer-events-none absolute top-0 flex items-center justify-center overflow-hidden"
+        style={{
+          left: position(labelLeft, labelW),
+          width: labelW,
+          height: h,
+          transition: `left ${moveT}, width ${moveT}`,
+        }}
+      >
+        <Crossfade id={labelKey} duration={duration}>
+          {labelNode}
+        </Crossfade>
+      </span>
+
+      {/* The droplet. It has to be a direct child of the button. */}
+      <span
+        aria-hidden
+        data-glass-drop={iconPosition === "start" ? "start" : ""}
+        className="pointer-events-none absolute top-0 flex items-center justify-center"
+        style={{ left: position(iconLeft, h), width: h, height: h, transition: `left ${moveT}` }}
+      >
+        <span className="relative" style={{ width: iconS, height: iconS }}>
+          <span
+            style={iconLayer(
+              phase === "idle" || phase === "merging" || phase === "error"
+            )}
+          >
+            {icon ?? <ArrowIcon />}
           </span>
-
-          <span ref={dropletRef} aria-hidden data-action-part="droplet" data-glass-button="" data-material={material}
-            className={styles.part} style={piece(iconLeft, h)}
-            onPointerEnter={hoverParts}>
-            {paint(dropMap, "drop", true)}
-            <span className="pointer-events-none absolute left-1/2 top-1/2"
-              style={{ width: iconS, height: iconS, transform: "translate(-50%,-50%)" }}>
-              <span style={iconLayer(phase === "idle" || phase === "merging" || phase === "error")}>
-                {icon ?? <ArrowIcon />}
-              </span>
-              <span style={iconLayer(phase === "pending")}><Spinner /></span>
-              <span style={iconLayer(phase === "success")}>{phase === "success" && <Check />}</span>
-            </span>
+          <span style={iconLayer(phase === "pending")}>
+            <Spinner />
           </span>
-        </WavyMergeGroup>
+          <span style={iconLayer(phase === "success")}>
+            {phase === "success" && <Check />}
+          </span>
+        </span>
+      </span>
 
-        {hiddenMeasure("idle", idleLabel)}
-        {hiddenMeasure("pending", pendingLabel ?? idleLabel)}
-        {hiddenMeasure("success", successLabel ?? idleLabel)}
-        {hiddenMeasure("error", errorLabel ?? idleLabel)}
+      {hiddenMeasure("idle", idleLabel)}
+      {hiddenMeasure("pending", pendingLabel ?? idleLabel)}
+      {hiddenMeasure("success", successLabel ?? idleLabel)}
+      {hiddenMeasure("error", errorLabel ?? idleLabel)}
     </>
   );
 
@@ -785,9 +759,19 @@ export const GlassActionButton = forwardRef<
         {...rootProps}
         key={child?.key}
         ref={child ? setChildRef : setRefs}
-        type={rest.type ?? child?.props.type ?? (nativeButton ? "button" : undefined)}
-        disabled={nativeButton ? blockedByProps && !focusableWhenDisabled : undefined}
-        tabIndex={blockedByProps && !focusableWhenDisabled ? -1 : rest.tabIndex ?? child?.props.tabIndex}
+        type={
+          rest.type ??
+          child?.props.type ??
+          (nativeButton ? "button" : undefined)
+        }
+        disabled={
+          nativeButton ? blockedByProps && !focusableWhenDisabled : undefined
+        }
+        tabIndex={
+          blockedByProps && !focusableWhenDisabled
+            ? -1
+            : rest.tabIndex ?? child?.props.tabIndex
+        }
       >
         {content}
       </ActionRoot>

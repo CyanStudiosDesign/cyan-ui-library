@@ -75,6 +75,13 @@ export const metaComponentCategories = {
     "theme-toggle",
     "typography"
   ],
-  "text": [],
-  "animate": []
+  "text": [
+    "circular-text",
+    "count-up",
+    "rotating-text",
+    "split-text"
+  ],
+  "animate": [
+    "counter"
+  ]
 } as const;

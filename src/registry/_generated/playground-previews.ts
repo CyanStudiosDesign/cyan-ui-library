@@ -5,6 +5,26 @@ export type PlaygroundPreviewComponent = LazyExoticComponent<
   ComponentType<{ values: Record<string, string> }>
 >;
 
+const CounterPlaygroundPreview = lazy(() =>
+  import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CircularTextPlaygroundPreview = lazy(() =>
+  import("@/components/text/circular-text/CircularText.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CountUpPlaygroundPreview = lazy(() =>
+  import("@/components/text/count-up/CountUp.demo").then((m) => ({ default: m.Playground })),
+);
+
+const RotatingTextPlaygroundPreview = lazy(() =>
+  import("@/components/text/rotating-text/RotatingText.demo").then((m) => ({ default: m.Playground })),
+);
+
+const SplitTextPlaygroundPreview = lazy(() =>
+  import("@/components/text/split-text/SplitText.demo").then((m) => ({ default: m.Playground })),
+);
+
 const AlertPlaygroundPreview = lazy(() =>
   import("@/components/ui/alert/Alert.demo").then((m) => ({ default: m.Playground })),
 );
@@ -30,6 +50,11 @@ const ToggleChipPlaygroundPreview = lazy(() =>
 );
 
 export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = {
+  "counter": CounterPlaygroundPreview,
+  "circular-text": CircularTextPlaygroundPreview,
+  "count-up": CountUpPlaygroundPreview,
+  "rotating-text": RotatingTextPlaygroundPreview,
+  "split-text": SplitTextPlaygroundPreview,
   "alert": AlertPlaygroundPreview,
   "badge": BadgePlaygroundPreview,
   "button": ButtonPlaygroundPreview,

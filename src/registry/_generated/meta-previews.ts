@@ -3,6 +3,10 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
 type PreviewComponent = LazyExoticComponent<ComponentType>;
 
+const CounterDefaultPreviewPreview = lazy(() =>
+  import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const FooterFooterDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/footer/Footer.demo").then((m) => ({ default: m.FooterDefaultPreview })),
 );
@@ -15,6 +19,10 @@ const GlassButtonGlassButtonPreviewPreview = lazy(() =>
   import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.GlassButtonPreview })),
 );
 
+const GlassButtonGlassButtonVariationsPreview = lazy(() =>
+  import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.GlassButtonVariations })),
+);
+
 const TerminalCodeTerminalCodeDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/terminal-code/TerminalCode.demo").then((m) => ({ default: m.TerminalCodeDefaultPreview })),
 );
@@ -25,6 +33,30 @@ const TerminalCodeTerminalCodeCustomPreviewPreview = lazy(() =>
 
 const TerminalPlayTerminalPlayDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/terminal-play/TerminalPlay.demo").then((m) => ({ default: m.TerminalPlayDefaultPreview })),
+);
+
+const CircularTextDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/circular-text/CircularText.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const CountUpDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/count-up/CountUp.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const RotatingTextDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/rotating-text/RotatingText.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const SplitTextCharsPreviewPreview = lazy(() =>
+  import("@/components/text/split-text/SplitText.demo").then((m) => ({ default: m.CharsPreview })),
+);
+
+const SplitTextWordsPreviewPreview = lazy(() =>
+  import("@/components/text/split-text/SplitText.demo").then((m) => ({ default: m.WordsPreview })),
+);
+
+const SplitTextLinesPreviewPreview = lazy(() =>
+  import("@/components/text/split-text/SplitText.demo").then((m) => ({ default: m.LinesPreview })),
 );
 
 const AccordionAccordionDefaultPreviewPreview = lazy(() =>
@@ -532,12 +564,20 @@ const WavyNavbarWavyNavbarPreviewPreview = lazy(() =>
 );
 
 export const metaPreviewMap: Record<string, PreviewComponent> = {
+  "counter--DefaultPreview": CounterDefaultPreviewPreview,
   "footer--FooterDefaultPreview": FooterFooterDefaultPreviewPreview,
   "footer--FooterCustomPreview": FooterFooterCustomPreviewPreview,
   "glass-button--GlassButtonPreview": GlassButtonGlassButtonPreviewPreview,
+  "glass-button--GlassButtonVariations": GlassButtonGlassButtonVariationsPreview,
   "terminal-code--TerminalCodeDefaultPreview": TerminalCodeTerminalCodeDefaultPreviewPreview,
   "terminal-code--TerminalCodeCustomPreview": TerminalCodeTerminalCodeCustomPreviewPreview,
   "terminal-play--TerminalPlayDefaultPreview": TerminalPlayTerminalPlayDefaultPreviewPreview,
+  "circular-text--DefaultPreview": CircularTextDefaultPreviewPreview,
+  "count-up--DefaultPreview": CountUpDefaultPreviewPreview,
+  "rotating-text--DefaultPreview": RotatingTextDefaultPreviewPreview,
+  "split-text--CharsPreview": SplitTextCharsPreviewPreview,
+  "split-text--WordsPreview": SplitTextWordsPreviewPreview,
+  "split-text--LinesPreview": SplitTextLinesPreviewPreview,
   "accordion--AccordionDefaultPreview": AccordionAccordionDefaultPreviewPreview,
   "accordion--AccordionMultiplePreview": AccordionAccordionMultiplePreviewPreview,
   "accordion--AccordionNestedPreview": AccordionAccordionNestedPreviewPreview,
