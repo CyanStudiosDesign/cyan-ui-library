@@ -9,6 +9,7 @@ export type RegistryDependencyMetadata = {
     | "motion"
     | "glassLight"
     | "glassMaterial"
+    | "liquidEmerge"
     | "liquidGlass"
     | "wavyMotion"
   )[];
@@ -24,6 +25,7 @@ export const utilitySourceFiles = {
     "src/lib/glass-optics.tsx",
     "src/lib/glass-tempo.ts",
   ],
+  liquidEmerge: ["src/lib/liquid-emerge.ts"],
   liquidGlass: [
     "src/lib/liquid-glass/index.ts",
     "src/lib/liquid-glass/glass-layer.tsx",

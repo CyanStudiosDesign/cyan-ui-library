@@ -125,7 +125,9 @@ function inferInternalDeps(sourceFiles, selfSlug) {
 
     for (const specifier of importMatches) {
       if (specifier === "@/lib/cn") utilities.add("cn");
-      else if (specifier.startsWith("@/lib/liquid-glass")) {
+      else if (specifier.startsWith("@/lib/liquid-emerge")) {
+        utilities.add("liquidEmerge");
+      } else if (specifier.startsWith("@/lib/liquid-glass")) {
         utilities.add("liquidGlass");
       } else if (specifier.startsWith("@/lib/glass-light") || specifier.includes("GlassLight.module.css")) {
         utilities.add("glassLight");

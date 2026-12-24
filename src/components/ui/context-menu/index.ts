@@ -1,8 +1,8 @@
-export { ContextMenu } from "./ContextMenu";
-export { ContextMenuItem } from "./ContextMenuItem";
-export { ContextMenuContent } from "./ContextMenuContent";
-export type {
-  ContextMenuContentProps,
-  ContextMenuProps,
+export {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  type ContextMenuProps,
+  type ContextMenuContentProps,
+  type ContextMenuItemProps,
 } from "./ContextMenu";
-export type { ContextMenuItemProps } from "./ContextMenuItem";

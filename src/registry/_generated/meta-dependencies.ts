@@ -581,10 +581,16 @@ export const metaComponentDependencies = {
       "src/components/ui/dropdown-menu/DropDownMenu.tsx",
       "src/components/ui/dropdown-menu/index.ts"
     ],
-    "components": [],
+    "components": [
+      "glass-button"
+    ],
     "providers": [],
     "utilities": [
-      "cn"
+      "cn",
+      "glassMaterial",
+      "liquidGlass",
+      "liquidEmerge",
+      "wavyMotion"
     ],
     "packages": [
       "clsx",

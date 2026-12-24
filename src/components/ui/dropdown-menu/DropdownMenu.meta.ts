@@ -61,6 +61,113 @@ export const dropdownMenuMeta: ComponentMeta = {
       }
     ]
   },
+  "playground": {
+    "controls": [
+      {
+        "type": "boolean",
+        "name": "effect",
+        "label": "Liquid emerge",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "glass",
+        "label": "Glass material",
+        "defaultValue": true
+      },
+      {
+        "type": "select",
+        "name": "material",
+        "label": "Material",
+        "defaultValue": "clear",
+        "options": [
+          ["clear", "Clear"],
+          ["tinted", "Tinted"]
+        ],
+        "when": (values) => values.glass !== "false"
+      },
+      {
+        "type": "select",
+        "name": "size",
+        "label": "Trigger size",
+        "defaultValue": "md",
+        "options": [
+          ["sm", "Small (sm)"],
+          ["md", "Medium (md)"],
+          ["lg", "Large (lg)"],
+          ["xl", "Extra large (xl)"]
+        ],
+        "when": (values) => values.glass !== "false"
+      },
+      {
+        "type": "range",
+        "name": "tint",
+        "label": "Tint",
+        "defaultValue": 0.55,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "when": (values) => values.glass !== "false" && values.material !== "tinted"
+      },
+      {
+        "type": "range",
+        "name": "frost",
+        "label": "Frost",
+        "defaultValue": 0.4,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "when": (values) => values.glass !== "false"
+      },
+      {
+        "type": "range",
+        "name": "refraction",
+        "label": "Refraction",
+        "defaultValue": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "when": (values) => values.glass !== "false"
+      },
+      {
+        "type": "range",
+        "name": "reflection",
+        "label": "Reflection",
+        "defaultValue": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "when": (values) => values.glass !== "false"
+      }
+    ],
+    "code": (values, importCode) => {
+      const glass = values.glass !== "false";
+      const effect = values.effect !== "false";
+      const props = [
+        !effect ? "effect={false}" : "",
+        !glass ? "glass={false}" : "",
+        glass && values.material && values.material !== "clear"
+          ? `material="${values.material}"`
+          : "",
+        glass && values.tint && values.tint !== "0.55" && values.material !== "tinted"
+          ? `tint={${values.tint}}`
+          : "",
+        glass && values.frost && values.frost !== "0.4"
+          ? `frost={${values.frost}}`
+          : "",
+        glass && values.refraction && values.refraction !== "1"
+          ? `refraction={${values.refraction}}`
+          : "",
+        glass && values.reflection && values.reflection !== "1"
+          ? `reflection={${values.reflection}}`
+          : "",
+      ].filter(Boolean);
+      const rootAttrs = props.length ? ` ${props.join(" ")}` : "";
+      const triggerAttrs =
+        glass && values.size && values.size !== "md" ? ` size="${values.size}"` : "";
+      return `${importCode}\n\n<Dropdown${rootAttrs}>\n  <DropdownTrigger${triggerAttrs}>Account Settings</DropdownTrigger>\n  <DropdownContent>\n    <DropdownLabel>My Account</DropdownLabel>\n    <DropdownItem>Profile</DropdownItem>\n    <DropdownItem>\n      Settings\n      <DropdownShortcut>⌘S</DropdownShortcut>\n    </DropdownItem>\n    <DropdownSeparator />\n    <DropdownSub label="Team Matrix">\n      <DropdownItem>Members</DropdownItem>\n      <DropdownItem>Permissions</DropdownItem>\n    </DropdownSub>\n    <DropdownSeparator />\n    <DropdownItem className="text-danger hover:bg-danger-subtle">Logout</DropdownItem>\n  </DropdownContent>\n</Dropdown>`;
+    }
+  },
   "examples": [
     {
       "id": "dropdown-default",

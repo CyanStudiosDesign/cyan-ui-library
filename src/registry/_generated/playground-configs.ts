@@ -9,6 +9,7 @@ import { splitTextMeta } from "@/components/text/split-text/SplitText.meta";
 import { alertMeta } from "@/components/ui/alert/Alert.meta";
 import { badgeMeta } from "@/components/ui/badge/Badge.meta";
 import { buttonMeta } from "@/components/ui/button/Button.meta";
+import { dropdownMenuMeta } from "@/components/ui/dropdown-menu/DropdownMenu.meta";
 import { progressMeta } from "@/components/ui/progress/Progress.meta";
 import { spinnerMeta } from "@/components/ui/spinner/Spinner.meta";
 import { toggleChipMeta } from "@/components/ui/toggle-chip/ToggleChip.meta";
@@ -22,6 +23,7 @@ export const playgroundConfigMap: Record<string, PlaygroundConfig> = {
   "alert": alertMeta.playground!,
   "badge": badgeMeta.playground!,
   "button": buttonMeta.playground!,
+  "dropdown-menu": dropdownMenuMeta.playground!,
   "progress": progressMeta.playground!,
   "spinner": spinnerMeta.playground!,
   "toggle-chip": toggleChipMeta.playground!,

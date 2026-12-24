@@ -37,6 +37,10 @@ const ButtonPlaygroundPreview = lazy(() =>
   import("@/components/ui/button/Button.demo").then((m) => ({ default: m.Playground })),
 );
 
+const DropdownMenuPlaygroundPreview = lazy(() =>
+  import("@/components/ui/dropdown-menu/DropdownMenu.demo").then((m) => ({ default: m.Playground })),
+);
+
 const ProgressPlaygroundPreview = lazy(() =>
   import("@/components/ui/progress/Progress.demo").then((m) => ({ default: m.Playground })),
 );
@@ -58,6 +62,7 @@ export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = 
   "alert": AlertPlaygroundPreview,
   "badge": BadgePlaygroundPreview,
   "button": ButtonPlaygroundPreview,
+  "dropdown-menu": DropdownMenuPlaygroundPreview,
   "progress": ProgressPlaygroundPreview,
   "spinner": SpinnerPlaygroundPreview,
   "toggle-chip": ToggleChipPlaygroundPreview,
