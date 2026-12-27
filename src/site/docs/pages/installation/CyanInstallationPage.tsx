@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CodeBlock } from "@/site/docs/components/CodeBlock";
+import { CodeBlock } from "@/components/blocks/code-block";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
 import { DocsNextLink } from "@/site/docs/markdown/components/DocsNextLink";
 import { Text } from "@/components/ui/typography";
@@ -29,7 +29,8 @@ export default function CyanInstallationPage() {
             <Text variant="h2">Install The CLI</Text>
             <CodeBlock
               code="npm install -g cyan-ui-library@latest"
-              language="terminal"
+              language="bash"
+              showLineNumbers={false}
             />
             <Text variant="muted">
               This makes <code className="font-mono text-fg">cyan</code>{" "}
@@ -39,7 +40,7 @@ export default function CyanInstallationPage() {
 
           <section id="setup" className="flex scroll-mt-20 flex-col gap-4">
             <Text variant="h2">Initialize Your Project</Text>
-            <CodeBlock code="cyan init" language="terminal" />
+            <CodeBlock code="cyan init" language="bash" showLineNumbers={false} />
             <Text variant="muted">
               Run this from the root of your app. It creates{" "}
               <code className="font-mono text-fg">cyan.config.json</code> and
@@ -52,7 +53,8 @@ export default function CyanInstallationPage() {
             <CodeBlock
               code={`cyan list ui
 cyan add button`}
-              language="terminal"
+              language="bash"
+              showLineNumbers={false}
             />
             <Text variant="muted">
               Need one-off commands instead?{" "}

@@ -5,7 +5,7 @@ An expandable drawer box panel that lets users click to show or hide details, ke
 ## Installation
 
 ```bash
-cyan add collapsible
+cyan ui collapsible
 ```
 
 Manual setup:

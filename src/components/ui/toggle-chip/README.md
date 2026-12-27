@@ -5,7 +5,7 @@ A compact button tag that flips between selected and unselected states, ideal fo
 ## Installation
 
 ```bash
-cyan add toggle-chip
+cyan ui toggle-chip
 ```
 
 Manual setup:

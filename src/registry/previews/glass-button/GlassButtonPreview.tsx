@@ -1,5 +1,1 @@
-import { GlassDemo } from "@/components/blocks/glass-button";
-
-export function GlassButtonPreview() {
-  return <GlassDemo />;
-}
+export { GlassButtonPreview } from "@/components/blocks/glass-button/GlassButton.demo";

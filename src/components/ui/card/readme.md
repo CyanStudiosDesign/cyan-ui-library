@@ -5,7 +5,7 @@ A content box system built with simple modules like headers, media images, and c
 ## Installation
 
 ```bash
-cyan add card
+cyan ui card
 ```
 
 Manual setup:

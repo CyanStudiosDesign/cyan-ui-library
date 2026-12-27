@@ -6,7 +6,7 @@ export const datePickerMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A shadcn-inspired date picker that wraps the Cyan UI Calendar with a token-styled trigger, popover, clear action, and controlled state support.",
   "installation": {
-    "command": "cyan add date-picker",
+    "command": "cyan ui date-picker",
     "manual": [
       "Copy the date-picker folder into your local components/ui directory.",
       "Ensure the Calendar component is available because DatePicker reuses it for date selection.",

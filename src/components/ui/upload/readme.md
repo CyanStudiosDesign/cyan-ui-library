@@ -5,7 +5,7 @@ A reusable file upload list component supporting multiple upload states includin
 ## Installation
 
 ```bash
-cyan add upload
+cyan ui upload
 ```
 
 Manual setup:

@@ -16,14 +16,12 @@
 
 .key {
   display: grid;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
   flex: none;
   place-items: center;
-  border-radius: var(--radius-sm);
-  background: var(--color-subtle);
   color: var(--color-fg-muted);
-  transition: color var(--key-reveal-icon-transition);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .value {
@@ -101,7 +99,10 @@
   background: var(--color-subtle);
 }
 
-.root[data-revealed="true"] .key,
+.root[data-revealed="true"] .key {
+  transform: rotate(-45deg);
+}
+
 .root[data-revealed="true"] .revealButton {
   color: var(--color-link);
 }

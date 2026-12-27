@@ -7,10 +7,7 @@ type PreviewProps = Pick<WavyNavbarProps, "defaultValue" | "hoverPreview" | "smo
 
 export function WavyNavbarPreview(props: PreviewProps = {}) {
   return (
-    <div
-      className="flex min-h-52 min-w-0 w-full max-w-2xl items-center justify-center rounded-radius border border-border bg-surface bg-cover bg-center p-4"
-      style={{ backgroundImage: "url(/studio.jpg)" }}
-    >
+    <div className="flex min-w-0 w-full max-w-2xl items-center justify-center p-4">
       <div className="min-w-0 max-w-full">
         <WavyNavbar key={props.defaultValue} items={wavyNavbarItems} aria-label="Product views" {...props} />
       </div>

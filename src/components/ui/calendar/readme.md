@@ -5,7 +5,7 @@ An interactive date picker that lets users navigate months, jump to specific yea
 ## Installation
 
 ```bash
-cyan add calendar
+cyan ui calendar
 ```
 
 Manual setup:

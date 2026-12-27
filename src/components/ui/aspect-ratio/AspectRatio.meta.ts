@@ -6,7 +6,7 @@ export const aspectRatioMeta: ComponentMeta = {
   "category": "layout",
   "description": "A smart framing tool that locks images, videos, maps, or frames into a fixed proportional size so they scale smoothly without getting stretched or squeezed.",
   "installation": {
-    "command": "cyan add aspect-ratio",
+    "command": "cyan ui aspect-ratio",
     "manual": [
       "Copy the aspect-ratio component file into your local components/ui directory.",
       "Ensure you have the cn layout utility configured in your project setup."

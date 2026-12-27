@@ -9,42 +9,35 @@ export function DrawerDefaultPreview() {
     <div className="w-full max-w-xl justify-center flex mx-auto">
       <Drawer>
         <DrawerTrigger>
-          <button className="rounded-radius px-4 py-2.5 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible">
-            View Application Metrics
+          <button className="rounded-radius px-4 py-2 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible">
+            Open Drawer
           </button>
         </DrawerTrigger>
 
         <DrawerContent>
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-lg font-bold text-fg">
-                Workspace Profile Data
+          <div className="min-h-[40vh] space-y-6 py-4 flex flex-col justify-between">
+            <div className="space-y-2">
+              <h3 className="text-lg font-semibold text-fg">
+                Quick Preferences
               </h3>
-              <p className="text-xs text-fg-muted mt-1">
-                Review active environmental endpoints and deployment clusters
-                synced across your regional servers.
+              <p className="text-sm text-fg-muted">
+                Adjust workspace defaults or drag the handle to dismiss.
               </p>
             </div>
 
-            <div className="p-4 rounded-radius bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted">
-              <div className="flex justify-between">
-                <span>Active Node:</span>
-                <span className="text-success-strong">edge-worker-asia</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-radius border border-border bg-subtle/40 p-4">
+                <p className="text-xs text-fg-muted">Region</p>
+                <p className="mt-1 text-sm font-medium text-fg">us-east-1</p>
               </div>
-              <div className="flex justify-between">
-                <span>SSL Matrix:</span>
-                <span className="text-fg font-medium">TLSv1.3 Certified</span>
+              <div className="rounded-radius border border-border bg-subtle/40 p-4">
+                <p className="text-xs text-fg-muted">Runtime</p>
+                <p className="mt-1 text-sm font-medium text-fg">Edge v2</p>
               </div>
-              <div className="flex justify-between">
-                <span>Next Sync:</span>
-                <span>July 3, 2026</span>
+              <div className="rounded-radius border border-border bg-subtle/40 p-4">
+                <p className="text-xs text-fg-muted">Status</p>
+                <p className="mt-1 text-sm font-medium text-success-strong">Healthy</p>
               </div>
-            </div>
-
-            <div className="pt-2">
-              <button className="w-full py-2.5 bg-inverse text-fg-inverse text-xs font-semibold rounded-radius hover:opacity-90 transition-opacity focus-ring-visible">
-                Acknowledge & Dismiss
-              </button>
             </div>
           </div>
         </DrawerContent>
@@ -56,7 +49,7 @@ export function DrawerDefaultPreview() {
 // --- Add-on Section: Extra Combined Document Previews ---
 export function DrawerSidesPreview() {
   return (
-    <div className="flex gap-4 items-center justify-center max-w-md">
+    <div className="flex gap-4 items-center justify-center w-full max-w-7xl px-8 sm:px-16 mx-auto">
       {/* 1. Top Panel Overlay Layout */}
       <Drawer side="top">
         <DrawerTrigger>

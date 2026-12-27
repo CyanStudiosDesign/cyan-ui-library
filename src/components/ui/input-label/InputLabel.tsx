@@ -81,9 +81,9 @@ export const InputLabel = forwardRef<HTMLInputElement, InputLabelProps>(
             "transition-[border-color,box-shadow] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
             "placeholder:text-transparent placeholder:transition-colors focus:placeholder:text-fg-subtle",
             // hover, then focus (2px via a ring-style shadow, so nothing shifts)
-            "hover:border-fg-muted focus:border-fg focus:shadow-[0_0_0_1px_var(--fg)]",
+            "hover:border-fg-muted focus:border-fg focus:shadow-[0_0_0_1px_var(--color-fg)]",
             // invalid
-            "aria-invalid:border-danger aria-invalid:hover:border-danger aria-invalid:focus:border-danger aria-invalid:focus:shadow-[0_0_0_1px_var(--danger)]",
+            "aria-invalid:border-danger aria-invalid:hover:border-danger aria-invalid:focus:border-danger aria-invalid:focus:shadow-[0_0_0_1px_var(--color-danger)]",
             // disabled
             "disabled:cursor-not-allowed disabled:border-border-disabled disabled:text-fg-subtle disabled:shadow-none",
             height,
@@ -99,10 +99,10 @@ export const InputLabel = forwardRef<HTMLInputElement, InputLabelProps>(
             "pointer-events-none absolute top-1/2 left-[calc(var(--il-pad)-0.25rem)] z-10 max-w-[calc(100%-var(--il-pad))] origin-left -translate-y-1/2 truncate bg-transparent px-1 text-base leading-tight text-fg-subtle",
             "transition-[top,left,translate,scale,color,background-color] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none",
             // floated: focused, has a value, autofilled, or forced
-            "peer-focus:top-0 peer-focus:left-[calc(var(--il-pad)-0.75rem)] peer-focus:scale-[.85] peer-focus:bg-[var(--input-label-bg,var(--canvas))] peer-focus:text-fg",
-            "peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:left-[calc(var(--il-pad)-0.75rem)] peer-[:not(:placeholder-shown)]:scale-[.85] peer-[:not(:placeholder-shown)]:bg-[var(--input-label-bg,var(--canvas))] peer-[:not(:placeholder-shown)]:text-fg-muted",
-            "peer-autofill:top-0 peer-autofill:left-[calc(var(--il-pad)-0.75rem)] peer-autofill:scale-[.85] peer-autofill:bg-[var(--input-label-bg,var(--canvas))] peer-autofill:text-fg-muted",
-            "data-[float=true]:top-0 data-[float=true]:left-[calc(var(--il-pad)-0.75rem)] data-[float=true]:scale-[.85] data-[float=true]:bg-[var(--input-label-bg,var(--canvas))] data-[float=true]:text-fg-muted",
+            "peer-focus:top-0 peer-focus:left-[calc(var(--il-pad)-0.75rem)] peer-focus:scale-[.85] peer-focus:bg-[var(--input-label-bg,var(--color-canvas))] peer-focus:text-fg",
+            "peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:left-[calc(var(--il-pad)-0.75rem)] peer-[:not(:placeholder-shown)]:scale-[.85] peer-[:not(:placeholder-shown)]:bg-[var(--input-label-bg,var(--color-canvas))] peer-[:not(:placeholder-shown)]:text-fg-muted",
+            "peer-autofill:top-0 peer-autofill:left-[calc(var(--il-pad)-0.75rem)] peer-autofill:scale-[.85] peer-autofill:bg-[var(--input-label-bg,var(--color-canvas))] peer-autofill:text-fg-muted",
+            "data-[float=true]:top-0 data-[float=true]:left-[calc(var(--il-pad)-0.75rem)] data-[float=true]:scale-[.85] data-[float=true]:bg-[var(--input-label-bg,var(--color-canvas))] data-[float=true]:text-fg-muted",
             // invalid / disabled
             "peer-aria-invalid:text-danger peer-aria-invalid:peer-focus:text-danger",
             "peer-disabled:text-fg-subtle"

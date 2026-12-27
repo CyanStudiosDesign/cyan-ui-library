@@ -104,7 +104,7 @@ export default function CliInstall() {
           <div className="space-y-3 p-4 font-mono text-xs sm:text-sm">
             <p className="text-fg">
               <span className="mr-2 text-secondary">$</span>
-              cyan add command-menu
+              cyan ui command-menu
             </p>
             <div className="space-y-1.5 text-[0.65rem] text-fg-subtle sm:text-xs">
               <p className="flex items-center gap-2">

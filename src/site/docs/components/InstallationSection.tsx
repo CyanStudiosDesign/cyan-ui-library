@@ -1,11 +1,31 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import {
+  CodeBlock,
+  type CodeLanguage,
+} from "@/components/blocks/code-block";
 import { TreeFolder, TreeItem, TreeView } from "@/components/ui/tree-view";
 import { Text } from "@/components/ui/typography";
 import { WavyNavbar } from "@/components/ui/wavy-navbar";
-import { CodeBlock } from "./CodeBlock";
 import type { InstallationFile } from "./installation-files";
+
+function toCodeLanguage(lang?: string): CodeLanguage {
+  switch (lang?.toLowerCase()) {
+    case "ts":
+      return "typescript";
+    case "js":
+      return "javascript";
+    case "md":
+      return "markdown";
+    case "sh":
+    case "bash":
+    case "terminal":
+      return "bash";
+    default:
+      return (lang?.toLowerCase() as CodeLanguage) || "tsx";
+  }
+}
 
 interface TreeNode {
   name: string;
@@ -113,7 +133,7 @@ export function InstallationSection({
       </div>
 
       {mode === "cli" ? (
-        <CodeBlock code={cliCommand} language="terminal" />
+        <CodeBlock code={cliCommand} language="bash" showLineNumbers={false} />
       ) : (
         <div className="flex flex-col gap-4">
           {packages && packages.length > 0 ? (
@@ -123,7 +143,8 @@ export function InstallationSection({
               </Text>
               <CodeBlock
                 code={`npm install ${packages.join(" ")}`}
-                language="terminal"
+                language="bash"
+                showLineNumbers={false}
               />
             </div>
           ) : null}
@@ -140,14 +161,11 @@ export function InstallationSection({
               </div>
 
               {selectedFile ? (
-                <div className="flex min-w-0 flex-col gap-2">
-                  <div className="rounded-t-lg border border-b-0 border-border bg-surface px-3 py-2 font-mono text-xs text-fg-muted">
-                    {selectedFile.path}
-                  </div>
+                <div className="min-w-0">
                   <CodeBlock
                     code={selectedFile.code}
-                    language={selectedFile.language}
-                    className="-mt-2 rounded-t-none"
+                    language={toCodeLanguage(selectedFile.language)}
+                    filename={selectedFile.path}
                   />
                 </div>
               ) : null}

@@ -4,9 +4,10 @@ export const uploadMeta: ComponentMeta = {
   "slug": "upload",
   "title": "Upload",
   "category": "inputs",
+  "gridSpan": "1x2",
   "description": "A reusable file upload list component supporting multiple upload states including ready, uploading, processing, success, and error with retry and remove actions.",
   "installation": {
-    "command": "cyan add upload",
+    "command": "cyan ui upload",
     "manual": [
       "Copy the upload component into your local components/ui directory.",
       "Ensure lucide-react is installed for the default icons.",
@@ -26,39 +27,11 @@ export const uploadMeta: ComponentMeta = {
   },
   "examples": [
     {
-      "id": "upload-default",
-      "title": "Ready to Upload",
-      "description": "Displays a file waiting to be uploaded with the default idle state.",
-      "demo": "UploadDefaultPreview",
-      "code": "import { Upload } from \"@/components/ui/upload\";\n\nconst files = [\n  {\n    id: \"1\",\n    name: \"selected-file.pdf\",\n    status: \"idle\",\n  },\n];\n\nexport default function UploadDefaultDemo() {\n  return (\n    <div className=\"w-full max-w-lg mx-auto\">\n      <Upload files={files} />\n    </div>\n  );\n}"
-    },
-    {
-      "id": "upload-progress",
-      "title": "Uploading Progress",
-      "description": "Displays a file upload in progress with percentage completion.",
-      "demo": "UploadProgressPreview",
-      "code": "import { Upload } from \"@/components/ui/upload\";\n\nconst files = [\n  {\n    id: \"1\",\n    name: \"design-system.zip\",\n    status: \"uploading\",\n    progress: 64,\n  },\n];\n\nexport default function UploadProgressDemo() {\n  return (\n    <div className=\"w-full max-w-lg mx-auto\">\n      <Upload files={files} />\n    </div>\n  );\n}"
-    },
-    {
-      "id": "upload-processing",
-      "title": "Processing Document",
-      "description": "Shows a document after upload while it is being processed.",
-      "demo": "UploadProcessingPreview",
-      "code": "import { Upload } from \"@/components/ui/upload\";\n\nconst files = [\n  {\n    id: \"1\",\n    name: \"market-research.pdf\",\n    status: \"processing\",\n  },\n];\n\nexport default function UploadProcessingDemo() {\n  return (\n    <div className=\"w-full max-w-lg mx-auto\">\n      <Upload files={files} />\n    </div>\n  );\n}"
-    },
-    {
-      "id": "upload-error",
-      "title": "Upload Failed",
-      "description": "Displays an upload failure state with an optional retry action.",
-      "demo": "UploadErrorPreview",
-      "code": "import { Upload } from \"@/components/ui/upload\";\n\nconst files = [\n  {\n    id: \"1\",\n    name: \"financial-model.xlsx\",\n    status: \"error\",\n  },\n];\n\nexport default function UploadErrorDemo() {\n  return (\n    <div className=\"w-full max-w-lg mx-auto\">\n      <Upload\n        files={files}\n        onRetry={(id) => console.log(id)}\n      />\n    </div>\n  );\n}"
-    },
-    {
-      "id": "upload-success",
-      "title": "Upload Complete",
-      "description": "Displays a completed upload including the uploaded file size.",
-      "demo": "UploadSuccessPreview",
-      "code": "import { Upload } from \"@/components/ui/upload\";\n\nconst files = [\n  {\n    id: \"1\",\n    name: \"uploaded-report.pdf\",\n    status: \"success\",\n    size: \"1.8 MB\",\n  },\n];\n\nexport default function UploadSuccessDemo() {\n  return (\n    <div className=\"w-full max-w-lg mx-auto\">\n      <Upload files={files} />\n    </div>\n  );\n}"
+      "id": "upload-all-states",
+      "title": "Upload States",
+      "description": "Displays idle, uploading, processing, failed, and completed upload states stacked vertically.",
+      "demo": "UploadAllStatesPreview",
+      "code": "import * as React from \"react\";\nimport { Upload, UploadFile } from \"@/components/ui/upload\";\n\nexport default function UploadAllStatesDemo() {\n  const [files, setFiles] = React.useState<UploadFile[]>([\n    { id: \"1\", name: \"selected-file.pdf\", status: \"idle\" },\n    { id: \"2\", name: \"design-system.zip\", status: \"uploading\", progress: 64 },\n    { id: \"3\", name: \"market-research.pdf\", status: \"processing\" },\n    { id: \"4\", name: \"financial-model.xlsx\", status: \"error\" },\n    { id: \"5\", name: \"uploaded-report.pdf\", status: \"success\", size: \"1.8 MB\" },\n  ]);\n\n  return (\n    <Upload\n      files={files}\n      onRetry={(id) => console.log(\"Retry\", id)}\n      onRemove={(id) => setFiles((prev) => prev.filter((f) => f.id !== id))}\n    />\n  );\n}"
     }
   ],
   "props": [

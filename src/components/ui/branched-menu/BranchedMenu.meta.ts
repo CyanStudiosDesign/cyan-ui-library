@@ -5,6 +5,7 @@ export const branchedMenuMeta: ComponentMeta = {
   "title": "Branched Menu",
   "category": "navigation",
   "isNew": true,
+  "gridSpan": "2x1",
   "description": "Collapsible sections with a selection line that follows the active row.",
   "installation": {
     "manual": [

@@ -1,7 +1,7 @@
 import type { ComponentMeta } from "@/registry/types";
 
 const defaultExampleCode = `<Counter
-  value={128}
+  value={2048}
   trigger="in-view"
   viewport={{ once: true, amount: 0.5 }}
   places={[100000, 10000, 1000, 100, 10, 1]}
@@ -17,7 +17,7 @@ export const counterMeta: ComponentMeta = {
   description:
     "Odometer-style numeric animation for stats, metrics, and data highlights.",
   installation: {
-    command: "cyan add counter",
+    command: "cyan ui counter",
   },
   dependencies: {
     packages: ["clsx", "tailwind-merge"],
@@ -32,7 +32,7 @@ export const counterMeta: ComponentMeta = {
         type: "range",
         name: "value",
         label: "Value",
-        defaultValue: 128,
+        defaultValue: 2048,
         min: -100,
         max: 9999,
         step: 1,

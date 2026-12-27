@@ -5,6 +5,7 @@ import { CodeBlock } from "./CodeBlock";
 import { ComponentPreview } from "./ComponentPreview";
 import { CompositionTree } from "./CompositionTree";
 import { InstallationSection } from "./InstallationSection";
+import { PropsTable } from "./PropsTable";
 import type { InstallationData } from "./installation-files";
 import { PreviewCodeTabs } from "./PreviewCodeTabs";
 
@@ -80,7 +81,7 @@ export function ComponentPage({ doc, playground, installation }: ComponentPagePr
           <Text variant="h2">Installation</Text>
 
           <InstallationSection
-            cliCommand={doc.installation.command ?? `cyan add ${doc.slug}`}
+            cliCommand={doc.installation.command ?? `cyan ui ${doc.slug}`}
             files={installation?.files ?? []}
             packages={installation?.packages}
             manualSteps={doc.installation.manual}
@@ -111,56 +112,9 @@ export function ComponentPage({ doc, playground, installation }: ComponentPagePr
         ) : null}
 
         <div id="api-reference" className="flex scroll-mt-20 flex-col gap-4">
-          <Text variant="h2">API Reference</Text>
+          <Text variant="h2">Props</Text>
 
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full border-collapse text-left">
-              <thead className="bg-surface">
-                <tr className="border-b border-border">
-                  <th className="px-4 py-3">
-                    <Text variant="label">Prop</Text>
-                  </th>
-
-                  <th className="px-4 py-3">
-                    <Text variant="label">Type</Text>
-                  </th>
-
-                  <th className="px-4 py-3">
-                    <Text variant="label">Default</Text>
-                  </th>
-
-                  <th className="px-4 py-3">
-                    <Text variant="label">Description</Text>
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {doc.props.map((prop) => (
-                  <tr
-                    key={prop.name}
-                    className="border-b border-border last:border-b-0"
-                  >
-                    <td className="px-4 py-3 align-top">
-                      <Text variant="code">{prop.name}</Text>
-                    </td>
-
-                    <td className="max-w-xs px-4 py-3 align-top break-words">
-                      <Text variant="small">{formatBreakableType(prop.type)}</Text>
-                    </td>
-
-                    <td className="px-4 py-3 align-top">
-                      <Text variant="small">{prop.defaultValue ?? "-"}</Text>
-                    </td>
-
-                    <td className="px-4 py-3 align-top">
-                      <Text variant="muted">{prop.description}</Text>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <PropsTable props={doc.props} />
         </div>
 
         {examplesSection}

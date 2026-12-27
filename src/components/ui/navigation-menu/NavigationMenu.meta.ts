@@ -6,7 +6,7 @@ export const navigationMenuMeta: ComponentMeta = {
   "category": "navigation",
   "description": "A hover-activated compound navigation bar that reads multi-tier structure layouts to present detailed item groupings, descriptive links, and real-time active routing metrics.",
   "installation": {
-    "command": "cyan add navigation-menu",
+    "command": "cyan ui navigation-menu",
     "manual": [
       "Copy the navigation-menu layout and companion data tracking files into your components/ui directory.",
       "Ensure you have mapped your standard background canvas and surface overlay design variables inside your global tailwind styles."

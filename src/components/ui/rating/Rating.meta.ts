@@ -6,7 +6,7 @@ export const ratingMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A star rating system available in two modes: an interactive full-star bar for submitting reviews, and a static half-star bar with 0.5 precision for displaying product review scores.",
   "installation": {
-    "command": "cyan add rating",
+    "command": "cyan ui rating",
     "manual": [
       "Copy the rating components directly into your local components/ui directory.",
       "Verify your Tailwind layers map standard palette utilities (like text-yellow-400 and text-gray-300)."
@@ -16,27 +16,53 @@ export const ratingMeta: ComponentMeta = {
     "importCode": "import { Rating } from \"@/components/ui/rating\";",
     "exampleCode": "import * as React from \"react\";\nimport { Rating } from \"@/components/ui/rating\";\n\nexport default function RatingDemo() {\n  const [rating, setRating] = React.useState(3);\n\n  return (\n    <div className=\"w-full max-w-xs mx-auto\">\n      <div className=\"flex flex-col items-center gap-1.5 p-4 bg-surface border border-border rounded-xl shadow-sm\">\n        <Rating.Full value={rating} onChange={setRating} />\n        <span className=\"text-xs font-mono text-fg-subtle\">\n          {rating} out of 5 stars\n        </span>\n      </div>\n    </div>\n  );\n}"
   },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "type",
+        "label": "Type",
+        "defaultValue": "full",
+        "options": [
+          ["full", "Full Stars"],
+          ["half", "Half Stars"]
+        ]
+      },
+      {
+        "type": "boolean",
+        "name": "readOnly",
+        "label": "Read Only",
+        "defaultValue": false
+      },
+      {
+        "type": "range",
+        "name": "value",
+        "label": "Value (for Half / Read-Only)",
+        "defaultValue": 3.5,
+        "min": 0,
+        "max": 5,
+        "step": 0.5
+      }
+    ],
+    "code": (values, importCode) => {
+      if (values.type === "half") {
+        return values.readOnly === "true"
+          ? `${importCode}\n\n<Rating.Half value={${values.value ?? "3.5"}} readOnly />`
+          : `${importCode}\n\n<Rating.Half value={rating} onChange={setRating} />`;
+      }
+      if (values.readOnly === "true") {
+        return `${importCode}\n\n<Rating.Full value={${values.value ?? "3.5"}} readOnly />`;
+      }
+      return `${importCode}\n\n<Rating.Full value={rating} onChange={setRating} />`;
+    }
+  },
   "examples": [
     {
-      "id": "rating-default",
-      "title": "Default Maximum Score",
-      "description": "Standard static baseline configuration demonstrating a fully colored 5-star metric state.",
-      "demo": "RatingDefaultPreview",
-      "code": "import { Rating } from \"@/components/ui/rating\";\n\nexport default function RatingDefaultDemo() {\n  return (\n    <div className=\"w-full max-w-xs mx-auto\">\n      <div className=\"flex flex-col items-center gap-1.5 p-4 bg-surface border border-border rounded-xl shadow-sm\">\n        <Rating.Full value={5} />\n        <span className=\"text-xs font-mono text-fg-subtle\">\n          5 out of 5 stars\n        </span>\n      </div>\n    </div>\n  );\n}"
-    },
-    {
       "id": "rating-interactive",
-      "title": "Interactive Form Picker",
-      "description": "A clickable full-star selection row linked directly to local React state hooks for submission forms.",
+      "title": "Star Rating",
+      "description": "Interactive full-star picker with configurable half-star and read-only modes in Customize.",
       "demo": "RatingInteractivePreview",
-      "code": "import * as React from \"react\";\nimport { Rating } from \"@/components/ui/rating\";\n\nexport default function RatingInteractiveDemo() {\n  const [rating, setRating] = React.useState(3);\n\n  return (\n    <div className=\"w-full max-w-xs mx-auto\">\n      <div className=\"flex flex-col items-center gap-1.5 p-4 bg-surface border border-border rounded-xl shadow-sm\">\n        <Rating.Full value={rating} onChange={setRating} />\n        <span className=\"text-xs font-mono text-fg-subtle\">\n          {rating} out of 5 stars\n        </span>\n      </div>\n    </div>\n  );\n}"
-    },
-    {
-      "id": "rating-readonly",
-      "title": "Read-Only Fractional Display",
-      "description": "A non-interactive display metric supporting precise fractional half-star rendering profiles.",
-      "demo": "RatingReadOnlyPreview",
-      "code": "import { Rating } from \"@/components/ui/rating\";\n\nexport default function RatingReadOnlyDemo() {\n  return (\n    <div className=\"w-full max-w-xs mx-auto\">\n      <div className=\"flex flex-col items-center gap-1.5 p-4 bg-surface border border-border rounded-xl shadow-sm\">\n        <Rating.Half value={4.5} />\n        <span className=\"text-xs font-mono text-fg-subtle\">\n          4.5 out of 5 stars (Read-Only)\n        </span>\n      </div>\n    </div>\n  );\n}"
+      "code": "import * as React from \"react\";\nimport { Rating } from \"@/components/ui/rating\";\n\nexport default function RatingDemo() {\n  const [rating, setRating] = React.useState(3);\n\n  return (\n    <div className=\"flex flex-col items-center gap-1.5\">\n      <Rating.Full value={rating} onChange={setRating} />\n      <span className=\"text-xs font-mono text-fg-subtle\">{rating} out of 5 stars</span>\n    </div>\n  );\n}"
     }
   ],
   "props": [

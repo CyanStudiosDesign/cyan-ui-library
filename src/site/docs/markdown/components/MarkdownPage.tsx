@@ -1,6 +1,9 @@
+import {
+  CodeBlock,
+  type CodeLanguage,
+} from "@/components/blocks/code-block";
 import { Text } from "@/components/ui/typography";
 import { sectionLinks } from "@/registry/navigation";
-import { CodeBlock } from "@/site/docs/components/CodeBlock";
 import type { MarkdownDoc } from "@/site/docs/markdown/lib/getMarkdownDoc";
 import { DocsNextLink } from "./DocsNextLink";
 import styles from "./MarkdownPage.module.css";
@@ -15,11 +18,17 @@ type Segment =
 
 function decodeHtmlEntities(text: string): string {
   return text
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
+      String.fromCodePoint(parseInt(hex, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, dec) =>
+      String.fromCodePoint(parseInt(dec, 10)),
+    )
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">")
-    .replaceAll("&amp;", "&")
     .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'");
+    .replaceAll("&apos;", "'")
+    .replaceAll("&amp;", "&");
 }
 
 function splitMarkdownCodeBlocks(html: string): Segment[] {
@@ -47,6 +56,26 @@ function splitMarkdownCodeBlocks(html: string): Segment[] {
   return segments;
 }
 
+function normalizeMarkdownLanguage(lang?: string): CodeLanguage {
+  if (!lang) return "terminal";
+  switch (lang.toLowerCase()) {
+    case "js":
+      return "javascript";
+    case "ts":
+      return "typescript";
+    case "md":
+      return "markdown";
+    case "yml":
+      return "yaml";
+    case "sh":
+    case "zsh":
+    case "shell":
+      return "bash";
+    default:
+      return lang.toLowerCase() as CodeLanguage;
+  }
+}
+
 export function MarkdownPage({ doc }: MarkdownPageProps) {
   const currentIndex = sectionLinks.findIndex(
     (link) => link.href === `/docs/${doc.slug}`,
@@ -64,21 +93,26 @@ export function MarkdownPage({ doc }: MarkdownPageProps) {
       </header>
 
       <div className="flex min-w-0 flex-col gap-4">
-        {segments.map((segment, index) =>
-          segment.type === "code" ? (
+        {segments.map((segment, index) => {
+          if (segment.type !== "code") {
+            return (
+              <div
+                key={index}
+                className={styles.content}
+                dangerouslySetInnerHTML={{ __html: segment.html }}
+              />
+            );
+          }
+          const lang = normalizeMarkdownLanguage(segment.language);
+          return (
             <CodeBlock
               key={index}
               code={segment.code}
-              language={segment.language}
+              language={lang}
+              showLineNumbers={lang !== "bash" && lang !== "terminal"}
             />
-          ) : (
-            <div
-              key={index}
-              className={styles.content}
-              dangerouslySetInnerHTML={{ __html: segment.html }}
-            />
-          ),
-        )}
+          );
+        })}
       </div>
 
       {nextPage ? (

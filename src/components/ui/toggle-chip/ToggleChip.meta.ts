@@ -6,7 +6,7 @@ export const toggleChipMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A compact button tag that flips between selected and unselected states, ideal for building dashboard filter rows, categories, or tag selection metrics.",
   "installation": {
-    "command": "cyan add toggle-chip",
+    "command": "cyan ui toggle-chip",
     "manual": [
       "Copy the toggle-chip component file directly into your local components/ui directory.",
       "Verify your Tailwind preset variables map your semantic canvas background and text tokens cleanly."

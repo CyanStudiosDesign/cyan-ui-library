@@ -6,7 +6,7 @@ export const breadcrumbMeta: ComponentMeta = {
   "category": "navigation",
   "description": "A lightweight, accessible, and composable breadcrumb navigation system following a compound component architecture to display hierarchical page paths cleanly.",
   "installation": {
-    "command": "cyan add breadcrumb",
+    "command": "cyan ui breadcrumb",
     "manual": [
       "Install the structural layout packages by running: npm install @radix-ui/react-slot lucide-react",
       "Copy the breadcrumb component file directly into your local components/ui directory.",
@@ -54,30 +54,78 @@ export const breadcrumbMeta: ComponentMeta = {
       }
     ]
   },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "separator",
+        "label": "Separator",
+        "defaultValue": "chevron",
+        "options": [
+          ["chevron", "Chevron"],
+          ["slash", "Slash (/)"],
+          ["dot", "Dot (•)"],
+          ["arrow", "Arrow (→)"]
+        ]
+      },
+      {
+        "type": "range",
+        "name": "maxItems",
+        "label": "Max Visible Items",
+        "defaultValue": 2,
+        "min": 2,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.separator && values.separator !== "chevron"
+          ? `separator="${values.separator}"`
+          : "",
+        values.maxItems && values.maxItems !== "3"
+          ? `maxItems={${values.maxItems}}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Breadcrumb\n  items={[\n    { label: "Home", href: "/" },\n    { label: "Workspace", href: "/workspace" },\n    { label: "Design System", href: "/design" },\n    { label: "Components", href: "/components" },\n    { label: "Breadcrumb" },\n  ]}${props ? `\n  ${props}` : ""}\n/>`;
+    }
+  },
   "examples": [
     {
       "id": "complete-tree",
-      "title": "Multi-Level Complete Path",
-      "description": "A standard navigation stream demonstrating multiple layout items linked in sequence to represent an explicit product path structure.",
+      "title": "Auto-Collapsed Path with Dropdown",
+      "description": "Automatically collapses intermediate items into an interactive ellipsis dropdown when the path exceeds maxItems.",
       "demo": "BreadcrumbCompletePreview",
-      "code": "import {\n  Breadcrumb,\n  BreadcrumbList,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from \"@/components/ui/breadcrumb\";\n\nexport default function CompleteBreadcrumbDemo() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"/products\">Products</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>MacBook Pro</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  );\n}"
+      "code": "import { Breadcrumb } from \"@/components/ui/breadcrumb\";\n\nexport default function CompleteBreadcrumbDemo() {\n  return (\n    <Breadcrumb\n      maxItems={3}\n      items={[\n        { label: \"Home\", href: \"/\" },\n        { label: \"Workspace\", href: \"/workspace\" },\n        { label: \"Design System\", href: \"/design\" },\n        { label: \"Components\", href: \"/components\" },\n        { label: \"Breadcrumb\" },\n      ]}\n    />\n  );\n}"
     },
     {
       "id": "collapsed-tree",
-      "title": "Collapsed Paths and Custom Separators",
-      "description": "A compressed navigation tree arrangement utilizing an ellipsis spacer panel element alongside custom text separators to handle deep layouts safely.",
+      "title": "Slash Separator",
+      "description": "Uses a custom slash separator while keeping automatic ellipsis dropdown collapsing.",
       "demo": "BreadcrumbCollapsedPreview",
-      "code": "import {\n  Breadcrumb,\n  BreadcrumbList,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n  BreadcrumbEllipsis,\n} from \"@/components/ui/breadcrumb\";\n\nexport default function CollapsedBreadcrumbDemo() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator>/</BreadcrumbSeparator>\n        <BreadcrumbEllipsis />\n        <BreadcrumbSeparator>/</BreadcrumbSeparator>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Settings</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  );\n}"
-    },
-    {
-      "id": "aschild-linkage",
-      "title": "Custom Router Link Integration",
-      "description": "Demonstrates slot forwarding mechanics with a custom router-compatible link component.",
-      "demo": "BreadcrumbAsChildPreview",
-      "code": "import {\n  Breadcrumb,\n  BreadcrumbList,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from \"@/components/ui/breadcrumb\";\nimport { forwardRef } from \"react\";\n\nconst RouterLink = forwardRef(function RouterLink(props, ref) {\n  return <a ref={ref} {...props} />;\n});\n\nexport default function AsChildBreadcrumbDemo() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink asChild>\n            <RouterLink href=\"/dashboard\">Dashboard</RouterLink>\n          </BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator>→</BreadcrumbSeparator>\n        <BreadcrumbItem>\n          <BreadcrumbPage>System Overrides</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  );\n}"
+      "code": "import { Breadcrumb } from \"@/components/ui/breadcrumb\";\n\nexport default function SlashBreadcrumbDemo() {\n  return (\n    <Breadcrumb\n      separator=\"slash\"\n      maxItems={3}\n      items={[\n        { label: \"Home\", href: \"/\" },\n        { label: \"Workspace\", href: \"/workspace\" },\n        { label: \"Components\", href: \"/components\" },\n        { label: \"Breadcrumb\" },\n      ]}\n    />\n  );\n}"
     }
   ],
   "props": [
+    {
+      "name": "items",
+      "type": "Array<{ label: ReactNode; href?: string }>",
+      "description": "Declarative breadcrumb items. Automatically collapses middle items into a Dropdown when count exceeds maxItems."
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "defaultValue": "3",
+      "description": "Maximum visible items before intermediate items collapse into an interactive ellipsis dropdown."
+    },
+    {
+      "name": "separator",
+      "type": "\"chevron\" | \"slash\" | \"dot\" | \"arrow\" | ReactNode",
+      "defaultValue": "\"chevron\"",
+      "description": "Separator icon or character rendered between breadcrumb items."
+    },
     {
       "name": "BreadcrumbLink.asChild",
       "type": "boolean",

@@ -5,7 +5,7 @@ A hover-activated compound navigation bar that reads multi-tier structure layout
 ## Installation
 
 ```bash
-cyan add navigation-menu
+cyan ui navigation-menu
 ```
 
 Manual setup:

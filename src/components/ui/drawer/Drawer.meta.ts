@@ -6,7 +6,7 @@ export const drawerMeta: ComponentMeta = {
   "category": "feedback",
   "description": "An overlay slide-out panel that can emerge from any edge of the viewport. Supports natural touch swiping and mouse dragging gestures so users can effortlessly drag them to dismiss.",
   "installation": {
-    "command": "cyan add drawer",
+    "command": "cyan ui drawer",
     "manual": [
       "Copy the drawer, context, trigger, and content layout files directly into your components/ui directory.",
       "Verify that your global CSS includes the semantic z-index, radius, color, and shadow tokens used by the drawer."
@@ -20,7 +20,38 @@ export const drawerMeta: ComponentMeta = {
   },
   "usage": {
     "importCode": "import { Drawer, DrawerTrigger, DrawerContent } from \"@/components/ui/drawer\";",
-    "exampleCode": "export default function DrawerDemo() {\n  return (\n    <Drawer side=\"bottom\">\n      <DrawerTrigger>\n        <button className=\"rounded-radius px-4 py-2.5 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible\">\n          View Application Metrics\n        </button>\n      </DrawerTrigger>\n\n      <DrawerContent>\n        <div className=\"space-y-4\">\n          <div>\n            <h3 className=\"text-lg font-bold text-fg\">Workspace Profile Data</h3>\n            <p className=\"text-xs text-fg-muted mt-1\">Review active environmental endpoints and deployment clusters synced across your regional servers.</p>\n          </div>\n          \n          <div className=\"p-4 rounded-radius bg-subtle/50 border border-border space-y-2 font-mono text-xs text-fg-muted\">\n            <div className=\"flex justify-between\"><span>Active Node:</span><span className=\"text-success-strong\">edge-worker-asia</span></div>\n            <div className=\"flex justify-between\"><span>SSL Matrix:</span><span className=\"text-fg font-medium\">TLSv1.3 Certified</span></div>\n            <div className=\"flex justify-between\"><span>Next Sync:</span><span>July 3, 2026</span></div>\n          </div>\n        </div>\n      </DrawerContent>\n    </Drawer>\n  );\n}"
+    "exampleCode": "export default function DrawerDemo() {\n  return (\n    <Drawer side=\"bottom\">\n      <DrawerTrigger>\n        <button className=\"rounded-radius px-4 py-2 text-sm font-medium text-fg-inverse bg-primary hover:bg-primary-hover transition-colors shadow-sm focus-ring-visible\">\n          Open Drawer\n        </button>\n      </DrawerTrigger>\n      <DrawerContent>\n        <div className=\"space-y-3 py-2\">\n          <h3 className=\"text-lg font-semibold text-fg\">Quick Preferences</h3>\n          <p className=\"text-sm text-fg-muted\">Adjust workspace defaults or drag the handle to dismiss.</p>\n        </div>\n      </DrawerContent>\n    </Drawer>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "side",
+        "label": "Side",
+        "defaultValue": "bottom",
+        "options": [
+          ["bottom", "Bottom"],
+          ["top", "Top"],
+          ["left", "Left"],
+          ["right", "Right"]
+        ]
+      },
+      {
+        "type": "boolean",
+        "name": "wavy",
+        "label": "Wavy",
+        "defaultValue": true
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.side && values.side !== "bottom" ? `side="${values.side}"` : "",
+        values.wavy === "false" ? "wavy={false}" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Drawer${props ? ` ${props}` : ""}>\n  <DrawerTrigger>\n    <button>Open Drawer</button>\n  </DrawerTrigger>\n  <DrawerContent>\n    <p>Drawer content</p>\n  </DrawerContent>\n</Drawer>`;
+    }
   },
   "composition": {
     "name": "Drawer",
@@ -55,6 +86,12 @@ export const drawerMeta: ComponentMeta = {
       "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
       "defaultValue": "\"bottom\"",
       "description": "Controls which side of the screen viewport boundary the sliding panel emerges from (top drops, bottom sheets, left shelves, or right sidebars)."
+    },
+    {
+      "name": "wavy",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enables a spring overshoot bounce when the drawer opens."
     },
     {
       "name": "Drawer.children",

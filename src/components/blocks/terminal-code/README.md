@@ -5,7 +5,7 @@ A reusable install command block with package manager selection, copy feedback, 
 ## Installation
 
 ```bash
-cyan add terminal-code
+cyan ui terminal-code
 ```
 
 Manual setup:

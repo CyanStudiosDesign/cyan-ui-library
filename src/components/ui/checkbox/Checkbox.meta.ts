@@ -6,7 +6,7 @@ export const checkboxMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A form selection control that allows users to toggle binary options on or off, standalone or paired with structural descriptive labels.",
   "installation": {
-    "command": "cyan add checkbox",
+    "command": "cyan ui checkbox",
     "manual": [
       "Copy the checkbox component file into your local components/ui directory.",
       "Ensure you have matching interactive focus-visible utilities configured in your global stylesheet layout."
@@ -22,6 +22,38 @@ export const checkboxMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { Checkbox } from \"@/components/ui/checkbox\";",
     "exampleCode": "export default function CheckboxDemo() {\n  return (\n    <div className=\"flex items-center gap-2\">\n      <Checkbox id=\"terms\" />\n      <label htmlFor=\"terms\" className=\"text-sm font-medium\">\n        Accept terms and conditions\n      </label>\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "text",
+        "name": "label",
+        "label": "Label",
+        "defaultValue": "Enable Notifications"
+      },
+      {
+        "type": "boolean",
+        "name": "defaultChecked",
+        "label": "Checked",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "disabled",
+        "label": "Disabled",
+        "defaultValue": false
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.label ? `label="${values.label}"` : "",
+        values.defaultChecked === "true" ? "defaultChecked" : "",
+        values.disabled === "true" ? "disabled" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Checkbox ${props} />`;
+    }
   },
   "examples": [
     {

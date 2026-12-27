@@ -5,7 +5,7 @@ A callout banner designed to highlight critical updates, quick system logs, erro
 ## Installation
 
 ```bash
-cyan add alert
+cyan ui alert
 ```
 
 Manual setup:

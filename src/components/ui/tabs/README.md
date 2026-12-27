@@ -5,7 +5,7 @@ A keyboard-accessible tab system for switching between related panels without le
 ## Installation
 
 ```bash
-cyan add tabs
+cyan ui tabs
 ```
 
 Manual setup:

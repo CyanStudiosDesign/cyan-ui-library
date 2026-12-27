@@ -3,6 +3,7 @@
 import { useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { useWavyMotion, useReducedMotion } from "@/motion/wavy";
 import { cn } from "@/lib/cn";
+import { playSound } from "@/lib/sound-engine";
 
 type ButtonVariant = "primary"| "outline"| "ghost"| "subtle"| "danger"| "link"| "info"| "success"| "warning";
 
@@ -14,6 +15,8 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: ButtonSize;
   /** Adds the shared spring for hover, press, and pull. */
   wavy?: boolean;
+  /** Sound volume multiplier (0..1). Set to 0 to mute this button. */
+  volume?: number;
 };
 
 const variants: Record<ButtonVariant, string> = {
@@ -42,6 +45,7 @@ export function Button({
   className,
   disabled,
   wavy = false,
+  volume,
   onPointerEnter,
   onPointerLeave,
   onPointerDown,
@@ -97,6 +101,7 @@ export function Button({
           event.preventDefault();
           return;
         }
+        playSound("click", { volume });
         onClick?.(event);
       }}
       className={cn(

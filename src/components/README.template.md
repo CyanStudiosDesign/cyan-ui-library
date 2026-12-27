@@ -5,7 +5,7 @@ One concise paragraph describing the component and its intended use.
 ## Installation
 
 ```bash
-cyan add component-slug
+cyan ui component-slug
 ```
 
 Document any manual setup that cannot be derived from dependency metadata.

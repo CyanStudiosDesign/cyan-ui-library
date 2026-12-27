@@ -5,7 +5,7 @@ A pulsing placeholder shape used to mimic the layout of loading content, providi
 ## Installation
 
 ```bash
-cyan add skeleton
+cyan ui skeleton
 ```
 
 Manual setup:

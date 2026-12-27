@@ -5,7 +5,7 @@ A clean selection box dropdown menu built with modular components. It automatica
 ## Installation
 
 ```bash
-cyan add select
+cyan ui select
 ```
 
 Manual setup:

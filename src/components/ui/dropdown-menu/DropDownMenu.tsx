@@ -301,7 +301,7 @@ function Surface({
         <div
           ref={rimRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-border shadow-md"
+          className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-border shadow-[2px_4px_12px_rgba(0,0,0,0.08)]"
         />
         <div className="relative">{children}</div>
       </div>

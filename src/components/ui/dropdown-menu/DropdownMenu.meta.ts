@@ -6,7 +6,7 @@ export const dropdownMenuMeta: ComponentMeta = {
   "category": "navigation",
   "description": "An overlay menu list that pops down from a button click. It handles complex layout features like cascading multi-level submenus, keyboard shortcut labels, and native page navigation routing.",
   "installation": {
-    "command": "cyan add dropdown-menu",
+    "command": "cyan ui dropdown-menu",
     "manual": [
       "Copy the dropdown primitive sub-files directly into your local components/ui directory.",
       "Ensure lucide-react is installed in your setup to render the right-facing nested submenu arrow graphics."

@@ -6,7 +6,7 @@ export const skeletonMeta: ComponentMeta = {
   "category": "feedback",
   "description": "A pulsing placeholder shape used to mimic the layout of loading content, providing a smooth user experience while data loads asynchronously.",
   "installation": {
-    "command": "cyan add skeleton",
+    "command": "cyan ui skeleton",
     "manual": [
       "Copy the skeleton component file directly into your local components/ui directory.",
       "Ensure your Tailwind configuration includes support for the native animate-pulse structural animation utility."

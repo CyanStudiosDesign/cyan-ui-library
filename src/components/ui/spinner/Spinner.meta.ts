@@ -6,7 +6,7 @@ export const spinnerMeta: ComponentMeta = {
   "category": "feedback",
   "description": "An animated loading indicator built with crisp vector SVGs. It supports text label pairs, variable rotation velocities, customizable stroke thicknesses, and custom icon overrides.",
   "installation": {
-    "command": "cyan add spinner",
+    "command": "cyan ui spinner",
     "manual": [
       "Copy the spinner component file directly into your local components/ui directory.",
       "Ensure your Tailwind layers preset configs support custom dynamic arbitrary animation utilities smoothly."

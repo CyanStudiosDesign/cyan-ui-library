@@ -6,7 +6,7 @@ export const tooltipMeta: ComponentMeta = {
   "category": "feedback",
   "description": "A small context information bubble that floats into view when a user hovers over an element, providing a helpful description or shortcut tip.",
   "installation": {
-    "command": "cyan add tooltip",
+    "command": "cyan ui tooltip",
     "manual": [
       "Copy the tooltip component file directly into your local components/ui directory.",
       "Verify that your global CSS configurations declare target z-indices for popover layers seamlessly."
@@ -21,6 +21,51 @@ export const tooltipMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { Tooltip } from \"@/components/ui/tooltip\";",
     "exampleCode": "import * as React from \"react\";\nimport { Tooltip } from \"@/components/ui/tooltip\";\n\nexport default function TooltipDemo() {\n  return (\n    <div className=\"flex justify-center p-12 bg-surface border border-border rounded-xl shadow-sm w-full max-w-sm mx-auto\">\n      <Tooltip tooltipText=\"Add to workspace library\" position=\"top\" duration={200}>\n        <button className=\"px-4 py-2 bg-primary text-fg-inverse rounded-md text-sm font-medium shadow-sm hover:opacity-90 transition-opacity\">\n          Hover Over Me\n        </button>\n      </Tooltip>\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "text",
+        "name": "tooltipText",
+        "label": "Text",
+        "defaultValue": "Add to workspace library"
+      },
+      {
+        "type": "select",
+        "name": "position",
+        "label": "Position",
+        "defaultValue": "top",
+        "options": [
+          ["top", "Top"],
+          ["bottom", "Bottom"],
+          ["left", "Left"],
+          ["right", "Right"]
+        ]
+      },
+      {
+        "type": "select",
+        "name": "duration",
+        "label": "Duration (ms)",
+        "defaultValue": "200",
+        "options": [
+          ["75", "75ms"],
+          ["150", "150ms"],
+          ["200", "200ms"],
+          ["300", "300ms"],
+          ["500", "500ms"]
+        ]
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        `tooltipText="${values.tooltipText || "Add to workspace library"}"`,
+        values.position && values.position !== "top" ? `position="${values.position}"` : "",
+        values.duration && values.duration !== "200" ? `duration={${values.duration}}` : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Tooltip ${props}>\n  <button>Hover Over Me</button>\n</Tooltip>`;
+    }
   },
   "examples": [
     {

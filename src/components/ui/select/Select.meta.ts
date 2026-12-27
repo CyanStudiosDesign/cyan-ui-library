@@ -6,7 +6,7 @@ export const selectMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A clean selection box dropdown menu built with modular components. It automatically routes choices back to the parent container when an options row is clicked.",
   "installation": {
-    "command": "cyan add select",
+    "command": "cyan ui select",
     "manual": [
       "Copy the select root, select-group, and select-item files directly into your local components/ui directory.",
       "Verify lucide-react is installed in your setup to support your chevron dropdown arrow animations."

@@ -10,6 +10,12 @@ type Options = {
   gap?: number;
   /** Grow from a point (a zero-size anchor) instead of from a control. */
   point?: boolean;
+  /** Expand from a thin horizontal line at the menu's start edge instead of the trigger. */
+  startFromLine?: boolean;
+  /** Starting progress fraction (0..1), e.g. 0.5 to start halfway. */
+  startProgress?: number;
+  /** Starting opacity (0..1), e.g. 0.5 to start at 50% opacity. */
+  startOpacity?: number;
 };
 
 type Box = { x: number; y: number; w: number; h: number; r: number };
@@ -121,6 +127,9 @@ export function useLiquidPopup({
   duration = 420,
   gap = 10,
   point = false,
+  startFromLine = false,
+  startProgress = 0,
+  startOpacity = 1,
 }: Options) {
   const surfaceRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
@@ -167,7 +176,10 @@ export function useLiquidPopup({
       let start = button;
       let source = button;
 
-      if (point) {
+      if (startFromLine) {
+        start = { x: end.x, y: end.y, w, h: 2, r: radius };
+        source = start;
+      } else if (point) {
         // Stay inside the window: shift left, or open upwards.
         const at = anchor.getBoundingClientRect();
         end.x += Math.min(0, window.innerWidth - 8 - w - at.left);
@@ -196,9 +208,9 @@ export function useLiquidPopup({
       const jx = side === "right" ? wobble * 8 : 0;
       const jy = side === "bottom" ? wobble * 8 : 0;
 
-      // Starts as the button itself. Size leads position, which draws out the neck.
-      const move = swell(clamp01(p / 0.85));
-      const grow = smooth(clamp01(p / 0.85));
+      // Starts as the button itself (or startProgress of the way). Size leads position, which draws out the neck.
+      const move = lerp(startProgress, 1, swell(clamp01(p / 0.85)));
+      const grow = lerp(startProgress, 1, smooth(clamp01(p / 0.85)));
       const bw = lerp(start.w, w, grow) * (1 + wobble * 0.12);
       const bh = lerp(start.h, h, grow) * (1 - wobble * 0.12);
       const cx = lerp(start.x + start.w / 2, end.x + w / 2, move) + jx;
@@ -213,6 +225,10 @@ export function useLiquidPopup({
 
       // Visible from the first frame of opening, so an item can take keyboard focus.
       surface.style.visibility = open || p > 0 ? "visible" : "hidden";
+      surface.style.opacity =
+        p < 1 && startOpacity < 1
+          ? String(lerp(startOpacity, 1, smooth(clamp01(p / 0.55))))
+          : "";
       surface.style.transform = `translate(${cx - w / 2}px, ${
         cy - h / 2
       }px) scale(${bw / w}, ${bh / h})`;
@@ -274,7 +290,7 @@ export function useLiquidPopup({
         top: `${top}px`,
         width: `${Math.max(...all.map(([px]) => px)) - left}px`,
         height: `${Math.max(...all.map(([, py]) => py)) - top}px`,
-        opacity: String(clamp01(p * 8)),
+        opacity: String(lerp(startOpacity < 1 ? startOpacity : 0, 1, clamp01(p * 8))),
         clipPath: `path(evenodd, "${shape} ${point ? "" : hole}")`,
       });
     };

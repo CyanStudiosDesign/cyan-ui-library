@@ -6,7 +6,7 @@ export const footerMeta: ComponentMeta = {
   "category": "blocks",
   "description": "A reusable footer block with responsive accordion link groups, desktop columns, a studio CTA card, social links, and legal navigation.",
   "installation": {
-    "command": "cyan add footer",
+    "command": "cyan ui footer",
     "manual": [
       "Copy the footer block folder into your local components/blocks directory.",
       "Ensure Accordion and the global token utilities are available in your project."

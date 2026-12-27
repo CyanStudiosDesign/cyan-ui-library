@@ -1,3 +1,3 @@
 "use client";
 
-export { UploadDefaultPreview, UploadProgressPreview, UploadProcessingPreview, UploadErrorPreview, UploadSuccessPreview } from "@/registry/previews/upload/UploadPreview";
+export { UploadAllStatesPreview } from "@/registry/previews/upload/UploadPreview";

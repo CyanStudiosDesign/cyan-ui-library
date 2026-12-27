@@ -70,7 +70,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
             placeholder={placeholder}
             rows={props.rows ?? 1}
             className={cn(
-              "w-full min-h-11 max-h-50 resize-none text-sm text-fg transition-all outline-none",
+              "w-full min-h-11 max-h-50 resize-y text-sm text-fg transition-all outline-none",
               "bg-canvas border-2 border-border rounded-radius px-4 py-2 shadow-inner no-scrollbar",
               "placeholder:text-fg-muted",
               "focus-ring-visible focus:border-border-strong",

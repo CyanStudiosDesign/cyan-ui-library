@@ -24,6 +24,7 @@ import type {
 } from "react";
 
 import { cn } from "@/lib/cn";
+import { clamp, stepWavySpring, useReducedMotion } from "@/motion/wavy";
 
 type DialogContextValue = {
   open: boolean;
@@ -189,6 +190,62 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
       getClientSnapshot,
       getServerSnapshot,
     );
+    const reduced = useReducedMotion();
+    const [rendered, setRendered] = useState(open);
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+      if (open) {
+        setRendered(true);
+        const frame = requestAnimationFrame(() => setVisible(true));
+        return () => cancelAnimationFrame(frame);
+      }
+      setVisible(false);
+      const timer = window.setTimeout(() => setRendered(false), reduced ? 0 : 200);
+      return () => window.clearTimeout(timer);
+    }, [open, reduced]);
+
+    useEffect(() => {
+      if (!rendered || !open || reduced) return;
+      const el = contentRef.current;
+      if (!el) return;
+
+      let scale = 0.9;
+      let scaleSpeed = 0;
+      let y = 16;
+      let ySpeed = 0;
+      let last = performance.now();
+      let frame = 0;
+
+      const tick = (now: number) => {
+        const elapsed = clamp((now - last) / 1000, 0, 0.05);
+        const steps = Math.max(1, Math.ceil(elapsed / 0.006));
+        last = now;
+        for (let i = 0; i < steps; i++) {
+          const s = stepWavySpring(scale, scaleSpeed, 1, 17, 0.46, elapsed / steps);
+          const dy = stepWavySpring(y, ySpeed, 0, 17, 0.5, elapsed / steps);
+          scale = s.value;
+          scaleSpeed = s.velocity;
+          y = dy.value;
+          ySpeed = dy.velocity;
+        }
+        el.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+        const settled =
+          Math.abs(1 - scale) < 0.002 &&
+          Math.abs(y) < 0.25 &&
+          Math.abs(scaleSpeed) < 0.02 &&
+          Math.abs(ySpeed) < 0.5;
+        if (!settled) {
+          frame = requestAnimationFrame(tick);
+        } else {
+          el.style.transform = "translate3d(0, 0, 0) scale(1)";
+        }
+      };
+
+      el.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+      frame = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(frame);
+    }, [rendered, open, reduced]);
 
     useEffect(() => {
       if (!open) return;
@@ -210,12 +267,13 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
       };
     }, [open, triggerRef]);
 
-    if (!mounted || !open) return null;
+    if (!mounted || !rendered) return null;
 
     return createPortal(
       <div
         className={cn(
-          "fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm",
+          "fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm transition-opacity duration-200",
+          visible ? "opacity-100" : "opacity-0",
           overlayClassName,
         )}
         onMouseDown={(event) => {
@@ -244,8 +302,14 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
           aria-labelledby={titleMounted ? titleId : undefined}
           aria-describedby={descriptionMounted ? descriptionId : undefined}
           tabIndex={-1}
+          style={
+            !open && !reduced
+              ? { transform: "translate3d(0, 8px, 0) scale(0.95)" }
+              : undefined
+          }
           className={cn(
-            "relative max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-radius border border-border bg-surface text-fg shadow-xl",
+            "relative max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-radius border border-border bg-surface text-fg shadow-xl transition-opacity duration-200 will-change-transform",
+            visible ? "opacity-100" : "opacity-0",
             className,
           )}
           onMouseDown={(event) => event.stopPropagation()}

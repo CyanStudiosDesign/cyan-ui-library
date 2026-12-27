@@ -5,7 +5,7 @@ A full presentational sidebar layout column built for application dashboards. It
 ## Installation
 
 ```bash
-cyan add sidebar
+cyan ui sidebar
 ```
 
 Manual setup:

@@ -5,7 +5,7 @@ A simple text label for form inputs. It connects directly with inputs using nati
 ## Installation
 
 ```bash
-cyan add field-label
+cyan ui field-label
 ```
 
 Manual setup:

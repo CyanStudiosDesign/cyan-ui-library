@@ -5,7 +5,7 @@ A clean design system text wrapper that matches variant keys to semantic HTML ta
 ## Installation
 
 ```bash
-cyan add typography
+cyan ui typography
 ```
 
 Manual setup:
@@ -35,7 +35,7 @@ export default function TypographyDemo() {
         Configure system text scales using central design tokens to enforce clean line-height and typographic hierarchies across layouts.
       </Text>
       <Text variant="para">
-        This standard paragraph supports embedded nodes such as <Text variant="code">cyan add typography</Text> or keyboard layout tags like <Text variant="kbd">⌘ K</Text> seamlessly inline.
+        This standard paragraph supports embedded nodes such as <Text variant="code">cyan ui typography</Text> or keyboard layout tags like <Text variant="kbd">⌘ K</Text> seamlessly inline.
       </Text>
       <Text variant="blockquote">
         "Consistently structured text blocks drastically enhance developer scannability and user text comprehension."

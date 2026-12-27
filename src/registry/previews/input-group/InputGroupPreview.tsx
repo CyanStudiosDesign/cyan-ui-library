@@ -13,7 +13,7 @@ export function InputGroupDefaultPreview() {
         icon={Search} 
         value={searchValue}
         onChange={(e) => setSearchValue(e.target.value)}
-        placeholder="Search active deployments..." 
+        placeholder="Enter name" 
       />
     </div>
   );

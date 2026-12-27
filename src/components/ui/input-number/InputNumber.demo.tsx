@@ -1,3 +1,3 @@
 "use client";
 
-export { InputNumberHorizontalPreview, InputNumberVariantsPreview } from "@/registry/previews/input-number/InputNumberPreview";
+export { InputNumberHorizontalPreview } from "@/registry/previews/input-number/InputNumberPreview";

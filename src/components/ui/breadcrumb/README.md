@@ -5,7 +5,7 @@ A lightweight, accessible, and composable breadcrumb navigation system following
 ## Installation
 
 ```bash
-cyan add breadcrumb
+cyan ui breadcrumb
 ```
 
 Manual setup:

@@ -249,6 +249,26 @@ export function Command({
     (child) => !(React.isValidElement(child) && child.type === CommandTrigger),
   );
 
+  const [rendered, setRendered] = useState(isOpen);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setRendered(true);
+      let frame2 = 0;
+      const frame1 = requestAnimationFrame(() => {
+        frame2 = requestAnimationFrame(() => setVisible(true));
+      });
+      return () => {
+        cancelAnimationFrame(frame1);
+        cancelAnimationFrame(frame2);
+      };
+    }
+    setVisible(false);
+    const timer = window.setTimeout(() => setRendered(false), 95);
+    return () => window.clearTimeout(timer);
+  }, [isOpen]);
+
   return (
     <CommandContext.Provider
       value={{
@@ -263,18 +283,26 @@ export function Command({
     >
       {triggerChild}
 
-      {isOpen && (
+      {rendered && (
         <div
           className={cn(
-            "fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-overlay backdrop-blur-sm",
+            "fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-overlay backdrop-blur-sm transition-opacity",
+            visible ? "opacity-100 duration-150 ease-out" : "opacity-0 duration-[85ms] ease-in",
             overlayClassName,
           )}
         >
           <div
             ref={containerRef}
             data-command-panel
+            style={{
+              transform: visible ? "scale(1)" : isOpen ? "scale(0.5)" : "scale(0.92)",
+              opacity: visible ? 1 : 0,
+              transition: visible
+                ? "transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 130ms ease-out"
+                : "transform 85ms ease-in, opacity 75ms ease-in",
+            }}
             className={cn(
-              "flex w-[calc(100vw-var(--spacing-8))] max-w-sm origin-top flex-col overflow-visible rounded-lg border border-border bg-surface shadow-lg animate-in fade-in zoom-in-95 duration-100",
+              "flex w-[calc(100vw-var(--spacing-8))] max-w-sm origin-center flex-col overflow-visible rounded-lg border border-border bg-surface shadow-lg will-change-transform",
               className,
             )}
           >

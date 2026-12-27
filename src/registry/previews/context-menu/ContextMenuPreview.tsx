@@ -39,10 +39,10 @@ function DeploymentRows() {
 
 export function ContextMenuDefaultPreview() {
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="w-full max-w-sm mx-auto">
       <ContextMenu>
-        <div className="flex p-4 w-full h-48 items-center justify-center rounded-xl bg-subtle/30 border border-dashed border-border text-xs text-fg-muted">
-          Right-click inside this canvas to trigger workspace file metrics.
+        <div className="flex h-40 w-full items-center justify-center rounded-xl border border-dashed border-border bg-subtle/30 text-sm text-fg-muted select-none">
+          Right Click
         </div>
 
         <ContextMenuContent>

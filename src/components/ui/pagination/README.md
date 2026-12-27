@@ -5,7 +5,7 @@ A clean row of navigation buttons that lists page numbers alongside previous and
 ## Installation
 
 ```bash
-cyan add pagination
+cyan ui pagination
 ```
 
 Manual setup:

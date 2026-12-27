@@ -4,9 +4,10 @@ export const cardMeta: ComponentMeta = {
   "slug": "card",
   "title": "Card",
   "category": "layout",
+  "gridSpan": "2x1",
   "description": "A content box system built with simple modules like headers, media images, and custom footer action buttons to present structured text and visuals cleanly.",
   "installation": {
-    "command": "cyan add card",
+    "command": "cyan ui card",
     "manual": [
       "Copy the card component file into your local components/ui directory.",
       "Ensure you have configured your core background, surface, and border tokens inside your global CSS stylesheet."
@@ -21,6 +22,66 @@ export const cardMeta: ComponentMeta = {
   "usage": {
     "importCode": "import {\n  Card,\n  CardMedia,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n  CardFooter,\n  CardAction,\n} from \"@/components/ui/card\";",
     "exampleCode": "export default function CardDemo() {\n  return (\n    <Card size=\"md\" variant=\"default\">\n      <CardMedia \n        src=\"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60\" \n        alt=\"Developer Workspace\" \n      />\n      <CardHeader>\n        <CardTitle>Web Development 101</CardTitle>\n        <CardDescription>Master the fundamentals of modern frontend engineering architectures.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        Learn HTML, CSS, JavaScript, and responsive design patterns through practical step-by-step code modules.\n      </CardContent>\n      <CardFooter>\n        <CardAction>Get Started</CardAction>\n      </CardFooter>\n    </Card>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "variant",
+        "label": "Variant",
+        "defaultValue": "default",
+        "options": [
+          ["default", "Default"],
+          ["bordered", "Bordered"],
+          ["ghost", "Ghost"],
+          ["glass", "Glass"]
+        ]
+      },
+      {
+        "type": "select",
+        "name": "size",
+        "label": "Size",
+        "defaultValue": "md",
+        "options": [
+          ["sm", "Small"],
+          ["md", "Medium"],
+          ["lg", "Large"]
+        ]
+      },
+      {
+        "type": "boolean",
+        "name": "fluid",
+        "label": "Fluid Glass",
+        "defaultValue": false
+      },
+      {
+        "type": "select",
+        "name": "hoverEffect",
+        "label": "Hover Effect",
+        "defaultValue": "lift",
+        "options": [
+          ["none", "None"],
+          ["lift", "Lift"],
+          ["zoom", "Zoom"],
+          ["glow", "Glow"]
+        ]
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.variant && values.variant !== "default"
+          ? `variant="${values.variant}"`
+          : "",
+        values.size && values.size !== "md" ? `size="${values.size}"` : "",
+        values.fluid === "true" ? "fluid" : "",
+        values.hoverEffect && values.hoverEffect !== "none"
+          ? `hoverEffect="${values.hoverEffect}"`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Card${props ? ` ${props}` : ""}>\n  <CardHeader>\n    <CardTitle>Fluid Interface</CardTitle>\n    <CardDescription>Tactile surfaces with shared feel tokens.</CardDescription>\n  </CardHeader>\n</Card>`;
+    }
   },
   "composition": {
     "name": "Card",
@@ -55,31 +116,24 @@ export const cardMeta: ComponentMeta = {
   "examples": [
     {
       "id": "card-default",
-      "title": "Default Card Content Showcase",
-      "description": "Standard layout stacking media layers perfectly on top of header text layouts and footer items.",
+      "title": "Default Card",
+      "description": "Clean card layout with header, description, content, and footer action.",
       "demo": "CardDefaultPreview",
-      "code": "import {\n  Card,\n  CardMedia,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n  CardFooter,\n  CardAction,\n} from \"@/components/ui/card\";\n\nexport default function CardDefaultDemo() {\n  return (\n    <div className=\"w-full max-w-md mx-auto\">\n      <Card size=\"md\" variant=\"default\">\n        <CardMedia \n          src=\"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60\" \n          alt=\"Developer Workspace\" \n        />\n        <CardHeader>\n          <CardTitle>Web Development 101</CardTitle>\n          <CardDescription>Master the fundamentals of modern frontend engineering architectures.</CardDescription>\n        </CardHeader>\n        <CardContent>\n          Learn HTML, CSS, JavaScript, and responsive design patterns through practical step-by-step code modules.\n        </CardContent>\n        <CardFooter>\n          <CardAction>Get Started</CardAction>\n        </CardFooter>\n      </Card>\n    </div>\n  );\n}"
+      "code": "import {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n  CardFooter,\n  CardAction,\n} from \"@/components/ui/card\";\n\nexport default function CardDefaultDemo() {\n  return (\n    <Card size=\"md\" variant=\"default\">\n      <CardHeader>\n        <CardTitle>Deployments</CardTitle>\n        <CardDescription>Manage edge regions and release channels.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        All 12 edge nodes are online with zero failed health checks.\n      </CardContent>\n      <CardFooter className=\"justify-between\">\n        <span className=\"text-xs text-fg-subtle\">Updated 2m ago</span>\n        <CardAction>View Logs</CardAction>\n      </CardFooter>\n    </Card>\n  );\n}"
+    },
+    {
+      "id": "card-fluid",
+      "title": "Fluid Glass Card",
+      "description": "Optical liquid-glass card with cursor light and tactile press spring.",
+      "demo": "CardFluidPreview",
+      "code": "import {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n  CardFooter,\n  CardAction,\n} from \"@/components/ui/card\";\n\nexport default function CardFluidDemo() {\n  return (\n    <Card fluid variant=\"glass\" size=\"md\">\n      <CardHeader>\n        <CardTitle>Fluid Glass</CardTitle>\n        <CardDescription>Optical refraction with live pointer light.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        Move your pointer across the surface or press to feel the spring response.\n      </CardContent>\n      <CardFooter>\n        <CardAction>Explore</CardAction>\n      </CardFooter>\n    </Card>\n  );\n}"
     },
     {
       "id": "card-interactive",
-      "title": "Interactive Pressable Frame",
-      "description": "Configures responsive micro-interactions introducing layout lifts alongside deep press spring feedback.",
+      "title": "Interactive Lift Card",
+      "description": "Pressable card with hover lift and tactile compression.",
       "demo": "CardInteractivePreview",
-      "code": "import {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n} from \"@/components/ui/card\";\n\nexport default function CardInteractiveDemo() {\n  return (\n    <div className=\"w-full max-w-sm mx-auto\">\n      <Card size=\"sm\" isPressable hoverEffect=\"lift\">\n        <CardHeader>\n          <CardTitle>Interactive Frame</CardTitle>\n          <CardDescription>Click or tap to interact.</CardDescription>\n        </CardHeader>\n        <CardContent className=\"text-xs\">\n          Features an active scaling transformation along with a high-emphasis hovering lift animation.\n        </CardContent>\n      </Card>\n    </div>\n  );\n}"
-    },
-    {
-      "id": "card-glass",
-      "title": "Glassmorphism Display Panel",
-      "description": "Blends frosted translucent surfaces together with ambient container outline glows.",
-      "demo": "CardGlassPreview",
-      "code": "import {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n} from \"@/components/ui/card\";\n\nexport default function CardGlassDemo() {\n  return (\n    <div className=\"w-full max-w-md p-6 bg-linear-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-xl mx-auto\">\n      <Card size=\"md\" variant=\"glass\" hoverEffect=\"glow\">\n        <CardHeader>\n          <CardTitle>Glass Effect</CardTitle>\n          <CardDescription>Backdrop blur panel styling.</CardDescription>\n        </CardHeader>\n        <CardContent>\n          Blends into vibrant color layers with ambient glowing outlines upon hovering indicators.\n        </CardContent>\n      </Card>\n    </div>\n  );\n}"
-    },
-    {
-      "id": "card-horizontal",
-      "title": "Horizontal Feed Arrangement",
-      "description": "Swaps row alignment mechanics to sit visual media items flush alongside descriptive details.",
-      "demo": "CardHorizontalPreview",
-      "code": "import {\n  Card,\n  CardMedia,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n} from \"@/components/ui/card\";\n\nexport default function CardHorizontalDemo() {\n  return (\n    <div className=\"max-w-2xl mx-auto\">\n      <Card size=\"lg\" layout=\"horizontal\" variant=\"bordered\">\n        <CardMedia \n          src=\"https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&auto=format&fit=crop&q=60\" \n          alt=\"Code on Monitor\"\n          aspectRatio=\"square\" \n        />\n        <div className=\"flex flex-col flex-1\">\n          <CardHeader>\n            <CardTitle>Feed View</CardTitle>\n            <CardDescription>Side-by-side content orientation.</CardDescription>\n          </CardHeader>\n          <CardContent>\n            Optimized block composition built for search dashboard rows.\n          </CardContent>\n        </div>\n      </Card>\n    </div>\n  );\n}"
+      "code": "import {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardDescription,\n  CardContent,\n} from \"@/components/ui/card\";\n\nexport default function CardInteractiveDemo() {\n  return (\n    <Card size=\"sm\" isPressable hoverEffect=\"lift\">\n      <CardHeader>\n        <CardTitle>Interactive Frame</CardTitle>\n        <CardDescription>Click or tap to interact.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"text-xs\">\n        Subtle elevation lift on hover with tactile press compression.\n      </CardContent>\n    </Card>\n  );\n}"
     }
   ],
   "props": [

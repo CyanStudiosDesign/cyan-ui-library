@@ -37,10 +37,11 @@ export const splitTextMeta: ComponentMeta = {
   slug: "split-text",
   title: "Split Text",
   category: "text",
+  gridSpan: "1x2",
   description:
     "Animate headings and editorial text by character, word, or line with shared motion triggers.",
   installation: {
-    command: "cyan add split-text",
+    command: "cyan ui split-text",
   },
   usage: {
     importCode: `import { SplitText } from "@/components/text/split-text";`,

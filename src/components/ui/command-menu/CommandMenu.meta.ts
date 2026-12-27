@@ -6,7 +6,7 @@ export const commandMenuMeta: ComponentMeta = {
   "category": "navigation",
   "description": "A smart command search bar popover that opens with a keyboard shortcut. It filters items instantly using extra search words and features cleanly divided shortcut menus.",
   "installation": {
-    "command": "cyan add command-menu",
+    "command": "cyan ui command-menu",
     "manual": [
       "Copy the command component files directly into your local components/ui directory.",
       "Ensure lucide-react is installed in your setup to display the loupe search glass icon."

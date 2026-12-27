@@ -204,7 +204,7 @@ export default function Testimonial() {
 
       <div className="relative mx-auto w-full max-w-7xl">
         <header className="mb-8 max-w-3xl lg:mb-10">
-          <h2 className="text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-light tracking-tight text-balance text-fg sm:text-4xl">
             Don&apos;t take our word for it.
           </h2>
           <p className="mt-3 text-sm leading-6 text-fg-muted sm:text-base">

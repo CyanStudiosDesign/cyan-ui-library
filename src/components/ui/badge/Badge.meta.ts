@@ -6,7 +6,7 @@ export const badgeMeta: ComponentMeta = {
   "category": "display",
   "description": "A small, compact label used to highlight statuses, tag items into categories, or show count updates at a quick glance.",
   "installation": {
-    "command": "cyan add badge",
+    "command": "cyan ui badge",
     "manual": [
       "Copy the badge component file into your local components/ui directory.",
       "Make sure your global CSS exposes the design system color tokens used by the badge variants."

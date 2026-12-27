@@ -31,7 +31,7 @@ Use this path when you want shorter commands while working across projects.
 ```bash
 npm install -g cyan-ui-library@latest
 cyan init
-cyan add button
+cyan ui button
 ```
 
 ## What matters

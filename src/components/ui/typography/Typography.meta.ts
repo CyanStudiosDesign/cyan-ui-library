@@ -6,7 +6,7 @@ export const typographyMeta: ComponentMeta = {
   "category": "display",
   "description": "A clean design system text wrapper that matches variant keys to semantic HTML tags and corresponding typography tokens.",
   "installation": {
-    "command": "cyan add typography",
+    "command": "cyan ui typography",
     "manual": [
       "Copy the typography primitive component file into your components/ui directory structure.",
       "Verify that your global CSS theme contains mappings for text weights, text sizes, and design system color tokens."
@@ -20,7 +20,27 @@ export const typographyMeta: ComponentMeta = {
   },
   "usage": {
     "importCode": "import { Text } from \"@/components/ui/typography\";",
-    "exampleCode": "import { Text } from \"@/components/ui/typography\";\n\nexport default function TypographyDemo() {\n  return (\n    <div className=\"space-y-4 max-w-xl p-6 bg-surface border border-border rounded-xl shadow-sm mx-auto\">\n      <Text variant=\"overline\">Platform Architecture Documentation</Text>\n      <Text variant=\"h1\">Typography Guide Matrix</Text>\n      <Text variant=\"lead\">\n        Configure system text scales using central design tokens to enforce clean line-height and typographic hierarchies across layouts.\n      </Text>\n      <Text variant=\"para\">\n        This standard paragraph supports embedded nodes such as <Text variant=\"code\">cyan add typography</Text> or keyboard layout tags like <Text variant=\"kbd\">⌘ K</Text> seamlessly inline.\n      </Text>\n      <Text variant=\"blockquote\">\n        \"Consistently structured text blocks drastically enhance developer scannability and user text comprehension.\"\n      </Text>\n    </div>\n  );\n}"
+    "exampleCode": "import { Text } from \"@/components/ui/typography\";\n\nexport default function TypographyDemo() {\n  return (\n    <div className=\"space-y-4 max-w-md mx-auto\">\n      <Text variant=\"h2\">Design System Title</Text>\n      <Text variant=\"kbd\">⌘ K</Text>\n      <Text variant=\"success\">Everything looks good.</Text>\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "titleVariant",
+        "label": "Title Type",
+        "defaultValue": "h2",
+        "options": [
+          ["h1", "Heading 1 (h1)"],
+          ["h2", "Heading 2 (h2)"],
+          ["h3", "Heading 3 (h3)"],
+          ["h4", "Heading 4 (h4)"]
+        ]
+      }
+    ],
+    "code": (values, importCode) => {
+      const v = values.titleVariant || "h2";
+      return `${importCode}\n\n<div className="space-y-4">\n  <Text variant="${v}">Design System Title</Text>\n  <Text variant="para">Clean typographic scales for headings, body text, and UI feedback.</Text>\n  <Text variant="kbd">⌘ K</Text>\n  <Text variant="success">Everything looks good.</Text>\n</div>`;
+    }
   },
   "examples": [
     {

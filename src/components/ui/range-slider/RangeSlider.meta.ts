@@ -6,7 +6,7 @@ export const rangeSliderMeta: ComponentMeta = {
   "category": "inputs",
   "description": "An interactive track slider supporting single values or double-ended range boundaries. It features automated step snapping, mobile touch swipe support, and built-in handle overlap collision tracking.",
   "installation": {
-    "command": "cyan add range-slider",
+    "command": "cyan ui range-slider",
     "manual": [
       "Copy the range-slider component file directly into your local components/ui directory.",
       "Verify that your global CSS setup exposes your core color variables (such as var(--color-primary)) correctly."

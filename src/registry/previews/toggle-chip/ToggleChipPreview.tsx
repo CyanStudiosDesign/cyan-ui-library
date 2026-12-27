@@ -3,6 +3,9 @@
 import { ToggleChip } from "@/components/ui/toggle-chip";
 import * as React from "react";
 import {
+  Bold,
+  Italic,
+  Underline,
   Cpu,
   Briefcase,
   HeartPulse,
@@ -19,34 +22,20 @@ import {
 
 export function ToggleChipDefaultPreview() {
   return (
-    <div className="max-w-lg mx-auto">
-      <div className="flex flex-wrap gap-3 p-6 bg-surface border border-border rounded-xl shadow-sm justify-center">
-        <ToggleChip
-          ariaLabel="Filter Technology"
-          label="Technology"
-          icon={<Cpu className="w-4 h-4" />}
-          defaultChecked
-        />
-
-        <ToggleChip
-          ariaLabel="Filter Finance"
-          label="Finance"
-          icon={<Briefcase className="w-4 h-4" />}
-        />
-
-        <ToggleChip
-          ariaLabel="Filter Healthcare"
-          label="Healthcare"
-          icon={<HeartPulse className="w-4 h-4" />}
-          disabled
-        />
-
-        <ToggleChip
-          ariaLabel="Filter Education"
-          label="Education"
-          icon={<GraduationCap className="w-4 h-4" />}
-        />
-      </div>
+    <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <ToggleChip
+        ariaLabel="Bold"
+        icon={<Bold className="w-4 h-4" />}
+        defaultChecked
+      />
+      <ToggleChip
+        ariaLabel="Italic"
+        icon={<Italic className="w-4 h-4" />}
+      />
+      <ToggleChip
+        ariaLabel="Underline"
+        icon={<Underline className="w-4 h-4" />}
+      />
     </div>
   );
 }

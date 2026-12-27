@@ -3,8 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme";
-import Navbar from "@/site/navigation/Navbar";
-import { branchedDocsNavigation, componentLinks, sectionLinks } from "@/registry/navigation";
+import { SoundProvider } from "@/components/providers/sound";
+import { UiNavbar } from "@/site/ui/UiNavbar";
 
 const appFont = Inter({
   subsets: ["latin"],
@@ -26,13 +26,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={appFont.variable}>
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
         <ThemeProvider>
-          <Navbar
-            componentLinks={componentLinks}
-            sectionLinks={sectionLinks}
-            docsSections={branchedDocsNavigation}
-          />
+          <SoundProvider>
+            <UiNavbar />
 
-          <main className="relative bg-canvas pt-20 text-fg">{children}</main>
+            <main className="relative bg-canvas pt-20 text-fg">{children}</main>
+          </SoundProvider>
         </ThemeProvider>
       </body>
     </html>

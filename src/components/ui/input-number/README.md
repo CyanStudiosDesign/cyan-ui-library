@@ -5,7 +5,7 @@ A number field component equipped with convenient plus and minus buttons. It hel
 ## Installation
 
 ```bash
-cyan add input-number
+cyan ui input-number
 ```
 
 Manual setup:

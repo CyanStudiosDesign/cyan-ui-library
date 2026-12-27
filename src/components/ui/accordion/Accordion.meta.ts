@@ -4,9 +4,10 @@ export const accordionMeta: ComponentMeta = {
   "slug": "accordion",
   "title": "Accordion",
   "category": "layout",
+  "gridSpan": "1x2",
   "description": "A clean layout tool for creating collapsible menus. Perfect for FAQs, nested settings, or hiding long text areas to save space on your page.",
   "installation": {
-    "command": "cyan add accordion",
+    "command": "cyan ui accordion",
     "manual": [
       "Copy the accordion component files into your UI directory.",
       "Import the accordion components from the accordion index file."

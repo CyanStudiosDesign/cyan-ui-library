@@ -5,6 +5,7 @@ export const wavyNavbarMeta: ComponentMeta = {
   "title": "Wavy Navbar",
   "category": "navigation",
   "isNew": true,
+  "gridSpan": "1x2",
   "description": "A translucent navigation bar with a pill that stretches as it follows the pointer.",
   "installation": {
     "manual": [

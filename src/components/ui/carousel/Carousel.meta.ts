@@ -6,7 +6,7 @@ export const carouselMeta: ComponentMeta = {
   "category": "layout",
   "description": "A flexible slide presentation system that handles swipe and click translations, supporting variable items per view, custom indicators, and smooth autoplay cycling frames.",
   "installation": {
-    "command": "cyan add carousel",
+    "command": "cyan ui carousel",
     "manual": [
       "Copy the carousel component files directly into your local components/ui directory.",
       "Ensure you have your layout utility configuration initialized for absolute tracker slide flows."

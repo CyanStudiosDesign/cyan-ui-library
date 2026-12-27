@@ -23,7 +23,7 @@ export const homeComponents: HomeComponent[] = [
   { name: "Card", slug: "card", symbol: "CD", description: "Structured content containers." },
   { name: "Date Picker", slug: "date-picker", symbol: "DP", description: "Calendar popover selection." },
   { name: "Carousel", slug: "carousel", symbol: "CR", description: "Scrollable content collections." },
-  { name: "Chart", slug: "chart", symbol: "CH", description: "Data visualization patterns." },
+  { name: "Line Chart", slug: "line-chart", symbol: "LC", description: "Interactive data visualization." },
   { name: "Checkbox", slug: "checkbox", symbol: "CK", description: "Boolean selection controls." },
   { name: "Collapsible", slug: "collapsible", symbol: "CL", description: "Progressively disclosed content." },
   { name: "Command Menu", slug: "command-menu", symbol: "CM", description: "Keyboard-driven commands." },
@@ -91,7 +91,7 @@ export const componentCategories: ComponentCategory[] = [
     number: "05",
     title: "Layout & Display",
     description: "Flexible ways to organize and present information.",
-    slugs: ["accordion", "carousel", "chart", "marquee", "resizable", "scroll-area"],
+    slugs: ["accordion", "carousel", "line-chart", "marquee", "resizable", "scroll-area"],
   },
 ];
 

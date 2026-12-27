@@ -14,28 +14,31 @@ export function SheetDefaultPreview() {
   return (
     <div className="w-full flex justify-center mx-auto">
       <Sheet side="right">
-        <SheetTrigger className="flex gap-1 border border-primary/20 bg-primary/5 px-3 py-1.5 rounded-lg text-sm text-primary hover:bg-primary/10 transition-colors">
-          <span>Open Configuration</span>
+        <SheetTrigger className="rounded-radius border border-border bg-surface px-4 py-2 text-sm font-medium text-fg shadow-sm transition-colors hover:bg-subtle">
+          Open Sheet
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle className="text-lg font-bold text-fg">
-              Filter Configuration
+            <SheetTitle className="text-lg font-semibold text-fg">
+              Workspace Filters
             </SheetTitle>
-            <SheetDescription className="text-xs text-fg-muted mt-1">
-              Refine and scope the metrics workspace collection parameters currently displayed on your active layout cards.
+            <SheetDescription className="text-sm text-fg-muted mt-1">
+              Scope active deployments and telemetry streams.
             </SheetDescription>
           </SheetHeader>
 
-          <div className="space-y-3 pt-4">
-            <div className="space-y-1">
-              <label className="text-xs font-medium text-fg block">
-                Environment Scope
-              </label>
-              <select className="w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none">
-                <option>Production Edge Clusters</option>
-                <option>Staging Core Sandboxes</option>
-              </select>
+          <div className="space-y-4 pt-6">
+            <div className="rounded-radius border border-border bg-subtle/40 p-3.5 space-y-1">
+              <span className="text-xs font-medium text-fg-muted">Environment</span>
+              <p className="text-sm font-medium text-fg">Production Edge</p>
+            </div>
+            <div className="rounded-radius border border-border bg-subtle/40 p-3.5 space-y-1">
+              <span className="text-xs font-medium text-fg-muted">Region</span>
+              <p className="text-sm font-medium text-fg">Global Anycast</p>
+            </div>
+            <div className="rounded-radius border border-border bg-subtle/40 p-3.5 space-y-1">
+              <span className="text-xs font-medium text-fg-muted">Log Retention</span>
+              <p className="text-sm font-medium text-fg">30 Days</p>
             </div>
           </div>
         </SheetContent>

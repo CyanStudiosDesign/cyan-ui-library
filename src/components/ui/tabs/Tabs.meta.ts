@@ -6,7 +6,7 @@ export const tabsMeta: ComponentMeta = {
   "category": "navigation",
   "description": "A keyboard-accessible tab system for switching between related panels without leaving the current page context.",
   "installation": {
-    "command": "cyan add tabs",
+    "command": "cyan ui tabs",
     "manual": [
       "Copy the tabs folder into your local components/ui directory.",
       "Ensure focus-ring-visible and the global color/radius tokens are available in globals.css."

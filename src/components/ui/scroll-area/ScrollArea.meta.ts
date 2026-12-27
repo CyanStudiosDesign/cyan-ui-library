@@ -4,9 +4,10 @@ export const scrollAreaMeta: ComponentMeta = {
   "slug": "scroll-area",
   "title": "Scroll Area",
   "category": "layout",
+  "gridSpan": "1x2",
   "description": "A clean vertical scroll container used to present densely packed text rows or list logs within a fixed-height box layout gracefully.",
   "installation": {
-    "command": "cyan add scroll-area",
+    "command": "cyan ui scroll-area",
     "manual": [
       "Copy the scroll-area component file directly into your local components/ui directory.",
       "Verify your theme tokens declare your base border styles and foreground text metrics cleanly."

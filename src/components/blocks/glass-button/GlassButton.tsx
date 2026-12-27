@@ -51,6 +51,8 @@ export interface GlassButtonProps
   pull?: boolean;
   /** Follow tracks pointer light. Drag also pulls the glass. Static holds the light still. */
   interaction?: "follow" | "drag" | "static";
+  /** CSS selector for the ancestor element whose contents clear glass refracts/reflects (defaults to document.body). */
+  backdrop?: string;
   /** @deprecated Handled automatically by GlassLayer DOM snapshot. */
   src?: string;
   /** @deprecated Handled automatically by GlassLayer DOM snapshot. */
@@ -94,9 +96,11 @@ const SIZES = {
 function Label({
   children,
   duration,
+  fullWidth,
 }: {
   children: ReactNode;
   duration: number;
+  fullWidth?: boolean;
 }) {
   const key =
     typeof children === "string" || typeof children === "number"
@@ -125,7 +129,9 @@ function Label({
 
   return (
     <span
-      className="gb-label relative inline-flex items-center justify-center whitespace-nowrap"
+      className={`gb-label relative items-center justify-center whitespace-nowrap ${
+        fullWidth ? "flex w-full" : "inline-flex"
+      }`}
       style={{ "--gb-dur": dur } as CSSProperties}
     >
       <style>{`
@@ -135,6 +141,7 @@ function Label({
       `}</style>
       <span
         key={shown.n}
+        className={fullWidth ? "w-full" : undefined}
         style={
           animated
             ? { animation: `gb-in var(--gb-dur) cubic-bezier(.2,.8,.2,1) both` }
@@ -178,6 +185,7 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       asChild = false,
       pull = true,
       interaction = pull ? "drag" : "follow",
+      backdrop,
       src: _src,
       backdropRef: _backdropRef,
       fit: _fit,
@@ -255,9 +263,9 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
 
     const materialStyle = {
       "--gb-reflection": clamp(reflection),
-      "--gb-tint": `${clamp(tint) * 100}%`,
-      "--glass-merge-color": `color-mix(in srgb, ${color || "#000"} ${clamp(tint) * 100}%, transparent)`,
-      "--gb-color": color,
+      "--gb-tint": material === "clear" ? `${clamp(tint) * 4}%` : `${clamp(tint) * 100}%`,
+      "--glass-merge-color": `color-mix(in srgb, ${color || (material === "clear" ? "#ffffff" : "#000")} ${material === "clear" ? clamp(tint) * 4 : clamp(tint) * 100}%, transparent)`,
+      "--gb-color": color || (material === "clear" ? "#ffffff" : undefined),
       "--gb-default-tint": DEFAULT_GLASS_TINT,
       "--gb-press-color": pressTint,
       backgroundColor:
@@ -298,7 +306,8 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       <>
         <GlassLayer
           material={material}
-          tint={material === "clear" ? clamp(tint) : undefined}
+          backdrop={backdrop}
+          tint={material === "clear" ? clamp(tint) * 0.02 : undefined}
           blur={frost > 0 ? clamp(frost) * 12 : undefined}
           pull={canPull}
           swell={swell}
@@ -309,20 +318,35 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
             refraction: clamp(refraction, 0, 2),
             dispersion: clamp(dispersion),
             reflection: clamp(reflection),
-            shadow: clamp(shadow),
+            shadow: material === "clear" ? 0 : clamp(shadow) * 0.4,
+            inner: material === "clear" ? 0 : 1,
+            mirror: material === "clear" ? 0 : undefined,
+            caustic: material === "clear" ? 0 : undefined,
+            light: material === "clear" ? (holding ? 1.9 : 1.45) : 1,
+            fresnel: material === "clear" ? (holding ? 1.65 : 1.25) : 1,
             cursorLight: interaction !== "static",
-            ...(material === "clear" && color ? { tintColor: color } : {}),
+            dark: { tintColor: "#ffffff", tint: 0.05 },
+            ...(material === "clear" ? { tintColor: color || "#ffffff" } : {}),
           }}
         />
         <span
           ref={innerRef}
-          className={`relative z-10 inline-flex items-center justify-center whitespace-nowrap ${sz.h
+          className={`relative z-10 items-center justify-center whitespace-nowrap ${
+            className?.split(/\s+/).some((c) => c === "w-full" || c === "!w-full")
+              ? "flex w-full"
+              : "inline-flex"
+          } ${sz.h
             .split(" ")
             .filter((c) => c.startsWith("gap"))
             .join(" ")}`}
         >
           {iconPosition === "start" && iconEl}
-          <Label duration={duration}>{inner}</Label>
+          <Label
+            duration={duration}
+            fullWidth={className?.split(/\s+/).some((c) => c === "w-full" || c === "!w-full")}
+          >
+            {inner}
+          </Label>
           {iconPosition === "end" && iconEl}
         </span>
       </>
@@ -333,9 +357,9 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       "relative isolate inline-flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full",
       "font-medium tracking-[-0.01em]",
       canPull ? "touch-none" : "",
-      "outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
+      "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
       "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
-      material === "clear" ? "text-white" : "",
+      material === "clear" ? "text-fg" : "",
       sz.h,
       className ?? "",
     ].join(" ");

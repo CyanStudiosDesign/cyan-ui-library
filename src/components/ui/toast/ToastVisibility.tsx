@@ -1,9 +1,7 @@
-// ToastVisibility.tsx
-
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Toast from "../toast/Toast";
+import { useRef, useState } from "react";
+import Toast, { type ToastPosition } from "../toast/Toast";
 
 type ToastItem = {
   id: number;
@@ -11,68 +9,67 @@ type ToastItem = {
   description: string;
 };
 
-const ToastVisibility = () => {
+export type ToastVisibilityProps = {
+  position?: ToastPosition;
+  duration?: number | null;
+  dismissible?: boolean;
+  showProgress?: boolean;
+};
+
+const ToastVisibility = ({
+  position = "bottom-right",
+  duration = 4000,
+  dismissible = true,
+  showProgress = true,
+}: ToastVisibilityProps) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [hovered, setHovered] = useState(false);
   const toastId = useRef(0);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const handleToast = () => {
     toastId.current += 1;
 
     const nextToast = {
       id: toastId.current,
-      message: "Event has been created",
-      description: "Sunday, December 03, 2023 at 9:00 AM",
+      message: `Notification #${toastId.current}`,
+      description: "Hover stack to expand or swipe to dismiss",
     };
 
-    setToasts((currentToasts) => [nextToast, ...currentToasts].slice(0, 3));
-
-    const timerId = setTimeout(() => {
-      setToasts((currentToasts) =>
-        currentToasts.filter((toast) => toast.id !== nextToast.id),
-      );
-    }, 3000);
-
-    timers.current.push(timerId);
+    setToasts((currentToasts) => [nextToast, ...currentToasts].slice(0, 4));
   };
 
-  useEffect(() => {
-    const pendingTimers = timers.current;
-
-    return () => {
-      pendingTimers.forEach(clearTimeout);
-    };
-  }, []);
-
   return (
-    <div className="bg-[var(--color-canvas)]">
-      <div className="">
-        <button
-          onClick={handleToast}
-          className="
-            flex items-center justify-center gap-[var(--spacing-4)]
-            h-12 px-[var(--spacing-4)]
-            rounded-[var(--radius-md)]
-            bg-[var(--color-primary)]
-            text-[var(--color-fg-inverse)]
-            border border-[var(--color-border)]
-            shadow-[var(--shadow-sm)]
-            cursor-pointer
-            focus-ring-visible
-            transition-all duration-[var(--duration-base)]
-          "
-        >
-          Click Me!
-        </button>
+    <div className="flex flex-col items-center">
+      <button
+        type="button"
+        onClick={handleToast}
+        className="flex items-center justify-center h-10 px-4 rounded-radius bg-primary text-fg-inverse text-sm font-medium border border-border shadow-sm cursor-pointer focus-ring-visible transition-colors hover:bg-primary-hover"
+      >
+        Push Toast
+      </button>
 
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         {toasts.map((toast, index) => (
           <Toast
             key={toast.id}
             toastMessage={toast.message}
             toastDescription={toast.description}
             actionLabel="Undo"
+            position={position}
+            duration={duration}
+            dismissible={dismissible}
+            showProgress={showProgress}
+            paused={hovered}
+            expanded={hovered}
             stackIndex={index}
-            onDismiss={() => setToasts((current) => current.filter((item) => item.id !== toast.id))}
+            onDismiss={() =>
+              setToasts((current) =>
+                current.filter((item) => item.id !== toast.id),
+              )
+            }
             onAction={() =>
               setToasts((currentToasts) =>
                 currentToasts.filter((item) => item.id !== toast.id),

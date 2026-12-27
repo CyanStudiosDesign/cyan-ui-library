@@ -4,9 +4,10 @@ export const resizableMeta: ComponentMeta = {
   "slug": "resizable",
   "title": "Resizable Layout",
   "category": "layout",
+  "gridSpan": "2x2",
   "description": "A layout splitter component that divides space into adjustable side-by-side or stacked panels. Users can click and drag a central divider line to resize the panels dynamically.",
   "installation": {
-    "command": "cyan add resizable",
+    "command": "cyan ui resizable",
     "manual": [
       "Copy the resizable component file directly into your local components/ui directory.",
       "Ensure you apply clear height container constraints (such as h-screen or h-96) on the outer parent wrapper to provide an explicit dimensional frame."
@@ -21,6 +22,59 @@ export const resizableMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { Resizable } from \"@/components/ui/resizable\";",
     "exampleCode": "import { Resizable } from \"@/components/ui/resizable\";\n\nexport default function ResizableDemo() {\n  return (\n    <Resizable\n      className=\"h-96 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas\"\n      leftPanel={<div className=\"h-full p-4 flex items-center justify-center bg-surface text-xs font-mono text-fg-muted\">Left Panel View</div>}\n      rightPanel={<div className=\"h-full p-4 flex items-center justify-center bg-subtle/30 text-xs font-mono text-fg-muted\">Right Panel View</div>}\n    />\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "direction",
+        "label": "Direction",
+        "defaultValue": "horizontal",
+        "options": [
+          ["horizontal", "Horizontal"],
+          ["vertical", "Vertical"]
+        ]
+      },
+      {
+        "type": "range",
+        "name": "defaultLeftWidth",
+        "label": "Initial Split (%)",
+        "defaultValue": 50,
+        "min": 20,
+        "max": 80,
+        "step": 5
+      },
+      {
+        "type": "range",
+        "name": "snapThreshold",
+        "label": "Edge Snap (%)",
+        "defaultValue": 8,
+        "min": 0,
+        "max": 20,
+        "step": 2
+      },
+      {
+        "type": "boolean",
+        "name": "showHandle",
+        "label": "Show Grip Handle",
+        "defaultValue": true
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.direction === "vertical" ? 'direction="vertical"' : "",
+        values.defaultLeftWidth && values.defaultLeftWidth !== "50"
+          ? `defaultLeftWidth={${values.defaultLeftWidth}}`
+          : "",
+        values.snapThreshold && values.snapThreshold !== "8"
+          ? `snapThreshold={${values.snapThreshold}}`
+          : "",
+        values.showHandle === "false" ? "showHandle={false}" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Resizable${props ? ` ${props}` : ""}\n  className="h-64 border border-border rounded-xl overflow-hidden"\n  leftPanel={<div>Panel A</div>}\n  rightPanel={<div>Panel B</div>}\n/>`;
+    }
   },
   "examples": [
     {
@@ -70,8 +124,20 @@ export const resizableMeta: ComponentMeta = {
     {
       "name": "maxLeftWidth",
       "type": "number",
-      "defaultValue": "98",
+      "defaultValue": "100",
       "description": "The maximum threshold percentage the first panel can stretch up to before the divider locks up."
+    },
+    {
+      "name": "snapThreshold",
+      "type": "number",
+      "defaultValue": "8",
+      "description": "Percentage distance from either edge within which dragging automatically clips to the edge."
+    },
+    {
+      "name": "showHandle",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Renders the centered grip hook handle used to drag the divider."
     }
   ]
 };

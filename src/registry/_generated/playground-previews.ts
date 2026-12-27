@@ -9,12 +9,100 @@ const CounterPlaygroundPreview = lazy(() =>
   import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.Playground })),
 );
 
+const CodeBlockPlaygroundPreview = lazy(() =>
+  import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CommandTabsPlaygroundPreview = lazy(() =>
+  import("@/components/blocks/command-tabs/CommandTabs.demo").then((m) => ({ default: m.Playground })),
+);
+
+const GlassButtonPlaygroundPreview = lazy(() =>
+  import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.Playground })),
+);
+
+const PickerPlaygroundPreview = lazy(() =>
+  import("@/components/blocks/picker/Picker.demo").then((m) => ({ default: m.Playground })),
+);
+
+const StoryCardsPlaygroundPreview = lazy(() =>
+  import("@/components/blocks/story-cards/StoryCards.demo").then((m) => ({ default: m.Playground })),
+);
+
+const FunnelChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/funnel-chart/FunnelChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const HeatmapChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/heatmap-chart/HeatmapChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const IosAreaChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/ios-area-chart/IosAreaChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const IosBarChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/ios-bar-chart/IosBarChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const LineChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/line-chart/LineChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const RadarChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/radar-chart/RadarChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const RadialChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/radial-chart/RadialChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const RevenueChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/revenue-chart/RevenueChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const SankeyChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/sankey-chart/SankeyChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const ScatterChartPlaygroundPreview = lazy(() =>
+  import("@/components/charts/scatter-chart/ScatterChart.demo").then((m) => ({ default: m.Playground })),
+);
+
+const LikeButtonPlaygroundPreview = lazy(() =>
+  import("@/components/effect/like-button/LikeButton.demo").then((m) => ({ default: m.Playground })),
+);
+
+const ChatComposerPlaygroundPreview = lazy(() =>
+  import("@/components/kit/chat-composer/ChatComposer.demo").then((m) => ({ default: m.Playground })),
+);
+
+const ChatMessagePlaygroundPreview = lazy(() =>
+  import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.Playground })),
+);
+
+const VoicePillPlaygroundPreview = lazy(() =>
+  import("@/components/kit/voice-pill/VoicePill.demo").then((m) => ({ default: m.Playground })),
+);
+
 const CircularTextPlaygroundPreview = lazy(() =>
   import("@/components/text/circular-text/CircularText.demo").then((m) => ({ default: m.Playground })),
 );
 
 const CountUpPlaygroundPreview = lazy(() =>
   import("@/components/text/count-up/CountUp.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CurvedMarqueePlaygroundPreview = lazy(() =>
+  import("@/components/text/curved-marquee/CurvedMarquee.demo").then((m) => ({ default: m.Playground })),
+);
+
+const FoldTextPlaygroundPreview = lazy(() =>
+  import("@/components/text/fold-text/FoldText.demo").then((m) => ({ default: m.Playground })),
+);
+
+const FuzzyTextPlaygroundPreview = lazy(() =>
+  import("@/components/text/fuzzy-text/FuzzyText.demo").then((m) => ({ default: m.Playground })),
 );
 
 const RotatingTextPlaygroundPreview = lazy(() =>
@@ -25,45 +113,192 @@ const SplitTextPlaygroundPreview = lazy(() =>
   import("@/components/text/split-text/SplitText.demo").then((m) => ({ default: m.Playground })),
 );
 
+const TextTypePlaygroundPreview = lazy(() =>
+  import("@/components/text/text-type/TextType.demo").then((m) => ({ default: m.Playground })),
+);
+
 const AlertPlaygroundPreview = lazy(() =>
   import("@/components/ui/alert/Alert.demo").then((m) => ({ default: m.Playground })),
+);
+
+const AvatarPlaygroundPreview = lazy(() =>
+  import("@/components/ui/avatar/Avatar.demo").then((m) => ({ default: m.Playground })),
 );
 
 const BadgePlaygroundPreview = lazy(() =>
   import("@/components/ui/badge/Badge.demo").then((m) => ({ default: m.Playground })),
 );
 
+const BreadcrumbPlaygroundPreview = lazy(() =>
+  import("@/components/ui/breadcrumb/Breadcrumb.demo").then((m) => ({ default: m.Playground })),
+);
+
 const ButtonPlaygroundPreview = lazy(() =>
   import("@/components/ui/button/Button.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CalendarPlaygroundPreview = lazy(() =>
+  import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CardPlaygroundPreview = lazy(() =>
+  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CheckboxPlaygroundPreview = lazy(() =>
+  import("@/components/ui/checkbox/Checkbox.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CollapsiblePlaygroundPreview = lazy(() =>
+  import("@/components/ui/collapsible/Collapsible.demo").then((m) => ({ default: m.Playground })),
+);
+
+const DateReelPlaygroundPreview = lazy(() =>
+  import("@/components/ui/date-reel/DateReel.demo").then((m) => ({ default: m.Playground })),
+);
+
+const DepthCarouselPlaygroundPreview = lazy(() =>
+  import("@/components/ui/depth-carousel/DepthCarousel.demo").then((m) => ({ default: m.Playground })),
+);
+
+const DrawerPlaygroundPreview = lazy(() =>
+  import("@/components/ui/drawer/Drawer.demo").then((m) => ({ default: m.Playground })),
 );
 
 const DropdownMenuPlaygroundPreview = lazy(() =>
   import("@/components/ui/dropdown-menu/DropdownMenu.demo").then((m) => ({ default: m.Playground })),
 );
 
+const FluidMenuPlaygroundPreview = lazy(() =>
+  import("@/components/ui/fluid-menu/FluidMenu.demo").then((m) => ({ default: m.Playground })),
+);
+
+const InputGroupPlaygroundPreview = lazy(() =>
+  import("@/components/ui/input-group/InputGroup.demo").then((m) => ({ default: m.Playground })),
+);
+
+const MarqueePlaygroundPreview = lazy(() =>
+  import("@/components/ui/marquee/Marquee.demo").then((m) => ({ default: m.Playground })),
+);
+
+const PasswordPlaygroundPreview = lazy(() =>
+  import("@/components/ui/password/Password.demo").then((m) => ({ default: m.Playground })),
+);
+
 const ProgressPlaygroundPreview = lazy(() =>
   import("@/components/ui/progress/Progress.demo").then((m) => ({ default: m.Playground })),
+);
+
+const RatingPlaygroundPreview = lazy(() =>
+  import("@/components/ui/rating/Rating.demo").then((m) => ({ default: m.Playground })),
+);
+
+const ResizablePlaygroundPreview = lazy(() =>
+  import("@/components/ui/resizable/Resizable.demo").then((m) => ({ default: m.Playground })),
+);
+
+const SheetPlaygroundPreview = lazy(() =>
+  import("@/components/ui/sheet/Sheet.demo").then((m) => ({ default: m.Playground })),
+);
+
+const SliderPlaygroundPreview = lazy(() =>
+  import("@/components/ui/slider/Slider.demo").then((m) => ({ default: m.Playground })),
 );
 
 const SpinnerPlaygroundPreview = lazy(() =>
   import("@/components/ui/spinner/Spinner.demo").then((m) => ({ default: m.Playground })),
 );
 
+const SwitchPlaygroundPreview = lazy(() =>
+  import("@/components/ui/switch/Switch.demo").then((m) => ({ default: m.Playground })),
+);
+
+const TextAreaPlaygroundPreview = lazy(() =>
+  import("@/components/ui/text-area/TextArea.demo").then((m) => ({ default: m.Playground })),
+);
+
+const ToastPlaygroundPreview = lazy(() =>
+  import("@/components/ui/toast/Toast.demo").then((m) => ({ default: m.Playground })),
+);
+
 const ToggleChipPlaygroundPreview = lazy(() =>
   import("@/components/ui/toggle-chip/ToggleChip.demo").then((m) => ({ default: m.Playground })),
 );
 
+const TooltipGroupPlaygroundPreview = lazy(() =>
+  import("@/components/ui/tooltip-group/TooltipGroup.demo").then((m) => ({ default: m.Playground })),
+);
+
+const TooltipPlaygroundPreview = lazy(() =>
+  import("@/components/ui/tooltip/Tooltip.demo").then((m) => ({ default: m.Playground })),
+);
+
+const TypographyPlaygroundPreview = lazy(() =>
+  import("@/components/ui/typography/Typography.demo").then((m) => ({ default: m.Playground })),
+);
+
+const WavyChipsPlaygroundPreview = lazy(() =>
+  import("@/components/ui/wavy-chips/WavyChips.demo").then((m) => ({ default: m.Playground })),
+);
+
 export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = {
   "counter": CounterPlaygroundPreview,
+  "code-block": CodeBlockPlaygroundPreview,
+  "command-tabs": CommandTabsPlaygroundPreview,
+  "glass-button": GlassButtonPlaygroundPreview,
+  "picker": PickerPlaygroundPreview,
+  "story-cards": StoryCardsPlaygroundPreview,
+  "funnel-chart": FunnelChartPlaygroundPreview,
+  "heatmap-chart": HeatmapChartPlaygroundPreview,
+  "ios-area-chart": IosAreaChartPlaygroundPreview,
+  "ios-bar-chart": IosBarChartPlaygroundPreview,
+  "line-chart": LineChartPlaygroundPreview,
+  "radar-chart": RadarChartPlaygroundPreview,
+  "radial-chart": RadialChartPlaygroundPreview,
+  "revenue-chart": RevenueChartPlaygroundPreview,
+  "sankey-chart": SankeyChartPlaygroundPreview,
+  "scatter-chart": ScatterChartPlaygroundPreview,
+  "like-button": LikeButtonPlaygroundPreview,
+  "chat-composer": ChatComposerPlaygroundPreview,
+  "chat-message": ChatMessagePlaygroundPreview,
+  "voice-pill": VoicePillPlaygroundPreview,
   "circular-text": CircularTextPlaygroundPreview,
   "count-up": CountUpPlaygroundPreview,
+  "curved-marquee": CurvedMarqueePlaygroundPreview,
+  "fold-text": FoldTextPlaygroundPreview,
+  "fuzzy-text": FuzzyTextPlaygroundPreview,
   "rotating-text": RotatingTextPlaygroundPreview,
   "split-text": SplitTextPlaygroundPreview,
+  "text-type": TextTypePlaygroundPreview,
   "alert": AlertPlaygroundPreview,
+  "avatar": AvatarPlaygroundPreview,
   "badge": BadgePlaygroundPreview,
+  "breadcrumb": BreadcrumbPlaygroundPreview,
   "button": ButtonPlaygroundPreview,
+  "calendar": CalendarPlaygroundPreview,
+  "card": CardPlaygroundPreview,
+  "checkbox": CheckboxPlaygroundPreview,
+  "collapsible": CollapsiblePlaygroundPreview,
+  "date-reel": DateReelPlaygroundPreview,
+  "depth-carousel": DepthCarouselPlaygroundPreview,
+  "drawer": DrawerPlaygroundPreview,
   "dropdown-menu": DropdownMenuPlaygroundPreview,
+  "fluid-menu": FluidMenuPlaygroundPreview,
+  "input-group": InputGroupPlaygroundPreview,
+  "marquee": MarqueePlaygroundPreview,
+  "password": PasswordPlaygroundPreview,
   "progress": ProgressPlaygroundPreview,
+  "rating": RatingPlaygroundPreview,
+  "resizable": ResizablePlaygroundPreview,
+  "sheet": SheetPlaygroundPreview,
+  "slider": SliderPlaygroundPreview,
   "spinner": SpinnerPlaygroundPreview,
+  "switch": SwitchPlaygroundPreview,
+  "text-area": TextAreaPlaygroundPreview,
+  "toast": ToastPlaygroundPreview,
   "toggle-chip": ToggleChipPlaygroundPreview,
+  "tooltip-group": TooltipGroupPlaygroundPreview,
+  "tooltip": TooltipPlaygroundPreview,
+  "typography": TypographyPlaygroundPreview,
+  "wavy-chips": WavyChipsPlaygroundPreview,
 };

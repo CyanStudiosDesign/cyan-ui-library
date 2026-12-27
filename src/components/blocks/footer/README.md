@@ -5,7 +5,7 @@ A reusable footer block with responsive accordion link groups, desktop columns, 
 ## Installation
 
 ```bash
-cyan add footer
+cyan ui footer
 ```
 
 Manual setup:

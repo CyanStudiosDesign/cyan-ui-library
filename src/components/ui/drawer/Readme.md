@@ -5,7 +5,7 @@ An overlay slide-out panel that can emerge from any edge of the viewport. Suppor
 ## Installation
 
 ```bash
-cyan add drawer
+cyan ui drawer
 ```
 
 Manual setup:

@@ -6,7 +6,7 @@ export const avatarMeta: ComponentMeta = {
   "category": "display",
   "description": "A circular profile picture holder that handles user photos. If a photo fails to load or is missing, it instantly displays clean text initials instead so your layout never looks broken.",
   "installation": {
-    "command": "cyan add avatar",
+    "command": "cyan ui avatar",
     "manual": [
       "Copy the avatar-profile component file into your local components/ui directory.",
       "Ensure the shared cn utility and global design tokens are available."
@@ -21,6 +21,47 @@ export const avatarMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { AvatarProfile } from \"@/components/ui/avatar\";",
     "exampleCode": "export default function AvatarDemo() {\n  return (\n    <div className=\"flex w-full justify-center\">\n      <AvatarProfile\n        imageUrl=\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80\"\n        imageAlt=\"User Profile\"\n        fallbackText=\"SP\"\n      />\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "boolean",
+        "name": "showImage",
+        "label": "Show Image",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "hoverWavy",
+        "label": "Hover Wavy",
+        "defaultValue": true
+      },
+      {
+        "type": "text",
+        "name": "fallbackText",
+        "label": "Fallback Text",
+        "defaultValue": "SP"
+      },
+      {
+        "type": "select",
+        "name": "size",
+        "label": "Size",
+        "defaultValue": "lg",
+        "options": [
+          ["sm", "Small"],
+          ["md", "Medium"],
+          ["lg", "Large"],
+          ["xl", "Extra Large"]
+        ]
+      }
+    ],
+    "code": (values, importCode) => {
+      const img =
+        values.showImage === "false"
+          ? ""
+          : `\n  imageUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"`;
+      return `${importCode}\n\n<AvatarProfile${img}\n  imageAlt="User Profile"\n  fallbackText="${values.fallbackText || "SP"}"\n  size="${values.size || "lg"}"\n/>`;
+    }
   },
   "examples": [
     {
@@ -53,6 +94,12 @@ export const avatarMeta: ComponentMeta = {
       "name": "fallbackText",
       "type": "string",
       "description": "The letters or symbol (usually 1 to 3 initials) to show inside the circle if the photo breaks or isn't uploaded."
+    },
+    {
+      "name": "hoverWavy",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enables a wavy spring scale animation on hover."
     },
     {
       "name": "className",

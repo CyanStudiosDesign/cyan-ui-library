@@ -2,6 +2,8 @@
 "use client";
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { GlassLayer } from "@/lib/liquid-glass/glass-layer";
+import { useReducedMotion, useWavyMotion } from "@/motion/wavy";
 
 export type CardSize = "sm" | "md" | "lg" | "xl";
 export type CardVariant = "default" | "bordered" | "ghost" | "glass";
@@ -115,6 +117,14 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hoverEffect?: CardHoverEffect;
   isPressable?: boolean;
   disabled?: boolean;
+  /** Enables optical liquid glass refraction and subtle pointer pull. */
+  fluid?: boolean;
+  material?: "clear" | "tinted";
+  tint?: number;
+  color?: string;
+  refraction?: number;
+  frost?: number;
+  reflection?: number;
 }
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
@@ -127,23 +137,95 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       hoverEffect = "none",
       isPressable = false,
       disabled = false,
+      fluid = false,
+      material = "clear",
+      tint = 0.35,
+      color,
+      refraction = 0.75,
+      frost = 0.35,
+      reflection = 0.55,
+      children,
+      style,
+      onPointerEnter,
+      onPointerLeave,
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
       ...props
     },
     ref,
   ) => {
+    const innerRef = React.useRef<HTMLDivElement>(null);
+    const reduced = useReducedMotion(fluid);
+    const motion = useWavyMotion(innerRef, {
+      enabled: false,
+      pull: false,
+    });
+
+    const setRefs = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        innerRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+
     return (
       <CardContext.Provider value={{ size, layout, disabled }}>
         <div
-          ref={ref}
+          ref={setRefs}
+          data-glass-host={fluid ? "" : undefined}
           aria-disabled={disabled ? true : undefined}
+          style={
+            fluid
+              ? {
+                  isolation: "isolate",
+                  ...(material === "tinted" && color
+                    ? { backgroundColor: color }
+                    : undefined),
+                  ...style,
+                }
+              : style
+          }
+          onPointerEnter={(e) => {
+            onPointerEnter?.(e);
+            if (fluid && !e.defaultPrevented) motion.enter(e);
+          }}
+          onPointerLeave={(e) => {
+            if (fluid) motion.leave();
+            onPointerLeave?.(e);
+          }}
+          onPointerDown={(e) => {
+            onPointerDown?.(e);
+            if (fluid && !e.defaultPrevented) motion.down(e);
+          }}
+          onPointerMove={(e) => {
+            if (fluid) motion.move(e);
+            onPointerMove?.(e);
+          }}
+          onPointerUp={(e) => {
+            if (fluid) motion.release(e);
+            onPointerUp?.(e);
+          }}
+          onPointerCancel={(e) => {
+            if (fluid) {
+              motion.leave();
+              motion.release(e);
+            }
+            onPointerCancel?.(e);
+          }}
           className={cn(
-            "overflow-hidden transition-all duration-200 flex font-sans",
+            "relative overflow-hidden transition-all duration-200 flex font-sans",
             layout === "horizontal"
               ? cn("flex-row items-center", paddingVariants[size].horizontalGap)
               : "flex-col",
             containerSizeVariants[size],
-            surfaceVariants[variant],
-            !disabled && hoverVariants[hoverEffect],
+            fluid
+              ? "bg-transparent border-white/15 text-fg shadow-md [transform:var(--wavy-transform,none)]"
+              : surfaceVariants[variant],
+            !disabled && !fluid && hoverVariants[hoverEffect],
             !disabled && hoverEffect === "glow" && hoverGlowVariants[size],
             !disabled &&
               isPressable &&
@@ -153,7 +235,25 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
             className,
           )}
           {...props}
-        />
+        >
+          {fluid && (
+            <GlassLayer
+              material={material}
+              tint={tint}
+              pull={false}
+              swell={false}
+              optics={{
+                refraction,
+                reflection,
+                cursorLight: true,
+                shadow: 0.35,
+              }}
+            />
+          )}
+          <div className={cn("relative z-10 flex w-full", layout === "horizontal" ? "flex-row items-center gap-inherit" : "flex-col")}>
+            {children}
+          </div>
+        </div>
       </CardContext.Provider>
     );
   },
@@ -211,10 +311,14 @@ const CardHeader = React.forwardRef<
   return (
     <div
       ref={ref}
+      data-slot="card-header"
       className={cn(
         layout === "horizontal"
-          ? "p-0 flex flex-col space-y-1"
-          : paddingVariants[size].header,
+          ? "p-0 grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 has-[[data-slot=card-action]]:grid-cols-[1fr_auto]"
+          : cn(
+              paddingVariants[size].header,
+              "grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 space-y-0 has-[[data-slot=card-action]]:grid-cols-[1fr_auto]",
+            ),
         "w-full",
         className,
       )}
@@ -313,10 +417,11 @@ const CardAction = React.forwardRef<
   return (
     <button
       ref={ref}
+      data-slot="card-action"
       disabled={isActuallyDisabled}
       className={cn(
-        "inline-flex items-center justify-center font-weight-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 focus-ring-visible",
-        "bg-primary border-primary text-primary-fg hover:bg-primary-hover hover:border-primary-hover",
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 focus-ring-visible",
+        "bg-canvas border-border text-fg hover:bg-subtle",
         actionSizeVariants[contextValue.size],
         className,
       )}

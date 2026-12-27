@@ -6,7 +6,7 @@ export const fieldLabelMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A simple text label for form inputs. It connects directly with inputs using native HTML attributes to help screen readers and ensure proper spacing across all your forms.",
   "installation": {
-    "command": "cyan add field-label",
+    "command": "cyan ui field-label",
     "manual": [
       "Copy the field-label component file directly into your local components/ui directory.",
       "Ensure your global theme definitions include the core text-fg system color variable mapping."

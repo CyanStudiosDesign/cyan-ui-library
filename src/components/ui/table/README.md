@@ -5,7 +5,7 @@ A semantic data table primitive with token-based styling, responsive overflow, c
 ## Installation
 
 ```bash
-cyan add table
+cyan ui table
 ```
 
 Manual setup:

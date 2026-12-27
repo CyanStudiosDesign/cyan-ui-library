@@ -28,20 +28,8 @@ export function CheckboxDisabledPreview() {
 // --- Variant 3: Standard Field Layout with Description ---
 export function CheckboxWithDescriptionPreview() {
   return (
-    <div className="max-w-md">
-      <div className="flex items-start gap-3">
-        <Checkbox id="with-desc" />
-        
-        <label 
-          htmlFor="with-desc" 
-          className="flex flex-col gap-1 cursor-pointer select-none"
-        >
-          <span className="text-base font-medium text-fg leading-none">Enable Notifications</span>
-          <span className="text-sm text-fg-muted font-normal">
-            Receive real-time push alerts regarding automated software updates and system infrastructure events.
-          </span>
-        </label>
-      </div>
+    <div className="flex items-center justify-center">
+      <Checkbox id="with-desc" label="Enable Notifications" defaultChecked />
     </div>
   );
 }

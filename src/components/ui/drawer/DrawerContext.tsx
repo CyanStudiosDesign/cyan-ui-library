@@ -12,6 +12,7 @@ interface DrawerContextType {
   currentOffset: number;
   setCurrentOffset: (offset: number) => void;
   side: DrawerSide;
+  wavy: boolean;
 }
 
 const DrawerContext = createContext<DrawerContextType | null>(null);
@@ -27,9 +28,10 @@ export function useDrawer() {
 interface DrawerProviderProps {
   children: React.ReactNode;
   side: DrawerSide;
+  wavy?: boolean;
 }
 
-export function DrawerProvider({ children, side }: DrawerProviderProps) {
+export function DrawerProvider({ children, side, wavy = true }: DrawerProviderProps) {
   const [open, setOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [currentOffset, setCurrentOffset] = useState(0);
@@ -44,6 +46,7 @@ export function DrawerProvider({ children, side }: DrawerProviderProps) {
         currentOffset,
         setCurrentOffset,
         side,
+        wavy,
       }}
     >
       {children}

@@ -6,7 +6,7 @@ export const sheetMeta: ComponentMeta = {
   "category": "feedback",
   "description": "An overlay slide-out content drawer that emerges from any edge of the viewport screen, built with compound blocks to house secondary workflows, filters, or contextual menu actions.",
   "installation": {
-    "command": "cyan add sheet",
+    "command": "cyan ui sheet",
     "manual": [
       "Copy the sheet component file directly into your local components/ui directory.",
       "Ensure your global template variables expose your default z-indices and backdrop opacity rules smoothly."
@@ -22,6 +22,37 @@ export const sheetMeta: ComponentMeta = {
   "usage": {
     "importCode": "import {\n  Sheet,\n  SheetTrigger,\n  SheetContent,\n  SheetHeader,\n  SheetTitle,\n  SheetDescription,\n  SheetFooter\n} from \"@/components/ui/sheet\";",
     "exampleCode": "import {\n  Sheet,\n  SheetTrigger,\n  SheetContent,\n  SheetHeader,\n  SheetTitle,\n  SheetDescription,\n} from \"@/components/ui/sheet\";\n\nexport default function SheetDemo() {\n  return (\n    <div className=\"w-full flex justify-center mx-auto\">\n      <Sheet side=\"right\">\n        <SheetTrigger className=\"flex gap-1 border border-primary/20 bg-primary/5 px-3 py-1.5 rounded-lg text-sm text-primary hover:bg-primary/10 transition-colors\">\n          <span>Open Configuration</span>\n        </SheetTrigger>\n        <SheetContent>\n          <SheetHeader>\n            <SheetTitle className=\"text-lg font-bold text-fg\">Filter Configuration</SheetTitle>\n            <SheetDescription className=\"text-xs text-fg-muted mt-1\">\n              Refine and scope the metrics workspace collection parameters currently displayed on your active layout cards.\n            </SheetDescription>\n          </SheetHeader>\n          <div className=\"space-y-3 pt-4\">\n            <div className=\"space-y-1\">\n              <label className=\"text-xs font-medium text-fg block\">Environment Scope</label>\n              <select className=\"w-full text-xs border border-border bg-canvas text-fg rounded-md p-2 outline-none\">\n                <option>Production Edge Clusters</option>\n                <option>Staging Core Sandboxes</option>\n              </select>\n            </div>\n          </div>\n        </SheetContent>\n      </Sheet>\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "side",
+        "label": "Side",
+        "defaultValue": "right",
+        "options": [
+          ["right", "Right"],
+          ["left", "Left"],
+          ["top", "Top"],
+          ["bottom", "Bottom"]
+        ]
+      },
+      {
+        "type": "boolean",
+        "name": "wavy",
+        "label": "Wavy",
+        "defaultValue": true
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.side && values.side !== "right" ? `side="${values.side}"` : "",
+        values.wavy === "false" ? "wavy={false}" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Sheet${props ? ` ${props}` : ""}>\n  <SheetTrigger>Open Sheet</SheetTrigger>\n  <SheetContent>\n    <SheetHeader>\n      <SheetTitle>Workspace Settings</SheetTitle>\n      <SheetDescription>Configure preferences.</SheetDescription>\n    </SheetHeader>\n  </SheetContent>\n</Sheet>`;
+    }
   },
   "composition": {
     "name": "Sheet",
@@ -89,6 +120,12 @@ export const sheetMeta: ComponentMeta = {
       "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
       "defaultValue": "\"right\"",
       "description": "Controls which screen viewport edge boundary line the slide-out box emerges from."
+    },
+    {
+      "name": "wavy",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enables a wavy spring overshoot curve when opening the sheet."
     },
     {
       "name": "children",

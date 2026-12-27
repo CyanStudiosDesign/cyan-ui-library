@@ -5,7 +5,7 @@ A star rating system available in two modes: an interactive full-star bar for su
 ## Installation
 
 ```bash
-cyan add rating
+cyan ui rating
 ```
 
 Manual setup:

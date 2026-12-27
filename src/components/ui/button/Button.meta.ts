@@ -64,7 +64,7 @@ export const buttonMeta: ComponentMeta = {
         type: "boolean",
         name: "wavy",
         label: "Wavy motion",
-        defaultValue: false,
+        defaultValue: true,
       },
       {
         type: "boolean",
@@ -94,81 +94,17 @@ export const buttonMeta: ComponentMeta = {
       id: "core-variants",
       title: "Core Style Variants",
       description:
-        "Bundled examples of common structural looks, including primary actions, bordered alternative selections, clean ghosts, and subtle secondary boxes.",
+        "Four core button variants all enabled with wavy hover, press, and pull spring physics.",
       demo: "CoreVariants",
       code: `import { Button } from "@/components/ui/button";
 
 export default function ButtonVariantsGroup() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      {/* 1. Primary - Main action on a page */}
       <Button wavy variant="primary">Primary Action</Button>
-
-      {/* 2. Outline - Secondary neutral action */}
       <Button wavy variant="outline">Outline Choice</Button>
-
-      {/* 3. Ghost - Low-emphasis background-free option */}
       <Button wavy variant="ghost">Ghost Option</Button>
-
-      {/* 4. Subtle - Soft background accent */}
       <Button wavy variant="subtle">Subtle Box</Button>
-    </div>
-  );
-}`,
-    },
-    {
-      id: "semantic-variants",
-      title: "Status & Link Choices",
-      description:
-        "A category covering system response buttons such as confirmation states, cautionary tones, info links, or destructive blocks.",
-      demo: "SemanticVariants",
-      code: `import { Button } from "@/components/ui/button";
-
-export default function ButtonSemanticGroup() {
-  return (
-    <div className="flex flex-wrap items-center gap-4">
-      {/* 1. Success - Confirm positive operations */}
-      <Button wavy variant="success">Approve Progress</Button>
-
-      {/* 2. Warning - Cautionary actions */}
-      <Button wavy variant="warning">Review Warnings</Button>
-
-      {/* 3. Info - Informational resources */}
-      <Button wavy variant="info">Learn Details</Button>
-
-      {/* 4. Danger - Irreversible destructive commands */}
-      <Button wavy variant="danger">Delete Account</Button>
-
-      {/* 5. Link - Minimal anchor style */}
-      <Button wavy variant="link">Read Terms</Button>
-    </div>
-  );
-}`,
-    },
-    {
-      id: "sizes-and-states",
-      title: "Sizing Options & Disabled View",
-      description:
-        "Bundled views displaying size proportions alongside a greyed-out deactivated layout.",
-      demo: "SizesAndStates",
-      code: `import { Button } from "@/components/ui/button";
-
-export default function ButtonSizesStatesGroup() {
-  return (
-    <div className="flex flex-col gap-6">
-      {/* Category 1: Standard Heights & Icon Blocks */}
-      <div className="flex flex-wrap items-center gap-4">
-        <Button wavy size="sm">Small (sm)</Button>
-        <Button wavy size="md">Medium (md)</Button>
-        <Button wavy size="lg">Large (lg)</Button>
-        <Button wavy size="icon" aria-label="Add project">＋</Button>
-      </div>
-
-      {/* Category 2: Turned Off / Deactivated state */}
-      <div className="flex flex-wrap items-center gap-4">
-        <Button wavy disabled variant="primary">Locked Main</Button>
-        <Button wavy disabled variant="outline">Locked Outline</Button>
-      </div>
     </div>
   );
 }`,

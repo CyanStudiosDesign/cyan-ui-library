@@ -2,9 +2,10 @@ import type { ComponentMeta } from "@/registry/types";
 
 export const glassButtonMeta: ComponentMeta = {
   "slug": "glass-button",
-  "title": "Glass Button",
+  "title": "Fluid Button",
   "category": "blocks",
   "isNew": true,
+  "gridSpan": "1x2",
   "description": "A refractive glass button with pointer lighting, a water-like spring, and proximity merging through WavyMergeGroup.",
   "installation": {
     "manual": [
@@ -12,15 +13,96 @@ export const glassButtonMeta: ComponentMeta = {
     ]
   },
   "usage": {
-    "importCode": "import { GlassButton } from \"@/components/blocks/glass-button\";",
-    "exampleCode": "<GlassButton>Save changes</GlassButton>"
+    "importCode": "import { FluidButton } from \"@/components/blocks/glass-button\";",
+    "exampleCode": `<div className="flex flex-wrap items-center gap-3">
+  <FluidButton material="clear">New Chat</FluidButton>
+  <FluidButton material="tinted" color="#e11d48">Read More</FluidButton>
+</div>`
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "text",
+        "name": "label",
+        "label": "Label",
+        "defaultValue": "Read More"
+      },
+      {
+        "type": "select",
+        "name": "material",
+        "label": "Material",
+        "defaultValue": "tinted",
+        "options": [
+          ["tinted", "Tinted"],
+          ["clear", "Clear"]
+        ]
+      },
+      {
+        "type": "color",
+        "name": "color",
+        "label": "Color",
+        "defaultValue": "#e11d48"
+      },
+      {
+        "type": "select",
+        "name": "size",
+        "label": "Size",
+        "defaultValue": "md",
+        "options": [
+          ["sm", "Small"],
+          ["md", "Medium"],
+          ["lg", "Large"],
+          ["xl", "Extra Large"]
+        ]
+      },
+      {
+        "type": "select",
+        "name": "interaction",
+        "label": "Interaction",
+        "defaultValue": "drag",
+        "options": [
+          ["drag", "Drag"],
+          ["follow", "Follow"],
+          ["static", "Static"]
+        ]
+      },
+      {
+        "type": "range",
+        "name": "tint",
+        "label": "Tint",
+        "defaultValue": 0.6,
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        `material="${values.material || "tinted"}"`,
+        values.color ? `color="${values.color}"` : "",
+        values.size && values.size !== "md" ? `size="${values.size}"` : "",
+        values.interaction && values.interaction !== "drag"
+          ? `interaction="${values.interaction}"`
+          : "",
+        values.material === "clear" && values.tint !== "0.6"
+          ? `tint={${values.tint}}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      return `${importCode}\n\n<FluidButton ${props}>\n  ${values.label || "Read More"}\n</FluidButton>`;
+    }
   },
   "examples": [
     {
       "id": "default",
       "title": "Default preview",
       "demo": "GlassButtonPreview",
-      "code": "<GlassButton>Save changes</GlassButton>"
+      "code": `<div className="flex flex-wrap items-center gap-3">
+  <FluidButton material="clear">New Chat</FluidButton>
+  <FluidButton material="tinted" color="#e11d48">Read More</FluidButton>
+</div>`
     },
     {
       "id": "variations",

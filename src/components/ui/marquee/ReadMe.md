@@ -5,7 +5,7 @@ An infinite looping scrolling ribbon component used to draw animated announcemen
 ## Installation
 
 ```bash
-cyan add marquee
+cyan ui marquee
 ```
 
 Manual setup:

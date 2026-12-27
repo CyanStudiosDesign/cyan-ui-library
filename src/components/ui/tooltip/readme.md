@@ -5,7 +5,7 @@ A small context information bubble that floats into view when a user hovers over
 ## Installation
 
 ```bash
-cyan add tooltip
+cyan ui tooltip
 ```
 
 Manual setup:

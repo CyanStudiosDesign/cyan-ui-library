@@ -1,4 +1,5 @@
 export {
+  DataTable,
   Table,
   TableBody,
   TableCaption,
@@ -8,6 +9,8 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  type DataTableColumn,
+  type DataTableProps,
   type TableBodyProps,
   type TableCaptionProps,
   type TableCellProps,

@@ -4,9 +4,10 @@ export const passwordMeta: ComponentMeta = {
   "slug": "password",
   "title": "Password Input",
   "category": "inputs",
+  "gridSpan": "2x2",
   "description": "A secure text input field equipped with a show/hide visibility toggle, color-coded password strength indicator bars, and a live validation checklist that updates as you type.",
   "installation": {
-    "command": "cyan add password",
+    "command": "cyan ui password",
     "manual": [
       "Copy the password component file directly into your local components/ui directory.",
       "Ensure lucide-react is installed in your setup to handle the visibility eye icons and checklist markers."
@@ -20,6 +21,57 @@ export const passwordMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { Password } from \"@/components/ui/password\";",
     "exampleCode": "export default function PasswordDemo() {\n  return (\n    <div className=\"w-full max-w-sm mx-auto\">\n      <div className=\"p-6 bg-surface border border-border rounded-xl shadow-sm\">\n        <span className=\"text-xs font-semibold text-fg-muted uppercase tracking-wider mb-3 block text-center\">\n          Create Account Credentials\n        </span>\n        <Password passwordLength={6} />\n      </div>\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "range",
+        "name": "passwordLength",
+        "label": "Min Length",
+        "defaultValue": 6,
+        "min": 4,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "type": "boolean",
+        "name": "requireLowercase",
+        "label": "Require Lowercase",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "requireUppercase",
+        "label": "Require Uppercase",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "requireNumber",
+        "label": "Require Number",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "requireSpecial",
+        "label": "Require Special",
+        "defaultValue": true
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.passwordLength !== "6"
+          ? `passwordLength={${values.passwordLength}}`
+          : "",
+        values.requireLowercase === "false" ? "requireLowercase={false}" : "",
+        values.requireUppercase === "false" ? "requireUppercase={false}" : "",
+        values.requireNumber === "false" ? "requireNumber={false}" : "",
+        values.requireSpecial === "false" ? "requireSpecial={false}" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Password${props ? ` ${props}` : ""} />`;
+    }
   },
   "examples": [
     {
@@ -49,7 +101,31 @@ export const passwordMeta: ComponentMeta = {
       "name": "passwordLength",
       "type": "number",
       "defaultValue": "6",
-      "description": "Sets the native HTML minLength validation attribute on the underlying text field input element."
+      "description": "Minimum required character length for password strength validation."
+    },
+    {
+      "name": "requireLowercase",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enforces at least one lowercase letter (a–z) in the validation checklist."
+    },
+    {
+      "name": "requireUppercase",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enforces at least one uppercase letter (A–Z) in the validation checklist."
+    },
+    {
+      "name": "requireNumber",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enforces at least one numeric digit (0–9) in the validation checklist."
+    },
+    {
+      "name": "requireSpecial",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enforces at least one special character in the validation checklist."
     }
   ]
 };

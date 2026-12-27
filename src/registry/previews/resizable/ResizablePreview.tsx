@@ -47,23 +47,36 @@ export function ResizableNestedPreview() {
   return (
     <div className="w-full mx-auto">
       <Resizable
-        className="h-112.5 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas"
+        defaultLeftWidth={32}
+        className="h-96 border border-border rounded-xl overflow-hidden shadow-sm bg-canvas"
         leftPanel={
-          <div className="h-full w-full flex items-center justify-center bg-surface text-xs font-mono text-fg-muted ">
-            Sidebar Hub
+          <div className="h-full w-full flex items-center justify-center bg-surface text-xs font-mono text-fg-muted">
+            Explorer
           </div>
         }
         rightPanel={
           <Resizable
             direction="vertical"
+            defaultLeftWidth={62}
             leftPanel={
-              <div className="w-full h-full flex items-center justify-center bg-subtle/20 text-xs font-mono text-fg-muted">
-                Code Workspace
-              </div>
+              <Resizable
+                direction="horizontal"
+                defaultLeftWidth={50}
+                leftPanel={
+                  <div className="w-full h-full flex items-center justify-center bg-subtle/20 text-xs font-mono text-fg-muted">
+                    Editor
+                  </div>
+                }
+                rightPanel={
+                  <div className="w-full h-full flex items-center justify-center bg-subtle/35 text-xs font-mono text-fg-muted">
+                    Preview
+                  </div>
+                }
+              />
             }
             rightPanel={
               <div className="w-full h-full flex items-center justify-center bg-subtle/50 text-xs font-mono text-fg-muted">
-                Terminal Output
+                Terminal
               </div>
             }
           />

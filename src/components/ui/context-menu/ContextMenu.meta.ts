@@ -6,7 +6,7 @@ export const contextMenuMeta: ComponentMeta = {
   "category": "layout",
   "description": "A custom right-click menu system that overrides the browser's default menu to show a floating box of actions right where your mouse cursor clicked.",
   "installation": {
-    "command": "cyan add context-menu",
+    "command": "cyan ui context-menu",
     "manual": [
       "Copy the context menu component files directly into your local components/ui directory.",
       "Ensure you have mapped your background and text state tokens cleanly inside your global tailwind layers setup."

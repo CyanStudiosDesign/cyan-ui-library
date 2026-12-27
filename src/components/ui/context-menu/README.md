@@ -5,7 +5,7 @@ A custom right-click menu system that overrides the browser's default menu to sh
 ## Installation
 
 ```bash
-cyan add context-menu
+cyan ui context-menu
 ```
 
 Manual setup:

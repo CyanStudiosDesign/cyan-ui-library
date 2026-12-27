@@ -5,7 +5,7 @@ A clean horizontal loading bar used to show completion status, loading states, o
 ## Installation
 
 ```bash
-cyan add progress
+cyan ui progress
 ```
 
 Manual setup:

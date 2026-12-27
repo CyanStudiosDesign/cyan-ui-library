@@ -6,7 +6,7 @@ export const progressMeta: ComponentMeta = {
   "category": "feedback",
   "description": "A clean horizontal loading bar used to show completion status, loading states, or file upload percentages visually.",
   "installation": {
-    "command": "cyan add progress",
+    "command": "cyan ui progress",
     "manual": [
       "Copy the progress component files directly into your local components/ui directory.",
       "Verify your canvas background and theme token mappings match your root stylesheet config setup."

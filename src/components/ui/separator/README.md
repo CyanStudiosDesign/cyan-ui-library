@@ -5,7 +5,7 @@ A minimalist layout divider line used to split content blocks in rows or separat
 ## Installation
 
 ```bash
-cyan add separator
+cyan ui separator
 ```
 
 Manual setup:

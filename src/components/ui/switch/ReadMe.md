@@ -5,7 +5,7 @@ A self-contained toggle button that flips between on and off selections with a s
 ## Installation
 
 ```bash
-cyan add switch
+cyan ui switch
 ```
 
 Manual setup:

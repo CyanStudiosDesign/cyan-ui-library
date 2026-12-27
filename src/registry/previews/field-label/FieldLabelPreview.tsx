@@ -6,13 +6,13 @@ import { FieldLabel } from "@/components/ui/field-label";
 export function FieldLabelDefaultPreview() {
   return (
     <div className="w-full max-w-xl justify-center flex mx-auto">
-      <div className="w-full max-w-sm space-y-1.5 p-4 bg-surface border border-border rounded-xl shadow-sm">
+      <div className="w-full max-w-sm space-y-1.5">
         <FieldLabel htmlFor="user-email">Email Address</FieldLabel>
         <input 
           id="user-email" 
           type="email" 
           placeholder="name@example.com"
-          className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-primary transition-colors"
+          className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-border-strong transition-colors"
         />
       </div>
     </div>
@@ -22,7 +22,7 @@ export function FieldLabelDefaultPreview() {
 // --- Add-on Section: Extra Combined Document Previews ---
 export function FieldLabelPairingsPreview() {
   return (
-    <div className="flex flex-col gap-6 w-full max-w-sm mx-auto p-4 bg-surface border border-border rounded-xl shadow-sm">
+    <div className="flex flex-col gap-6 w-full max-w-sm mx-auto">
       {/* Category 1: Standard Text Field Pairing */}
       <div className="flex flex-col gap-1.5">
         <FieldLabel htmlFor="user-name">Full Name</FieldLabel>
@@ -30,20 +30,20 @@ export function FieldLabelPairingsPreview() {
           id="user-name" 
           type="text" 
           placeholder="John Doe"
-          className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-primary transition-colors"
+          className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-border-strong transition-colors"
         />
       </div>
 
-      {/* Category 2: Styled Variant Overriding Default Colors */}
+      {/* Category 2: Password Field Pairing */}
       <div className="flex flex-col gap-1.5">
-        <FieldLabel htmlFor="user-token" className="text-primary font-bold">
+        <FieldLabel htmlFor="user-token">
           Security Access Token
         </FieldLabel>
         <input 
           id="user-token" 
           type="password" 
           placeholder="••••••••"
-          className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-primary transition-colors"
+          className="w-full border border-border bg-canvas rounded-md px-3 py-2 text-sm text-fg outline-none focus:border-border-strong transition-colors"
         />
       </div>
     </div>

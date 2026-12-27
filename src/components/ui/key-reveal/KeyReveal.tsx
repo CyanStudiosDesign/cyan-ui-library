@@ -1,6 +1,5 @@
 "use client";
 
-import { Tooltip } from "../tooltip";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { SplitText } from "../../text/split-text";
 import styles from "./KeyReveal.module.css";
@@ -180,65 +179,61 @@ function KeyRevealField({
       </span>
 
       <div className={styles.actions}>
-        <Tooltip tooltipText={reveal === "toggle" && revealed ? `Hide ${label}` : revealLabel}>
-          <button
-            type="button"
-            className={`${styles.button} ${styles.revealButton}`}
-            disabled={locked}
-            aria-controls={valueId}
-            aria-label={revealLabel}
-            aria-pressed={reveal === "toggle" ? revealed : undefined}
-            onClick={(event) => {
-              // Assistive technology can send an activation without a press/release pair.
-              if (reveal === "toggle" || event.detail === 0) {
-                if (revealed) mask();
-                else setRevealed(true);
-              }
-            }}
-            onPointerDown={(event) => {
-              if (reveal !== "hold" || event.button !== 0 || !event.isPrimary || activation.current) return;
-              event.currentTarget.setPointerCapture(event.pointerId);
-              activation.current = { pointerId: event.pointerId };
-              setRevealed(true);
-            }}
-            onPointerUp={(event) => releasePointer(event.pointerId)}
-            onPointerCancel={(event) => releasePointer(event.pointerId)}
-            onLostPointerCapture={(event) => releasePointer(event.pointerId)}
-            onKeyDown={(event) => {
-              if (reveal !== "hold" || (event.key !== " " && event.key !== "Enter")) return;
-              event.preventDefault();
-              if (event.repeat || activation.current) return;
-              activation.current = { key: event.key };
-              setRevealed(true);
-            }}
-            onKeyUp={(event) => {
-              if (reveal !== "hold" || (event.key !== " " && event.key !== "Enter")) return;
-              event.preventDefault();
-              const current = activation.current;
-              if (current && "key" in current && current.key === event.key) mask();
-            }}
-            onBlur={reveal === "hold" ? mask : undefined}
-          >
-            <span className={styles.eyeIcons}>
-              <Icon name="eye" />
-              <Icon name="hidden" />
-            </span>
-          </button>
-        </Tooltip>
+        <button
+          type="button"
+          className={`${styles.button} ${styles.revealButton}`}
+          disabled={locked}
+          aria-controls={valueId}
+          aria-label={revealLabel}
+          aria-pressed={reveal === "toggle" ? revealed : undefined}
+          onClick={(event) => {
+            // Assistive technology can send an activation without a press/release pair.
+            if (reveal === "toggle" || event.detail === 0) {
+              if (revealed) mask();
+              else setRevealed(true);
+            }
+          }}
+          onPointerDown={(event) => {
+            if (reveal !== "hold" || event.button !== 0 || !event.isPrimary || activation.current) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            activation.current = { pointerId: event.pointerId };
+            setRevealed(true);
+          }}
+          onPointerUp={(event) => releasePointer(event.pointerId)}
+          onPointerCancel={(event) => releasePointer(event.pointerId)}
+          onLostPointerCapture={(event) => releasePointer(event.pointerId)}
+          onKeyDown={(event) => {
+            if (reveal !== "hold" || (event.key !== " " && event.key !== "Enter")) return;
+            event.preventDefault();
+            if (event.repeat || activation.current) return;
+            activation.current = { key: event.key };
+            setRevealed(true);
+          }}
+          onKeyUp={(event) => {
+            if (reveal !== "hold" || (event.key !== " " && event.key !== "Enter")) return;
+            event.preventDefault();
+            const current = activation.current;
+            if (current && "key" in current && current.key === event.key) mask();
+          }}
+          onBlur={reveal === "hold" ? mask : undefined}
+        >
+          <span className={styles.eyeIcons}>
+            <Icon name="eye" />
+            <Icon name="hidden" />
+          </span>
+        </button>
 
         {copyable && (
-          <Tooltip tooltipText={feedback?.state === "copied" ? "Copied" : feedback?.state === "failed" ? "Copy failed" : `Copy ${label}`}>
-            <button
-              type="button"
-              className={styles.button}
-              data-copy={feedback?.state}
-              disabled={locked}
-              aria-label={`Copy ${label}`}
-              onClick={copyValue}
-            >
-              <Icon name={feedback?.state === "copied" ? "check" : feedback?.state === "failed" ? "error" : "copy"} />
-            </button>
-          </Tooltip>
+          <button
+            type="button"
+            className={styles.button}
+            data-copy={feedback?.state}
+            disabled={locked}
+            aria-label={`Copy ${label}`}
+            onClick={copyValue}
+          >
+            <Icon name={feedback?.state === "copied" ? "check" : feedback?.state === "failed" ? "error" : "copy"} />
+          </button>
         )}
       </div>
 
@@ -256,7 +251,7 @@ function visibleCount(amount: number, max: number) {
 }
 
 const iconPaths = {
-  key: "M16 10a4 4 0 1 0-3.8-5.2 4 4 0 0 0 .2 2.8L5 15v4h4v-3h3v-3l2.2-2.2A4 4 0 0 0 16 10Zm1-4h.01",
+  key: "M7 15a4 4 0 1 1 3.87-5H21v3h-2v2h-3v-2h-5.13A4 4 0 0 1 7 15Z",
   eye: "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   hidden: "m3 3 18 18M10 6.2c.6-.1 1.3-.2 2-.2 6.5 0 10 6 10 6a16 16 0 0 1-3 3.2M6.4 7.6C3.6 9.3 2 12 2 12s3.5 6 10 6c1.5 0 2.9-.3 4.1-.9",
   copy: "M8 8h11v12H8zM5 16H4V4h11v1",

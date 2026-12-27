@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function SkeletonDefaultPreview() {
   return (
     <div className="w-full max-w-sm mx-auto">
-      <div className="p-4 bg-surface border border-border rounded-xl shadow-sm space-y-4">
+      <div className="p-4 space-y-4">
         <div className="flex items-center gap-3">
           {/* Circular Media Loading Placeholder */}
           <Skeleton className="h-10 w-10 rounded-full shrink-0" />
@@ -66,9 +66,8 @@ export function SkeletonListPreview() {
 // --- Add-on Section: Extra Combined Document Previews ---
 export function SkeletonVariantsPreview() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-xl mx-auto">
-      {/* 1. Profile Post Wireframe Placeholder Layout */}
-      <div className="p-4 bg-surface border border-border rounded-xl space-y-3 shadow-sm">
+    <div className="w-full max-w-sm mx-auto">
+      <div className="p-4 bg-subtle/40 rounded-xl space-y-3">
         <div className="flex items-center gap-3">
           <Skeleton className="h-9 w-9 rounded-full shrink-0" />
           <div className="space-y-1 flex-1">
@@ -80,12 +79,6 @@ export function SkeletonVariantsPreview() {
           <Skeleton className="h-3 w-full" />
           <Skeleton className="h-3 w-5/6" />
         </div>
-      </div>
-
-      {/* 2. Simplified Standalone Block Shape Placeholder Layout */}
-      <div className="p-4 bg-surface border border-border rounded-xl flex flex-col gap-3 shadow-sm">
-        <Skeleton className="h-24 w-full rounded-lg" />
-        <Skeleton className="h-4 w-1/2" />
       </div>
     </div>
   );

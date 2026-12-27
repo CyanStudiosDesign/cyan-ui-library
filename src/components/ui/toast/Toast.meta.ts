@@ -6,7 +6,7 @@ export const toastMeta: ComponentMeta = {
   "category": "feedback",
   "description": "A temporary notification popup block used to float global feedback status messages near the edge of the window frame, with optional action controls and stacked overlay states.",
   "installation": {
-    "command": "cyan add toast",
+    "command": "cyan ui toast",
     "manual": [
       "Copy the toast presentation and visibility control files directly into your local components/ui/toast directory.",
       "Ensure your global design system variables define elevated overlay shadows, semantic z-index layers, and inverted text colors properly."
@@ -20,7 +20,61 @@ export const toastMeta: ComponentMeta = {
   },
   "usage": {
     "importCode": "import { Toast, ToastVisibility } from \"@/components/ui/toast\";",
-    "exampleCode": "import { ToastVisibility } from \"@/components/ui/toast\";\n\nexport default function ToastDemo() {\n  return (\n    <div className=\"w-full flex justify-center mx-auto\">\n      <ToastVisibility />\n    </div>\n  );\n}"
+    "exampleCode": "import { ToastVisibility } from \"@/components/ui/toast\";\n\nexport default function ToastDemo() {\n  return (\n    <div className=\"w-full flex justify-center mx-auto\">\n      <ToastVisibility position=\"bottom-right\" duration={4000} />\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "position",
+        "label": "Position",
+        "defaultValue": "bottom-right",
+        "options": [
+          ["top-left", "Top Left"],
+          ["top-center", "Top Center"],
+          ["top-right", "Top Right"],
+          ["bottom-left", "Bottom Left"],
+          ["bottom-center", "Bottom Center"],
+          ["bottom-right", "Bottom Right"]
+        ]
+      },
+      {
+        "type": "range",
+        "name": "duration",
+        "label": "Timer (ms, 0=off)",
+        "defaultValue": 4000,
+        "min": 0,
+        "max": 8000,
+        "step": 1000
+      },
+      {
+        "type": "boolean",
+        "name": "dismissible",
+        "label": "Close Button",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "showProgress",
+        "label": "Progress Bar",
+        "defaultValue": true
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.position && values.position !== "bottom-right"
+          ? `position="${values.position}"`
+          : "",
+        values.duration && values.duration !== "4000"
+          ? `duration={${values.duration === "0" ? "null" : values.duration}}`
+          : "",
+        values.dismissible === "false" ? "dismissible={false}" : "",
+        values.showProgress === "false" ? "showProgress={false}" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<ToastVisibility${props ? ` ${props}` : ""} />`;
+    }
   },
   "examples": [
     {
@@ -39,6 +93,30 @@ export const toastMeta: ComponentMeta = {
     }
   ],
   "props": [
+    {
+      "name": "position",
+      "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+      "defaultValue": "\"bottom-right\"",
+      "description": "Screen corner or center edge where the toast stack appears."
+    },
+    {
+      "name": "duration",
+      "type": "number | null",
+      "defaultValue": "4000",
+      "description": "Auto-dismiss timer in milliseconds. Set to null or 0 to disable auto-dismiss."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Renders an optional close button on the toast."
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows an animated timer progress bar along the bottom edge of the toast."
+    },
     {
       "name": "swipeToDismiss",
       "type": "boolean",

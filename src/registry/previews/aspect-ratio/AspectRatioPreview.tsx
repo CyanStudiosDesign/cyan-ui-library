@@ -2,22 +2,60 @@
 
 import * as React from "react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { FluidButton } from "@/components/blocks/glass-button";
+import { playSound } from "@/lib/sound-engine";
 
 const LANDSCAPE_IMAGE = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=60";
 const AVATAR_IMAGE = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=60";
 const NATURE_IMAGE = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFKIVw6RGCv5Tq5yRoVVDjqk8jGLC53hcC7g&s";
 const VIDEO_EMBED = "https://www.youtube.com/embed/dQw4w9WgXcQ";
 
+const RATIOS = [
+  { id: "16:9", label: "16:9", ratio: 16 / 9 },
+  { id: "4:3", label: "4:3", ratio: 4 / 3 },
+  { id: "1:1", label: "1:1", ratio: 1 },
+] as const;
+
 export function AspectRatioDefaultPreview() {
+  const [selected, setSelected] = React.useState<(typeof RATIOS)[number]>(
+    RATIOS[0],
+  );
+
   return (
-    <div className="w-full max-w-xl overflow-hidden rounded-xl border border-border bg-card">
-      <AspectRatio ratio={16 / 9}>
-        <img 
-          src={LANDSCAPE_IMAGE} 
-          alt="Landscape" 
-          className="h-full w-full object-cover" 
-        />
-      </AspectRatio>
+    <div className="flex w-full max-w-md flex-col items-center gap-4">
+      <div className="w-full max-w-[260px] overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+        <AspectRatio
+          ratio={selected.ratio}
+          className="transition-[aspect-ratio] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        >
+          <img
+            src={LANDSCAPE_IMAGE}
+            alt="Landscape"
+            className="h-full w-full object-cover"
+          />
+        </AspectRatio>
+      </div>
+
+      <div className="flex items-center gap-2">
+        {RATIOS.map((item) => {
+          const active = item.id === selected.id;
+          return (
+            <FluidButton
+              key={item.id}
+              size="sm"
+              material={active ? "tinted" : "clear"}
+              color={active ? "#ffffff" : undefined}
+              className={active ? "!text-black" : undefined}
+              onClick={() => {
+                setSelected(item);
+                playSound("tick", { volume: 0.45 });
+              }}
+            >
+              {item.label}
+            </FluidButton>
+          );
+        })}
+      </div>
     </div>
   );
 }

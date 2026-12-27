@@ -141,7 +141,7 @@ export default function RootLayout({
 Install the theme toggle when you want a ready-made control:
 
 ```bash
-cyan add theme-toggle
+cyan ui theme-toggle
 ```
 
 Any component that reads the theme context with `useTheme()` must be a Client

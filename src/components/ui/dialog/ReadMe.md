@@ -6,7 +6,7 @@ rendering, focus management, and keyboard dismissal.
 ## Installation
 
 ```bash
-cyan add dialog
+cyan ui dialog
 ```
 
 Use `DialogTitle` to give every dialog an accessible name. Add

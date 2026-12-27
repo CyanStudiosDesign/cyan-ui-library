@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { ChevronRight, Search, X } from "lucide-react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 
 export type SearchCommandItem = {
@@ -66,6 +67,25 @@ export function SearchCommand({
   overlayClassName,
 }: SearchCommandProps) {
   const [open, setOpen] = useState(false);
+  const [rendered, setRendered] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      let frame2 = 0;
+      const frame1 = requestAnimationFrame(() => {
+        frame2 = requestAnimationFrame(() => setVisible(true));
+      });
+      return () => {
+        cancelAnimationFrame(frame1);
+        cancelAnimationFrame(frame2);
+      };
+    }
+    setVisible(false);
+    const timer = window.setTimeout(() => setRendered(false), 120);
+    return () => window.clearTimeout(timer);
+  }, [open]);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -131,15 +151,26 @@ export function SearchCommand({
   }, [shortcut]);
 
   useEffect(() => {
+    if (!open || !rendered) return;
+
+    const focusFrame = window.requestAnimationFrame(() => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    });
+
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+    };
+  }, [open, rendered]);
+
+  useEffect(() => {
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
     const triggerButton = triggerRef.current;
     document.body.style.overflow = "hidden";
-    const focusFrame = window.requestAnimationFrame(() => inputRef.current?.focus());
 
     return () => {
-      window.cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previousOverflow;
       triggerButton?.focus({ preventScroll: true });
     };
@@ -208,21 +239,30 @@ export function SearchCommand({
         )}
       </button>
 
-      {open ? (
-        <div
-          className={cn(
-            "fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-3 pt-[12dvh] backdrop-blur-sm sm:px-6 sm:pt-[16dvh]",
-            overlayClassName,
-          )}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) close();
-          }}
-        >
+      {rendered && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              className={cn(
+                "fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-3 pt-[12dvh] backdrop-blur-sm transition-opacity sm:px-6 sm:pt-[16dvh]",
+                visible ? "opacity-100 duration-150 ease-out" : "opacity-0 duration-100 ease-in",
+                overlayClassName,
+              )}
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) close();
+              }}
+            >
           <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label={triggerLabel}
+            style={{
+              transform: visible ? "translateY(0) scale(1)" : "translateY(-8px) scale(0.94)",
+              opacity: visible ? 1 : 0,
+              transition: visible
+                ? "transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease-out"
+                : "transform 100ms ease-in, opacity 90ms ease-in",
+            }}
             onKeyDown={(event) => {
               if (event.key === "Escape" && !event.defaultPrevented) {
                 event.preventDefault();
@@ -242,14 +282,15 @@ export function SearchCommand({
               }
             }}
             className={cn(
-              "w-full max-w-2xl overflow-hidden rounded-[calc(var(--radius)+0.5rem)] border border-border bg-surface p-2 shadow-2xl shadow-black/40 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-[.98] duration-150",
+              "w-full max-w-2xl overflow-hidden rounded-[calc(var(--radius)+0.5rem)] border border-border bg-surface shadow-2xl shadow-black/40 will-change-transform",
               panelClassName,
             )}
           >
-            <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
+            <div className="flex h-14 items-center gap-3 border-b border-border px-4">
               <Search aria-hidden="true" className="size-5 shrink-0 text-fg-muted" />
               <input
                 ref={inputRef}
+                autoFocus
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -284,7 +325,7 @@ export function SearchCommand({
               id={listId}
               role="listbox"
               aria-label="Search results"
-              className="max-h-[min(23rem,58dvh)] overflow-y-auto overscroll-contain rounded-radius border border-border bg-canvas p-2 sm:p-3"
+              className="max-h-[min(23rem,58dvh)] overflow-y-auto overscroll-contain bg-surface p-2 sm:p-3"
             >
               {filteredItems.length ? (
                 groupedItems.map(([group, groupItems]) => (
@@ -348,14 +389,16 @@ export function SearchCommand({
               )}
             </div>
 
-            <div className="hidden items-center gap-4 px-3 pt-3 pb-1 text-xs text-fg-muted sm:flex">
+            <div className="hidden items-center gap-4 border-t border-border bg-surface px-4 py-2.5 text-xs text-fg-muted sm:flex">
               <span><kbd className="rounded-sm bg-subtle px-1.5 py-0.5">↑ ↓</kbd> Navigate</span>
               <span><kbd className="rounded-sm bg-subtle px-1.5 py-0.5">↵</kbd> Open</span>
               <span className="ml-auto">{showJumps ? "Quick links" : `${results.length} results`}</span>
             </div>
           </div>
-        </div>
-      ) : null}
+        </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

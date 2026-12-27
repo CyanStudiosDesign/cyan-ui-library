@@ -5,7 +5,7 @@ An overlay menu list that pops down from a button click. It handles complex layo
 ## Installation
 
 ```bash
-cyan add dropdown-menu
+cyan ui dropdown-menu
 ```
 
 Manual setup:

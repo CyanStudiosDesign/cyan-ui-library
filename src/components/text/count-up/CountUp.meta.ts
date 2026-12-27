@@ -17,7 +17,7 @@ export const countUpMeta: ComponentMeta = {
   description:
     "Animate numeric values for stats, metrics, and compact data highlights.",
   installation: {
-    command: "cyan add count-up",
+    command: "cyan ui count-up",
   },
   dependencies: {
     packages: ["clsx", "tailwind-merge"],

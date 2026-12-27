@@ -5,7 +5,7 @@ const defaultExampleCode = `<CircularText
   trigger="in-view"
   transition={{ duration: 6 }}
   viewport={{ once: true, amount: 0.6 }}
-  radius={120}
+  radius={92}
   className="text-fg"
 />`;
 
@@ -16,7 +16,7 @@ export const circularTextMeta: ComponentMeta = {
   description:
     "Rotating text on a circular path for expressive badges and visual accents.",
   installation: {
-    command: "cyan add circular-text",
+    command: "cyan ui circular-text",
   },
   dependencies: {
     packages: ["clsx", "tailwind-merge"],
@@ -37,7 +37,7 @@ export const circularTextMeta: ComponentMeta = {
         type: "range",
         name: "radius",
         label: "Radius (px)",
-        defaultValue: 120,
+        defaultValue: 92,
         min: 48,
         max: 160,
         step: 4,

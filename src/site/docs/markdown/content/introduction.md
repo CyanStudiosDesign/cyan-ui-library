@@ -28,7 +28,7 @@ your product.
 You choose a component from the docs, then run a command such as:
 
 ```bash
-cyan add button
+cyan ui button
 ```
 
 The CLI copies the component source into your configured folder, adds shared

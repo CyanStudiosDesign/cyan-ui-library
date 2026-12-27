@@ -5,7 +5,7 @@ A customizable text input component that supports floating structural icons, dyn
 ## Installation
 
 ```bash
-cyan add input-group
+cyan ui input-group
 ```
 
 Manual setup:

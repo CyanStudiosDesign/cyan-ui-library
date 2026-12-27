@@ -6,7 +6,7 @@ export const fieldMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A composable form field system that provides consistent structure for labels, descriptions, content regions and validation messages while maintaining accessibility relationships.",
   "installation": {
-    "command": "cyan add field",
+    "command": "cyan ui field",
     "manual": [
       "Copy the Field component files into your components/field directory.",
       "Import the Field primitives from the package index file.",

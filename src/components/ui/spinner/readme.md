@@ -5,7 +5,7 @@ An animated loading indicator built with crisp vector SVGs. It supports text lab
 ## Installation
 
 ```bash
-cyan add spinner
+cyan ui spinner
 ```
 
 Manual setup:

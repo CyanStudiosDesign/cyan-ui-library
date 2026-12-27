@@ -6,7 +6,7 @@ export const marqueeMeta: ComponentMeta = {
   "category": "layout",
   "description": "An infinite looping scrolling ribbon component used to draw animated announcement text banners, brand logo walls, or product tickers across the page window smoothly.",
   "installation": {
-    "command": "cyan add marquee",
+    "command": "cyan ui marquee",
     "manual": [
       "Copy the marquee component file directly into your local components/ui directory.",
       "Ensure you have mapped your background and surface text design variables cleanly within your global style sheet setup."
@@ -14,22 +14,64 @@ export const marqueeMeta: ComponentMeta = {
   },
   "usage": {
     "importCode": "import { Marquee } from \"@/components/ui/marquee\";",
-    "exampleCode": "import { Marquee } from \"@/components/ui/marquee\";\n\nexport default function MarqueeDemo() {\n  return (\n    <Marquee speed={1.5} gap={48} className=\"bg-surface border-y border-border py-6\">\n      <span className=\"text-xl font-bold uppercase tracking-wider text-fg\">Infinite Scrolling Strip</span>\n    </Marquee>\n  );\n}"
+    "exampleCode": "import { Marquee } from \"@/components/ui/marquee\";\n\nexport default function MarqueeDemo() {\n  return (\n    <Marquee speed={1.5} gap={48} className=\"bg-surface border-y border-border py-3\">\n      <span className=\"text-lg font-semibold uppercase tracking-wider text-fg\">Infinite Scrolling Strip</span>\n    </Marquee>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "range",
+        "name": "speed",
+        "label": "Speed",
+        "defaultValue": 1.5,
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5
+      },
+      {
+        "type": "range",
+        "name": "gap",
+        "label": "Gap (px)",
+        "defaultValue": 48,
+        "min": 16,
+        "max": 96,
+        "step": 8
+      },
+      {
+        "type": "select",
+        "name": "direction",
+        "label": "Direction",
+        "defaultValue": "left",
+        "options": [
+          ["left", "Left"],
+          ["right", "Right"]
+        ]
+      },
+      {
+        "type": "boolean",
+        "name": "pauseOnHover",
+        "label": "Pause on Hover",
+        "defaultValue": false
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.speed && values.speed !== "1.5" ? `speed={${values.speed}}` : "speed={1.5}",
+        values.gap && values.gap !== "48" ? `gap={${values.gap}}` : "gap={48}",
+        values.direction === "right" ? 'direction="right"' : "",
+        values.pauseOnHover === "true" ? "pauseOnHover" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Marquee ${props} className="border-y border-border bg-surface py-3">\n  <span className="text-lg font-semibold uppercase tracking-wider text-fg">\n    Infinite Scrolling Strip\n  </span>\n</Marquee>`;
+    }
   },
   "examples": [
     {
       "id": "marquee-arrangements",
-      "title": "Motion Layout Configurations",
-      "description": "Bundled layouts displaying flat horizontal scrolling ribbons alongside angled scroll-reactive display choices.",
+      "title": "Scrolling Ribbon",
+      "description": "Continuous horizontal scrolling ribbon with configurable speed, gap, direction, and hover pause.",
       "demo": "MarqueeVariantsPreview",
-      "code": "import { Marquee } from \"@/components/ui/marquee\";\n\nexport default function MarqueeVariantsGroup() {\n  return (\n    <div className=\"flex flex-col gap-10 w-full overflow-hidden\">\n      {/* Category 1: Flat Horizontal Loop Moving Left */}\n      <div className=\"flex flex-col gap-2\">\n        <span className=\"text-xs font-semibold text-fg-muted\">Standard Flat Ribbon</span>\n        <Marquee speed={1.5} gap={48} className=\"bg-surface border-y border-border py-4\">\n          <span className=\"text-lg font-bold uppercase tracking-wider text-fg\">Continuous Scrolling Stream</span>\n          <span className=\"text-lg text-primary\">✦</span>\n        </Marquee>\n      </div>\n\n      {/* Category 2: Slanted Ribbon that Reverses Direction on Page Scroll */}\n      <div className=\"flex flex-col gap-2 py-6\">\n        <span className=\"text-xs font-semibold text-fg-muted\">Slanted Scroll-Reactive Ribbon</span>\n        <Marquee\n          reverseOnScroll\n          angle={-3}\n          speed={2.5}\n          pauseOnHover\n          gap={60}\n          className=\"bg-primary text-primary-fg py-4 font-semibold shadow-md\"\n        >\n          <span className=\"text-xl uppercase tracking-widest\">Interactive Motion Track</span>\n          <span className=\"text-xl\">⚡</span>\n        </Marquee>\n      </div>\n    </div>\n  );\n}"
-    },
-    {
-      "id": "marquee-directions",
-      "title": "Flow Alignment Directions",
-      "description": "Examples covering opposite streaming alignment directions in one clustered block.",
-      "demo": "MarqueeDirectionsPreview",
-      "code": "import { Marquee } from \"@/components/ui/marquee\";\n\nexport default function MarqueeDirectionsGroup() {\n  return (\n    <div className=\"flex flex-col gap-4 w-full\">\n      {/* Category 1: Leftward Streaming Path */}\n      <Marquee direction=\"left\" speed={1.2} gap={40} className=\"bg-surface py-2 border-b border-border\">\n        <span className=\"text-sm font-medium text-fg-muted\">Streaming Towards Left Side</span>\n      </Marquee>\n\n      {/* Category 2: Rightward Streaming Path */}\n      <Marquee direction=\"right\" speed={1.2} gap={40} className=\"bg-surface py-2 border-b border-border\">\n        <span className=\"text-sm font-medium text-fg-muted\">Streaming Towards Right Side</span>\n      </Marquee>\n    </div>\n  );\n}"
+      "code": "import { Marquee } from \"@/components/ui/marquee\";\n\nexport default function MarqueeDemo() {\n  return (\n    <Marquee speed={1.5} gap={48} className=\"bg-surface border-y border-border\">\n      <span className=\"text-xl font-bold uppercase tracking-wider text-fg\">Infinite Scrolling Strip</span>\n    </Marquee>\n  );\n}"
     }
   ],
   "props": [

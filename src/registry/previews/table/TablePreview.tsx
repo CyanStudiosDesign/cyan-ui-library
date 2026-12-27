@@ -3,12 +3,11 @@
 import { useState } from "react";
 import Badge from "@/components/ui/badge";
 import {
+  DataTable,
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableContainer,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -64,39 +63,23 @@ const teams = [
 
 export function TableDefaultPreview() {
   return (
-    <TableContainer className="max-w-2xl">
-      <Table>
-        <TableCaption>A list of recent invoices.</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Invoice</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Method</TableHead>
-            <TableHead className="text-right">Amount</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {invoices.map((invoice) => (
-            <TableRow key={invoice.id}>
-              <TableCell className="font-medium">{invoice.id}</TableCell>
-              <TableCell>
-                <StatusBadge status={invoice.status} />
-              </TableCell>
-              <TableCell className="text-fg-muted">{invoice.method}</TableCell>
-              <TableCell className="text-right font-medium">
-                {invoice.amount}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-        <TableFooter>
-          <TableRow>
-            <TableCell colSpan={3}>Total</TableCell>
-            <TableCell className="text-right">$1,200.00</TableCell>
-          </TableRow>
-        </TableFooter>
-      </Table>
-    </TableContainer>
+    <div className="w-full max-w-2xl mx-auto">
+      <DataTable
+        data={invoices}
+        pageSize={3}
+        columns={[
+          { key: "id", header: "Invoice", sortable: true },
+          {
+            key: "status",
+            header: "Status",
+            sortable: true,
+            render: (val: unknown) => <StatusBadge status={String(val)} />,
+          },
+          { key: "method", header: "Method", sortable: true },
+          { key: "amount", header: "Amount", align: "right", sortable: true },
+        ]}
+      />
+    </div>
   );
 }
 

@@ -5,7 +5,7 @@ A multiline text input component that automatically expands its height to fit th
 ## Installation
 
 ```bash
-cyan add text-area
+cyan ui text-area
 ```
 
 Manual setup:

@@ -65,10 +65,13 @@ export interface CompositionNode {
   children?: CompositionNode[];
 }
 
+export type ComponentGridSpan = "1x1" | "1x2" | "1x3" | "2x1" | "2x2";
+
 export interface ComponentDoc {
   slug: string;
   title: string;
   isNew?: boolean;
+  gridSpan?: ComponentGridSpan;
   description: string;
   installation: {
     command?: string;
@@ -91,7 +94,9 @@ export type MetaCategory =
   | "layout"
   | "display"
   | "text"
-  | "animate";
+  | "animate"
+  | "effect"
+  | "charts";
 
 export interface ComponentMetaExample {
   id: string;
@@ -107,6 +112,7 @@ export interface ComponentMeta {
   title: string;
   category: MetaCategory;
   isNew?: boolean;
+  gridSpan?: ComponentGridSpan;
   description: string;
   installation?: {
     command?: string;

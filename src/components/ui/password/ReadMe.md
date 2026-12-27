@@ -5,7 +5,7 @@ A secure text input field equipped with a show/hide visibility toggle, color-cod
 ## Installation
 
 ```bash
-cyan add password
+cyan ui password
 ```
 
 Manual setup:
@@ -42,7 +42,11 @@ export default function PasswordDemo() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `passwordLength` | `number` | `6` | Sets the native HTML minLength validation attribute on the underlying text field input element. |
+| `passwordLength` | `number` | `6` | Minimum required character length for password strength validation. |
+| `requireLowercase` | `boolean` | `true` | Enforces at least one lowercase letter (`a–z`) in the validation checklist. |
+| `requireUppercase` | `boolean` | `true` | Enforces at least one uppercase letter (`A–Z`) in the validation checklist. |
+| `requireNumber` | `boolean` | `true` | Enforces at least one numeric digit (`0–9`) in the validation checklist. |
+| `requireSpecial` | `boolean` | `true` | Enforces at least one special character in the validation checklist. |
 
 ## Accessibility
 

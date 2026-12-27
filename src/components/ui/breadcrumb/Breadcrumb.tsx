@@ -1,13 +1,116 @@
+"use client";
+
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 import { cn } from "@/lib/cn";
+import {
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export type BreadcrumbItemEntry = {
+  label: React.ReactNode;
+  href?: string;
+};
+
+export type BreadcrumbSeparatorType = "chevron" | "slash" | "dot" | "arrow";
+
+export interface BreadcrumbProps extends React.ComponentPropsWithoutRef<"nav"> {
+  items?: BreadcrumbItemEntry[];
+  maxItems?: number;
+  separator?: BreadcrumbSeparatorType | React.ReactNode;
+}
+
+function renderSeparatorNode(separator?: BreadcrumbSeparatorType | React.ReactNode) {
+  if (separator === "slash") return "/";
+  if (separator === "dot") return "•";
+  if (separator === "arrow") return "→";
+  if (separator === "chevron" || separator === undefined) return <ChevronRight />;
+  return separator;
+}
 
 // --- Main Breadcrumb Wrapper ---
-const Breadcrumb = React.forwardRef<
-  HTMLElement,
-  React.ComponentPropsWithoutRef<"nav">
->(({ ...props }, ref) => <nav ref={ref} aria-label="breadcrumb" {...props} />);
+const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
+  ({ items, maxItems = 3, separator = "chevron", children, ...props }, ref) => {
+    if (items && items.length > 0) {
+      const shouldCollapse = items.length > maxItems && maxItems >= 2;
+      const firstItem = items[0];
+      const collapsedItems = shouldCollapse
+        ? items.slice(1, items.length - (maxItems - 1))
+        : [];
+      const trailingItems = shouldCollapse
+        ? items.slice(items.length - (maxItems - 1))
+        : items.slice(1);
+      const sepNode = renderSeparatorNode(separator);
+
+      return (
+        <nav ref={ref} aria-label="breadcrumb" {...props}>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              {items.length === 1 ? (
+                <BreadcrumbPage>{firstItem.label}</BreadcrumbPage>
+              ) : (
+                <BreadcrumbLink href={firstItem.href ?? "#"}>
+                  {firstItem.label}
+                </BreadcrumbLink>
+              )}
+            </BreadcrumbItem>
+
+            {collapsedItems.length > 0 && (
+              <>
+                <BreadcrumbSeparator>{sepNode}</BreadcrumbSeparator>
+                <BreadcrumbItem>
+                  <Dropdown glass={false}>
+                    <DropdownTrigger
+                      aria-label="Toggle collapsed breadcrumb items"
+                      className="flex h-6 w-6 items-center justify-center rounded-radius border-none bg-transparent p-0 text-fg-muted shadow-none hover:bg-subtle hover:text-fg focus-ring-visible"
+                    >
+                      <BreadcrumbEllipsis className="h-6 w-6" />
+                    </DropdownTrigger>
+                    <DropdownContent className="min-w-36">
+                      {collapsedItems.map((collapsed, idx) => (
+                        <DropdownItem key={idx} href={collapsed.href ?? "#"}>
+                          {collapsed.label}
+                        </DropdownItem>
+                      ))}
+                    </DropdownContent>
+                  </Dropdown>
+                </BreadcrumbItem>
+              </>
+            )}
+
+            {trailingItems.map((item, index) => {
+              const isLast = index === trailingItems.length - 1;
+              return (
+                <React.Fragment key={index}>
+                  <BreadcrumbSeparator>{sepNode}</BreadcrumbSeparator>
+                  <BreadcrumbItem>
+                    {isLast ? (
+                      <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                    ) : (
+                      <BreadcrumbLink href={item.href ?? "#"}>
+                        {item.label}
+                      </BreadcrumbLink>
+                    )}
+                  </BreadcrumbItem>
+                </React.Fragment>
+              );
+            })}
+          </BreadcrumbList>
+        </nav>
+      );
+    }
+
+    return (
+      <nav ref={ref} aria-label="breadcrumb" {...props}>
+        {children}
+      </nav>
+    );
+  },
+);
 Breadcrumb.displayName = "Breadcrumb";
 
 // --- Breadcrumb List (Ordered List) ---
@@ -50,7 +153,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
       <Comp
         ref={ref}
         className={cn(
-          "rounded-radius text-link transition-colors hover:text-link-hover focus-ring-visible",
+          "rounded-radius text-fg-muted transition-colors hover:text-fg focus-ring-visible",
           className,
         )}
         {...props}
@@ -70,7 +173,7 @@ const BreadcrumbPage = React.forwardRef<
     role="link"
     aria-disabled="true"
     aria-current="page"
-    className={cn("font-medium text-fg", className)}
+    className={cn("font-normal text-fg", className)}
     {...props}
   />
 ));

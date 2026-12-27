@@ -5,7 +5,7 @@ A clean vertical scroll container used to present densely packed text rows or li
 ## Installation
 
 ```bash
-cyan add scroll-area
+cyan ui scroll-area
 ```
 
 Manual setup:

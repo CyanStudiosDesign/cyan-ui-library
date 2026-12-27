@@ -91,14 +91,12 @@ export function TooltipActionsPreview() {
 export function TooltipVariantsPreview() {
   return (
     <div className="flex items-center gap-4 p-4 bg-surface border border-border rounded-xl shadow-sm w-fit mx-auto">
-      {/* Category 1: Tooltip Popover Oriented Above */}
       <Tooltip tooltipText="Bookmark Item" position="top">
         <button className="p-2 border border-border bg-canvas rounded-md text-fg hover:bg-subtle transition-colors">
           <Heart className="w-4 h-4" />
         </button>
       </Tooltip>
 
-      {/* Category 2: Tooltip Popover Oriented Below */}
       <Tooltip tooltipText="Share Resource" position="bottom">
         <button className="p-2 border border-border bg-canvas rounded-md text-fg hover:bg-subtle transition-colors">
           <Share className="w-4 h-4" />

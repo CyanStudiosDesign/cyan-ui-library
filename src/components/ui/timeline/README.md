@@ -5,7 +5,7 @@ A clean vertical tracking layout used to show chronological milestone points, lo
 ## Installation
 
 ```bash
-cyan add timeline
+cyan ui timeline
 ```
 
 Manual setup:

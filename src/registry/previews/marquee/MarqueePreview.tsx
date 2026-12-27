@@ -8,7 +8,7 @@ export function MarqueeDefaultPreview() {
       <Marquee
         speed={1.5}
         gap={48}
-        className="border-y border-border bg-surface py-6"
+        className="border-y border-border bg-surface"
       >
         <span className="text-xl font-bold tracking-wider text-fg uppercase">
           Infinite Scrolling Strip

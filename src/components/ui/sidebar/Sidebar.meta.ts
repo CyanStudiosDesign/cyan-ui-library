@@ -4,9 +4,10 @@ export const sidebarMeta: ComponentMeta = {
   "slug": "sidebar",
   "title": "Sidebar Navigation",
   "category": "navigation",
+  "gridSpan": "2x2",
   "description": "A full presentational sidebar layout column built for application dashboards. It supports expandable sub-menu links and a global collapse toggle to switch smoothly into icon-only mode.",
   "installation": {
-    "command": "cyan add sidebar",
+    "command": "cyan ui sidebar",
     "manual": [
       "Copy the presentation sidebar component file directly into your components/ui directory.",
       "Ensure your dashboard layout depends on a valid companion context provider to supply sidebar layout status metrics safely."

@@ -61,11 +61,15 @@
   }
 
   .track[data-squish="true"]:enabled:active {
-    scale: 0.98 0.9;
+    scale: 0.99 0.97;
   }
 
-  .track[data-squish="true"]:enabled:active .thumb {
-    scale: var(--switch-stretch) 0.86;
+  .track[data-dragging="true"] .thumbPosition {
+    transition: none;
+  }
+
+  .track[data-dragging="true"] .thumb {
+    transition: background-color var(--switch-color-duration), scale 70ms ease-out;
   }
 }
 

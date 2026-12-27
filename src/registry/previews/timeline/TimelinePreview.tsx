@@ -83,19 +83,13 @@ export function TimelineEducationPreview() {
 // --- Add-on Section: Extra Combined Document Previews ---
 export function TimelineVariantsPreview() {
   return (
-    <div className="w-full max-w-md mx-auto p-4 bg-surface border border-border rounded-xl shadow-sm">
-      {/* Category 1: Standard Track Feed Status */}
+    <div className="w-full max-w-md mx-auto py-2">
       <Timeline>
-        <TimelineItem
-          title="Internship Onboarding"
-          date="January 2025"
-          description="Joined the engineering group and initialized local sandbox terminal systems."
-        />
-        <TimelineItem
-          title="Component Delivery"
-          date="February 2025"
-          description="Designed and deployed modular compound layout collections into production repositories."
-        />
+        <TimelineItem date="Jan 2024" title="Seed Funding" status="completed" />
+        <TimelineItem date="Mar 2024" title="Product MVP" status="completed" />
+        <TimelineItem date="May 2024" title="First Client" status="active" />
+        <TimelineItem date="Jul 2024" title="Series A" status="upcoming" />
+        <TimelineItem date="Sep 2024" title="Global Expansion" status="upcoming" />
       </Timeline>
     </div>
   );

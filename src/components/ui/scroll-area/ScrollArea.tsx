@@ -32,7 +32,7 @@ export default function ScrollArea({
       )}
     >
       {title && (
-        <h2 className="px-1.5 pb-2 pt-1 text-xs font-semibold tracking-wider text-fg-muted uppercase">
+        <h2 className="mb-2 px-1.5 pb-1 pt-1 text-xs font-semibold tracking-wider text-fg-muted uppercase">
           {title}
         </h2>
       )}

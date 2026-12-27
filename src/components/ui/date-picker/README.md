@@ -5,7 +5,7 @@ A shadcn-inspired date picker that wraps the Cyan UI Calendar with a token-style
 ## Installation
 
 ```bash
-cyan add date-picker
+cyan ui date-picker
 ```
 
 Manual setup:

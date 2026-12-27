@@ -2,14 +2,36 @@
 /* eslint-disable no-restricted-imports */
 import type { ComponentDoc, ComponentMeta } from "@/registry/types";
 import { counterMeta } from "@/components/animate/counter/Counter.meta";
+import { codeBlockMeta } from "@/components/blocks/code-block/CodeBlock.meta";
+import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.meta";
 import { footerMeta } from "@/components/blocks/footer/Footer.meta";
 import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
+import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
+import { storyCardsMeta } from "@/components/blocks/story-cards/StoryCards.meta";
 import { terminalCodeMeta } from "@/components/blocks/terminal-code/TerminalCode.meta";
 import { terminalPlayMeta } from "@/components/blocks/terminal-play/TerminalPlay.meta";
+import { funnelChartMeta } from "@/components/charts/funnel-chart/FunnelChart.meta";
+import { heatmapChartMeta } from "@/components/charts/heatmap-chart/HeatmapChart.meta";
+import { iosAreaChartMeta } from "@/components/charts/ios-area-chart/IosAreaChart.meta";
+import { iosBarChartMeta } from "@/components/charts/ios-bar-chart/IosBarChart.meta";
+import { lineChartMeta } from "@/components/charts/line-chart/LineChart.meta";
+import { radarChartMeta } from "@/components/charts/radar-chart/RadarChart.meta";
+import { radialChartMeta } from "@/components/charts/radial-chart/RadialChart.meta";
+import { revenueChartMeta } from "@/components/charts/revenue-chart/RevenueChart.meta";
+import { sankeyChartMeta } from "@/components/charts/sankey-chart/SankeyChart.meta";
+import { scatterChartMeta } from "@/components/charts/scatter-chart/ScatterChart.meta";
+import { likeButtonMeta } from "@/components/effect/like-button/LikeButton.meta";
+import { chatComposerMeta } from "@/components/kit/chat-composer/ChatComposer.meta";
+import { chatMessageMeta } from "@/components/kit/chat-message/ChatMessage.meta";
+import { voicePillMeta } from "@/components/kit/voice-pill/VoicePill.meta";
 import { circularTextMeta } from "@/components/text/circular-text/CircularText.meta";
 import { countUpMeta } from "@/components/text/count-up/CountUp.meta";
+import { curvedMarqueeMeta } from "@/components/text/curved-marquee/CurvedMarquee.meta";
+import { foldTextMeta } from "@/components/text/fold-text/FoldText.meta";
+import { fuzzyTextMeta } from "@/components/text/fuzzy-text/FuzzyText.meta";
 import { rotatingTextMeta } from "@/components/text/rotating-text/RotatingText.meta";
 import { splitTextMeta } from "@/components/text/split-text/SplitText.meta";
+import { textTypeMeta } from "@/components/text/text-type/TextType.meta";
 import { accordionMeta } from "@/components/ui/accordion/Accordion.meta";
 import { actionButtonMeta } from "@/components/ui/action-button/ActionButton.meta";
 import { alertMeta } from "@/components/ui/alert/Alert.meta";
@@ -22,17 +44,19 @@ import { buttonMeta } from "@/components/ui/button/Button.meta";
 import { calendarMeta } from "@/components/ui/calendar/Calendar.meta";
 import { cardMeta } from "@/components/ui/card/Card.meta";
 import { carouselMeta } from "@/components/ui/carousel/Carousel.meta";
-import { chartMeta } from "@/components/ui/chart/Chart.meta";
 import { checkboxMeta } from "@/components/ui/checkbox/Checkbox.meta";
 import { collapsibleMeta } from "@/components/ui/collapsible/Collapsible.meta";
 import { commandMenuMeta } from "@/components/ui/command-menu/CommandMenu.meta";
 import { contextMenuMeta } from "@/components/ui/context-menu/ContextMenu.meta";
 import { datePickerMeta } from "@/components/ui/date-picker/DatePicker.meta";
+import { dateReelMeta } from "@/components/ui/date-reel/DateReel.meta";
+import { depthCarouselMeta } from "@/components/ui/depth-carousel/DepthCarousel.meta";
 import { dialogMeta } from "@/components/ui/dialog/Dialog.meta";
 import { drawerMeta } from "@/components/ui/drawer/Drawer.meta";
 import { dropdownMenuMeta } from "@/components/ui/dropdown-menu/DropdownMenu.meta";
 import { fieldLabelMeta } from "@/components/ui/field-label/FieldLabel.meta";
 import { fieldMeta } from "@/components/ui/field/Field.meta";
+import { fluidMenuMeta } from "@/components/ui/fluid-menu/FluidMenu.meta";
 import { inputGroupMeta } from "@/components/ui/input-group/InputGroup.meta";
 import { inputLabelMeta } from "@/components/ui/input-label/InputLabel.meta";
 import { inputNumberMeta } from "@/components/ui/input-number/InputNumber.meta";
@@ -64,10 +88,12 @@ import { themeToggleMeta } from "@/components/ui/theme-toggle/ThemeToggle.meta";
 import { timelineMeta } from "@/components/ui/timeline/Timeline.meta";
 import { toastMeta } from "@/components/ui/toast/Toast.meta";
 import { toggleChipMeta } from "@/components/ui/toggle-chip/ToggleChip.meta";
+import { tooltipGroupMeta } from "@/components/ui/tooltip-group/TooltipGroup.meta";
 import { tooltipMeta } from "@/components/ui/tooltip/Tooltip.meta";
 import { treeViewMeta } from "@/components/ui/tree-view/TreeView.meta";
 import { typographyMeta } from "@/components/ui/typography/Typography.meta";
 import { uploadMeta } from "@/components/ui/upload/Upload.meta";
+import { wavyChipsMeta } from "@/components/ui/wavy-chips/WavyChips.meta";
 import { wavyNavbarMeta } from "@/components/ui/wavy-navbar/WavyNavbar.meta";
 
 function toComponentDoc(meta: ComponentMeta): ComponentDoc {
@@ -75,6 +101,7 @@ function toComponentDoc(meta: ComponentMeta): ComponentDoc {
     slug: meta.slug,
     title: meta.title,
     isNew: meta.isNew,
+    gridSpan: meta.gridSpan,
     description: meta.description,
     installation: meta.installation ?? {},
     usage: meta.usage,
@@ -89,14 +116,36 @@ function toComponentDoc(meta: ComponentMeta): ComponentDoc {
 
 export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(counterMeta),
+  toComponentDoc(codeBlockMeta),
+  toComponentDoc(commandTabsMeta),
   toComponentDoc(footerMeta),
   toComponentDoc(glassButtonMeta),
+  toComponentDoc(pickerMeta),
+  toComponentDoc(storyCardsMeta),
   toComponentDoc(terminalCodeMeta),
   toComponentDoc(terminalPlayMeta),
+  toComponentDoc(funnelChartMeta),
+  toComponentDoc(heatmapChartMeta),
+  toComponentDoc(iosAreaChartMeta),
+  toComponentDoc(iosBarChartMeta),
+  toComponentDoc(lineChartMeta),
+  toComponentDoc(radarChartMeta),
+  toComponentDoc(radialChartMeta),
+  toComponentDoc(revenueChartMeta),
+  toComponentDoc(sankeyChartMeta),
+  toComponentDoc(scatterChartMeta),
+  toComponentDoc(likeButtonMeta),
+  toComponentDoc(chatComposerMeta),
+  toComponentDoc(chatMessageMeta),
+  toComponentDoc(voicePillMeta),
   toComponentDoc(circularTextMeta),
   toComponentDoc(countUpMeta),
+  toComponentDoc(curvedMarqueeMeta),
+  toComponentDoc(foldTextMeta),
+  toComponentDoc(fuzzyTextMeta),
   toComponentDoc(rotatingTextMeta),
   toComponentDoc(splitTextMeta),
+  toComponentDoc(textTypeMeta),
   toComponentDoc(accordionMeta),
   toComponentDoc(actionButtonMeta),
   toComponentDoc(alertMeta),
@@ -109,17 +158,19 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(calendarMeta),
   toComponentDoc(cardMeta),
   toComponentDoc(carouselMeta),
-  toComponentDoc(chartMeta),
   toComponentDoc(checkboxMeta),
   toComponentDoc(collapsibleMeta),
   toComponentDoc(commandMenuMeta),
   toComponentDoc(contextMenuMeta),
   toComponentDoc(datePickerMeta),
+  toComponentDoc(dateReelMeta),
+  toComponentDoc(depthCarouselMeta),
   toComponentDoc(dialogMeta),
   toComponentDoc(drawerMeta),
   toComponentDoc(dropdownMenuMeta),
   toComponentDoc(fieldLabelMeta),
   toComponentDoc(fieldMeta),
+  toComponentDoc(fluidMenuMeta),
   toComponentDoc(inputGroupMeta),
   toComponentDoc(inputLabelMeta),
   toComponentDoc(inputNumberMeta),
@@ -151,9 +202,11 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(timelineMeta),
   toComponentDoc(toastMeta),
   toComponentDoc(toggleChipMeta),
+  toComponentDoc(tooltipGroupMeta),
   toComponentDoc(tooltipMeta),
   toComponentDoc(treeViewMeta),
   toComponentDoc(typographyMeta),
   toComponentDoc(uploadMeta),
+  toComponentDoc(wavyChipsMeta),
   toComponentDoc(wavyNavbarMeta),
 ];

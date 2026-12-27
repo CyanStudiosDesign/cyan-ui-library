@@ -6,7 +6,7 @@ export const separatorMeta: ComponentMeta = {
   "category": "layout",
   "description": "A minimalist layout divider line used to split content blocks in rows or separate inline links side-by-side inside headers or menus.",
   "installation": {
-    "command": "cyan add separator",
+    "command": "cyan ui separator",
     "manual": [
       "Copy the separator component file directly into your local components/ui directory.",
       "Verify that your global theme variables expose the default bg-border color utility token."

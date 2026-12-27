@@ -31,7 +31,7 @@ Or install the CLI once and use the shorter command:
 
 ```bash
 npm install -g cyan-ui-library@latest
-cyan add button
+cyan ui button
 ```
 
 Both styles use the same CLI. Use `npx` for one-off usage and `cyan` if you work
@@ -44,7 +44,7 @@ Most projects only need this flow:
 ```bash
 cyan init
 cyan list ui
-cyan add button
+cyan ui button
 ```
 
 Initialize once, list what is available, then add only the components you need.
@@ -113,21 +113,21 @@ Use the public names shown by the list command when installing components.
 Add one component:
 
 ```bash
-cyan add accordion
+cyan ui accordion
 ```
 
 Add a larger group:
 
 ```bash
-cyan add ui
-cyan add blocks
-cyan add providers
+cyan ui ui
+cyan ui blocks
+cyan ui providers
 ```
 
 Add the full registry only when you truly need most of it:
 
 ```bash
-cyan add all
+cyan ui all
 ```
 
 Individual installs are easier to review and keep your project smaller.
@@ -140,7 +140,7 @@ already present, it is skipped.
 To replace it intentionally:
 
 ```bash
-cyan add accordion --force
+cyan ui accordion --force
 ```
 
 Use this carefully. Copied components may have local product changes, and
@@ -162,7 +162,7 @@ If your team manages dependencies separately, copy files without installing
 packages:
 
 ```bash
-cyan add button --no-install
+cyan ui button --no-install
 ```
 
 Components that use the shared `cn()` helper also need:
@@ -192,7 +192,7 @@ tree-view       -> accordion
 So if you run:
 
 ```bash
-cyan add tree-view
+cyan ui tree-view
 ```
 
 the Accordion source needed by Tree View is copied too.
@@ -204,9 +204,9 @@ cyan --help
 cyan --version
 cyan init
 cyan list ui
-cyan add button
-cyan add button --no-install
-cyan add button --force
+cyan ui button
+cyan ui button --no-install
+cyan ui button --force
 ```
 
 Equivalent `npx` form:

@@ -5,6 +5,7 @@ export const keyRevealMeta: ComponentMeta = {
   "title": "Key Reveal",
   "category": "display",
   "isNew": true,
+  "gridSpan": "1x2",
   "description": "Reveal or copy a masked value. Only the hidden characters animate, and each character keeps its place.",
   "installation": {
     "manual": [

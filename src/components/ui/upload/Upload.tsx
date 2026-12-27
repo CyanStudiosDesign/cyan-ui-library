@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 
+import { Transition } from "@/lib/animate";
 import { cn } from "@/lib/cn";
 
 export type UploadStatus =
@@ -73,7 +74,7 @@ function UploadItem({
     ),
     processing: <FileText className="h-6 w-6" />,
     success: <Check className="h-6 w-6" />,
-    error: <AlertCircle className="h-6 w-6 text-red-500" />,
+    error: <AlertCircle className="h-6 w-6 text-danger" />,
   }[file.status];
 
   const subtitle = {
@@ -87,35 +88,39 @@ function UploadItem({
   return (
     <div
       className={cn(
-        "flex items-center gap-4 rounded-2xl border bg-background p-4",
+        "flex items-center gap-4 rounded-2xl border bg-background p-4 transition-colors duration-500 ease-out",
         file.status === "error"
-          ? "border-destructive"
+          ? "border-danger"
           : "border-border"
       )}
     >
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-muted">
-        {icon}
+        <Transition key={file.status} show type="fade" duration={320} initialState>
+          {icon}
+        </Transition>
       </div>
 
-      <div className="flex-1">
-        <p className="font-medium">{file.name}</p>
-        <p
-          className={cn(
-            "text-sm text-muted-foreground",
-            file.status === "error" && "text-destructive"
-          )}
-        >
-          {subtitle}
-        </p>
+      <div className="flex-1 min-w-0">
+        <p className="font-medium truncate">{file.name}</p>
+        <Transition key={`${file.status}-sub`} show type="fade" duration={320} initialState>
+          <p
+            className={cn(
+              "text-sm text-fg-muted transition-colors duration-300",
+              file.status === "error" && "text-danger"
+            )}
+          >
+            {subtitle}
+          </p>
+        </Transition>
       </div>
 
-      {file.status === "error" && (
-        <button onClick={() => onRetry?.(file.id)}>
+      <Transition show={file.status === "error"} type="fade" duration={260} unmountOnExit>
+        <button type="button" onClick={() => onRetry?.(file.id)} className="text-fg-muted hover:text-fg transition-colors">
           <RotateCcw className="h-5 w-5" />
         </button>
-      )}
+      </Transition>
 
-      <button onClick={() => onRemove?.(file.id)}>
+      <button type="button" onClick={() => onRemove?.(file.id)} className="text-fg-muted hover:text-fg transition-colors">
         <X className="h-5 w-5" />
       </button>
     </div>

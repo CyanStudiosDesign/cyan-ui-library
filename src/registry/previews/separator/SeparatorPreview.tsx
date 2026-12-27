@@ -4,25 +4,22 @@ import { Separator } from "@/components/ui/separator";
 
 export function SeparatorDefaultPreview() {
   return (
-    <div className="w-full max-w-sm mx-auto">
-      <div className="flex flex-col gap-3 p-4 bg-surface border border-border rounded-xl shadow-sm">
-        <div className="space-y-1">
-          <h4 className="text-sm font-medium text-fg">Cyan Core Pipeline</h4>
+    <div className="w-full max-w-sm mx-auto flex flex-col gap-4">
+      <div className="space-y-1">
+        <h4 className="text-sm font-medium text-fg">Cyan UI</h4>
+        <p className="text-xs text-fg-muted">
+          Tactile components for modern interfaces.
+        </p>
+      </div>
 
-          <p className="text-xs text-fg-muted">
-            An open-source interface rendering kit designed for developers.
-          </p>
-        </div>
+      <Separator variant="horizontal" />
 
-        <Separator variant="horizontal" />
-
-        <div className="flex h-5 px-4 justify-evenly items-center gap-4 text-xs font-mono text-fg-subtle">
-          <span>Docs</span>
-          <Separator variant="vertical" />
-          <span>Source Logs</span>
-          <Separator variant="vertical" />
-          <span>Sandbox</span>
-        </div>
+      <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] h-4 items-center text-center text-xs text-fg-muted">
+        <span>Docs</span>
+        <Separator variant="vertical" />
+        <span>Blocks</span>
+        <Separator variant="vertical" />
+        <span>CLI</span>
       </div>
     </div>
   );

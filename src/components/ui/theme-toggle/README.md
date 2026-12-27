@@ -5,7 +5,7 @@ A simple toggle button that switches your application appearance back and forth 
 ## Installation
 
 ```bash
-cyan add theme-toggle
+cyan ui theme-toggle
 ```
 
 Manual setup:

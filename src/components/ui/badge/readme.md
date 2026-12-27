@@ -5,7 +5,7 @@ A small, compact label used to highlight statuses, tag items into categories, or
 ## Installation
 
 ```bash
-cyan add badge
+cyan ui badge
 ```
 
 Manual setup:

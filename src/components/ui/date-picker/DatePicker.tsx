@@ -136,7 +136,7 @@ export function DatePicker({
     >
       <div
         className={cn(
-          "flex h-10 w-full items-center rounded-radius border border-border bg-canvas shadow-sm transition-colors focus-within:border-border-strong hover:bg-subtle",
+          "flex h-10 w-full items-center rounded-radius border border-border bg-canvas shadow-[2px_4px_12px_rgba(0,0,0,0.08)] transition-colors focus-within:border-border-strong hover:bg-subtle",
           disabled && "border-border-disabled bg-disabled text-fg-subtle",
           triggerClassName
         )}
@@ -183,7 +183,7 @@ export function DatePicker({
           role="dialog"
           aria-label="Choose date"
           className={cn(
-            "absolute top-full z-[var(--z-popover)] mt-2 w-72 rounded-radius border border-border bg-surface p-1 shadow-lg",
+            "absolute top-full z-[var(--z-popover)] mt-2 w-72 rounded-radius border border-border bg-surface p-1 shadow-[2px_4px_12px_rgba(0,0,0,0.08)]",
             align === "center" && "left-1/2 -translate-x-1/2",
             align === "end" && "right-0",
             align === "start" && "left-0"

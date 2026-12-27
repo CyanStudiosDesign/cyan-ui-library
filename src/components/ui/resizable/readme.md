@@ -5,7 +5,7 @@ A layout splitter component that divides space into adjustable side-by-side or s
 ## Installation
 
 ```bash
-cyan add resizable
+cyan ui resizable
 ```
 
 Manual setup:

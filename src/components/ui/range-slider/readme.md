@@ -5,7 +5,7 @@ An interactive track slider supporting single values or double-ended range bound
 ## Installation
 
 ```bash
-cyan add range-slider
+cyan ui range-slider
 ```
 
 Manual setup:

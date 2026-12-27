@@ -6,7 +6,7 @@ export const searchCommandMeta: ComponentMeta = {
   "category": "navigation",
   "description": "A reusable keyboard-first search dialog with grouped results, instant filtering, and accessible arrow-key navigation.",
   "installation": {
-    "command": "cyan add search-command",
+    "command": "cyan ui search-command",
     "manual": [
       "Copy SearchCommand.tsx into your components/ui/search-command directory.",
       "Pass your searchable records and handle selection with navigation or an application action."

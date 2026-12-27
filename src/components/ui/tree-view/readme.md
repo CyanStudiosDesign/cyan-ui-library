@@ -5,7 +5,7 @@ A structural navigation layout list used to map out deeply nested folder arrange
 ## Installation
 
 ```bash
-cyan add tree-view
+cyan ui tree-view
 ```
 
 Manual setup:

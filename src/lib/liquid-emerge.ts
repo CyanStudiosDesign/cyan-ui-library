@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useFeelTempo, type FeelTempo } from "./feel";
 
 type Options = {
   open: boolean;
@@ -9,6 +10,12 @@ type Options = {
   effect?: boolean;
   duration?: number;
   gap?: number;
+  /** Progress (0..1) at which the surface starts fading in (default 0). */
+  fadeFrom?: number;
+  /** Adds a light damped wavy bounce near the end of the emerge (default false). */
+  wavyBounce?: boolean;
+  /** Optional tempo override ("default" | "quick" | "reduced"). */
+  tempo?: FeelTempo;
 };
 
 const NECK_FROM = 0.22; // progress at which the neck starts to stretch
@@ -28,7 +35,12 @@ export function useLiquidEmerge({
   effect = true,
   duration = 460,
   gap = 10,
+  fadeFrom = 0,
+  wavyBounce = false,
+  tempo,
 }: Options) {
+  const { multiplier } = useFeelTempo(tempo);
+  const effectiveDuration = Math.round(duration * multiplier);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const neckRef = useRef<HTMLDivElement>(null);
@@ -53,17 +65,25 @@ export function useLiquidEmerge({
       const cross = vertical ? w : h;
       const hostCross = vertical ? W : H;
 
-      const eased = swell(p);
+      const baseEased = swell(p);
+      const jiggle =
+        wavyBounce && open && p > 0.55 && p < 1
+          ? Math.sin((p - 0.55) * Math.PI * 4.5) * Math.pow(Math.max(0, 1 - p), 0.7)
+          : 0;
+      const eased = baseEased;
       // Centred surfaces bud from a point; aligned ones swell from the trigger's width.
-      const depthScale = lerp(align === "center" ? 0.4 : 0.3, 1, eased);
-      const crossScale = lerp(
-        align === "center" ? 0.4 : Math.min(1, hostCross / cross),
-        1,
-        eased
-      );
+      const depthScale =
+        lerp(align === "center" ? 0.4 : 0.3, 1, eased) + jiggle * 0.06;
+      const crossScale =
+        lerp(
+          align === "center" ? 0.4 : Math.min(1, hostCross / cross),
+          1,
+          eased
+        ) -
+        jiggle * 0.045;
       const sx = vertical ? crossScale : depthScale;
       const sy = vertical ? depthScale : crossScale;
-      const near = lerp(-8, gap, eased); // trigger edge to surface edge
+      const near = lerp(-8, gap, eased) + jiggle * 5; // trigger edge to surface edge
 
       // u points away from the trigger, v runs along its edge.
       const edge = sign < 0 ? 0 : vertical ? H : W;
@@ -80,9 +100,20 @@ export function useLiquidEmerge({
       surface.style.transform = `translate(${cx - w / 2}px, ${
         cy - h / 2
       }px) scale(${sx}, ${sy})`;
-      surface.style.opacity = p < 0.2 ? String(p * 5) : "";
+      if (fadeFrom > 0) {
+        const fadeEnd = Math.min(1, fadeFrom + 0.45);
+        surface.style.opacity =
+          p <= fadeFrom
+            ? "0"
+            : p < fadeEnd
+              ? String((p - fadeFrom) / (fadeEnd - fadeFrom))
+              : "";
+      } else {
+        surface.style.opacity = p < 0.2 ? String(p * 5) : "";
+      }
       surface.style.visibility = p > 0 ? "visible" : "hidden";
-      content.style.opacity = p < 1 ? String(clamp01((p - 0.45) / 0.55)) : "";
+      content.style.opacity =
+        p < 1 ? String(clamp01((p - Math.max(0.45, fadeFrom)) / (1 - Math.max(0.45, fadeFrom)))) : "";
       if (p > 0) surface.dispatchEvent(new Event("glass-measure"));
 
       const stretch = clamp01((p - NECK_FROM) / (SNAP - NECK_FROM));
@@ -133,12 +164,16 @@ export function useLiquidEmerge({
 
     const target = open ? 1 : 0;
     const instant =
-      !effect || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      !effect ||
+      effectiveDuration <= 0 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let last = performance.now();
 
     const tick = (now: number) => {
-      const step = instant ? 1 : Math.max(0, now - last) / duration;
+      const step = instant
+        ? 1
+        : Math.max(0, now - last) / Math.max(1, effectiveDuration);
       last = now;
       progress.current = open
         ? Math.min(target, progress.current + step)
@@ -149,7 +184,7 @@ export function useLiquidEmerge({
 
     tick(last);
     return () => cancelAnimationFrame(frame);
-  });
+  }, [open, side, align, effect, effectiveDuration, gap, fadeFrom, wavyBounce]);
 
   return { surfaceRef, contentRef, neckRef };
 }

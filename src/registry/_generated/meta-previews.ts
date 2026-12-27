@@ -7,6 +7,30 @@ const CounterDefaultPreviewPreview = lazy(() =>
   import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
+const CodeBlockDefaultPreviewPreview = lazy(() =>
+  import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const CodeBlockSwitcherPreviewPreview = lazy(() =>
+  import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.SwitcherPreview })),
+);
+
+const CodeBlockLinesPreviewPreview = lazy(() =>
+  import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.LinesPreview })),
+);
+
+const CodeBlockDiffPreviewPreview = lazy(() =>
+  import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.DiffPreview })),
+);
+
+const CommandTabsCommandTabsDefaultPreviewPreview = lazy(() =>
+  import("@/components/blocks/command-tabs/CommandTabs.demo").then((m) => ({ default: m.CommandTabsDefaultPreview })),
+);
+
+const CommandTabsCommandTabsHoverPreviewPreview = lazy(() =>
+  import("@/components/blocks/command-tabs/CommandTabs.demo").then((m) => ({ default: m.CommandTabsHoverPreview })),
+);
+
 const FooterFooterDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/footer/Footer.demo").then((m) => ({ default: m.FooterDefaultPreview })),
 );
@@ -23,6 +47,18 @@ const GlassButtonGlassButtonVariationsPreview = lazy(() =>
   import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.GlassButtonVariations })),
 );
 
+const PickerPickerDefaultPreviewPreview = lazy(() =>
+  import("@/components/blocks/picker/Picker.demo").then((m) => ({ default: m.PickerDefaultPreview })),
+);
+
+const PickerPickerSinglePreviewPreview = lazy(() =>
+  import("@/components/blocks/picker/Picker.demo").then((m) => ({ default: m.PickerSinglePreview })),
+);
+
+const StoryCardsDefaultPreviewPreview = lazy(() =>
+  import("@/components/blocks/story-cards/StoryCards.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const TerminalCodeTerminalCodeDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/terminal-code/TerminalCode.demo").then((m) => ({ default: m.TerminalCodeDefaultPreview })),
 );
@@ -35,12 +71,96 @@ const TerminalPlayTerminalPlayDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/terminal-play/TerminalPlay.demo").then((m) => ({ default: m.TerminalPlayDefaultPreview })),
 );
 
+const FunnelChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/funnel-chart/FunnelChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const HeatmapChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/heatmap-chart/HeatmapChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const IosAreaChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/ios-area-chart/IosAreaChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const IosBarChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/ios-bar-chart/IosBarChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const IosBarChartGroupedPreviewPreview = lazy(() =>
+  import("@/components/charts/ios-bar-chart/IosBarChart.demo").then((m) => ({ default: m.GroupedPreview })),
+);
+
+const LineChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/line-chart/LineChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const RadarChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/radar-chart/RadarChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const RadialChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/radial-chart/RadialChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const RevenueChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/revenue-chart/RevenueChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const RevenueChartStackedPreviewPreview = lazy(() =>
+  import("@/components/charts/revenue-chart/RevenueChart.demo").then((m) => ({ default: m.StackedPreview })),
+);
+
+const SankeyChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/sankey-chart/SankeyChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const ScatterChartDefaultPreviewPreview = lazy(() =>
+  import("@/components/charts/scatter-chart/ScatterChart.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const LikeButtonDefaultPreviewPreview = lazy(() =>
+  import("@/components/effect/like-button/LikeButton.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const ChatComposerDefaultPreviewPreview = lazy(() =>
+  import("@/components/kit/chat-composer/ChatComposer.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const ChatMessageDefaultPreviewPreview = lazy(() =>
+  import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const ChatMessageCustomStylePreviewPreview = lazy(() =>
+  import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.CustomStylePreview })),
+);
+
+const ChatMessageVoiceInBubblePreviewPreview = lazy(() =>
+  import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.VoiceInBubblePreview })),
+);
+
+const VoicePillDefaultPreviewPreview = lazy(() =>
+  import("@/components/kit/voice-pill/VoicePill.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const CircularTextDefaultPreviewPreview = lazy(() =>
   import("@/components/text/circular-text/CircularText.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const CountUpDefaultPreviewPreview = lazy(() =>
   import("@/components/text/count-up/CountUp.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const CurvedMarqueeDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/curved-marquee/CurvedMarquee.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const FoldTextDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/fold-text/FoldText.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const FuzzyTextDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/fuzzy-text/FuzzyText.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const RotatingTextDefaultPreviewPreview = lazy(() =>
@@ -57,6 +177,10 @@ const SplitTextWordsPreviewPreview = lazy(() =>
 
 const SplitTextLinesPreviewPreview = lazy(() =>
   import("@/components/text/split-text/SplitText.demo").then((m) => ({ default: m.LinesPreview })),
+);
+
+const TextTypeDefaultPreviewPreview = lazy(() =>
+  import("@/components/text/text-type/TextType.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const AccordionAccordionDefaultPreviewPreview = lazy(() =>
@@ -139,20 +263,8 @@ const BreadcrumbBreadcrumbCollapsedPreviewPreview = lazy(() =>
   import("@/components/ui/breadcrumb/Breadcrumb.demo").then((m) => ({ default: m.BreadcrumbCollapsedPreview })),
 );
 
-const BreadcrumbBreadcrumbAsChildPreviewPreview = lazy(() =>
-  import("@/components/ui/breadcrumb/Breadcrumb.demo").then((m) => ({ default: m.BreadcrumbAsChildPreview })),
-);
-
 const ButtonCoreVariantsPreview = lazy(() =>
   import("@/components/ui/button/Button.demo").then((m) => ({ default: m.CoreVariants })),
-);
-
-const ButtonSemanticVariantsPreview = lazy(() =>
-  import("@/components/ui/button/Button.demo").then((m) => ({ default: m.SemanticVariants })),
-);
-
-const ButtonSizesAndStatesPreview = lazy(() =>
-  import("@/components/ui/button/Button.demo").then((m) => ({ default: m.SizesAndStates })),
 );
 
 const CalendarCalendarDefaultPreviewPreview = lazy(() =>
@@ -163,14 +275,6 @@ const CalendarCalendarCustomConfigPreviewPreview = lazy(() =>
   import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.CalendarCustomConfigPreview })),
 );
 
-const CalendarCalendarMinMaxPreviewPreview = lazy(() =>
-  import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.CalendarMinMaxPreview })),
-);
-
-const CalendarCalendarRangePreviewPreview = lazy(() =>
-  import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.CalendarRangePreview })),
-);
-
 const CalendarCalendarMultipleMonthsPreviewPreview = lazy(() =>
   import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.CalendarMultipleMonthsPreview })),
 );
@@ -179,16 +283,12 @@ const CardCardDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardDefaultPreview })),
 );
 
+const CardCardFluidPreviewPreview = lazy(() =>
+  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardFluidPreview })),
+);
+
 const CardCardInteractivePreviewPreview = lazy(() =>
   import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardInteractivePreview })),
-);
-
-const CardCardGlassPreviewPreview = lazy(() =>
-  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardGlassPreview })),
-);
-
-const CardCardHorizontalPreviewPreview = lazy(() =>
-  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardHorizontalPreview })),
 );
 
 const CarouselCarouselDefaultPreviewPreview = lazy(() =>
@@ -205,18 +305,6 @@ const CarouselCarouselGalleryPreviewPreview = lazy(() =>
 
 const CarouselCarouselAutoplayPreviewPreview = lazy(() =>
   import("@/components/ui/carousel/Carousel.demo").then((m) => ({ default: m.CarouselAutoplayPreview })),
-);
-
-const ChartChartSinglePreviewPreview = lazy(() =>
-  import("@/components/ui/chart/Chart.demo").then((m) => ({ default: m.ChartSinglePreview })),
-);
-
-const ChartChartMultiPreviewPreview = lazy(() =>
-  import("@/components/ui/chart/Chart.demo").then((m) => ({ default: m.ChartMultiPreview })),
-);
-
-const ChartChartTooltipRightPreviewPreview = lazy(() =>
-  import("@/components/ui/chart/Chart.demo").then((m) => ({ default: m.ChartTooltipRightPreview })),
 );
 
 const CheckboxCheckboxWithDescriptionPreviewPreview = lazy(() =>
@@ -271,6 +359,22 @@ const DatePickerDatePickerConstraintsPreviewPreview = lazy(() =>
   import("@/components/ui/date-picker/DatePicker.demo").then((m) => ({ default: m.DatePickerConstraintsPreview })),
 );
 
+const DateReelDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/date-reel/DateReel.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const DateReelDateOnlyPreviewPreview = lazy(() =>
+  import("@/components/ui/date-reel/DateReel.demo").then((m) => ({ default: m.DateOnlyPreview })),
+);
+
+const DateReelMonthYearPreviewPreview = lazy(() =>
+  import("@/components/ui/date-reel/DateReel.demo").then((m) => ({ default: m.MonthYearPreview })),
+);
+
+const DepthCarouselDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/depth-carousel/DepthCarousel.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const DialogDialogUncontrolledPreviewPreview = lazy(() =>
   import("@/components/ui/dialog/Dialog.demo").then((m) => ({ default: m.DialogUncontrolledPreview })),
 );
@@ -303,6 +407,10 @@ const FieldDefaultPreview = lazy(() =>
   import("@/components/ui/field/Field.demo").then((m) => ({ default: m.Default })),
 );
 
+const FluidMenuDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/fluid-menu/FluidMenu.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const InputGroupInputGroupDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/input-group/InputGroup.demo").then((m) => ({ default: m.InputGroupDefaultPreview })),
 );
@@ -323,10 +431,6 @@ const InputNumberInputNumberHorizontalPreviewPreview = lazy(() =>
   import("@/components/ui/input-number/InputNumber.demo").then((m) => ({ default: m.InputNumberHorizontalPreview })),
 );
 
-const InputNumberInputNumberVariantsPreviewPreview = lazy(() =>
-  import("@/components/ui/input-number/InputNumber.demo").then((m) => ({ default: m.InputNumberVariantsPreview })),
-);
-
 const InputOtpContainerDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/input-otp/InputOtp.demo").then((m) => ({ default: m.ContainerDefaultPreview })),
 );
@@ -341,10 +445,6 @@ const KeyRevealKeyRevealTogglePreviewPreview = lazy(() =>
 
 const MarqueeMarqueeVariantsPreviewPreview = lazy(() =>
   import("@/components/ui/marquee/Marquee.demo").then((m) => ({ default: m.MarqueeVariantsPreview })),
-);
-
-const MarqueeMarqueeDirectionsPreviewPreview = lazy(() =>
-  import("@/components/ui/marquee/Marquee.demo").then((m) => ({ default: m.MarqueeDirectionsPreview })),
 );
 
 const NavigationMenuNavigationMenuBasicPreviewPreview = lazy(() =>
@@ -391,16 +491,8 @@ const RangeSliderRangeSliderVariantsPreviewPreview = lazy(() =>
   import("@/components/ui/range-slider/RangeSlider.demo").then((m) => ({ default: m.RangeSliderVariantsPreview })),
 );
 
-const RatingRatingDefaultPreviewPreview = lazy(() =>
-  import("@/components/ui/rating/Rating.demo").then((m) => ({ default: m.RatingDefaultPreview })),
-);
-
 const RatingRatingInteractivePreviewPreview = lazy(() =>
   import("@/components/ui/rating/Rating.demo").then((m) => ({ default: m.RatingInteractivePreview })),
-);
-
-const RatingRatingReadOnlyPreviewPreview = lazy(() =>
-  import("@/components/ui/rating/Rating.demo").then((m) => ({ default: m.RatingReadOnlyPreview })),
 );
 
 const ResizableResizableVariantsPreviewPreview = lazy(() =>
@@ -527,6 +619,10 @@ const ToggleChipToggleChipControlledPreviewPreview = lazy(() =>
   import("@/components/ui/toggle-chip/ToggleChip.demo").then((m) => ({ default: m.ToggleChipControlledPreview })),
 );
 
+const TooltipGroupDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/tooltip-group/TooltipGroup.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const TooltipTooltipVariantsPreviewPreview = lazy(() =>
   import("@/components/ui/tooltip/Tooltip.demo").then((m) => ({ default: m.TooltipVariantsPreview })),
 );
@@ -539,24 +635,12 @@ const TypographyTypographyVariantsPreviewPreview = lazy(() =>
   import("@/components/ui/typography/Typography.demo").then((m) => ({ default: m.TypographyVariantsPreview })),
 );
 
-const UploadUploadDefaultPreviewPreview = lazy(() =>
-  import("@/components/ui/upload/Upload.demo").then((m) => ({ default: m.UploadDefaultPreview })),
+const UploadUploadAllStatesPreviewPreview = lazy(() =>
+  import("@/components/ui/upload/Upload.demo").then((m) => ({ default: m.UploadAllStatesPreview })),
 );
 
-const UploadUploadProgressPreviewPreview = lazy(() =>
-  import("@/components/ui/upload/Upload.demo").then((m) => ({ default: m.UploadProgressPreview })),
-);
-
-const UploadUploadProcessingPreviewPreview = lazy(() =>
-  import("@/components/ui/upload/Upload.demo").then((m) => ({ default: m.UploadProcessingPreview })),
-);
-
-const UploadUploadErrorPreviewPreview = lazy(() =>
-  import("@/components/ui/upload/Upload.demo").then((m) => ({ default: m.UploadErrorPreview })),
-);
-
-const UploadUploadSuccessPreviewPreview = lazy(() =>
-  import("@/components/ui/upload/Upload.demo").then((m) => ({ default: m.UploadSuccessPreview })),
+const WavyChipsDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/wavy-chips/WavyChips.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const WavyNavbarWavyNavbarPreviewPreview = lazy(() =>
@@ -565,19 +649,50 @@ const WavyNavbarWavyNavbarPreviewPreview = lazy(() =>
 
 export const metaPreviewMap: Record<string, PreviewComponent> = {
   "counter--DefaultPreview": CounterDefaultPreviewPreview,
+  "code-block--DefaultPreview": CodeBlockDefaultPreviewPreview,
+  "code-block--SwitcherPreview": CodeBlockSwitcherPreviewPreview,
+  "code-block--LinesPreview": CodeBlockLinesPreviewPreview,
+  "code-block--DiffPreview": CodeBlockDiffPreviewPreview,
+  "command-tabs--CommandTabsDefaultPreview": CommandTabsCommandTabsDefaultPreviewPreview,
+  "command-tabs--CommandTabsHoverPreview": CommandTabsCommandTabsHoverPreviewPreview,
   "footer--FooterDefaultPreview": FooterFooterDefaultPreviewPreview,
   "footer--FooterCustomPreview": FooterFooterCustomPreviewPreview,
   "glass-button--GlassButtonPreview": GlassButtonGlassButtonPreviewPreview,
   "glass-button--GlassButtonVariations": GlassButtonGlassButtonVariationsPreview,
+  "picker--PickerDefaultPreview": PickerPickerDefaultPreviewPreview,
+  "picker--PickerSinglePreview": PickerPickerSinglePreviewPreview,
+  "story-cards--DefaultPreview": StoryCardsDefaultPreviewPreview,
   "terminal-code--TerminalCodeDefaultPreview": TerminalCodeTerminalCodeDefaultPreviewPreview,
   "terminal-code--TerminalCodeCustomPreview": TerminalCodeTerminalCodeCustomPreviewPreview,
   "terminal-play--TerminalPlayDefaultPreview": TerminalPlayTerminalPlayDefaultPreviewPreview,
+  "funnel-chart--DefaultPreview": FunnelChartDefaultPreviewPreview,
+  "heatmap-chart--DefaultPreview": HeatmapChartDefaultPreviewPreview,
+  "ios-area-chart--DefaultPreview": IosAreaChartDefaultPreviewPreview,
+  "ios-bar-chart--DefaultPreview": IosBarChartDefaultPreviewPreview,
+  "ios-bar-chart--GroupedPreview": IosBarChartGroupedPreviewPreview,
+  "line-chart--DefaultPreview": LineChartDefaultPreviewPreview,
+  "radar-chart--DefaultPreview": RadarChartDefaultPreviewPreview,
+  "radial-chart--DefaultPreview": RadialChartDefaultPreviewPreview,
+  "revenue-chart--DefaultPreview": RevenueChartDefaultPreviewPreview,
+  "revenue-chart--StackedPreview": RevenueChartStackedPreviewPreview,
+  "sankey-chart--DefaultPreview": SankeyChartDefaultPreviewPreview,
+  "scatter-chart--DefaultPreview": ScatterChartDefaultPreviewPreview,
+  "like-button--DefaultPreview": LikeButtonDefaultPreviewPreview,
+  "chat-composer--DefaultPreview": ChatComposerDefaultPreviewPreview,
+  "chat-message--DefaultPreview": ChatMessageDefaultPreviewPreview,
+  "chat-message--CustomStylePreview": ChatMessageCustomStylePreviewPreview,
+  "chat-message--VoiceInBubblePreview": ChatMessageVoiceInBubblePreviewPreview,
+  "voice-pill--DefaultPreview": VoicePillDefaultPreviewPreview,
   "circular-text--DefaultPreview": CircularTextDefaultPreviewPreview,
   "count-up--DefaultPreview": CountUpDefaultPreviewPreview,
+  "curved-marquee--DefaultPreview": CurvedMarqueeDefaultPreviewPreview,
+  "fold-text--DefaultPreview": FoldTextDefaultPreviewPreview,
+  "fuzzy-text--DefaultPreview": FuzzyTextDefaultPreviewPreview,
   "rotating-text--DefaultPreview": RotatingTextDefaultPreviewPreview,
   "split-text--CharsPreview": SplitTextCharsPreviewPreview,
   "split-text--WordsPreview": SplitTextWordsPreviewPreview,
   "split-text--LinesPreview": SplitTextLinesPreviewPreview,
+  "text-type--DefaultPreview": TextTypeDefaultPreviewPreview,
   "accordion--AccordionDefaultPreview": AccordionAccordionDefaultPreviewPreview,
   "accordion--AccordionMultiplePreview": AccordionAccordionMultiplePreviewPreview,
   "accordion--AccordionNestedPreview": AccordionAccordionNestedPreviewPreview,
@@ -598,26 +713,17 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "branched-menu--BranchedMenuDefaultPreview": BranchedMenuBranchedMenuDefaultPreviewPreview,
   "breadcrumb--BreadcrumbCompletePreview": BreadcrumbBreadcrumbCompletePreviewPreview,
   "breadcrumb--BreadcrumbCollapsedPreview": BreadcrumbBreadcrumbCollapsedPreviewPreview,
-  "breadcrumb--BreadcrumbAsChildPreview": BreadcrumbBreadcrumbAsChildPreviewPreview,
   "button--CoreVariants": ButtonCoreVariantsPreview,
-  "button--SemanticVariants": ButtonSemanticVariantsPreview,
-  "button--SizesAndStates": ButtonSizesAndStatesPreview,
   "calendar--CalendarDefaultPreview": CalendarCalendarDefaultPreviewPreview,
   "calendar--CalendarCustomConfigPreview": CalendarCalendarCustomConfigPreviewPreview,
-  "calendar--CalendarMinMaxPreview": CalendarCalendarMinMaxPreviewPreview,
-  "calendar--CalendarRangePreview": CalendarCalendarRangePreviewPreview,
   "calendar--CalendarMultipleMonthsPreview": CalendarCalendarMultipleMonthsPreviewPreview,
   "card--CardDefaultPreview": CardCardDefaultPreviewPreview,
+  "card--CardFluidPreview": CardCardFluidPreviewPreview,
   "card--CardInteractivePreview": CardCardInteractivePreviewPreview,
-  "card--CardGlassPreview": CardCardGlassPreviewPreview,
-  "card--CardHorizontalPreview": CardCardHorizontalPreviewPreview,
   "carousel--CarouselDefaultPreview": CarouselCarouselDefaultPreviewPreview,
   "carousel--CarouselMultiItemPreview": CarouselCarouselMultiItemPreviewPreview,
   "carousel--CarouselGalleryPreview": CarouselCarouselGalleryPreviewPreview,
   "carousel--CarouselAutoplayPreview": CarouselCarouselAutoplayPreviewPreview,
-  "chart--ChartSinglePreview": ChartChartSinglePreviewPreview,
-  "chart--ChartMultiPreview": ChartChartMultiPreviewPreview,
-  "chart--ChartTooltipRightPreview": ChartChartTooltipRightPreviewPreview,
   "checkbox--CheckboxWithDescriptionPreview": CheckboxCheckboxWithDescriptionPreviewPreview,
   "checkbox--CheckboxDisabledPreview": CheckboxCheckboxDisabledPreviewPreview,
   "checkbox--CheckboxCardDefaultPreview": CheckboxCheckboxCardDefaultPreviewPreview,
@@ -631,6 +737,10 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "date-picker--DatePickerDefaultPreview": DatePickerDatePickerDefaultPreviewPreview,
   "date-picker--DatePickerControlledPreview": DatePickerDatePickerControlledPreviewPreview,
   "date-picker--DatePickerConstraintsPreview": DatePickerDatePickerConstraintsPreviewPreview,
+  "date-reel--DefaultPreview": DateReelDefaultPreviewPreview,
+  "date-reel--DateOnlyPreview": DateReelDateOnlyPreviewPreview,
+  "date-reel--MonthYearPreview": DateReelMonthYearPreviewPreview,
+  "depth-carousel--DefaultPreview": DepthCarouselDefaultPreviewPreview,
   "dialog--DialogUncontrolledPreview": DialogDialogUncontrolledPreviewPreview,
   "dialog--DialogControlledPreview": DialogDialogControlledPreviewPreview,
   "drawer--DrawerDefaultPreview": DrawerDrawerDefaultPreviewPreview,
@@ -639,17 +749,16 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "dropdown-menu--DropdownStandardPreview": DropdownMenuDropdownStandardPreviewPreview,
   "field-label--FieldLabelPairingsPreview": FieldLabelFieldLabelPairingsPreviewPreview,
   "field--Default": FieldDefaultPreview,
+  "fluid-menu--DefaultPreview": FluidMenuDefaultPreviewPreview,
   "input-group--InputGroupDefaultPreview": InputGroupInputGroupDefaultPreviewPreview,
   "input-group--InputVariantsPreview": InputGroupInputVariantsPreviewPreview,
   "input-group--InputSizesStatesPreview": InputGroupInputSizesStatesPreviewPreview,
   "input-label--InputLabelPreview": InputLabelInputLabelPreviewPreview,
   "input-number--InputNumberHorizontalPreview": InputNumberInputNumberHorizontalPreviewPreview,
-  "input-number--InputNumberVariantsPreview": InputNumberInputNumberVariantsPreviewPreview,
   "input-otp--ContainerDefaultPreview": InputOtpContainerDefaultPreviewPreview,
   "input-otp--ContainerVerificationPreview": InputOtpContainerVerificationPreviewPreview,
   "key-reveal--KeyRevealTogglePreview": KeyRevealKeyRevealTogglePreviewPreview,
   "marquee--MarqueeVariantsPreview": MarqueeMarqueeVariantsPreviewPreview,
-  "marquee--MarqueeDirectionsPreview": MarqueeMarqueeDirectionsPreviewPreview,
   "navigation-menu--NavigationMenuBasicPreview": NavigationMenuNavigationMenuBasicPreviewPreview,
   "on-this-page--OnThisPageDefaultPreview": OnThisPageOnThisPageDefaultPreviewPreview,
   "pagination--PaginationDefaultPreview": PaginationPaginationDefaultPreviewPreview,
@@ -661,9 +770,7 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "progress--ProgressAnimatedPreview": ProgressProgressAnimatedPreviewPreview,
   "range-slider--RangeSliderSinglePreview": RangeSliderRangeSliderSinglePreviewPreview,
   "range-slider--RangeSliderVariantsPreview": RangeSliderRangeSliderVariantsPreviewPreview,
-  "rating--RatingDefaultPreview": RatingRatingDefaultPreviewPreview,
   "rating--RatingInteractivePreview": RatingRatingInteractivePreviewPreview,
-  "rating--RatingReadOnlyPreview": RatingRatingReadOnlyPreviewPreview,
   "resizable--ResizableVariantsPreview": ResizableResizableVariantsPreviewPreview,
   "resizable--ResizableNestedPreview": ResizableResizableNestedPreviewPreview,
   "scroll-area--ScrollAreaDefaultPreview": ScrollAreaScrollAreaDefaultPreviewPreview,
@@ -695,13 +802,11 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "toast--ToastControlledPreview": ToastToastControlledPreviewPreview,
   "toggle-chip--ToggleChipDefaultPreview": ToggleChipToggleChipDefaultPreviewPreview,
   "toggle-chip--ToggleChipControlledPreview": ToggleChipToggleChipControlledPreviewPreview,
+  "tooltip-group--DefaultPreview": TooltipGroupDefaultPreviewPreview,
   "tooltip--TooltipVariantsPreview": TooltipTooltipVariantsPreviewPreview,
   "tree-view--TreeViewVariantsPreview": TreeViewTreeViewVariantsPreviewPreview,
   "typography--TypographyVariantsPreview": TypographyTypographyVariantsPreviewPreview,
-  "upload--UploadDefaultPreview": UploadUploadDefaultPreviewPreview,
-  "upload--UploadProgressPreview": UploadUploadProgressPreviewPreview,
-  "upload--UploadProcessingPreview": UploadUploadProcessingPreviewPreview,
-  "upload--UploadErrorPreview": UploadUploadErrorPreviewPreview,
-  "upload--UploadSuccessPreview": UploadUploadSuccessPreviewPreview,
+  "upload--UploadAllStatesPreview": UploadUploadAllStatesPreviewPreview,
+  "wavy-chips--DefaultPreview": WavyChipsDefaultPreviewPreview,
   "wavy-navbar--WavyNavbarPreview": WavyNavbarWavyNavbarPreviewPreview,
 };

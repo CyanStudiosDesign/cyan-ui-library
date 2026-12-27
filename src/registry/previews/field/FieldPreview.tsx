@@ -13,11 +13,7 @@ interface FieldPreviewProps {
 }
 
 function PreviewShell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="w-full max-w-xl rounded-2xl border border-border bg-surface p-5 shadow-sm">
-      {children}
-    </div>
-  );
+  return <div className="w-full max-w-sm mx-auto">{children}</div>;
 }
 
 export function FieldPreview({

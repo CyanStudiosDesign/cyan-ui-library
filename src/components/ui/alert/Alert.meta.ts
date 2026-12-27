@@ -4,9 +4,10 @@ export const alertMeta: ComponentMeta = {
   "slug": "alert",
   "title": "Alert",
   "category": "feedback",
+  "gridSpan": "1x2",
   "description": "A callout banner designed to highlight critical updates, quick system logs, errors, or feedback messages that demand a user's notice.",
   "installation": {
-    "command": "cyan add alert",
+    "command": "cyan ui alert",
     "manual": [
       "Install the icon library by running: npm install lucide-react",
       "Copy the Alert.tsx file directly into your local components/ui folder."

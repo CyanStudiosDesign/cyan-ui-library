@@ -5,7 +5,7 @@ A circular profile picture holder that handles user photos. If a photo fails to 
 ## Installation
 
 ```bash
-cyan add avatar
+cyan ui avatar
 ```
 
 Manual setup:

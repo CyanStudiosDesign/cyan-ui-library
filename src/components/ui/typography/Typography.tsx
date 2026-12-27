@@ -22,7 +22,7 @@ const styles: Record<TextVariant, string> = {
   h4: "text-sm font-medium leading-tight text-fg",
 
   lead: "text-lg leading-normal text-fg-muted",
-  para: "text-base leading-normal text-fg",
+  para: "text-sm font-normal leading-normal text-fg-muted",
   muted: "text-sm leading-normal text-fg-muted",
   small: "text-xs leading-normal text-fg-muted",
   caption: "text-xs leading-normal text-fg-subtle",

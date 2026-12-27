@@ -6,7 +6,7 @@ export const inputOtpMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A row of divided text boxes built for security verification codes. It automatically jumps your cursor forward as you type or moves it backward when you hit backspace.",
   "installation": {
-    "command": "cyan add input-otp",
+    "command": "cyan ui input-otp",
     "manual": [
       "Copy the OTP container component file directly into your local components/ui directory.",
       "Ensure your core design-system tokens for scaling, spacing, and text colors are set up correctly inside your global stylesheet."

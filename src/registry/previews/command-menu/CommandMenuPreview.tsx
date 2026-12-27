@@ -27,19 +27,11 @@ import {
   CommandSeparator,
 } from "@/components/ui/command-menu";
 
-function Spinner() {
-  return <div className="animate-spin rounded-full border-2 border-t-transparent border-gray-400 h-4 w-4" />;
-}
-
-// --- Variant 1: Default Master Command Menu (No Keyboard Listeners) ---
 export function CommandDefaultPreview() {
   return (
     <div className="w-full max-w-xl justify-center flex mx-auto">
       <Command enableGlobalShortcut>
-        <CommandTrigger className="flex gap-1">
-          <Spinner />
-          <span>Click Me</span>
-        </CommandTrigger>
+        <CommandTrigger>Click Me</CommandTrigger>
         <CommandInput placeholder="Search..." />
      
         <CommandList>

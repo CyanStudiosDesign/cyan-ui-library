@@ -5,7 +5,7 @@ A reusable keyboard-first search dialog with grouped results, instant filtering,
 ## Installation
 
 ```bash
-cyan add search-command
+cyan ui search-command
 ```
 
 Manual setup:

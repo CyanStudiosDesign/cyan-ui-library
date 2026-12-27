@@ -125,6 +125,9 @@ function inferInternalDeps(sourceFiles, selfSlug) {
 
     for (const specifier of importMatches) {
       if (specifier === "@/lib/cn") utilities.add("cn");
+      else if (specifier === "@/lib/animate") utilities.add("animate");
+      else if (specifier === "@/lib/feel") utilities.add("feel");
+      else if (specifier === "@/lib/sound-engine") utilities.add("soundEngine");
       else if (specifier.startsWith("@/lib/liquid-emerge")) {
         utilities.add("liquidEmerge");
       } else if (specifier.startsWith("@/lib/liquid-glass")) {
@@ -193,6 +196,7 @@ function toComponentDoc(meta: ComponentMeta): ComponentDoc {
     slug: meta.slug,
     title: meta.title,
     isNew: meta.isNew,
+    gridSpan: meta.gridSpan,
     description: meta.description,
     installation: meta.installation ?? {},
     usage: meta.usage,
@@ -221,6 +225,8 @@ function generateMetaCategories(items) {
     display: [],
     text: [],
     animate: [],
+    effect: [],
+    charts: [],
   };
 
   for (const item of items) {

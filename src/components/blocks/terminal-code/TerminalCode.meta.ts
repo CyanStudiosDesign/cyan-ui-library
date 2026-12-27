@@ -4,9 +4,10 @@ export const terminalCodeMeta: ComponentMeta = {
   "slug": "terminal-code",
   "title": "Terminal Code",
   "category": "blocks",
+  "gridSpan": "1x2",
   "description": "A reusable install command block with package manager selection, copy feedback, custom commands, and keyboard shortcuts.",
   "installation": {
-    "command": "cyan add terminal-code",
+    "command": "cyan ui terminal-code",
     "manual": [
       "Copy the terminal-code block folder into your local components/blocks directory.",
       "Ensure your global CSS tokens and focus-ring-visible utility are available."

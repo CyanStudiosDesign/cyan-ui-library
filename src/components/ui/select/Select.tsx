@@ -8,11 +8,10 @@ import React, {
   useState,
 } from "react";
 import { cn } from "@/lib/cn";
-import { DEFAULT_GLASS_TINT } from "@/lib/glass-optics";
-import { GlassLayer } from "@/lib/liquid-glass/glass-layer";
+import { type FeelTempo } from "@/lib/feel";
 import { useLiquidPopup } from "@/lib/liquid-popup";
-import { clamp } from "@/motion/wavy";
-import { ChevronDown } from "lucide-react";
+import { playSound } from "@/lib/sound-engine";
+import { Check, ChevronDown } from "lucide-react";
 
 export interface SelectProps {
   title: string;
@@ -21,16 +20,12 @@ export interface SelectProps {
   onValueChange?: (value: string) => void;
   pressAnimation?: boolean;
   id?: string;
-  /** Liquid neck-and-snap motion. */
+  /** Liquid emerge motion for the dropdown list. */
   effect?: boolean;
-  /** Set false for no glass anywhere. */
-  glass?: boolean;
-  /** Set false for a solid list while keeping the glass trigger. */
-  menuGlass?: boolean;
-  material?: "clear" | "tinted";
-  tint?: number;
-  frost?: number;
-  color?: string;
+  /** Sound volume for open/close/select interactions in 0..1. */
+  volume?: number;
+  /** Optional motion tempo override ("default" | "quick" | "reduced"). */
+  tempo?: FeelTempo;
 }
 
 export type SelectGroupProps = {
@@ -62,12 +57,8 @@ export function Select({
   pressAnimation = true,
   id,
   effect = true,
-  glass = true,
-  menuGlass = true,
-  material = "clear",
-  tint = 0.55,
-  frost = 0.4,
-  color,
+  volume,
+  tempo,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
   const [internalValue, setInternalValue] = useState<string>();
@@ -85,24 +76,17 @@ export function Select({
   } = useLiquidPopup({
     open,
     side: "bottom",
+    gap: 8,
     effect,
+    startFromLine: true,
+    startOpacity: 0.5,
   });
 
-  // One static material for the moving liquid and the resting list.
-  const blur = `blur(${Math.max(8, clamp(frost) * 24)}px) saturate(1.35)`;
-  const look: React.CSSProperties =
-    glass && menuGlass
-      ? {
-          backgroundColor:
-            material === "tinted"
-              ? color || DEFAULT_GLASS_TINT
-              : `color-mix(in srgb, ${
-                  color || "var(--color-surface)"
-                } ${Math.round(clamp(tint) * 100)}%, transparent)`,
-          backdropFilter: blur,
-          WebkitBackdropFilter: blur,
-        }
-      : { backgroundColor: "var(--color-surface)" };
+  function setOpenWithSound(next: boolean) {
+    if (next === open) return;
+    setOpen(next);
+    playSound(next ? "open" : "close", { volume });
+  }
 
   function updateValue(next: string) {
     if (value === undefined) setInternalValue(next);
@@ -111,13 +95,14 @@ export function Select({
 
   function handleSelect(next: string) {
     updateValue(next);
+    playSound("select", { volume });
     setOpen(false);
     triggerRef.current?.focus();
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
     if (event.key === "Escape") {
-      setOpen(false);
+      setOpenWithSound(false);
       return;
     }
 
@@ -128,7 +113,7 @@ export function Select({
         focusOption(listRef.current, edge);
       } else {
         focusOnOpen.current = edge;
-        setOpen(true);
+        setOpenWithSound(true);
       }
       return;
     }
@@ -151,14 +136,14 @@ export function Select({
     if (match) {
       event.preventDefault();
       updateValue(match.value);
-      setOpen(true);
+      setOpenWithSound(true);
     }
   }
 
   function handleListKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
       event.preventDefault();
-      setOpen(false);
+      setOpenWithSound(false);
       triggerRef.current?.focus();
       return;
     }
@@ -214,10 +199,6 @@ export function Select({
     <SelectContext.Provider value={{ selected, onSelect: handleSelect }}>
       <div
         ref={selectRef}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget))
-            setOpen(false);
-        }}
         className="relative flex w-full max-w-sm flex-col gap-2"
       >
         <div className="relative w-full">
@@ -226,29 +207,18 @@ export function Select({
             ref={triggerRef}
             id={id}
             type="button"
-            data-glass-host={glass ? "" : undefined}
-            style={{ isolation: "isolate" }}
-            onClick={() => setOpen((currentOpen) => !currentOpen)}
+            onClick={() => setOpenWithSound(!open)}
             onKeyDown={handleKeyDown}
             aria-expanded={open}
             aria-haspopup="listbox"
             aria-controls={open ? listId : undefined}
             className={cn(
-              "relative z-20 flex h-10 w-full items-center justify-between overflow-hidden px-3 text-sm font-medium text-fg transition-colors outline-none",
-              "bg-surface border border-border rounded-radius shadow-sm hover:bg-subtle focus-ring-visible",
+              "relative z-20 flex h-10 w-full items-center justify-between px-3 text-sm font-medium text-fg transition-colors outline-none",
+              "bg-surface border border-border rounded-radius shadow-[2px_4px_12px_rgba(0,0,0,0.08)] hover:bg-subtle focus-ring-visible",
               pressAnimation &&
-                "motion-safe:transition-[scale,background-color] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.22,1.35,.45,1)] motion-safe:active:scale-x-[.97] motion-safe:active:scale-y-[.9] motion-safe:active:duration-75"
+                "motion-safe:transition-[transform,background-color,border-color] motion-safe:duration-[var(--duration-tap)] motion-safe:ease-[var(--ease-snappy)] motion-safe:active:scale-[var(--scale-press)]"
             )}
           >
-            {glass && (
-              <GlassLayer
-                material="clear"
-                tint={0.35}
-                pull={false}
-                swell={true}
-                optics={{ cursorLight: true, shadow: 0.3 }}
-              />
-            )}
             <span className="relative z-10 truncate">
               {options.find((option) => option.value === selected)?.label ??
                 selected ??
@@ -257,7 +227,7 @@ export function Select({
             <ChevronDown
               className={cn(
                 "relative z-10 h-4 w-4 shrink-0 text-fg-subtle transition-transform duration-200",
-                open && "rotate-180"
+                open && "rotate-180 text-fg"
               )}
             />
           </button>
@@ -265,8 +235,7 @@ export function Select({
           <div
             ref={bodyRef}
             aria-hidden="true"
-            style={look}
-            className="pointer-events-none absolute z-[var(--z-dropdown)] hidden"
+            className="pointer-events-none absolute z-[var(--z-dropdown)] hidden border border-border bg-surface"
           />
 
           <div
@@ -279,22 +248,21 @@ export function Select({
             style={{ visibility: "hidden", isolation: "isolate" }}
             onKeyDown={handleListKeyDown}
             className={cn(
-              "absolute left-0 top-0 z-[var(--z-dropdown)] w-full rounded-radius",
+              "absolute left-0 top-0 z-[var(--z-dropdown)] w-full rounded-radius border border-border bg-surface shadow-[2px_4px_12px_rgba(0,0,0,0.08)]",
               !open && "pointer-events-none"
             )}
           >
             <div
               ref={fillRef}
               aria-hidden="true"
-              style={look}
-              className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit]"
+              className="pointer-events-none absolute inset-0 rounded-radius bg-surface"
             />
             <div
               ref={rimRef}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-border shadow-lg"
+              className="pointer-events-none absolute inset-0 rounded-radius"
             />
-            <div className="relative flex max-h-60 flex-col gap-1 overflow-y-auto p-2 no-scrollbar">
+            <div className="relative z-10 flex max-h-60 flex-col gap-1 overflow-y-auto p-1.5 no-scrollbar">
               {children}
             </div>
           </div>
@@ -327,21 +295,24 @@ export function SelectItem({ children, value }: SelectItemProps) {
   const { selected, onSelect } = useSelect();
   const optionValue =
     value ?? (typeof children === "string" ? children : undefined);
+  const isSelected = optionValue !== undefined && optionValue === selected;
   return (
     <button
       type="button"
       role="option"
-      aria-selected={optionValue !== undefined && optionValue === selected}
+      aria-selected={isSelected}
       tabIndex={-1}
       onClick={() => {
         if (optionValue !== undefined) onSelect(optionValue);
       }}
       className={cn(
-        "flex w-full shrink-0 items-center rounded-radius px-2 py-1.5 text-left text-sm text-fg transition-colors outline-none",
-        "hover:bg-subtle focus:bg-subtle focus-ring-visible"
+        "flex w-full shrink-0 items-center justify-between gap-2 rounded-radius px-2.5 py-1.5 text-left text-sm text-fg transition-colors outline-none",
+        "hover:bg-subtle focus:bg-subtle focus-ring-visible",
+        isSelected && "bg-subtle/70 font-medium"
       )}
     >
       <span className="truncate">{children}</span>
+      {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-primary" />}
     </button>
   );
 }

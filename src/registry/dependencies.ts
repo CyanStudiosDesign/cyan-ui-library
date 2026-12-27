@@ -12,6 +12,9 @@ export type RegistryDependencyMetadata = {
     | "liquidEmerge"
     | "liquidGlass"
     | "wavyMotion"
+    | "soundEngine"
+    | "animate"
+    | "feel"
   )[];
   packages: readonly string[];
   peerDependencies: readonly string[];
@@ -19,6 +22,9 @@ export type RegistryDependencyMetadata = {
 
 export const utilitySourceFiles = {
   cn: ["src/lib/cn.ts"],
+  animate: ["src/lib/animate.tsx"],
+  feel: ["src/lib/feel.ts"],
+  soundEngine: ["src/lib/sound-engine.ts"],
   glassLight: ["src/lib/glass-light.ts", "src/lib/GlassLight.module.css"],
   glassMaterial: [
     "src/lib/GlassEffects.module.css",
@@ -70,6 +76,17 @@ export const componentDependencies = {
     components: [],
     providers: [],
     utilities: [],
+    packages: [],
+    peerDependencies: ["react"],
+  },
+  "sound-provider": {
+    sourceFiles: [
+      "src/components/providers/sound/SoundProvider.tsx",
+      "src/components/providers/sound/index.ts",
+    ],
+    components: [],
+    providers: [],
+    utilities: ["soundEngine"],
     packages: [],
     peerDependencies: ["react"],
   },

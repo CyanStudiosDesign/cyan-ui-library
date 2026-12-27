@@ -5,6 +5,7 @@ export const onThisPageMeta: ComponentMeta = {
   "title": "On This Page",
   "category": "navigation",
   "isNew": true,
+  "gridSpan": "2x2",
   "description": "A section navigator with springy markers that follow the article as you scroll.",
   "installation": {
     "manual": [

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { FluidButton } from "@/components/blocks/glass-button";
 import { cn } from "@/lib/cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -361,23 +362,28 @@ export const CarouselPrevious = React.forwardRef<
   const isInside = position === "inside";
 
   return (
-    <button
-      ref={ref}
-      onClick={(e) => {
-        e.stopPropagation();
-        prev();
-      }}
-      disabled={idx === 0}
-      aria-label="Previous slide"
+    <div
       className={cn(
-        "absolute top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-border bg-surface text-fg flex items-center justify-center cursor-pointer z-[var(--z-sticky)] transition-all disabled:opacity-25 disabled:pointer-events-none shadow-sm focus-ring-visible",
+        "absolute top-1/2 -translate-y-1/2 z-[var(--z-sticky)]",
         isInside ? "left-3.5" : "-left-11",
-        className
       )}
-      {...props}
     >
-      <ChevronLeft size={18} strokeWidth={2.5} className="text-fg-muted" />
-    </button>
+      <FluidButton
+        ref={ref}
+        size="sm"
+        material="clear"
+        onClick={(e) => {
+          e.stopPropagation();
+          prev();
+        }}
+        disabled={idx === 0}
+        aria-label="Previous slide"
+        className={cn("!rounded-full !h-9 !w-9 !p-0", className)}
+        {...props}
+      >
+        <ChevronLeft size={18} strokeWidth={2.5} />
+      </FluidButton>
+    </div>
   );
 });
 
@@ -393,23 +399,28 @@ export const CarouselNext = React.forwardRef<
   const isInside = position === "inside";
 
   return (
-    <button
-      ref={ref}
-      onClick={(e) => {
-        e.stopPropagation();
-        next();
-      }}
-      disabled={idx >= maxIdx}
-      aria-label="Next slide"
+    <div
       className={cn(
-        "absolute top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-border bg-surface text-fg flex items-center justify-center cursor-pointer z-[var(--z-sticky)] transition-all disabled:opacity-25 disabled:pointer-events-none shadow-sm focus-ring-visible",
+        "absolute top-1/2 -translate-y-1/2 z-[var(--z-sticky)]",
         isInside ? "right-3.5" : "-right-11",
-        className
       )}
-      {...props}
     >
-      <ChevronRight size={18} strokeWidth={2.5} className="text-fg-muted" />
-    </button>
+      <FluidButton
+        ref={ref}
+        size="sm"
+        material="clear"
+        onClick={(e) => {
+          e.stopPropagation();
+          next();
+        }}
+        disabled={idx >= maxIdx}
+        aria-label="Next slide"
+        className={cn("!rounded-full !h-9 !w-9 !p-0", className)}
+        {...props}
+      >
+        <ChevronRight size={18} strokeWidth={2.5} />
+      </FluidButton>
+    </div>
   );
 });
 

@@ -4,18 +4,21 @@ import ScrollArea from "@/components/ui/scroll-area";
 
 export function ScrollAreaDefaultPreview() {
   return (
-    <div className="">
+    <div className="w-full max-w-lg p-4">
       <ScrollArea
-        title="Tags"
+        title="Release Activity"
         items={[
-          "v1.2.0-beta.50",
-          "v1.2.0-beta.49",
-          "v1.2.0-beta.48",
-          "v1.2.0-beta.47",
-          "v1.2.0-beta.46",
-          "v1.2.0-beta.45",
+          "v2.4.0 — SoundEngine",
+          "v2.3.2 — WavyChips",
+          "v2.3.0 — Team Picker",
+          "v2.2.1 — Liquid Switch",
+          "v2.2.0 — CodeBlock",
+          "v2.1.4 — Studio View",
+          "v2.1.0 — FluidButton",
+          "v2.0.0 — Feel Tokens",
         ]}
-        height="240px"
+        height="220px"
+        className="p-4"
       />
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useDrawer } from "./DrawerContext";
 
@@ -16,7 +17,8 @@ export function DrawerContent({ children }: DrawerContentProps) {
     setIsDragging, 
     currentOffset, 
     setCurrentOffset, 
-    side 
+    side,
+    wavy,
   } = useDrawer();
 
   const [mounted, setMounted] = useState(false);
@@ -120,8 +122,8 @@ export function DrawerContent({ children }: DrawerContentProps) {
 
   const config = sideConfig[side];
 
-  return (
-    <div className={cn("fixed inset-0 z-[var(--z-modal)] flex", config.flexContext)}>
+  return createPortal(
+    <div className={cn("fixed inset-0 z-[9999] flex", config.flexContext)}>
       <div
         onClick={() => setOpen(false)}
         className={cn(
@@ -134,10 +136,10 @@ export function DrawerContent({ children }: DrawerContentProps) {
       <div
         ref={drawerRef}
         className={cn(
-          "relative z-[calc(var(--z-modal)+1)] flex bg-surface text-fg shadow-lg will-change-transform",
+          "relative z-[10000] flex bg-surface text-fg shadow-lg will-change-transform",
           side === "left" || side === "right" ? "flex-row" : "flex-col",
           config.panelStyles,
-          !isDragging && "transition-transform duration-300"
+          !isDragging && (wavy ? "transition-transform duration-[420ms]" : "transition-transform duration-300")
         )}
         style={{
           transform: isDragging
@@ -145,7 +147,11 @@ export function DrawerContent({ children }: DrawerContentProps) {
             : animateIn
               ? "translate(0px, 0px)"
               : config.closedTransform,
-          transitionTimingFunction: isDragging ? "none" : "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          transitionTimingFunction: isDragging
+            ? "none"
+            : wavy
+              ? "cubic-bezier(0.34, 1.38, 0.64, 1)"
+              : "cubic-bezier(0.2, 0.8, 0.2, 1)",
         }}
       >
         <div
@@ -161,8 +167,11 @@ export function DrawerContent({ children }: DrawerContentProps) {
           <div className={config.handleBar} />
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 pb-4 pt-1">{children}</div>
+        <div className="flex-1 overflow-y-auto px-6 sm:px-14 pb-8 pt-2">
+          <div className="mx-auto w-full max-w-5xl">{children}</div>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

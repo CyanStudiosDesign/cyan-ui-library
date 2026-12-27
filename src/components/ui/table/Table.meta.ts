@@ -4,9 +4,10 @@ export const tableMeta: ComponentMeta = {
   "slug": "table",
   "title": "Table",
   "category": "layout",
+  "gridSpan": "2x2",
   "description": "A semantic data table primitive with token-based styling, responsive overflow, captions, footers, and optional keyboard-activatable rows.",
   "installation": {
-    "command": "cyan add table",
+    "command": "cyan ui table",
     "manual": [
       "Copy the table folder into your local components/ui directory.",
       "Use TableContainer around wide tables to preserve responsive horizontal scrolling."
@@ -15,6 +16,7 @@ export const tableMeta: ComponentMeta = {
   "dependencies": {
     "packages": [
       "clsx",
+      "lucide-react",
       "tailwind-merge"
     ]
   },

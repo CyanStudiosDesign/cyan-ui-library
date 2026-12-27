@@ -11,6 +11,7 @@ interface SheetContextProps {
   open: boolean;
   setOpen: (open: boolean) => void;
   side: SheetSide;
+  wavy: boolean;
 }
 
 const SheetContext = createContext<SheetContextProps | undefined>(undefined);
@@ -54,9 +55,10 @@ export type SheetProps = {
   side?: SheetSide;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  wavy?: boolean;
 };
 
-export const Sheet = ({ children, side = "right", open: controlledOpen, onOpenChange }: SheetProps) => {
+export const Sheet = ({ children, side = "right", open: controlledOpen, onOpenChange, wavy = true }: SheetProps) => {
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
 
@@ -66,7 +68,7 @@ export const Sheet = ({ children, side = "right", open: controlledOpen, onOpenCh
   }
 
   return (
-    <SheetContext.Provider value={{ open, setOpen, side }}>
+    <SheetContext.Provider value={{ open, setOpen, side, wavy }}>
       <div>{children}</div>
     </SheetContext.Provider>
   );
@@ -106,7 +108,7 @@ export interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> 
 const subscribe = () => () => {};
 
 export const SheetContent = ({ children, className, onKeyDown, ...props }: SheetContentProps) => {
-  const { open, setOpen, side } = useSheetContext();
+  const { open, setOpen, side, wavy } = useSheetContext();
   const currentSide = sideStyles[side];
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const panel = useRef<HTMLDivElement>(null);
@@ -175,7 +177,9 @@ export const SheetContent = ({ children, className, onKeyDown, ...props }: Sheet
           currentSide.structural,
           open ? currentSide.openState : currentSide.closedState,
           open
-            ? "duration-[420ms] ease-[linear(0,.42_16%,.83_33%,1.035_56%,.99_78%,1)]"
+            ? wavy
+              ? "duration-[420ms] ease-[linear(0,.42_16%,.83_33%,1.035_56%,.99_78%,1)]"
+              : "duration-300 ease-out"
             : "duration-[210ms] ease-in",
           className
         )}

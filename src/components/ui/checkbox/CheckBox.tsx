@@ -3,6 +3,7 @@
 import React, { useState, useId } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { playSound } from "@/lib/sound-engine";
 import styles from "./Checkbox.module.css";
 
 export interface CheckboxProps extends Omit<React.ComponentPropsWithoutRef<"button">, "onChange"> {
@@ -20,13 +21,14 @@ export interface CheckboxProps extends Omit<React.ComponentPropsWithoutRef<"butt
   strikeLag?: number;
   doneOpacity?: number;
   strike?: "left" | "right" | "center" | "none";
+  volume?: number;
 }
 
 export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox(
   {
     className, checked: controlledChecked, defaultChecked = false, onChange, disabled = false,
     label, color, fillColor, checkColor, boxSize, boxRadius, fontSize, bounce = 0.2,
-    strikeLag = 0.12, doneOpacity = 0.55, strike = "none", id: suppliedId, onClick, style, ...props
+    strikeLag = 0.12, doneOpacity = 0.55, strike = "none", volume, id: suppliedId, onClick, style, ...props
   },
   ref,
 ) {
@@ -57,8 +59,10 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(funct
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;
-        if (controlledChecked === undefined) setLocalChecked(!checked);
-        onChange?.(!checked);
+        const nextChecked = !checked;
+        if (controlledChecked === undefined) setLocalChecked(nextChecked);
+        playSound(nextChecked ? "select" : "unselect", { volume });
+        onChange?.(nextChecked);
       }}
       className={cn(styles.box, "focus-ring-visible", className)}
       style={{ ...vars, ...style }}

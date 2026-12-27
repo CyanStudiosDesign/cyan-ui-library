@@ -5,6 +5,7 @@ export const terminalPlayMeta: ComponentMeta = {
   "title": "TerminalPlay",
   "category": "blocks",
   "isNew": true,
+  "gridSpan": "2x2",
   "description": "Replay a scripted terminal session with typed commands, output, spinners, and progress.",
   "installation": {
     "manual": [

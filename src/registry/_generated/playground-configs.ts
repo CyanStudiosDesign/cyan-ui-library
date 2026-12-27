@@ -2,29 +2,123 @@
 /* eslint-disable no-restricted-imports */
 import type { PlaygroundConfig } from "@/registry/types";
 import { counterMeta } from "@/components/animate/counter/Counter.meta";
+import { codeBlockMeta } from "@/components/blocks/code-block/CodeBlock.meta";
+import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.meta";
+import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
+import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
+import { storyCardsMeta } from "@/components/blocks/story-cards/StoryCards.meta";
+import { funnelChartMeta } from "@/components/charts/funnel-chart/FunnelChart.meta";
+import { heatmapChartMeta } from "@/components/charts/heatmap-chart/HeatmapChart.meta";
+import { iosAreaChartMeta } from "@/components/charts/ios-area-chart/IosAreaChart.meta";
+import { iosBarChartMeta } from "@/components/charts/ios-bar-chart/IosBarChart.meta";
+import { lineChartMeta } from "@/components/charts/line-chart/LineChart.meta";
+import { radarChartMeta } from "@/components/charts/radar-chart/RadarChart.meta";
+import { radialChartMeta } from "@/components/charts/radial-chart/RadialChart.meta";
+import { revenueChartMeta } from "@/components/charts/revenue-chart/RevenueChart.meta";
+import { sankeyChartMeta } from "@/components/charts/sankey-chart/SankeyChart.meta";
+import { scatterChartMeta } from "@/components/charts/scatter-chart/ScatterChart.meta";
+import { likeButtonMeta } from "@/components/effect/like-button/LikeButton.meta";
+import { chatComposerMeta } from "@/components/kit/chat-composer/ChatComposer.meta";
+import { chatMessageMeta } from "@/components/kit/chat-message/ChatMessage.meta";
+import { voicePillMeta } from "@/components/kit/voice-pill/VoicePill.meta";
 import { circularTextMeta } from "@/components/text/circular-text/CircularText.meta";
 import { countUpMeta } from "@/components/text/count-up/CountUp.meta";
+import { curvedMarqueeMeta } from "@/components/text/curved-marquee/CurvedMarquee.meta";
+import { foldTextMeta } from "@/components/text/fold-text/FoldText.meta";
+import { fuzzyTextMeta } from "@/components/text/fuzzy-text/FuzzyText.meta";
 import { rotatingTextMeta } from "@/components/text/rotating-text/RotatingText.meta";
 import { splitTextMeta } from "@/components/text/split-text/SplitText.meta";
+import { textTypeMeta } from "@/components/text/text-type/TextType.meta";
 import { alertMeta } from "@/components/ui/alert/Alert.meta";
+import { avatarMeta } from "@/components/ui/avatar/Avatar.meta";
 import { badgeMeta } from "@/components/ui/badge/Badge.meta";
+import { breadcrumbMeta } from "@/components/ui/breadcrumb/Breadcrumb.meta";
 import { buttonMeta } from "@/components/ui/button/Button.meta";
+import { calendarMeta } from "@/components/ui/calendar/Calendar.meta";
+import { cardMeta } from "@/components/ui/card/Card.meta";
+import { checkboxMeta } from "@/components/ui/checkbox/Checkbox.meta";
+import { collapsibleMeta } from "@/components/ui/collapsible/Collapsible.meta";
+import { dateReelMeta } from "@/components/ui/date-reel/DateReel.meta";
+import { depthCarouselMeta } from "@/components/ui/depth-carousel/DepthCarousel.meta";
+import { drawerMeta } from "@/components/ui/drawer/Drawer.meta";
 import { dropdownMenuMeta } from "@/components/ui/dropdown-menu/DropdownMenu.meta";
+import { fluidMenuMeta } from "@/components/ui/fluid-menu/FluidMenu.meta";
+import { inputGroupMeta } from "@/components/ui/input-group/InputGroup.meta";
+import { marqueeMeta } from "@/components/ui/marquee/Marquee.meta";
+import { passwordMeta } from "@/components/ui/password/Password.meta";
 import { progressMeta } from "@/components/ui/progress/Progress.meta";
+import { ratingMeta } from "@/components/ui/rating/Rating.meta";
+import { resizableMeta } from "@/components/ui/resizable/Resizable.meta";
+import { sheetMeta } from "@/components/ui/sheet/Sheet.meta";
+import { sliderMeta } from "@/components/ui/slider/Slider.meta";
 import { spinnerMeta } from "@/components/ui/spinner/Spinner.meta";
+import { switchMeta } from "@/components/ui/switch/Switch.meta";
+import { textAreaMeta } from "@/components/ui/text-area/TextArea.meta";
+import { toastMeta } from "@/components/ui/toast/Toast.meta";
 import { toggleChipMeta } from "@/components/ui/toggle-chip/ToggleChip.meta";
+import { tooltipGroupMeta } from "@/components/ui/tooltip-group/TooltipGroup.meta";
+import { tooltipMeta } from "@/components/ui/tooltip/Tooltip.meta";
+import { typographyMeta } from "@/components/ui/typography/Typography.meta";
+import { wavyChipsMeta } from "@/components/ui/wavy-chips/WavyChips.meta";
 
 export const playgroundConfigMap: Record<string, PlaygroundConfig> = {
   "counter": counterMeta.playground!,
+  "code-block": codeBlockMeta.playground!,
+  "command-tabs": commandTabsMeta.playground!,
+  "glass-button": glassButtonMeta.playground!,
+  "picker": pickerMeta.playground!,
+  "story-cards": storyCardsMeta.playground!,
+  "funnel-chart": funnelChartMeta.playground!,
+  "heatmap-chart": heatmapChartMeta.playground!,
+  "ios-area-chart": iosAreaChartMeta.playground!,
+  "ios-bar-chart": iosBarChartMeta.playground!,
+  "line-chart": lineChartMeta.playground!,
+  "radar-chart": radarChartMeta.playground!,
+  "radial-chart": radialChartMeta.playground!,
+  "revenue-chart": revenueChartMeta.playground!,
+  "sankey-chart": sankeyChartMeta.playground!,
+  "scatter-chart": scatterChartMeta.playground!,
+  "like-button": likeButtonMeta.playground!,
+  "chat-composer": chatComposerMeta.playground!,
+  "chat-message": chatMessageMeta.playground!,
+  "voice-pill": voicePillMeta.playground!,
   "circular-text": circularTextMeta.playground!,
   "count-up": countUpMeta.playground!,
+  "curved-marquee": curvedMarqueeMeta.playground!,
+  "fold-text": foldTextMeta.playground!,
+  "fuzzy-text": fuzzyTextMeta.playground!,
   "rotating-text": rotatingTextMeta.playground!,
   "split-text": splitTextMeta.playground!,
+  "text-type": textTypeMeta.playground!,
   "alert": alertMeta.playground!,
+  "avatar": avatarMeta.playground!,
   "badge": badgeMeta.playground!,
+  "breadcrumb": breadcrumbMeta.playground!,
   "button": buttonMeta.playground!,
+  "calendar": calendarMeta.playground!,
+  "card": cardMeta.playground!,
+  "checkbox": checkboxMeta.playground!,
+  "collapsible": collapsibleMeta.playground!,
+  "date-reel": dateReelMeta.playground!,
+  "depth-carousel": depthCarouselMeta.playground!,
+  "drawer": drawerMeta.playground!,
   "dropdown-menu": dropdownMenuMeta.playground!,
+  "fluid-menu": fluidMenuMeta.playground!,
+  "input-group": inputGroupMeta.playground!,
+  "marquee": marqueeMeta.playground!,
+  "password": passwordMeta.playground!,
   "progress": progressMeta.playground!,
+  "rating": ratingMeta.playground!,
+  "resizable": resizableMeta.playground!,
+  "sheet": sheetMeta.playground!,
+  "slider": sliderMeta.playground!,
   "spinner": spinnerMeta.playground!,
+  "switch": switchMeta.playground!,
+  "text-area": textAreaMeta.playground!,
+  "toast": toastMeta.playground!,
   "toggle-chip": toggleChipMeta.playground!,
+  "tooltip-group": tooltipGroupMeta.playground!,
+  "tooltip": tooltipMeta.playground!,
+  "typography": typographyMeta.playground!,
+  "wavy-chips": wavyChipsMeta.playground!,
 };

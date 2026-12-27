@@ -5,7 +5,7 @@ A row of divided text boxes built for security verification codes. It automatica
 ## Installation
 
 ```bash
-cyan add input-otp
+cyan ui input-otp
 ```
 
 Manual setup:

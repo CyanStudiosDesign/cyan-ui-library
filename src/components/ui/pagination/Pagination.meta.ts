@@ -4,9 +4,10 @@ export const paginationMeta: ComponentMeta = {
   "slug": "pagination",
   "title": "Pagination",
   "category": "navigation",
+  "gridSpan": "1x2",
   "description": "A clean row of navigation buttons that lists page numbers alongside previous and next selectors, allowing users to browse through large sets of data across multiple pages easily.",
   "installation": {
-    "command": "cyan add pagination",
+    "command": "cyan ui pagination",
     "manual": [
       "Copy the pagination core sub-files directly into your local components/ui/pagination directory.",
       "Ensure you verify that your core surface color mappings support selective high-emphasis active button variations cleanly."

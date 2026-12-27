@@ -6,10 +6,8 @@ import { RefreshCw, Layers } from "lucide-react";
 
 export function SpinnerDefaultPreview() {
   return (
-    <div className="w-full max-w-sm mx-auto">
-      <div className="flex items-center justify-center p-6 bg-surface border border-border rounded-xl shadow-sm w-full max-w-xs mx-auto">
-        <Spinner size="lg" label="Syncing database cores..." />
-      </div>
+    <div className="flex items-center justify-center p-4">
+      <Spinner size="lg" label="Loading..." />
     </div>
   );
 }
@@ -88,37 +86,31 @@ export function SpinnerSizesPreview() {
 // --- Add-on Section: Extra Combined Document Previews ---
 export function SpinnerVariantsPreview() {
   return (
-    <div className="flex flex-wrap gap-8 items-center justify-center w-full max-w-xl mx-auto">
-      {/* Category 1: Progress Indicator with Text Label */}
-      <div className="flex flex-col items-center gap-2 p-4 bg-surface border border-border rounded-xl max-w-xs w-full shadow-sm">
-        <span className="text-xs font-semibold text-fg-muted">Accessible Labeled Status</span>
-        <Spinner size="md" label="Loading dashboard assets..." />
-      </div>
-
-      {/* Category 2: Node Replacement utilizing custom vector layout override */}
-      <div className="flex flex-col items-center gap-2 p-4 bg-surface border border-border rounded-xl max-w-xs w-full shadow-sm">
-        <span className="text-xs font-semibold text-fg-muted">Custom Vector Core Override</span>
-        <Spinner 
-          size={36} 
-          speed="fast" 
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="animate-spin">
-              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-            </svg>
-          } 
-        />
-      </div>
+    <div className="flex items-center justify-center p-4">
+      <Spinner size="lg" label="Loading..." />
     </div>
   );
 }
 
 export function SpinnerScalesPreview() {
   return (
-    <div className="flex items-center gap-4 p-4 bg-surface border border-border rounded-xl w-max mx-auto shadow-sm">
-      <Spinner size="sm" />
-      <Spinner size="md" />
-      <Spinner size="lg" />
-      <Spinner size="xl" />
+    <div className="flex items-center justify-center p-4">
+      <Spinner
+        size="lg"
+        icon={
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        }
+      />
     </div>
   );
 }

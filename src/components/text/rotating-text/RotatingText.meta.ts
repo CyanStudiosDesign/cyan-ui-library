@@ -16,10 +16,11 @@ export const rotatingTextMeta: ComponentMeta = {
   slug: "rotating-text",
   title: "Rotating Text",
   category: "text",
+  gridSpan: "1x2",
   description:
     "Cycle through short phrases with a compact rolling text animation.",
   installation: {
-    command: "cyan add rotating-text",
+    command: "cyan ui rotating-text",
   },
   dependencies: {
     packages: ["clsx", "tailwind-merge"],

@@ -6,7 +6,7 @@ export const dialogMeta: ComponentMeta = {
   "category": "feedback",
   "description": "A composable modal dialog with controlled and uncontrolled state, portal rendering, focus management, and keyboard dismissal.",
   "installation": {
-    "command": "cyan add dialog",
+    "command": "cyan ui dialog",
     "manual": [
       "Use DialogTitle to give the dialog an accessible name.",
       "Add DialogDescription when supporting context is useful."

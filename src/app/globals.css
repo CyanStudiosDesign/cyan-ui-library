@@ -233,6 +233,19 @@
   --z-popover: 300; /* z-[var(--z-popover)]  */
   --z-modal: 400; /* z-[var(--z-modal)]    */
   --z-toast: 500; /* z-[var(--z-toast)]    */
+
+  /* ─────────────────────────────────────────
+     MOTION & TACTILE FEEL TOKENS
+     Unified timing, easing, and press/hover scales
+  ───────────────────────────────────────── */
+  --duration-tap: 120ms;
+  --duration-enter: 200ms;
+  --duration-emerge: 480ms;
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --scale-press: 0.97;
+  --scale-hover: 1.02;
+  --motion-tempo: 1;
 }
 
 /* ─────────────────────────────────────────
@@ -301,9 +314,9 @@
   --ring: #33b9d8;
 
   /* Shadows — higher alpha so elevation reads on dark backgrounds */
-  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3);
-  --shadow-md: 0 4px 16px 0 rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 8px 32px 0 rgb(0 0 0 / 0.5), 0 2px 8px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 2px 4px 12px 0 rgb(0 0 0 / 0.08);
+  --shadow-md: 2px 4px 12px 0 rgb(0 0 0 / 0.08);
+  --shadow-lg: 2px 4px 12px 0 rgb(0 0 0 / 0.08);
 }
 
 /* ─────────────────────────────────────────
@@ -397,5 +410,62 @@
     width: 16px;
     height: 1px;
     background: var(--tree-line-color);
+  }
+}
+
+::view-transition-group(component-preview) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 60;
+}
+
+::view-transition-old(component-preview),
+::view-transition-new(component-preview) {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  overflow: clip;
+  border-radius: 16px;
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 220ms ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transition::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-transition::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes vtFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

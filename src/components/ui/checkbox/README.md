@@ -5,7 +5,7 @@ A form selection control that allows users to toggle binary options on or off, s
 ## Installation
 
 ```bash
-cyan add checkbox
+cyan ui checkbox
 ```
 
 Manual setup:

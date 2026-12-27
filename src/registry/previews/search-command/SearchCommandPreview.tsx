@@ -37,7 +37,7 @@ export function SearchCommandDefaultPreview() {
     <div className="flex w-full justify-center">
       <SearchCommand
         items={exampleItems}
-        shortcut={false}
+        shortcut="/"
         triggerLabel="Search documentation"
         onSelect={(item) => console.log("Selected", item.label)}
       />

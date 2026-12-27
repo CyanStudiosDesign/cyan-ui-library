@@ -5,7 +5,7 @@ An overlay slide-out content drawer that emerges from any edge of the viewport s
 ## Installation
 
 ```bash
-cyan add sheet
+cyan ui sheet
 ```
 
 Manual setup:

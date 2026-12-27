@@ -5,7 +5,7 @@ A composable form field system that provides consistent structure for labels, de
 ## Installation
 
 ```bash
-cyan add field
+cyan ui field
 ```
 
 Manual setup:

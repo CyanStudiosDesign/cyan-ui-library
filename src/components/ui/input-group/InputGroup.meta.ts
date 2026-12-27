@@ -6,7 +6,7 @@ export const inputGroupMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A customizable text input component that supports floating structural icons, dynamic error states, and responsive scaling sizes.",
   "installation": {
-    "command": "cyan add input-group",
+    "command": "cyan ui input-group",
     "manual": [
       "Copy the input component file directly into your local components/ui directory.",
       "Ensure lucide-react is installed in your setup to pass icons into the input structure."
@@ -22,6 +22,57 @@ export const inputGroupMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { Input } from \"@/components/ui/input-group\";",
     "exampleCode": "export default function InputDemo() {\n  return (\n    <div className=\"flex flex-col gap-4 max-w-sm\">\n      <Input placeholder=\"Search active deployments...\" />\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "select",
+        "name": "variant",
+        "label": "Variant",
+        "defaultValue": "outline",
+        "options": [
+          ["outline", "Outline"],
+          ["filled", "Filled"],
+          ["ghost", "Ghost"],
+          ["liquid", "Liquid"]
+        ]
+      },
+      {
+        "type": "select",
+        "name": "inputSize",
+        "label": "Size",
+        "defaultValue": "md",
+        "options": [
+          ["sm", "Small"],
+          ["md", "Medium"],
+          ["lg", "Large"]
+        ]
+      },
+      {
+        "type": "boolean",
+        "name": "showIcon",
+        "label": "Show Icon",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "hasError",
+        "label": "Error State",
+        "defaultValue": false
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.variant && values.variant !== "outline" ? `variant="${values.variant}"` : "",
+        values.inputSize && values.inputSize !== "md" ? `inputSize="${values.inputSize}"` : "",
+        values.showIcon !== "false" ? "icon={Search}" : "",
+        values.hasError === "true" ? "hasError" : "",
+        'placeholder="Enter name"',
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Input ${props} />`;
+    }
   },
   "examples": [
     {

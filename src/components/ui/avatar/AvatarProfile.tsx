@@ -8,6 +8,7 @@ export interface AvatarProfileProps extends HTMLAttributes<HTMLDivElement> {
   imageUrl: string;
   imageAlt: string;
   fallbackText: string;
+  hoverWavy?: boolean;
   imageClassName?: string;
   imageProps?: Omit<
     ImgHTMLAttributes<HTMLImageElement>,
@@ -19,6 +20,7 @@ const AvatarProfile = ({
   imageUrl,
   imageAlt,
   fallbackText,
+  hoverWavy = true,
   className,
   imageClassName,
   imageProps,
@@ -30,11 +32,13 @@ const AvatarProfile = ({
     <div
       className={cn(
         "relative h-14 w-14 shrink-0 overflow-hidden rounded-[var(--radius-full)] border border-[var(--color-border)]",
+        hoverWavy &&
+          "transition-transform duration-300 ease-[cubic-bezier(0.34,1.38,0.64,1)] hover:scale-[1.08]",
         className,
       )}
       {...props}
     >
-      {!ifImageError ? (
+      {!ifImageError && imageUrl.trim().length > 0 ? (
         // Native image keeps the component compatible with any React framework.
         // eslint-disable-next-line @next/next/no-img-element
         <img

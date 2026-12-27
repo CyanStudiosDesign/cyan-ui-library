@@ -1,5 +1,8 @@
+"use client";
+
 import { useState, ReactElement } from "react";
 import { cloneElement, isValidElement } from "react";
+import { playSound } from "@/lib/sound-engine";
 
 export interface ToggleChipProps {
   ariaLabel: string;
@@ -9,6 +12,7 @@ export interface ToggleChipProps {
   variant?: "secondary" | "no_outline";
   defaultChecked?: boolean;
   disabled?: boolean;
+  volume?: number;
   onChange?: (checked: boolean) => void;
 }
 
@@ -33,26 +37,26 @@ const SIZE_STYLES = {
 const VARIANT_STYLES = {
   secondary: {
     chip: {
-      unchecked: "bg-transparent border-border text-fg font-semibold",
-      checked: "bg-subtle border-border text-fg font-semibold",
-      disabled: "bg-disabled border-border-disabled text-fg-subtle font-semibold",
+      unchecked: "bg-transparent border-border text-fg-muted font-medium scale-100",
+      checked: "bg-fg/12 border-fg/30 text-fg font-medium scale-[1.01]",
+      disabled: "bg-disabled border-border-disabled text-fg-subtle font-medium",
     },
     icon: {
       unchecked: "text-fg-muted",
-      checked: "fill-fg text-fg",
-      disabled: "text-fg-subtle fill-none",
+      checked: "text-fg",
+      disabled: "text-fg-subtle",
     },
   },
   no_outline: {
     chip: {
-      unchecked: "bg-transparent border-transparent text-fg font-semibold",
-      checked: "bg-subtle border-transparent text-fg font-bold", 
-      disabled: "bg-disabled border-transparent text-fg-subtle font-semibold",
+      unchecked: "bg-transparent border-transparent text-fg-muted font-medium scale-100",
+      checked: "bg-fg/12 border-transparent text-fg font-medium scale-[1.01]",
+      disabled: "bg-disabled border-transparent text-fg-subtle font-medium",
     },
     icon: {
       unchecked: "text-fg-muted",
-      checked: "fill-fg text-fg",
-      disabled: "text-fg-subtle fill-none",
+      checked: "text-fg",
+      disabled: "text-fg-subtle",
     },
   },
 };
@@ -65,6 +69,7 @@ export default function ToggleChip({
   variant = "secondary",
   defaultChecked = false,
   disabled = false,
+  volume,
   onChange,
 }: ToggleChipProps) {
   const [checked, setChecked] = useState(defaultChecked);
@@ -73,6 +78,7 @@ export default function ToggleChip({
     if (disabled) return;
     const newState = !checked;
     setChecked(newState);
+    playSound(newState ? "select" : "unselect", { volume });
     onChange?.(newState);
   };
 
@@ -98,7 +104,8 @@ export default function ToggleChip({
         className={`
           inline-flex items-center justify-center
           border border-solid
-          transition-all duration-200
+          transition-all duration-[360ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]
+          active:scale-[0.97]
           peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[var(--ring-offset)]
           peer-focus-visible:outline-[var(--ring)]
           ${isIconOnly ? SIZE_STYLES[size].iconOnly : SIZE_STYLES[size].container}
@@ -130,7 +137,7 @@ export default function ToggleChip({
           </span>
         )}
 
-        {label && <span className="font-bold">{label}</span>}
+        {label && <span>{label}</span>}
       </div>
     </label>
   );

@@ -6,9 +6,9 @@ import Sidebar from "@/components/ui/sidebar";
 export function SidebarDefaultPreview() {
   return (
     <div className="w-full mx-auto">
-      <div className="flex w-full border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
+      <div className="flex min-h-[380px] w-full items-start border border-border bg-canvas rounded-xl overflow-hidden shadow-sm">
         <SidebarProvider>
-          <Sidebar />
+          <Sidebar className="h-auto self-stretch" />
 
           <div className="flex-1 p-6 text-xs text-fg-muted bg-subtle/10 flex items-center justify-center">
             Toggle the header panel anchor or expand the collapsible navigation links to test interactive state interpolation.

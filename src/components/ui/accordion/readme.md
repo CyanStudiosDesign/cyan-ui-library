@@ -5,7 +5,7 @@ A clean layout tool for creating collapsible menus. Perfect for FAQs, nested set
 ## Installation
 
 ```bash
-cyan add accordion
+cyan ui accordion
 ```
 
 Manual setup:

@@ -6,7 +6,7 @@ export const collapsibleMeta: ComponentMeta = {
   "category": "layout",
   "description": "An expandable drawer box panel that lets users click to show or hide details, keeping busy dashboard layouts tidy and readable.",
   "installation": {
-    "command": "cyan add collapsible",
+    "command": "cyan ui collapsible",
     "manual": [
       "Copy the collapsible component files directly into your local components/ui directory.",
       "Ensure lucide-react is installed in your setup to handle the toggle chevron arrows."
@@ -22,6 +22,20 @@ export const collapsibleMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { \n  Collapsible, \n  CollapsibleTrigger, \n  CollapsibleContent \n} from \"@/components/ui/collapsible\";",
     "exampleCode": "export default function CollapsibleDemo() {\n  return (\n    <Collapsible>\n      <div className=\"flex items-center justify-between p-3 bg-surface border border-border rounded-t-xl\">\n        <span className=\"font-medium text-sm text-fg\">Advanced Repository Settings</span>\n        <CollapsibleTrigger />\n      </div>\n      <CollapsibleContent>\n        <div className=\"p-4 border-x border-b border-border bg-subtle/50 text-xs text-fg-muted flex flex-col gap-2 rounded-b-xl\">\n          <p>Configure internal deployment keys, environmental security tokens, and fallback webhook destinations.</p>\n        </div>\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "boolean",
+        "name": "wavy",
+        "label": "Wavy",
+        "defaultValue": true
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = values.wavy === "false" ? " wavy={false}" : "";
+      return `${importCode}\n\n<Collapsible${props}>\n  <div className="flex items-center justify-between p-3 border border-border rounded-t-xl">\n    <span>Repository Settings</span>\n    <CollapsibleTrigger />\n  </div>\n  <CollapsibleContent>\n    <div className="p-4 border-x border-b border-border rounded-b-xl">\n      Details\n    </div>\n  </CollapsibleContent>\n</Collapsible>`;
+    }
   },
   "composition": {
     "name": "Collapsible",
@@ -51,6 +65,12 @@ export const collapsibleMeta: ComponentMeta = {
     }
   ],
   "props": [
+    {
+      "name": "wavy",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Applies a springy wavy overshoot curve when expanding and collapsing the panel."
+    },
     {
       "name": "CollapsibleContent.alwaysVisible",
       "type": "boolean",

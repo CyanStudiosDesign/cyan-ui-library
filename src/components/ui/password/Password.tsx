@@ -4,23 +4,16 @@ import { Eye, EyeOff, Check, X } from "lucide-react";
 
 export interface PasswordProps {
   passwordLength?: number;
+  requireLowercase?: boolean;
+  requireUppercase?: boolean;
+  requireNumber?: boolean;
+  requireSpecial?: boolean;
 }
 
 type Rule = {
   label: string;
   test: (v: string) => boolean;
 };
-
-const rules: Rule[] = [
-  { label: "Minimum number of characters is 6.", test: (v) => v.length >= 6 },
-  { label: "Should contain lowercase.", test: (v) => /[a-z]/.test(v) },
-  { label: "Should contain uppercase.", test: (v) => /[A-Z]/.test(v) },
-  { label: "Should contain numbers.", test: (v) => /[0-9]/.test(v) },
-  {
-    label: "Should contain special characters.",
-    test: (v) => /[^a-zA-Z0-9]/.test(v),
-  },
-];
 
 const levelMap: Record<number, string> = {
   0: "Empty",
@@ -31,12 +24,56 @@ const levelMap: Record<number, string> = {
   5: "Very Strong",
 };
 
-const Password = ({ passwordLength = 6 }: PasswordProps) => {
+const Password = ({
+  passwordLength = 6,
+  requireLowercase = true,
+  requireUppercase = true,
+  requireNumber = true,
+  requireSpecial = true,
+}: PasswordProps) => {
   const [value, setValue] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
+  const rules: Rule[] = [
+    {
+      label: `Minimum number of characters is ${passwordLength}.`,
+      test: (v) => v.length >= passwordLength,
+    },
+    ...(requireLowercase
+      ? [{ label: "Should contain lowercase.", test: (v: string) => /[a-z]/.test(v) }]
+      : []),
+    ...(requireUppercase
+      ? [{ label: "Should contain uppercase.", test: (v: string) => /[A-Z]/.test(v) }]
+      : []),
+    ...(requireNumber
+      ? [{ label: "Should contain numbers.", test: (v: string) => /[0-9]/.test(v) }]
+      : []),
+    ...(requireSpecial
+      ? [
+          {
+            label: "Should contain special characters.",
+            test: (v: string) => /[^a-zA-Z0-9]/.test(v),
+          },
+        ]
+      : []),
+  ];
+
   const passed = rules.map((r) => r.test(value));
   const score = passed.filter(Boolean).length;
+  const maxScore = Math.max(1, rules.length);
+  const ratio = score / maxScore;
+  const levelLabel =
+    score === 0
+      ? levelMap[0]
+      : ratio <= 0.25
+        ? levelMap[1]
+        : ratio <= 0.5
+          ? levelMap[2]
+          : ratio <= 0.75
+            ? levelMap[3]
+            : ratio < 1
+              ? levelMap[4]
+              : levelMap[5];
 
   const barColor = (i: number) => {
     if (i >= score) return "bg-[var(--color-subtle)]";
@@ -86,7 +123,7 @@ const Password = ({ passwordLength = 6 }: PasswordProps) => {
           <p className="text-sm text-[var(--color-fg-muted)]">
             Level:{" "}
             <span className="font-semibold text-[var(--color-fg)]">
-              {levelMap[score]}
+              {levelLabel}
             </span>
           </p>
         </div>

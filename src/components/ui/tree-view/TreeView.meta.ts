@@ -6,7 +6,7 @@ export const treeViewMeta: ComponentMeta = {
   "category": "layout",
   "description": "A structural navigation layout list used to map out deeply nested folder arrangements, documentation category indexing systems, or static directory listings.",
   "installation": {
-    "command": "cyan add tree-view",
+    "command": "cyan ui tree-view",
     "manual": [
       "Copy the tree-view file primitives folder directly into your local components/ui directory.",
       "Ensure you copy the companion global connector line component styles into your local main stylesheet config."

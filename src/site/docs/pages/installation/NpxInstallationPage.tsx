@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CodeBlock } from "@/site/docs/components/CodeBlock";
+import { CodeBlock } from "@/components/blocks/code-block";
 import { TemporaryOnThisPage } from "@/site/docs/components/TemporaryOnThisPage";
 import { DocsNextLink } from "@/site/docs/markdown/components/DocsNextLink";
 import { Text } from "@/components/ui/typography";
@@ -28,7 +28,8 @@ export default function NpxInstallationPage() {
             <Text variant="h2">Initialize Your Project</Text>
             <CodeBlock
               code="npx cyan-ui-library@latest init"
-              language="terminal"
+              language="bash"
+              showLineNumbers={false}
             />
             <Text variant="muted">
               Run this from the root of your app. It creates{" "}
@@ -41,7 +42,8 @@ export default function NpxInstallationPage() {
             <Text variant="h2">Add Components</Text>
             <CodeBlock
               code="npx cyan-ui-library@latest add button"
-              language="terminal"
+              language="bash"
+              showLineNumbers={false}
             />
             <Text variant="muted">
               Replace <code className="font-mono text-fg">button</code> with
@@ -55,7 +57,8 @@ export default function NpxInstallationPage() {
               code={`npx cyan-ui-library@latest --help
 npx cyan-ui-library@latest list ui
 npx cyan-ui-library@latest add accordion`}
-              language="terminal"
+              language="bash"
+              showLineNumbers={false}
             />
             <Text variant="muted">
               Prefer shorter commands?{" "}

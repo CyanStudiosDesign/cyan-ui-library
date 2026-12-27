@@ -6,7 +6,7 @@ export const switchMeta: ComponentMeta = {
   "category": "inputs",
   "description": "A self-contained toggle button that flips between on and off selections with a smooth sliding animation, perfect for handling form settings or binary configurations.",
   "installation": {
-    "command": "cyan add switch",
+    "command": "cyan ui switch",
     "manual": [
       "Copy the switch component file directly into your local components/ui directory.",
       "Verify that your layout configuration supports focus-ring-visible utility rules to secure native keyboard accessibility paths."
@@ -21,6 +21,58 @@ export const switchMeta: ComponentMeta = {
   "usage": {
     "importCode": "import { Switch } from \"@/components/ui/switch\";",
     "exampleCode": "export default function SwitchDemo() {\n  return (\n    <div className=\"w-full max-w-xs mx-auto\">\n      <div className=\"flex flex-col gap-4 p-6 bg-surface border border-border rounded-xl shadow-sm\">\n        <span className=\"text-xs font-semibold text-fg-muted uppercase tracking-wider mb-2 block text-center\">\n          System Preferences\n        </span>\n        <Switch switchText=\"Dark Mode Option\" />\n        <Switch switchText=\"Enable Real-Time Logs\" />\n        <Switch switchText=\"Auto-Save Drafts\" />\n      </div>\n    </div>\n  );\n}"
+  },
+  "playground": {
+    "controls": [
+      {
+        "type": "text",
+        "name": "label",
+        "label": "Label",
+        "defaultValue": "Tactile sound"
+      },
+      {
+        "type": "range",
+        "name": "speed",
+        "label": "Speed",
+        "defaultValue": 50,
+        "min": 10,
+        "max": 100,
+        "step": 5
+      },
+      {
+        "type": "range",
+        "name": "stretch",
+        "label": "Stretch",
+        "defaultValue": 36,
+        "min": 0,
+        "max": 60,
+        "step": 4
+      },
+      {
+        "type": "boolean",
+        "name": "pressAnimation",
+        "label": "Squish Physics",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "disabled",
+        "label": "Disabled",
+        "defaultValue": false
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        values.label ? `label="${values.label}"` : "",
+        values.speed !== "50" ? `speed={${values.speed}}` : "",
+        values.stretch !== "36" ? `stretch={${values.stretch}}` : "",
+        values.pressAnimation === "false" ? "pressAnimation={false}" : "",
+        values.disabled === "true" ? "disabled" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Switch defaultChecked ${props} />`;
+    }
   },
   "examples": [
     {

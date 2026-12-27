@@ -5,7 +5,7 @@ A temporary notification popup block used to float global feedback status messag
 ## Installation
 
 ```bash
-cyan add toast
+cyan ui toast
 ```
 
 Manual setup:

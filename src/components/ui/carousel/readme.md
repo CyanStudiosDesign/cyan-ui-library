@@ -5,7 +5,7 @@ A flexible slide presentation system that handles swipe and click translations, 
 ## Installation
 
 ```bash
-cyan add carousel
+cyan ui carousel
 ```
 
 Manual setup:

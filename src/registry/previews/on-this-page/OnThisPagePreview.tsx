@@ -19,9 +19,9 @@ export function OnThisPagePreview({ showNumbers = true, lineWidth }: { showNumbe
   return (
     <div className="grid w-full max-w-2xl grid-cols-[minmax(0,2fr)_minmax(0,3fr)] overflow-hidden rounded-radius border border-border bg-surface">
       <OnThisPage sections={sections} scrollRootId={scrollRootId} offset={16} showNumbers={showNumbers} lineWidth={lineWidth} updateHash={false} className="p-3 sm:p-5" />
-      <div id={scrollRootId} tabIndex={0} aria-label="Reading room project" className="focus-ring-visible max-h-64 overflow-auto border-s border-border bg-canvas px-4 sm:px-6">
+      <div id={scrollRootId} tabIndex={0} aria-label="Reading room project" className="focus-ring-visible max-h-[460px] overflow-auto border-s border-border bg-canvas px-4 sm:px-6">
         {chapters.map(([title, text], index) => (
-          <section key={title} id={sections[index].id} className="min-h-44 border-b border-border py-5 last:border-0">
+          <section key={title} id={sections[index].id} className="min-h-60 border-b border-border py-6 last:border-0">
             <h3 className="font-semibold text-fg">{title}</h3>
             <p className="mt-2 text-sm text-fg-muted">{text}</p>
           </section>

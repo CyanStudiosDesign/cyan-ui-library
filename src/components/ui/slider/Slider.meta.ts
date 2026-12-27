@@ -20,6 +20,63 @@ export const sliderMeta: ComponentMeta = {
     "importCode": "import { Slider } from \"@/components/ui/slider\";",
     "exampleCode": "<Slider ariaLabel=\"Volume\" defaultValue={54} showValue />"
   },
+  "playground": {
+    "controls": [
+      {
+        "type": "range",
+        "name": "gap",
+        "label": "Gap (px)",
+        "defaultValue": 4,
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "type": "range",
+        "name": "height",
+        "label": "Height (px)",
+        "defaultValue": 56,
+        "min": 28,
+        "max": 96,
+        "step": 2
+      },
+      {
+        "type": "range",
+        "name": "bars",
+        "label": "Bars",
+        "defaultValue": 32,
+        "min": 12,
+        "max": 48,
+        "step": 2
+      },
+      {
+        "type": "boolean",
+        "name": "showValue",
+        "label": "Show Number",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "name": "disabled",
+        "label": "Disabled",
+        "defaultValue": false
+      }
+    ],
+    "code": (values, importCode) => {
+      const props = [
+        `ariaLabel="Volume"`,
+        `defaultValue={54}`,
+        values.gap !== "4" ? `gap={${values.gap}}` : "",
+        values.height !== "56" ? `height={${values.height}}` : "",
+        values.bars !== "32" ? `bars={${values.bars}}` : "",
+        values.showValue !== "false" ? "showValue" : "",
+        values.disabled === "true" ? "disabled" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `${importCode}\n\n<Slider ${props} />`;
+    }
+  },
   "examples": [
     {
       "id": "volume",

@@ -2,17 +2,212 @@
 
 import {
   cloneElement,
+  createContext,
   isValidElement,
+  useCallback,
+  useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { clamp, stepWavySpring, useReducedMotion } from "@/motion/wavy";
 
 type TooltipPosition = "top" | "bottom" | "left" | "right";
 type TooltipDuration = 75 | 100 | 150 | 200 | 300 | 500;
+
+type ActiveTooltipTarget = {
+  id: string;
+  text: string;
+  position: TooltipPosition;
+  el: HTMLElement;
+};
+
+type TooltipGroupContextValue = {
+  activate: (target: ActiveTooltipTarget) => void;
+  deactivate: (id: string) => void;
+};
+
+const TooltipGroupContext = createContext<TooltipGroupContextValue | null>(null);
+
+export type TooltipGroupProps = {
+  children: ReactNode;
+  position?: TooltipPosition;
+  sway?: boolean;
+  gap?: number;
+  className?: string;
+};
+
+export function TooltipGroup({
+  children,
+  position: groupPosition,
+  sway: enableSway = true,
+  gap = 10,
+  className,
+}: TooltipGroupProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<ActiveTooltipTarget | null>(null);
+  const [visible, setVisible] = useState(false);
+  const leaveTimerRef = useRef<number | null>(null);
+  const reduced = useReducedMotion();
+
+  const motion = useRef({
+    x: 0,
+    y: 0,
+    w: 0,
+    vx: 0,
+    vy: 0,
+    vw: 0,
+    ready: false,
+  });
+
+  const activate = useCallback((target: ActiveTooltipTarget) => {
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+    setActive(target);
+    setVisible(true);
+  }, []);
+
+  const deactivate = useCallback((id?: string) => {
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+    setActive((current) => {
+      if (!id || current?.id === id) {
+        setVisible(false);
+      }
+      return current;
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (leaveTimerRef.current !== null) {
+        window.clearTimeout(leaveTimerRef.current);
+      }
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    const bubble = bubbleRef.current;
+    if (!container || !bubble) return;
+
+    if (!active || !visible) {
+      if (motion.current.ready) {
+        bubble.style.transform = `translate3d(${motion.current.x}px, ${motion.current.y}px, 0) scale(0.88)`;
+      }
+      motion.current.ready = false;
+      return;
+    }
+
+    const containerRect = container.getBoundingClientRect();
+    const targetRect = active.el.getBoundingClientRect();
+    const bw = bubble.offsetWidth;
+    const bh = bubble.offsetHeight;
+    const pos = groupPosition ?? active.position;
+
+    let tx = 0;
+    let ty = 0;
+    if (pos === "top") {
+      tx = targetRect.left - containerRect.left + targetRect.width / 2 - bw / 2;
+      ty = targetRect.top - containerRect.top - bh - gap;
+    } else if (pos === "bottom") {
+      tx = targetRect.left - containerRect.left + targetRect.width / 2 - bw / 2;
+      ty = targetRect.bottom - containerRect.top + gap;
+    } else if (pos === "left") {
+      tx = targetRect.left - containerRect.left - bw - gap;
+      ty = targetRect.top - containerRect.top + targetRect.height / 2 - bh / 2;
+    } else {
+      tx = targetRect.right - containerRect.left + gap;
+      ty = targetRect.top - containerRect.top + targetRect.height / 2 - bh / 2;
+    }
+
+    const state = motion.current;
+    if (reduced || !state.ready) {
+      state.x = tx;
+      state.y = ty;
+      state.w = bw;
+      state.vx = 0;
+      state.vy = 0;
+      state.vw = 0;
+      state.ready = true;
+      bubble.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      return;
+    }
+
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const elapsed = clamp((now - last) / 1000, 0, 0.05);
+      const steps = Math.max(1, Math.ceil(elapsed / 0.006));
+      last = now;
+      for (let i = 0; i < steps; i++) {
+        const nx = stepWavySpring(state.x, state.vx, tx, 18, 0.56, elapsed / steps);
+        const ny = stepWavySpring(state.y, state.vy, ty, 18, 0.62, elapsed / steps);
+        state.x = nx.value;
+        state.vx = nx.velocity;
+        state.y = ny.value;
+        state.vy = ny.velocity;
+      }
+      const sway = enableSway ? clamp(state.vx * 0.016, -7, 7) : 0;
+      bubble.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${sway}deg)`;
+
+      const settled =
+        Math.abs(tx - state.x) < 0.25 &&
+        Math.abs(ty - state.y) < 0.25 &&
+        Math.abs(state.vx) < 0.5 &&
+        Math.abs(state.vy) < 0.5;
+      if (!settled) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        state.x = tx;
+        state.y = ty;
+        state.vx = 0;
+        state.vy = 0;
+        bubble.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(0deg)`;
+      }
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, visible, reduced, groupPosition, enableSway, gap]);
+
+  return (
+    <TooltipGroupContext.Provider value={{ activate, deactivate }}>
+      <div
+        ref={containerRef}
+        onMouseLeave={() => deactivate()}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            deactivate();
+          }
+        }}
+        className={cn("relative inline-flex items-center", className)}
+      >
+        {children}
+        <div
+          ref={bubbleRef}
+          role="tooltip"
+          aria-hidden={!visible}
+          className={cn(
+            "pointer-events-none absolute left-0 top-0 z-[var(--z-popover)] w-max whitespace-nowrap rounded-radius bg-inverse px-2.5 py-1 text-xs font-medium text-fg-inverse shadow-[2px_4px_12px_rgba(0,0,0,0.08)] transition-[opacity,transform] duration-180 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform origin-center",
+            visible && active ? "opacity-100" : "opacity-0",
+          )}
+        >
+          {active?.text ?? ""}
+        </div>
+      </div>
+    </TooltipGroupContext.Provider>
+  );
+}
 
 export type TooltipProps = {
   children: ReactNode;
@@ -42,6 +237,7 @@ export default function Tooltip({
   duration = 300,
   className,
 }: TooltipProps) {
+  const group = useContext(TooltipGroupContext);
   const [show, setShow] = useState(false);
   const tooltipId = useId();
 
@@ -52,6 +248,7 @@ export default function Tooltip({
   const progress = useRef(0);
 
   useEffect(() => {
+    if (group) return;
     const host = hostRef.current;
     const bubble = bubbleRef.current;
     const text = textRef.current;
@@ -156,7 +353,26 @@ export default function Tooltip({
 
     tick(last);
     return () => cancelAnimationFrame(frame);
-  }, [show, position, duration, tooltipText]);
+  }, [show, position, duration, tooltipText, group]);
+
+  const handleEnter = () => {
+    if (group && hostRef.current) {
+      group.activate({
+        id: tooltipId,
+        text: tooltipText,
+        position,
+        el: hostRef.current,
+      });
+    } else {
+      setShow(true);
+    }
+  };
+
+  const handleLeave = () => {
+    if (!group) {
+      setShow(false);
+    }
+  };
 
   const trigger = isValidElement(children)
     ? cloneElement(children as ReactElement<{ "aria-describedby"?: string }>, {
@@ -168,30 +384,34 @@ export default function Tooltip({
     <div
       ref={hostRef}
       className="relative inline-flex"
-      onFocus={() => setShow(true)}
-      onBlur={() => setShow(false)}
-      onMouseEnter={() => setShow(true)}
-      onMouseLeave={() => setShow(false)}
-      onKeyDown={(event) => event.key === "Escape" && setShow(false)}
+      onFocus={handleEnter}
+      onBlur={handleLeave}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      onKeyDown={(event) => event.key === "Escape" && handleLeave()}
     >
       {trigger}
-      <div
-        ref={neckRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute z-[var(--z-popover)] hidden bg-inverse"
-      />
-      <div
-        ref={bubbleRef}
-        id={tooltipId}
-        role="tooltip"
-        style={{ visibility: "hidden" }}
-        className={cn(
-          "pointer-events-none absolute left-0 top-0 z-[var(--z-popover)] w-max whitespace-nowrap rounded-radius bg-inverse px-2 py-1 text-xs font-medium text-fg-inverse shadow-sm",
-          className
-        )}
-      >
-        <span ref={textRef}>{tooltipText}</span>
-      </div>
+      {!group && (
+        <>
+          <div
+            ref={neckRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute z-[var(--z-popover)] hidden bg-inverse"
+          />
+          <div
+            ref={bubbleRef}
+            id={tooltipId}
+            role="tooltip"
+            style={{ visibility: "hidden" }}
+            className={cn(
+              "pointer-events-none absolute left-0 top-0 z-[var(--z-popover)] w-max whitespace-nowrap rounded-radius bg-inverse px-2 py-1 text-xs font-medium text-fg-inverse shadow-sm",
+              className
+            )}
+          >
+            <span ref={textRef}>{tooltipText}</span>
+          </div>
+        </>
+      )}
     </div>
   );
 }

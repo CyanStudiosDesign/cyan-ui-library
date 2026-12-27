@@ -5,7 +5,7 @@ A smart framing tool that locks images, videos, maps, or frames into a fixed pro
 ## Installation
 
 ```bash
-cyan add aspect-ratio
+cyan ui aspect-ratio
 ```
 
 Manual setup:

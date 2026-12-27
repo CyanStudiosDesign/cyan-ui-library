@@ -895,7 +895,7 @@ export const TerminalReplay = forwardRef<
       onClick={interactive ? advance : undefined}
       onKeyDown={onKeyDown}
       className={[
-        "relative flex w-full flex-col overflow-hidden shadow-2xl shadow-black/20 outline-none focus-visible:ring-2 focus-visible:ring-[var(--tr-accent)]",
+        "relative flex w-full flex-col overflow-hidden shadow-[2px_4px_12px_rgba(0,0,0,0.08)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--tr-accent)]",
         interactive ? "cursor-default" : "",
         className ?? "",
       ].join(" ")}

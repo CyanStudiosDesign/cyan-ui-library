@@ -5,7 +5,7 @@ A smart command search bar popover that opens with a keyboard shortcut. It filte
 ## Installation
 
 ```bash
-cyan add command-menu
+cyan ui command-menu
 ```
 
 Manual setup:
