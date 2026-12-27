@@ -46,7 +46,7 @@ export function AvatarDefaultPreview() {
   return (
     <div className="flex w-full justify-center">
       <AvatarProfile
-        imageUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+        imageUrl="/images/avatars/avatar-1.png"
         imageAlt="User Profile"
         fallbackText="SP"
       />

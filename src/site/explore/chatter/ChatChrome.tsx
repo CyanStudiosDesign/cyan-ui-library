@@ -18,6 +18,7 @@ export interface ChatThreadPreview {
   online?: boolean;
   unread?: boolean;
   color: string;
+  imageUrl?: string;
 }
 
 export interface ChatListProps {
@@ -299,8 +300,7 @@ export function ChatComposer({
           wavy &&
             !reduced &&
             "transition-all duration-350 ease-[cubic-bezier(0.22,1.28,0.36,1)]",
-          focused && wavy && !reduced && "scale-[1.01] border-border-strong",
-          focused && !wavy && "border-border-strong",
+          focused && wavy && !reduced && "scale-[1.01]",
         )}
       >
         {liquid && (

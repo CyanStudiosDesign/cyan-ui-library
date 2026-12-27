@@ -37,6 +37,8 @@ export interface GlassButtonProps
   tempo?: GlassTempo;
   /** clear bends the page; tinted uses the element's own background colour. */
   material?: "clear" | "tinted";
+  /** default uses crisp clear/tinted optics; ios uses frosted iOS-style liquid glass for higher legibility. */
+  variant?: "default" | "ios";
   /** Height 32, 40, 48 or 64 px. */
   size?: "sm" | "md" | "lg" | "xl";
   /** An icon element. */
@@ -178,6 +180,7 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
     {
       tempo,
       material = "clear",
+      variant = "default",
       size = "md",
       icon,
       iconPosition = "end",
@@ -228,12 +231,22 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
 
     const sz = SIZES[size];
 
+    const hasExplicitWidth = Boolean(
+      className
+        ?.split(/\s+/)
+        .some((c) => c === "w-full" || c === "!w-full" || /^!?w-(?:\d+|\[.+\])$/.test(c)),
+    );
+
     useLayoutEffect(() => {
+      if (hasExplicitWidth) {
+        setMeasuredWidth(undefined);
+        return;
+      }
       const inner = innerRef.current;
       if (!inner) return;
       const next = Math.ceil(inner.getBoundingClientRect().width + sz.padX);
       setMeasuredWidth((prev) => (prev === next ? prev : next));
-    }, [children, icon, iconPosition, sz.padX]);
+    }, [children, icon, iconPosition, sz.padX, hasExplicitWidth]);
 
     useEffect(() => {
       const root = rootRef.current;
@@ -302,32 +315,66 @@ export const GlassButton = forwardRef<HTMLElement, GlassButtonProps>(
       </span>
     ) : null;
 
+    const isIos = variant === "ios";
+
     const content = (inner: ReactNode) => (
       <>
         <GlassLayer
           material={material}
+          surface={isIos ? "frosted" : undefined}
           backdrop={backdrop}
-          tint={material === "clear" ? clamp(tint) * 0.02 : undefined}
-          blur={frost > 0 ? clamp(frost) * 12 : undefined}
+          tint={
+            isIos
+              ? material === "clear"
+                ? 0.22
+                : undefined
+              : material === "clear"
+              ? clamp(tint) * 0.02
+              : undefined
+          }
+          blur={isIos ? Math.max(12, clamp(frost) * 14) : frost > 0 ? clamp(frost) * 12 : undefined}
           pull={canPull}
           swell={swell}
           smoothness={clamp(smoothness)}
           wobble={clamp(wobble)}
           disabled={blockedByProps}
-          optics={{
-            refraction: clamp(refraction, 0, 2),
-            dispersion: clamp(dispersion),
-            reflection: clamp(reflection),
-            shadow: material === "clear" ? 0 : clamp(shadow) * 0.4,
-            inner: material === "clear" ? 0 : 1,
-            mirror: material === "clear" ? 0 : undefined,
-            caustic: material === "clear" ? 0 : undefined,
-            light: material === "clear" ? (holding ? 1.9 : 1.45) : 1,
-            fresnel: material === "clear" ? (holding ? 1.65 : 1.25) : 1,
-            cursorLight: interaction !== "static",
-            dark: { tintColor: "#ffffff", tint: 0.05 },
-            ...(material === "clear" ? { tintColor: color || "#ffffff" } : {}),
-          }}
+          optics={
+            isIos
+              ? {
+                  refraction: clamp(refraction, 0, 2) * 0.65,
+                  dispersion: clamp(dispersion) * 0.5,
+                  reflection: Math.max(0.85, clamp(reflection)),
+                  shadow: clamp(shadow) * 0.35,
+                  inner: 0.14,
+                  light: holding ? 1.9 : 1.5,
+                  fresnel: holding ? 1.65 : 1.35,
+                  cursorLight: interaction !== "static",
+                  borderColor: "#ffffff",
+                  borderAlpha: 0.34,
+                  borderWidth: 1,
+                  dark: {
+                    tintColor: "#ffffff",
+                    tint: 0.18,
+                    borderColor: "#ffffff",
+                    borderAlpha: 0.28,
+                  },
+                  ...(material === "clear" ? { tintColor: color || "#ffffff" } : {}),
+                }
+              : {
+                  refraction: clamp(refraction, 0, 2),
+                  dispersion: clamp(dispersion),
+                  reflection: clamp(reflection),
+                  shadow: material === "clear" ? 0 : clamp(shadow) * 0.4,
+                  inner: material === "clear" ? 0 : 1,
+                  mirror: material === "clear" ? 0 : undefined,
+                  caustic: material === "clear" ? 0 : undefined,
+                  light: material === "clear" ? (holding ? 1.9 : 1.45) : 1,
+                  fresnel: material === "clear" ? (holding ? 1.65 : 1.25) : 1,
+                  cursorLight: interaction !== "static",
+                  dark: { tintColor: "#ffffff", tint: 0.05 },
+                  ...(material === "clear" ? { tintColor: color || "#ffffff" } : {}),
+                }
+          }
         />
         <span
           ref={innerRef}

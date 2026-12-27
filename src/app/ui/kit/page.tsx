@@ -12,7 +12,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Text } from "@/components/ui/typography";
 import { cn } from "@/lib/cn";
 import { playSound } from "@/lib/sound-engine";
-import { ChatterInboxScreen } from "@/site/explore/chatter";
 
 const SORT_TABS = [
   { id: "latest", label: "Latest" },
@@ -23,10 +22,9 @@ interface KitShowcaseCard {
   slug: string;
   title: string;
   subtitle: string;
-  badge: "Updated" | "New";
   href: string;
   icon: React.ReactNode;
-  screen: React.ReactNode;
+  imageUrl: string;
 }
 
 const KIT_CARDS: KitShowcaseCard[] = [
@@ -34,10 +32,9 @@ const KIT_CARDS: KitShowcaseCard[] = [
     slug: "chatter",
     title: "Chatter",
     subtitle: "Messaging, voice notes & reactions",
-    badge: "New",
     href: "/ui/kit/chatter",
     icon: <MessageCircle className="h-5 w-5" />,
-    screen: <ChatterInboxScreen className="rounded-none border-0" />,
+    imageUrl: "/images/kits/chatter-preview.png",
   },
 ];
 
@@ -182,17 +179,13 @@ export default function UiKitPage() {
                     onClick={() => playSound("select")}
                     className="group flex flex-col gap-3"
                   >
-                    <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-surface px-4 py-8">
-                      <span className="absolute left-4 top-4 rounded-md bg-subtle px-2.5 py-0.5 text-[11px] font-medium text-fg-muted">
-                        {card.badge}
-                      </span>
-
-                      {/* Theme-Sensitive 19.5:9 iPhone-width Screen */}
-                      <div className="mx-auto flex aspect-[9/19.5] w-full max-w-[330px] flex-col overflow-hidden rounded-[32px] bg-canvas text-fg shadow-[0_12px_32px_rgba(0,0,0,0.22)]">
-                        <div className="min-h-0 flex-1 overflow-hidden">
-                          {card.screen}
-                        </div>
-                      </div>
+                    <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-surface p-4">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={card.imageUrl}
+                        alt={card.title}
+                        className="h-auto w-full rounded-2xl object-contain"
+                      />
                     </div>
 
                     <div className="flex items-center gap-3 px-1">

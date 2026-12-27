@@ -178,7 +178,7 @@ export function ChatBubble({
         ...(color ? { backgroundColor: color, color: "#ffffff" } : {}),
       }}
       className={cn(
-        "relative max-w-[84%] px-4 py-3 text-[13px] leading-snug select-none",
+        "relative w-fit max-w-[84%] px-4 py-3 text-[13px] leading-snug select-none break-words",
         reactions.length > 0 && "mb-2.5",
         !reduced &&
           "transition-transform duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)] hover:scale-[1.01] active:scale-[0.985]",

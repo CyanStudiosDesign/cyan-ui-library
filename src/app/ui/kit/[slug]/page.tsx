@@ -24,6 +24,7 @@ import {
   ChatMessage,
   ChatMessageAvatar,
   ChatMessageText,
+  ChatterCallScreen,
   ChatterInboxScreen,
   ChatterThreadScreen,
 } from "@/site/explore/chatter";
@@ -112,6 +113,10 @@ export default function UiKitDetailPage() {
     {
       id: "chat-list",
       content: <ChatterInboxScreen className="rounded-none border-0" />,
+    },
+    {
+      id: "chat-call",
+      content: <ChatterCallScreen className="rounded-none border-0" />,
     },
   ];
 
@@ -267,7 +272,7 @@ export default function UiKitDetailPage() {
               {screens.map((phone) => (
                 <div
                   key={phone.id}
-                  className="mx-auto flex aspect-[9/19.5] w-full max-w-[330px] flex-col overflow-hidden rounded-[36px] border-[3px] border-neutral-300/80 py-3 dark:border-neutral-700/80"
+                  className="mx-auto flex aspect-[9/19.5] w-full max-w-[330px] flex-col overflow-hidden rounded-[36px] border-[3px] border-neutral-300/80 dark:border-neutral-700/80"
                 >
                   <div className="min-h-0 flex-1 overflow-hidden">
                     {phone.content}
