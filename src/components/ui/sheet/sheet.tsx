@@ -81,7 +81,7 @@ export interface SheetTriggerProps extends React.ButtonHTMLAttributes<HTMLButton
   children: React.ReactNode;
 }
 
-export const SheetTrigger = ({ children, className, ...props }: SheetTriggerProps) => {
+export const SheetTrigger = ({ children, className, onClick, ...props }: SheetTriggerProps) => {
   const { open, setOpen } = useSheetContext();
 
   return (
@@ -89,7 +89,10 @@ export const SheetTrigger = ({ children, className, ...props }: SheetTriggerProp
       type="button"
       aria-haspopup="dialog"
       aria-expanded={open}
-      onClick={() => setOpen(true)}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) setOpen(true);
+      }}
       className={cn("bg-primary text-fg-inverse px-4 py-2 rounded-md", className)}
       {...props}
     >

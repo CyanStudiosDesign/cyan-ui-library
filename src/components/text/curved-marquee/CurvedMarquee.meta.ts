@@ -34,7 +34,7 @@ export const curvedMarqueeMeta: ComponentMeta = {
   },
   playground: {
     controls: [
-      { type: "text", name: "text", label: "Text", defaultValue: "React ✦ Bits" },
+      { type: "text", name: "text", label: "Text", defaultValue: "Cyan ✦ UI" },
       {
         type: "select",
         name: "shape",
@@ -67,7 +67,7 @@ export const curvedMarqueeMeta: ComponentMeta = {
     ],
     code: (values, importCode) => {
       const props = [
-        `text="${values.text || "React ✦ Bits"}"`,
+        `text="${values.text || "Cyan ✦ UI"}"`,
         values.shape && values.shape !== "wave" ? `shape="${values.shape}"` : "",
         values.curviness && values.curviness !== "90" ? `curviness={${values.curviness}}` : "",
         values.speed && values.speed !== "90" ? `speed={${values.speed}}` : "",
@@ -91,7 +91,7 @@ export const curvedMarqueeMeta: ComponentMeta = {
     },
   ],
   props: [
-    { name: "text", type: "string", defaultValue: '"React ✦ Bits"', description: "The phrase repeated along the curve." },
+    { name: "text", type: "string", defaultValue: '"Cyan ✦ UI"', description: "The phrase repeated along the curve." },
     { name: "shape", type: '"wave" | "circle" | "infinity" | "arch" | "line"', defaultValue: '"wave"', description: "Built-in curve the text flows along." },
     { name: "path", type: "string", defaultValue: "undefined", description: "Custom SVG path data in a 1200x520 viewBox. Overrides shape when provided." },
     { name: "speed", type: "number", defaultValue: "90", description: "Travel speed along the path, in units per second." },

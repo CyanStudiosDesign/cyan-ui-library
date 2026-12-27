@@ -31,7 +31,7 @@ import { CurvedMarquee } from "@/components/text/curved-marquee";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `text` | `string` | `"React ✦ Bits"` | Phrase repeated along the curve. |
+| `text` | `string` | `"Cyan ✦ UI"` | Phrase repeated along the curve. |
 | `shape` | `"wave" \| "circle" \| "infinity" \| "arch" \| "line"` | `"wave"` | Built-in curve shape. |
 | `speed` | `number` | `90` | Travel speed along the path in units per second. |
 | `curviness` | `number` | `90` | Wave amplitude or closed-shape radius. |

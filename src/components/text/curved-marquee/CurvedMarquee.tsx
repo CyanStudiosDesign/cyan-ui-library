@@ -62,7 +62,7 @@ function buildPath(shape: CurvedMarqueeShape, curviness: number): string {
 }
 
 export function CurvedMarquee({
-  text = "React ✦ Bits",
+  text = "Cyan ✦ UI",
   shape = "wave",
   path,
   speed = 90,

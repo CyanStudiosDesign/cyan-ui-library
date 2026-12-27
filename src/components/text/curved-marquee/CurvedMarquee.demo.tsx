@@ -17,7 +17,7 @@ export function Playground({ values }: { values: Record<string, string> }) {
   return (
     <div className="w-full max-w-2xl mx-auto">
       <CurvedMarquee
-        text={values.text || "React ✦ Bits"}
+        text={values.text || "Cyan ✦ UI"}
         shape={shape}
         curviness={Number.isFinite(curviness) ? curviness : 90}
         speed={Number.isFinite(speed) ? speed : 90}
