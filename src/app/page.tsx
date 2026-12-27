@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 export default function HomePage() {
-  return <div className="min-h-[calc(100vh-5rem)] bg-canvas text-fg" />;
+  redirect("/ui");
 }
