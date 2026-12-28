@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Molle, Qahiri } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/theme";
 import { SoundProvider } from "@/components/providers/sound";
+import { SiteFooter } from "@/site/ui/SiteFooter";
 import { UiNavbar } from "@/site/ui/UiNavbar";
 
 const appFont = Inter({
@@ -11,11 +13,50 @@ const appFont = Inter({
   variable: "--font-app",
 });
 
+const molleFont = Molle({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-molle",
+});
+
+const qahiriFont = Qahiri({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-qahiri",
+});
+
 export const metadata: Metadata = {
-  title: "Cyan UI Library",
+  title: "Cyan CLI — Build the whole product from the terminal",
   description:
-    "An internal UI library for development and design within Cyan Studios",
+    "One CLI for source-owned UI components, self-hosted backends, and typed SDK connections.",
 };
+
+function CyanStudiosLogo() {
+  return (
+    <a
+      href="https://cyan-studios.vercel.app"
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-2.5 whitespace-nowrap text-fg transition-opacity hover:opacity-80"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-7 shrink-0 sm:size-8"
+        fill="currentColor"
+      >
+        <rect x="0" y="0" width="24" height="8" />
+        <rect x="0" y="8" width="16" height="8" />
+        <rect x="0" y="16" width="8" height="8" />
+        <rect x="16" y="16" width="8" height="8" />
+      </svg>
+      <span className="whitespace-nowrap text-lg font-semibold tracking-tight sm:text-xl">
+        Cyan Studios
+      </span>
+    </a>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -23,13 +64,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={appFont.variable}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${appFont.variable} ${molleFont.variable} ${qahiriFont.variable}`}
+    >
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
         <ThemeProvider>
           <SoundProvider>
             <UiNavbar />
 
             <main className="relative bg-canvas pt-20 text-fg">{children}</main>
+
+            <SiteFooter
+              logo={<CyanStudiosLogo />}
+              linkComponent={Link}
+              copyrightText={`© ${new Date().getFullYear()} Cyan Studios. All rights reserved.`}
+            />
           </SoundProvider>
         </ThemeProvider>
       </body>

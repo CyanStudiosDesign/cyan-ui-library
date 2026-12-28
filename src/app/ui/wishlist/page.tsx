@@ -96,17 +96,26 @@ export default function WishlistPage() {
               No saved items yet.
             </Text>
             <div className="flex flex-wrap gap-3">
-              <FluidButton asChild material="tinted" color="#0ea5e9" size="md">
-                <Link href="/ui/components" className="inline-flex items-center gap-2">
-                  <Boxes className="h-4 w-4" />
-                  <span>Components</span>
-                </Link>
+              <FluidButton
+                asChild
+                material="tinted"
+                color="#0ea5e9"
+                size="md"
+                icon={<Boxes className="h-4 w-4" />}
+                onClick={() => playSound("click")}
+                className="!text-white"
+              >
+                <Link href="/ui/components">Components</Link>
               </FluidButton>
-              <FluidButton asChild material="clear" size="md">
-                <Link href="/ui/kit" className="inline-flex items-center gap-2">
-                  <Layers className="h-4 w-4" />
-                  <span>Application Kit</span>
-                </Link>
+              <FluidButton
+                asChild
+                material="clear"
+                size="md"
+                icon={<Layers className="h-4 w-4" />}
+                onClick={() => playSound("click")}
+                className="!text-fg"
+              >
+                <Link href="/ui/kit">Application Kit</Link>
               </FluidButton>
             </div>
           </div>

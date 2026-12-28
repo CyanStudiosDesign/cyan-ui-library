@@ -2,11 +2,13 @@
   min-height: 100vh;
   margin-top: -5rem;
   padding-top: 5rem;
-  background: var(--color-canvas);
+  --harbour-bg: var(--color-canvas);
+  background: var(--harbour-bg);
   color: var(--color-fg);
 }
 
 :global([data-theme="dark"]) .harbourRoot {
+  --harbour-bg: #000000;
   background: #000000;
   color: #f4f4f4;
 }
@@ -31,15 +33,11 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-block: clamp(68px, 10vw, 144px) clamp(46px, 6vw, 82px);
+  padding-block: 4px clamp(46px, 6vw, 82px);
 }
 .hero h1 {
   max-width: 20ch;
   margin: 0;
-  font-size: clamp(2.65rem, 7vw, 5.65rem);
-  line-height: 1.05;
-  letter-spacing: -0.065em;
-  font-weight: 450;
   text-wrap: balance;
 }
 .lede {

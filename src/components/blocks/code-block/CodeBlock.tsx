@@ -105,6 +105,7 @@ export type CodeBlockProps = {
   addedLines?: number[];
   removedLines?: number[];
   indentGuides?: boolean;
+  showHeader?: boolean;
   className?: string;
 };
 
@@ -175,6 +176,7 @@ export function CodeBlock({
   addedLines = [],
   removedLines = [],
   indentGuides = false,
+  showHeader = true,
   className,
 }: CodeBlockProps) {
   const [picked, setPicked] = useState<CodeLanguage>();
@@ -222,44 +224,46 @@ export function CodeBlock({
         className
       )}
     >
-      <figcaption className="flex min-h-12 items-center gap-3 rounded-t-[inherit] border-b border-border bg-subtle px-3 py-1">
-        <span className="min-w-0 flex-1 truncate font-mono text-xs text-fg-muted">
-          {filename ?? LANGUAGES[active.language].label}
-        </span>
-        {variants && variants.length > 1 && (
-          <div className="w-40 shrink-0">
-            <Select
-              title="Language"
-              value={active.language}
-              onValueChange={(next) => {
-                setPicked(next as CodeLanguage);
-                onLanguageChange?.(next as CodeLanguage);
-              }}
-            >
-              {variants.map((variant) => (
-                <SelectItem key={variant.language} value={variant.language}>
-                  {getLanguageMeta(variant.language).label}
-                </SelectItem>
-              ))}
-            </Select>
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={copy}
-          aria-label={copied ? "Copied" : "Copy code"}
-          className="shrink-0 rounded-radius p-2 text-fg-muted hover:bg-surface hover:text-fg focus-ring-visible"
-        >
-          {copied ? (
-            <Check className="h-4 w-4" />
-          ) : (
-            <Copy className="h-4 w-4" />
+      {showHeader && (
+        <figcaption className="flex min-h-12 items-center gap-3 rounded-t-[inherit] border-b border-border bg-subtle px-3 py-1">
+          <span className="min-w-0 flex-1 truncate font-mono text-xs text-fg-muted">
+            {filename ?? LANGUAGES[active.language].label}
+          </span>
+          {variants && variants.length > 1 && (
+            <div className="w-40 shrink-0">
+              <Select
+                title="Language"
+                value={active.language}
+                onValueChange={(next) => {
+                  setPicked(next as CodeLanguage);
+                  onLanguageChange?.(next as CodeLanguage);
+                }}
+              >
+                {variants.map((variant) => (
+                  <SelectItem key={variant.language} value={variant.language}>
+                    {getLanguageMeta(variant.language).label}
+                  </SelectItem>
+                ))}
+              </Select>
+            </div>
           )}
-        </button>
-        <span className="sr-only" aria-live="polite">
-          {copied ? "Code copied" : ""}
-        </span>
-      </figcaption>
+          <button
+            type="button"
+            onClick={copy}
+            aria-label={copied ? "Copied" : "Copy code"}
+            className="shrink-0 rounded-radius p-2 text-fg-muted hover:bg-surface hover:text-fg focus-ring-visible"
+          >
+            {copied ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <Copy className="h-4 w-4" />
+            )}
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {copied ? "Code copied" : ""}
+          </span>
+        </figcaption>
+      )}
 
       <Highlight
         code={source}

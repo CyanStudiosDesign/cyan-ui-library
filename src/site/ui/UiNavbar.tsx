@@ -120,25 +120,28 @@ function CyanMark() {
       className="size-7 shrink-0"
       fill="none"
     >
-      <circle cx="16" cy="16" r="16" fill="#17171a" />
-      <path
-        d="M19.27 2.90a13.5 13.5 0 0 1 9.83 9.83"
-        stroke="#fff"
-        strokeWidth="3.2"
-        strokeLinecap="round"
+      <rect width="32" height="32" rx="7" fill="#09090b" />
+      <rect
+        x="6.5"
+        y="6.5"
+        width="19"
+        height="19"
+        rx="5"
+        stroke="#ffffff"
+        strokeWidth="2.4"
       />
       <path
-        d="M29.10 19.27a13.5 13.5 0 0 1-9.83 9.83M12.73 29.10a13.5 13.5 0 0 1-9.83-9.83M2.90 12.73a13.5 13.5 0 0 1 9.83-9.83"
-        stroke="#4c4c53"
-        strokeWidth="3.2"
+        d="M11.5 13L14.5 16L11.5 19"
+        stroke="#ffffff"
+        strokeWidth="2.4"
         strokeLinecap="round"
-      />
-      <path
-        d="M11.8 8.8v12l3.2-2.9 2.5 5.1 2.2-1.1-2.5-5 4.3-.1Z"
-        fill="#fff"
-        stroke="#070709"
-        strokeWidth="0.85"
         strokeLinejoin="round"
+      />
+      <path
+        d="M16.5 19H20.5"
+        stroke="#ffffff"
+        strokeWidth="2.4"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -718,7 +721,7 @@ const COMPACT_RESOURCE_MENUS: Partial<
       {
         label: "Home",
         description: "Cyan CLI & SDK overview.",
-        href: "/sdk/docs",
+        href: "/sdk",
         icon: Home,
       },
       {
@@ -997,7 +1000,7 @@ export function UiNavbar() {
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <Link
-              href="/ui"
+              href="/"
               onClick={() => playSound("click")}
               className="flex items-center gap-2.5 py-2 text-sm font-semibold tracking-tight text-fg transition-opacity hover:opacity-85"
             >
@@ -1136,10 +1139,15 @@ export function UiNavbar() {
               </a>
             </GlassButton>
 
-            {/* Settings Cog + Sliding Stack Menu */}
-            <div ref={settingsRef} className="relative">
-              <button
-                type="button"
+            {/* Settings Cog + Sliding Stack Menu (Desktop) */}
+            <div ref={settingsRef} className="relative hidden md:block">
+              <GlassButton
+                material="clear"
+                tint={1}
+                size="sm"
+                interaction="static"
+                wobble={0.15}
+                pull={false}
                 aria-label="Settings"
                 aria-expanded={settingsOpen}
                 onClick={() => {
@@ -1148,8 +1156,8 @@ export function UiNavbar() {
                   setMenuOpen(false);
                 }}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-xl border border-border bg-subtle/50 text-fg-muted outline-none focus:outline-none focus-visible:outline-none transition-all duration-200 hover:border-border-strong hover:bg-subtle hover:text-fg active:scale-95 cursor-pointer",
-                  settingsOpen && "bg-subtle text-fg border-border-strong"
+                  "!h-9 !w-9 !min-w-9 !rounded-xl !px-0 !text-fg-muted hover:!text-fg",
+                  settingsOpen && "!text-fg"
                 )}
               >
                 <Settings
@@ -1158,7 +1166,7 @@ export function UiNavbar() {
                     settingsOpen && "rotate-45"
                   )}
                 />
-              </button>
+              </GlassButton>
 
               <Transition
                 show={settingsOpen}
@@ -1312,6 +1320,239 @@ export function UiNavbar() {
                   </div>
                 </div>
               </Transition>
+            </div>
+
+            {/* Mobile Full-Screen Menu Trigger (Replaces Settings Icon on < md) */}
+            <div className="md:hidden">
+              <GlassButton
+                material="clear"
+                tint={1}
+                size="sm"
+                interaction="static"
+                wobble={0.15}
+                pull={false}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileNavOpen}
+                onClick={() => {
+                  playSound("click");
+                  setMobileNavOpen(true);
+                }}
+                className="!h-9 !w-9 !min-w-9 !rounded-xl !px-0 !text-fg-muted hover:!text-fg"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="2.5"
+                    y1="6.5"
+                    x2="15.5"
+                    y2="6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="2.5"
+                    y1="11.5"
+                    x2="15.5"
+                    y2="11.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </GlassButton>
+
+              <Sheet
+                side="top"
+                open={mobileNavOpen}
+                onOpenChange={setMobileNavOpen}
+              >
+                <SheetContent className="flex !h-[100dvh] !max-h-[100dvh] w-full flex-col justify-between overflow-y-auto border-0 bg-canvas p-5 pt-6 text-fg">
+                  <div>
+                    <SheetHeader className="sr-only">
+                      <SheetTitle>Navigation</SheetTitle>
+                    </SheetHeader>
+
+                    <Accordion
+                      type="single"
+                      defaultValue="ui-library"
+                      className="w-full"
+                    >
+                      <AccordionItem value="ui-library">
+                        <AccordionTrigger className="py-2.5 text-sm font-medium text-fg">
+                          UI Library
+                        </AccordionTrigger>
+                        <AccordionContent className="pb-2">
+                          <div className="flex flex-col gap-1 pl-2">
+                            {[
+                              ...UI_LIBRARY_NAV_COL,
+                              ...UI_LIBRARY_CAT_COL,
+                            ].map((item) => {
+                              if (!("href" in item) || !item.href) return null;
+                              return (
+                                <Link
+                                  key={item.label}
+                                  href={item.href}
+                                  target={
+                                    "external" in item && item.external
+                                      ? "_blank"
+                                      : undefined
+                                  }
+                                  rel={
+                                    "external" in item && item.external
+                                      ? "noreferrer"
+                                      : undefined
+                                  }
+                                  onClick={() => {
+                                    playSound("click");
+                                    setMobileNavOpen(false);
+                                  }}
+                                  className="rounded-lg px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
+                                >
+                                  {item.label}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+
+                      <AccordionItem value="harbour">
+                        <AccordionTrigger className="py-2.5 text-sm font-medium text-fg">
+                          Harbour
+                        </AccordionTrigger>
+                        <AccordionContent className="pb-2">
+                          <div className="flex flex-col gap-1 pl-2">
+                            {(COMPACT_RESOURCE_MENUS.harbour?.items ?? []).map(
+                              (item) => {
+                                if (!item.href) return null;
+                                return (
+                                  <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    target={item.external ? "_blank" : undefined}
+                                    rel={
+                                      item.external ? "noreferrer" : undefined
+                                    }
+                                    onClick={() => {
+                                      playSound("click");
+                                      setMobileNavOpen(false);
+                                    }}
+                                    className="rounded-lg px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                );
+                              }
+                            )}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+
+                      <AccordionItem value="sdk">
+                        <AccordionTrigger className="py-2.5 text-sm font-medium text-fg">
+                          SDK
+                        </AccordionTrigger>
+                        <AccordionContent className="pb-2">
+                          <div className="flex flex-col gap-1 pl-2">
+                            {(COMPACT_RESOURCE_MENUS.sdk?.items ?? []).map(
+                              (item) => {
+                                if (!item.href) return null;
+                                return (
+                                  <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    target={item.external ? "_blank" : undefined}
+                                    rel={
+                                      item.external ? "noreferrer" : undefined
+                                    }
+                                    onClick={() => {
+                                      playSound("click");
+                                      setMobileNavOpen(false);
+                                    }}
+                                    className="rounded-lg px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                );
+                              }
+                            )}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </div>
+
+                  {/* Settings (Theme & Sound) + Documentation & Wishlist with separators */}
+                  <div className="mt-6 divide-y divide-border border-t border-border">
+                    <div className="flex items-center justify-between py-3 text-sm">
+                      <span className="flex items-center gap-2.5">
+                        <Palette className="size-4 text-fg-muted" />
+                        <span className="font-medium text-fg">Theme</span>
+                      </span>
+                      <ThemeToggle />
+                    </div>
+
+                    <div className="space-y-2 py-3">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="flex items-center gap-2.5">
+                          <Volume2 className="size-4 text-fg-muted" />
+                          <span className="font-medium text-fg">Sound</span>
+                        </span>
+                        <span className="font-mono text-xs text-fg-muted">
+                          {Math.round(volume * 100)}%
+                        </span>
+                      </div>
+                      <Slider
+                        ariaLabel="Mobile master volume"
+                        min={0}
+                        max={100}
+                        step={5}
+                        height={28}
+                        restHeight={8}
+                        bars={18}
+                        value={Math.round(volume * 100)}
+                        onChange={(next) => setVolume(next / 100)}
+                      />
+                    </div>
+
+                    <Link
+                      href="/docs"
+                      onClick={() => {
+                        playSound("click");
+                        setMobileNavOpen(false);
+                      }}
+                      className="flex items-center justify-between py-3 text-sm text-fg"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <BookOpen className="size-4 text-fg-muted" />
+                        <span className="font-medium">Documentation</span>
+                      </span>
+                      <ChevronRight className="size-4 text-fg-subtle" />
+                    </Link>
+
+                    <Link
+                      href="/ui/wishlist"
+                      onClick={() => {
+                        playSound("click");
+                        setMobileNavOpen(false);
+                      }}
+                      className="flex items-center justify-between py-3 text-sm text-fg"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Heart className="size-4 text-fg-muted" />
+                        <span className="font-medium">Wishlist</span>
+                      </span>
+                      <ChevronRight className="size-4 text-fg-subtle" />
+                    </Link>
+                  </div>
+                </SheetContent>
+              </Sheet>
             </div>
           </div>
         </div>
@@ -1658,159 +1899,6 @@ export function UiNavbar() {
           </div>
         </Transition>
       </header>
-
-      {/* Mobile Top-Sheet Navbar Trigger (Two-line Hamburger just below Navbar) */}
-      <div className="fixed left-4 top-[72px] z-40 md:hidden">
-        <Sheet side="top" open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
-          <SheetTrigger
-            aria-label="Open navigation menu"
-            onClick={() => playSound("click")}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-canvas/85 p-0 text-fg shadow-sm backdrop-blur-md transition-transform active:scale-95"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <line
-                x1="2.5"
-                y1="6.5"
-                x2="15.5"
-                y2="6.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <line
-                x1="2.5"
-                y1="11.5"
-                x2="15.5"
-                y2="11.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </SheetTrigger>
-
-          <SheetContent className="border-border bg-canvas p-5 pt-6 text-fg">
-            <SheetHeader className="mb-3 pr-8">
-              <SheetTitle className="flex items-center gap-2 text-sm font-semibold text-fg">
-                <CyanMark />
-                <span>Cyan CLI</span>
-              </SheetTitle>
-            </SheetHeader>
-
-            <Accordion type="single" defaultValue="ui-library" className="w-full">
-              <AccordionItem value="ui-library">
-                <AccordionTrigger className="py-2.5 text-sm font-medium text-fg">
-                  UI Library
-                </AccordionTrigger>
-                <AccordionContent className="pb-2">
-                  <div className="flex flex-col gap-1 pl-2">
-                    {[
-                      ...UI_LIBRARY_NAV_COL,
-                      ...UI_LIBRARY_CAT_COL,
-                    ].map((item) => {
-                      if (!("href" in item) || !item.href) return null;
-                      return (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          target={"external" in item && item.external ? "_blank" : undefined}
-                          rel={"external" in item && item.external ? "noreferrer" : undefined}
-                          onClick={() => {
-                            playSound("click");
-                            setMobileNavOpen(false);
-                          }}
-                          className="rounded-lg px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
-                        >
-                          {item.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="harbour">
-                <AccordionTrigger className="py-2.5 text-sm font-medium text-fg">
-                  Harbour
-                </AccordionTrigger>
-                <AccordionContent className="pb-2">
-                  <div className="flex flex-col gap-1 pl-2">
-                    {(COMPACT_RESOURCE_MENUS.harbour?.items ?? []).map((item) => {
-                      if (!item.href) return null;
-                      return (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          target={item.external ? "_blank" : undefined}
-                          rel={item.external ? "noreferrer" : undefined}
-                          onClick={() => {
-                            playSound("click");
-                            setMobileNavOpen(false);
-                          }}
-                          className="rounded-lg px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
-                        >
-                          {item.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="sdk">
-                <AccordionTrigger className="py-2.5 text-sm font-medium text-fg">
-                  SDK
-                </AccordionTrigger>
-                <AccordionContent className="pb-2">
-                  <div className="flex flex-col gap-1 pl-2">
-                    {(COMPACT_RESOURCE_MENUS.sdk?.items ?? []).map((item) => {
-                      if (!item.href) return null;
-                      return (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          target={item.external ? "_blank" : undefined}
-                          rel={item.external ? "noreferrer" : undefined}
-                          onClick={() => {
-                            playSound("click");
-                            setMobileNavOpen(false);
-                          }}
-                          className="rounded-lg px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
-                        >
-                          {item.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-
-            <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
-              <Link
-                href="/docs"
-                onClick={() => {
-                  playSound("click");
-                  setMobileNavOpen(false);
-                }}
-                className="flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-center text-sm font-medium text-fg"
-              >
-                Docs
-              </Link>
-              <Link
-                href="/ui/wishlist"
-                onClick={() => {
-                  playSound("click");
-                  setMobileNavOpen(false);
-                }}
-                className="flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-center text-sm font-medium text-fg"
-              >
-                Wishlist
-              </Link>
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
     </>
   );
 }

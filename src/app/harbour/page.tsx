@@ -1,367 +1,329 @@
 import Link from "next/link";
-import Quickstart from "./Quickstart";
-import styles from "./home.module.css";
+import {
+  Braces,
+  Code2,
+  Database,
+  FileCode2,
+  FolderArchive,
+  Globe,
+  KeyRound,
+  Radio,
+  Webhook,
+} from "lucide-react";
+import {
+  CommandTabs,
+  type CommandTabItem,
+} from "@/components/blocks/command-tabs";
+import { FluidButton } from "@/components/blocks/glass-button";
+import {
+  TerminalPlay,
+  type TerminalStep,
+} from "@/components/blocks/terminal-play";
+import HarbourHeroIcons from "@/site/harbour/HarbourHeroIcons";
+import ExploreDocsButton from "./ExploreDocsButton";
 
-const repository = "https://github.com/CyanStudiosDesign/Harbour";
+function CyanCliIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      className="size-4 shrink-0"
+      fill="none"
+    >
+      <rect
+        x="3.5"
+        y="3.5"
+        width="25"
+        height="25"
+        rx="6"
+        stroke="currentColor"
+        strokeWidth="2.4"
+      />
+      <path
+        d="M10.5 12.5L14 16L10.5 19.5"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16.5 19.5H21.5"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
-const operations = [
-  [
-    "Back up",
-    "Save the database, local uploads, config, and installed runtime.",
-    "cyan backend backup",
-  ],
-  [
-    "Restore",
-    "Verify a saved snapshot and keep a recovery copy of the current project before replacing it.",
-    "cyan backend restore --from <backup>",
-  ],
-  [
-    "Upgrade",
-    "Back up the project, check compatibility, and apply migrations before switching runtimes.",
-    "cyan backend upgrade",
-  ],
-];
-
-const resources = [
+const HARBOUR_INSTALL_TABS: CommandTabItem[] = [
   {
-    label: "Documentation",
-    href: "/harbour/docs",
-    description: "Setup, backend projects, and API examples",
-    external: false,
-  },
-  {
-    label: "GitHub",
-    href: repository,
-    description: "Source code and issues",
-    external: true,
-  },
-  {
-    label: "Backend releases",
-    href: repository + "/releases",
-    description: "Binaries and release notes",
-    external: true,
-  },
-  {
+    value: "cli",
     label: "Cyan CLI",
-    href: "https://www.npmjs.com/package/cyanstudios",
-    description: "Install and manage backends",
-    external: true,
+    icon: <CyanCliIcon />,
+    command: "cyan create backend",
   },
   {
-    label: "TypeScript SDK",
-    href: "https://www.npmjs.com/package/@cyanstudios/sdk",
-    description: "Connect applications to Harbour",
-    external: true,
+    value: "npx",
+    label: "npx",
+    command: "npx cyanstudios@latest create backend",
+  },
+  {
+    value: "pnpm",
+    label: "pnpm",
+    command: "pnpm dlx cyanstudios@latest create backend",
+  },
+  {
+    value: "bun",
+    label: "bun",
+    command: "bunx cyanstudios@latest create backend",
   },
 ];
+
+const HARBOUR_TERMINAL_SCRIPT: TerminalStep[] = [
+  { type: "command", text: "cyan create backend shop" },
+  {
+    type: "spinner",
+    text: "Initializing PostgreSQL & Harbour runtime...",
+    duration: 3000,
+    done: "Created backend project shop",
+    status: "success",
+  },
+  { type: "pause", duration: 600 },
+  { type: "command", text: "cyan backend start shop" },
+  {
+    type: "output",
+    lines: [
+      "Dashboard  http://web.shop.localhost",
+      "API        http://api.shop.localhost/api",
+    ],
+  },
+];
+
+const PLATFORM_FEATURES = [
+  {
+    icon: KeyRound,
+    title: "Authentication",
+    description: "Users, sessions, and role-based access control.",
+  },
+  {
+    icon: FolderArchive,
+    title: "Storage",
+    description: "Local and S3-compatible file uploads with signed URLs.",
+  },
+  {
+    icon: Radio,
+    title: "Realtime",
+    description: "Live record subscriptions over WebSockets.",
+  },
+  {
+    icon: Braces,
+    title: "GraphQL",
+    description: "Typed queries and mutations from your schema.",
+  },
+  {
+    icon: Database,
+    title: "PostgreSQL",
+    description: "Embedded locally or connected to your own instance.",
+  },
+  {
+    icon: Globe,
+    title: "Generated APIs",
+    description: "REST endpoints ready as soon as you add a collection.",
+  },
+  {
+    icon: Code2,
+    title: "Functions",
+    description: "Custom TypeScript routes running next to your data.",
+  },
+  {
+    icon: Webhook,
+    title: "Hooks & Jobs",
+    description: "Lifecycle validation hooks and scheduled background work.",
+  },
+  {
+    icon: FileCode2,
+    title: "Typed SDK",
+    description: "End-to-end TypeScript types generated from your tables.",
+  },
+] as const;
+
+const SYSTEM_PILLARS = [
+  {
+    number: "01",
+    title: "Shape your backend",
+    description:
+      "Define your data, users, permissions, and workflows in a clear, flexible system.",
+  },
+  {
+    number: "02",
+    title: "Keep everything moving",
+    description:
+      "Manage APIs, background jobs, realtime updates, and storage without scattered services.",
+  },
+  {
+    number: "03",
+    title: "Stay in control",
+    description: "Deploy your backend wherever your product belongs.",
+  },
+] as const;
+
+const mutedText = "text-fg-muted [[data-theme=dark]_&]:text-[#a4a4a4]";
+const lineBorder = "border-border [[data-theme=dark]_&]:border-[#282828]";
+const sectionCls = `scroll-mt-16 border-t py-[clamp(48px,8vw,96px)] ${lineBorder}`;
+const sectionHeadingCls = "mb-[clamp(20px,4vw,38px)] max-w-[680px]";
+const sectionTitleCls =
+  "m-0 text-balance text-xl font-medium tracking-tight sm:text-2xl";
+const sectionDescCls = `mt-3 max-w-[64ch] text-sm leading-[1.65] sm:text-[0.95rem] ${mutedText}`;
+const sectionLinkCls =
+  "mt-[19px] inline-block text-[0.88rem] text-fg hover:text-link [[data-theme=dark]_&]:text-[#f4f4f4] [[data-theme=dark]_&]:hover:text-[#a3f5df]";
 
 export default function HarbourHomePage() {
   return (
-    <div className={styles.harbourRoot}>
-      <div className={styles.home}>
-        <section className={styles.hero} aria-labelledby="headline">
-          <h1 id="headline">Give your app a backend.</h1>
-          <p className={styles.lede}>
+    <div className="min-h-screen -mt-20 pt-20 bg-canvas text-fg [--harbour-bg:var(--color-canvas)] [[data-theme=dark]_&]:bg-black [[data-theme=dark]_&]:text-[#f4f4f4] [[data-theme=dark]_&]:[--harbour-bg:#000000]">
+      <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
+        <section
+          className="flex flex-col items-center pt-1 pb-[clamp(46px,6vw,82px)] text-center"
+          aria-labelledby="headline"
+        >
+          <HarbourHeroIcons />
+          <h1
+            id="headline"
+            className="relative z-30 m-0 max-w-[20ch] text-balance text-3xl font-medium tracking-tight sm:text-5xl"
+          >
+            Give your app a backend.
+          </h1>
+          <p
+            className={`mx-auto mt-[22px] max-w-[54ch] text-pretty text-[clamp(0.94rem,1.45vw,1.06rem)] leading-[1.65] ${mutedText}`}
+          >
             Harbour is an open-source, self-hosted backend with PostgreSQL, a
             dashboard, auth, and generated APIs.
           </p>
-          <section aria-label="Install Harbour">
-            <Quickstart />
-            <Link href="/harbour/docs" className={styles.heroLink}>
-              Read the setup guide <span aria-hidden="true">↗</span>
-            </Link>
-          </section>
+          <div className="relative z-30 mt-7 flex justify-center">
+            <ExploreDocsButton />
+          </div>
         </section>
 
         <section
           id="workflow"
-          className={styles.section}
+          className={sectionCls}
           aria-labelledby="workflow-title"
         >
-          <header className={styles.sectionHeading}>
-            <h2 id="workflow-title">From terminal to API</h2>
-            <p>
-              Create a project, add a collection in the dashboard, and read your
-              first record from your app.
-            </p>
-          </header>
-          <div className={styles.workflowPreview}>
-            <div className={styles.previewBar}>
-              Example project <span>shop</span>
-            </div>
-            <div className={styles.previewColumns}>
-              <div className={styles.previewPane}>
-                <h3>Terminal</h3>
-                <pre>
-                  <code>
-                    <span>$</span>
-                    {" cyan create backend shop\n"}
-                    <span>$</span>
-                    {" cyan backend start shop"}
-                  </code>
-                </pre>
-                <dl className={styles.endpoints}>
-                  <div>
-                    <dt>Dashboard</dt>
-                    <dd>http://web.shop.localhost</dd>
-                  </div>
-                  <div>
-                    <dt>API</dt>
-                    <dd>http://api.shop.localhost/api</dd>
-                  </div>
-                </dl>
-              </div>
-              <div className={styles.previewPane}>
-                <h3>shop.ts</h3>
-                <pre>
-                  <code>
-                    <span>import</span>
-                    {" { createClient } from\n  '@cyanstudios/sdk';\n\n"}
-                    <span>const</span>
-                    {" shop = createClient(\n  'http://api.shop.localhost'\n);\n"}
-                    <span>const</span>
-                    {" products = await shop.list('products');"}
-                  </code>
-                </pre>
-                <p>
-                  Create a <code>products</code> collection and grant read
-                  access before calling it.
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12">
+            <div className="min-w-0">
+              <header className="mb-6 max-w-[540px]">
+                <h2 id="workflow-title" className={sectionTitleCls}>
+                  One command to get started
+                </h2>
+                <p className={sectionDescCls}>
+                  From empty folder to running backend.
                 </p>
-              </div>
-            </div>
-          </div>
-          <Link className={styles.sectionLink} href="/harbour/docs">
-            Follow the setup guide <span aria-hidden="true">↗</span>
-          </Link>
-        </section>
-
-        <section className={styles.section} aria-labelledby="features-title">
-          <header className={styles.sectionHeading}>
-            <h2 id="features-title">What comes with Harbour</h2>
-            <p>
-              Manage your data and access rules in the dashboard, then extend
-              the backend in code.
-            </p>
-          </header>
-          <div className={styles.featureGrid}>
-            <article className={styles.feature}>
-              <div className={styles.featureVisual}>
-                <div className={styles.samplePanel}>
-                  <div className={styles.sampleHeading}>
-                    <code>products</code>
-                    <span>Collection</span>
-                  </div>
-                  <table aria-label="Example products collection">
-                    <thead>
-                      <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Price</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>01</td>
-                        <td>Notebook</td>
-                        <td>12.00</td>
-                      </tr>
-                      <tr>
-                        <td>02</td>
-                        <td>Desk lamp</td>
-                        <td>48.00</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div className={styles.featureCopy}>
-                <h3>Data and generated APIs</h3>
-                <p>
-                  Define collections, fields, and relationships. Harbour exposes
-                  routes for writing and querying records.
-                </p>
-              </div>
-            </article>
-            <article className={styles.feature}>
-              <div className={styles.featureVisual}>
-                <div className={styles.samplePanel}>
-                  <div className={styles.sampleHeading}>
-                    <code>orders</code>
-                    <span>Permission rules</span>
-                  </div>
-                  <ul className={styles.sampleRows}>
-                    <li>
-                      <span>Read</span>
-                      <span>Record owner</span>
-                    </li>
-                    <li>
-                      <span>Update</span>
-                      <span>Admin</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className={styles.featureCopy}>
-                <h3>Authentication and access</h3>
-                <p>
-                  Manage users and sessions. Set collection and field
-                  permissions based on roles or ownership.
-                </p>
-              </div>
-            </article>
-            <article className={styles.feature}>
-              <div className={styles.featureVisual}>
-                <div className={styles.samplePanel}>
-                  <div className={styles.sampleHeading}>
-                    <code>product-media</code>
-                    <span>Storage</span>
-                  </div>
-                  <ul className={styles.sampleRows}>
-                    <li>
-                      <span>notebook.webp</span>
-                      <span>Public</span>
-                    </li>
-                    <li>
-                      <span>supplier.pdf</span>
-                      <span>Private</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className={styles.featureCopy}>
-                <h3>File storage</h3>
-                <p>
-                  Attach files to records, control downloads, and use local or
-                  S3-compatible storage.
-                </p>
-              </div>
-            </article>
-            <article className={styles.feature}>
-              <div className={styles.featureVisual}>
-                <div className={styles.samplePanel}>
-                  <div className={styles.sampleHeading}>
-                    <code>shop/</code>
-                    <span>Project extensions</span>
-                  </div>
-                  <ul className={styles.sampleRows}>
-                    <li>
-                      <span>functions/</span>
-                      <span>Routes</span>
-                    </li>
-                    <li>
-                      <span>hooks/</span>
-                      <span>Hooks</span>
-                    </li>
-                    <li>
-                      <span>jobs/</span>
-                      <span>Jobs</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className={styles.featureCopy}>
-                <h3>Your own backend logic</h3>
-                <p>
-                  Write routes, validation hooks, and background jobs in
-                  TypeScript. Generate types from your schema.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className={styles.section} aria-labelledby="deploy-title">
-          <header className={styles.sectionHeading}>
-            <h2 id="deploy-title">Run it where you build</h2>
-            <p>
-              The same project can run on your laptop or your own server. You
-              choose where PostgreSQL and files live.
-            </p>
-          </header>
-          <div className={styles.deployment}>
-            <article>
-              <p className={styles.hostLabel}>Local development</p>
-              <h3>Start on your machine</h3>
-              <p>
-                Use embedded PostgreSQL, local files, and a separate project
-                folder for each app.
-              </p>
-              <Link className={styles.sectionLink} href="/harbour/docs">
-                Explore local projects <span aria-hidden="true">↗</span>
+              </header>
+              <CommandTabs
+                items={HARBOUR_INSTALL_TABS}
+                className="w-full max-w-[540px]"
+              />
+              <Link className={sectionLinkCls} href="/harbour/docs">
+                Follow the setup guide{" "}
+                <span className="ms-1" aria-hidden="true">
+                  ↗
+                </span>
               </Link>
-            </article>
-            <article>
-              <p className={styles.hostLabel}>Self-hosted deployment</p>
-              <h3>Deploy on your own server</h3>
-              <p>
-                Run the Harbour binary on a VPS. Connect external PostgreSQL or
-                use S3-compatible storage when it fits your deployment.
-              </p>
-              <a
-                className={styles.sectionLink}
-                href={repository + "/blob/main/RELEASING.md"}
-              >
-                Read the deployment notes <span aria-hidden="true">↗</span>
-              </a>
-            </article>
+            </div>
+
+            <div className="min-w-0">
+              <TerminalPlay
+                script={HARBOUR_TERMINAL_SCRIPT}
+                title="Terminal"
+                theme="dark"
+                windowColor="#09090b"
+                accentColor="#ffffff"
+                typingSpeed={18}
+                lineDelay={500}
+                hold={6000}
+                height={350}
+                className="w-full"
+              />
+            </div>
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="operations-title">
-          <header className={styles.sectionHeading}>
-            <h2 id="operations-title">Operate with a recovery path</h2>
-            <p>
-              Back up project data, recover a previous state, and upgrade
-              Harbour independently of the CLI.
+        <section
+          className={sectionCls}
+          aria-labelledby="platform-features-title"
+        >
+          <header className={sectionHeadingCls}>
+            <h2 id="platform-features-title" className={sectionTitleCls}>
+              Everything your backend needs
+            </h2>
+            <p className={sectionDescCls}>
+              Core primitives built in and ready to configure from the dashboard
+              or TypeScript.
             </p>
           </header>
-          <div className={styles.operations}>
-            {operations.map(([title, text, command]) => (
-              <article key={title}>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+          <div className="grid grid-cols-1 mt-20 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {PLATFORM_FEATURES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-3.5">
+                  <FluidButton
+                    material="clear"
+                    size="sm"
+                    interaction="static"
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    className="!h-10 !w-10 !min-w-10 shrink-0 !rounded-xl !px-0 !text-fg"
+                  >
+                    <Icon className="size-4" />
+                  </FluidButton>
+                  <div className="min-w-0">
+                    <h3 className="m-0 text-sm font-medium tracking-tight text-fg">
+                      {item.title}
+                    </h3>
+                    <p className={`mt-1 text-sm leading-relaxed ${mutedText}`}>
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-                <code>{command}</code>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className={sectionCls} aria-labelledby="system-title">
+          <p
+            className={`mb-5 font-mono text-[11px] uppercase tracking-[0.18em] ${mutedText}`}
+          >
+            How Harbour works
+          </p>
+          <h2
+            id="system-title"
+            className="m-0 text-2xl font-medium tracking-[-0.03em] sm:text-4xl"
+          >
+            A better way to build the backend.
+          </h2>
+
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {SYSTEM_PILLARS.map((pillar) => (
+              <article
+                key={pillar.number}
+                className={`flex min-h-[210px] flex-col justify-between rounded-2xl border bg-surface p-7 [[data-theme=dark]_&]:bg-[#0a0a0c] ${lineBorder}`}
+              >
+                <span className={`font-mono text-xs ${mutedText}`}>
+                  {pillar.number}
+                </span>
+                <div className="mt-8">
+                  <h3 className="m-0 text-base font-medium tracking-tight text-fg sm:text-lg">
+                    {pillar.title}
+                  </h3>
+                  <p className={`mt-3 text-sm leading-relaxed ${mutedText}`}>
+                    {pillar.description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
-          <a
-            className={styles.sectionLink}
-            href="https://github.com/CyanStudiosDesign/Cyan-CLI/blob/main/README.md"
-          >
-            Read the CLI guide <span aria-hidden="true">↗</span>
-          </a>
         </section>
-
-        <footer className={styles.section} aria-labelledby="resources-title">
-          <header className={styles.sectionHeading}>
-            <h2 id="resources-title">Harbour resources</h2>
-          </header>
-          <ul className={styles.resources}>
-            {resources.map(({ label, href, description, external }) => (
-              <li key={href}>
-                {external ? (
-                  <a href={href} target="_blank" rel="noreferrer">
-                    <span>
-                      <strong>{label}</strong>
-                      <small>{description}</small>
-                    </span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <Link href={href}>
-                    <span>
-                      <strong>{label}</strong>
-                      <small>{description}</small>
-                    </span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </footer>
       </div>
     </div>
   );
