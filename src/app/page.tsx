@@ -20,10 +20,10 @@ export default function HomePage() {
   const router = useRouter();
 
   return (
-    <main className="relative -mt-20 min-h-screen bg-canvas pt-20 text-fg px-12">
+    <main className="relative -mt-20 min-h-screen bg-canvas pt-20 text-fg  md:px-12">
       {/* Minimal Hero Title with TextType */}
-      <section className="mx-auto flex min-h-[62vh] w-full flex-col items-start justify-start px-5 py-40 text-start sm:px-8">
-        <h1 className="text-2xl font-medium tracking-tight text-fg sm:text-2xl lg:text-3xl lg:leading-[1.15]">
+      <section className="mx-auto flex min-h-[62vh] w-full flex-col items-start justify-start px-4 py-40 text-start sm:px-8">
+        <h1 className="text-xl font-medium tracking-tight text-fg sm:text-2xl lg:text-3xl lg:leading-[1.15]">
           <span className="block text-fg">Where your whole app</span>
           <span className="mt-1 block min-h-[1.2em] text-fg">
             <TextType
@@ -83,7 +83,13 @@ export default function HomePage() {
         </div>
       </section>
       <section className="relative">
-        <main className="w-[90%] mx-auto aspect-video bg-canvas border-2 rounded-2xl border-zinc-800"></main>
+        <div className="w-full overflow-hidden border-2 rounded-4xl border-zinc-800 bg-canvas">
+          <img
+            src="/Harbour.png"
+            alt="Harbour dashboard preview"
+            className="h-auto w-full"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-canvas"
@@ -93,7 +99,7 @@ export default function HomePage() {
       {/* Ecosystem Logo Strip */}
       <section
         aria-label="Cyan Studios ecosystem"
-        className="mx-auto my-16 w-full max-w-[1600px] px-5 sm:my-24 sm:px-8"
+        className="mx-auto my-16 w-full max-w-[1600px] px-4 sm:my-24 sm:px-8"
       >
         <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
           Built by Cyan Studios
