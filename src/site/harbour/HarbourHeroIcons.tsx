@@ -111,20 +111,21 @@ export function HarbourCardConstellation() {
         );
       })}
 
-      {/* Center Ha v0 Logo */}
+      {/* Center Logo */}
       <div
         style={{ left: "50%", top: "50%" }}
         className="absolute  -translate-x-1/2 -translate-y-1/2"
       >
         <FluidButton
-          material="clear"
+          material="tinted"
+          color="#09090b"
           size="md"
           interaction="follow"
           shadow={0}
           refraction={0.45}
           aria-label="Harbour"
           onClick={() => playSound("click")}
-          className="!h-12 !w-12 !min-w-12 !rounded-2xl !px-0 !text-fg"
+          className="!h-12 !w-12 !min-w-12 !rounded-2xl !px-0 !text-white"
         >
           <HaV0Mark className="h-6 w-6" />
         </FluidButton>
@@ -179,20 +180,21 @@ export default function HarbourHeroIcons() {
             );
           })}
 
-          {/* Center (0, 0) Ha v0 Logo */}
+          {/* Center (0, 0) Harbour Logo */}
           <div
             style={{ left: "50%", top: "50%" }}
             className="absolute z-30 -translate-x-1/2 -translate-y-1/2"
           >
             <FluidButton
-              material="clear"
+              material="tinted"
+              color="#09090b"
               size="xl"
               interaction="follow"
               shadow={0}
               refraction={0.5}
               aria-label="Harbour"
               onClick={() => playSound("click")}
-              className="!h-24 !w-24 !min-w-24 !rounded-3xl !px-0 !text-fg"
+              className="!h-24 !w-24 !min-w-24 !rounded-3xl !px-0 !text-white"
             >
               <HaV0Mark className="h-11 w-11" />
             </FluidButton>

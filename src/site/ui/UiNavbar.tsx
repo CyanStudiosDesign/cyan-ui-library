@@ -994,7 +994,7 @@ export function UiNavbar() {
       </Transition>
 
       <header
-        className="fixed inset-x-0 top-0 z-[60] mx-3 mt-3 rounded-2xl border border-border bg-canvas/75 text-fg shadow-lg backdrop-blur-xl sm:mx-6 md:mx-auto md:max-w-[1360px]"
+        className="fixed inset-x-0 top-0 z-[60] mx-3 mt-3 rounded-2xl border border-border bg-canvas/75 text-fg shadow-lg backdrop-blur-xl sm:mx-6 md:mx-8 xl:mx-auto xl:max-w-[1360px]"
         onMouseLeave={scheduleClose}
       >
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center px-5 sm:px-8">
@@ -1002,7 +1002,7 @@ export function UiNavbar() {
             <Link
               href="/"
               onClick={() => playSound("click")}
-              className="flex items-center gap-2.5 py-2 text-sm font-semibold tracking-tight text-fg transition-opacity hover:opacity-85"
+              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap py-2 text-sm font-semibold tracking-tight text-fg transition-opacity hover:opacity-85"
             >
               <CyanMark />
               <span>Cyan CLI</span>
@@ -1022,7 +1022,7 @@ export function UiNavbar() {
               {NAV_ITEMS.map((item) => {
                 const isActive = menuOpen && activeNav === item.id;
                 const sharedClass = cn(
-                  "inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[13px] leading-none transition-colors cursor-pointer",
+                  "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] leading-none transition-colors cursor-pointer",
                   isActive ? "bg-subtle text-fg" : "text-fg-muted hover:text-fg"
                 );
                 const labelContent = (

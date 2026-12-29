@@ -250,7 +250,9 @@ export default function HomePage() {
             onClick={() => playSound("click")}
             className="inline-flex items-center gap-2.5 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100"
           >
-            <HarbourSymbol className="h-6 w-6" />
+            <span className="inline-flex size-8 items-center justify-center rounded-xl border border-white/10 bg-[#09090b]">
+              <HarbourSymbol className="h-5 w-5" />
+            </span>
             <span className="text-lg font-semibold tracking-tight">
               Harbour
             </span>
@@ -258,11 +260,13 @@ export default function HomePage() {
 
           {/* Right-most: Harbour SDK (symbol + SDK pill) */}
           <Link
-            href="/sdk/docs"
+            href="/sdk"
             onClick={() => playSound("click")}
             className="inline-flex items-center gap-2 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100"
           >
-            <HarbourSymbol className="h-6 w-6" />
+            <span className="inline-flex size-8 items-center justify-center rounded-xl border border-white/10 bg-[#09090b]">
+              <HarbourSymbol className="h-5 w-5" />
+            </span>
             <span className="rounded-full border-[1.8px] border-current px-2 py-0.5 text-[11px] font-semibold leading-none tracking-wider">
               SDK
             </span>

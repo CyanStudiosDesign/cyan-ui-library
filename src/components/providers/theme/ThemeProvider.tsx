@@ -12,17 +12,14 @@ export type ThemeProviderProps = {
 const ThemeContext = createContext<{
   theme: Theme;
   setTheme: (t: Theme) => void;
-}>({ theme: "light", setTheme: () => {} });
+}>({ theme: "dark", setTheme: () => {} });
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const saved = localStorage.getItem("theme") as Theme | null;
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-    apply(saved ?? preferred);
+    apply(saved === "light" || saved === "dark" ? saved : "dark");
   }, []);
 
   function apply(t: Theme) {

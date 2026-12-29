@@ -3,6 +3,7 @@ import { Inter, Molle, Qahiri } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
+import { ClarityInit } from "@/components/providers/clarity";
 import { ThemeProvider } from "@/components/providers/theme";
 import { SoundProvider } from "@/components/providers/sound";
 import { SiteFooter } from "@/site/ui/SiteFooter";
@@ -27,10 +28,36 @@ const qahiriFont = Qahiri({
 });
 
 export const metadata: Metadata = {
-  title: "Cyan CLI — Build the whole product from the terminal",
+  metadataBase: new URL("https://cyancli.com"),
+  title: {
+    default: "Cyan CLI",
+    template: "%s | Cyan CLI",
+  },
   description:
-    "One CLI for source-owned UI components, self-hosted backends, and typed SDK connections.",
+    "One CLI to own your UI components and self-host your backend. Where your whole app starts from one command.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://cyancli.com",
+    siteName: "Cyan CLI",
+    title: "Cyan CLI",
+    description:
+      "One CLI to own your UI components and self-host your backend. Where your whole app starts from one command.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cyan CLI",
+    description:
+      "One CLI to own your UI components and self-host your backend. Where your whole app starts from one command.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
+const projectId = "yourProjectId";
 
 function CyanStudiosLogo() {
   return (
@@ -66,10 +93,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${appFont.variable} ${molleFont.variable} ${qahiriFont.variable}`}
     >
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
+        <ClarityInit />
         <ThemeProvider>
           <SoundProvider>
             <UiNavbar />

@@ -67,7 +67,9 @@ export function HarbourSymbol({ className }: { className?: string }) {
 export function HarbourFullLogo({ className }: { className?: string }) {
   return (
     <div className={cn("inline-flex items-center gap-3.5 select-none", className)}>
-      <HarbourSymbol className="h-9 w-9" />
+      <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-white/10 bg-[#09090b]">
+        <HarbourSymbol className="h-7 w-7" />
+      </span>
       <span className="text-2xl font-semibold tracking-tight text-fg [[data-theme=dark]_&]:text-white">
         Harbour
       </span>
