@@ -9,6 +9,8 @@ import { SoundProvider } from "@/components/providers/sound";
 import { SiteFooter } from "@/site/ui/SiteFooter";
 import { UiNavbar } from "@/site/ui/UiNavbar";
 
+import { Analytics } from "@vercel/analytics/next";
+
 const appFont = Inter({
   subsets: ["latin"],
   variable: "--font-app",
@@ -57,7 +59,6 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
-const projectId = "yourProjectId";
 
 function CyanStudiosLogo() {
   return (
@@ -99,6 +100,7 @@ export default function RootLayout({
     >
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
         <ClarityInit />
+        <Analytics />
         <ThemeProvider>
           <SoundProvider>
             <UiNavbar />
