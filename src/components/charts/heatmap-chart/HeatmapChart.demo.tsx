@@ -2,13 +2,15 @@
 
 import { HeatmapChart } from "./HeatmapChart";
 
-// Deterministic 7x52 full-year GitHub-style contribution matrix
-const yearMatrix: number[][] = Array.from({ length: 7 }, (_, r) =>
-  Array.from({ length: 52 }, (_, c) => {
+// Deterministic 7x5 single-month contribution matrix
+const monthMatrix: number[][] = Array.from({ length: 7 }, (_, r) =>
+  Array.from({ length: 5 }, (_, c) => {
     const seed = (r * 37 + c * 17 + r * c * 3) % 19;
     return seed < 5 ? 0 : seed % 10;
-  }),
+  })
 );
+
+const MONTH_COLS = ["W1", "W2", "W3", "W4", "W5"];
 
 export function Playground({ values }: { values: Record<string, string> }) {
   const cellRadius = Number(values.cellRadius ?? "3");
@@ -16,9 +18,10 @@ export function Playground({ values }: { values: Record<string, string> }) {
   const accentColor = values.accentColor || "#22c55e";
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="mx-auto w-full max-w-xs">
       <HeatmapChart
-        data={yearMatrix}
+        data={monthMatrix}
+        colLabels={MONTH_COLS}
         cellRadius={Number.isFinite(cellRadius) ? cellRadius : 3}
         showLegend={showLegend}
         accentColor={accentColor}
@@ -29,8 +32,8 @@ export function Playground({ values }: { values: Record<string, string> }) {
 
 export function DefaultPreview() {
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <HeatmapChart data={yearMatrix} />
+    <div className="mx-auto w-full max-w-xs">
+      <HeatmapChart data={monthMatrix} colLabels={MONTH_COLS} />
     </div>
   );
 }

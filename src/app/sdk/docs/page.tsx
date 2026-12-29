@@ -20,6 +20,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
     items: [
       { id: "install", label: "Install" },
       { id: "create-client", label: "Create a client" },
+      { id: "graphql", label: "GraphQL" },
       { id: "authentication", label: "Authentication" },
       { id: "crud", label: "CRUD" },
     ],
@@ -227,6 +228,65 @@ const cyan = createClient('http://localhost:3000');`}
               tokens, refreshes access tokens automatically, enforces request
               timeouts, and exposes typed errors.
             </p>
+          </section>
+
+          {/* GraphQL */}
+          <section id="graphql" className="mb-14 scroll-mt-36">
+            <Text
+              variant="h2"
+              className="mb-3 text-xl font-medium tracking-tight text-fg"
+            >
+              GraphQL
+            </Text>
+            <p className="mb-4 text-sm font-light leading-relaxed text-fg-muted">
+              Use the GraphQL client from an external frontend application after enabling GraphQL
+              and exposing a collection in <code className="font-mono text-fg">.harbour/config.yaml</code>.
+            </p>
+            <CodeBlock
+              language="typescript"
+              filename="graphql.ts"
+              showLineNumbers={false}
+              code={`import { createGraphQLClient } from '@cyanstudios/sdk';
+
+const graphql = createGraphQLClient({
+  url: 'https://api.example.com/graphql',
+  token: accessToken // optional for public collections
+});
+
+const result = await graphql.query<{
+  notes: Array<{ id: string; title: string; created_at: string }>;
+}>(\`
+  query Notes {
+    notes {
+      id
+      title
+      created_at
+    }
+  }
+\`);
+
+console.log(result.notes);`}
+            />
+            <p className="mt-4 text-sm font-light leading-relaxed text-fg-muted">
+              The SDK sends a JSON POST request and includes a bearer token when provided. GraphQL
+              uses the same collection permissions as REST, so enabling a collection in YAML does
+              not bypass its Harbour read policy. The current GraphQL transport supports read
+              queries; use the regular client for CRUD mutations until GraphQL mutations are added.
+            </p>
+            <CodeBlock
+              language="yaml"
+              filename=".harbour/config.yaml"
+              showLineNumbers={false}
+              code={`version: 1
+api:
+  graphql:
+    enabled: true
+    path: /graphql
+  collections:
+    notes:
+      graphql: true
+      fields: [id, title, created_at]`}
+            />
           </section>
 
           {/* Authentication */}

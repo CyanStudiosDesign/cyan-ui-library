@@ -642,11 +642,11 @@ const NAV_ITEMS: readonly {
   {
     id: "ui-library",
     label: "UI Library",
-    href: "/ui/components",
+    href: "/ui",
     hasDropdown: true,
   },
   { id: "harbour", label: "Harbour", href: "/harbour", hasDropdown: true },
-  { id: "sdk", label: "SDK", href: "/documentation/cli", hasDropdown: true },
+  { id: "sdk", label: "SDK", href: "/sdk", hasDropdown: true },
   { id: "docs", label: "Docs", href: "/docs", hasDropdown: false },
 ];
 
@@ -988,13 +988,13 @@ export function UiNavbar() {
         show={menuOpen}
         type="fade"
         duration={180}
-        className="pointer-events-none fixed inset-0 top-16 z-40 bg-black/45 backdrop-blur-sm"
+        className="pointer-events-none fixed inset-0 top-16 z-[55] bg-black/45 backdrop-blur-sm"
       >
         <div className="h-full w-full" />
       </Transition>
 
       <header
-        className="fixed inset-x-0 top-0 z-50 border-b border-border bg-canvas/70 text-fg backdrop-blur-xl"
+        className="fixed inset-x-0 top-0 z-[60] mx-3 mt-3 rounded-2xl border border-border bg-canvas/75 text-fg shadow-lg backdrop-blur-xl sm:mx-6 md:mx-auto md:max-w-[1360px]"
         onMouseLeave={scheduleClose}
       >
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center px-5 sm:px-8">
@@ -1061,35 +1061,16 @@ export function UiNavbar() {
                   );
                 }
 
-                if (item.id === "ui-library") {
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onMouseEnter={() => openMenu(item.id)}
-                      onFocus={() => openMenu(item.id)}
-                      onClick={() => {
-                        playSound("click");
-                        if (menuOpen && activeNav === item.id) {
-                          setMenuOpen(false);
-                        } else {
-                          openMenu(item.id);
-                        }
-                      }}
-                      className={sharedClass}
-                    >
-                      {labelContent}
-                    </button>
-                  );
-                }
-
                 return (
                   <Link
                     key={item.id}
                     href={item.href}
                     onMouseEnter={() => openMenu(item.id)}
                     onFocus={() => openMenu(item.id)}
-                    onClick={() => playSound("click")}
+                    onClick={() => {
+                      playSound("click");
+                      setMenuOpen(false);
+                    }}
                     className={sharedClass}
                   >
                     {labelContent}

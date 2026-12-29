@@ -382,8 +382,8 @@ export default function UiComponentsPage() {
         className={cn(
           "pointer-events-none overflow-visible",
           isCompactViewport
-            ? "fixed bottom-2 right-2 z-50 h-[340px] w-[340px]"
-            : "absolute left-4 top-24 z-50 h-[460px] w-[460px]",
+            ? "fixed bottom-2 right-2 z-30 h-[340px] w-[340px]"
+            : "absolute left-4 top-24 z-30 h-[460px] w-[460px]",
         )}
       >
         <FluidMenu

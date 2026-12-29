@@ -33,7 +33,9 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
     items: [
       { id: "folder-layout", label: "Generated Folder" },
       { id: "database-config", label: "Database & Env" },
+      { id: "project-config", label: "Project YAML" },
       { id: "dashboard", label: "Using Dashboard" },
+      { id: "graphql", label: "GraphQL API" },
       { id: "permissions", label: "Users & Permissions" },
     ],
   },
@@ -108,6 +110,46 @@ GB_S3_ENDPOINT=https://s3.example.com
 GB_S3_ACCESS_KEY=...
 GB_S3_SECRET_KEY=...
 GB_S3_FORCE_PATH_STYLE=false`;
+
+const PROJECT_CONFIG_CODE = `version: 1
+
+project:
+  name: Harbour App
+  public_url: https://api.example.com
+
+api:
+  rest:
+    enabled: true
+  graphql:
+    enabled: true
+    path: /graphql
+  collections:
+    notes:
+      rest: true
+      graphql: true
+      fields:
+        - id
+        - title
+        - body
+        - created_at
+    internal_events:
+      rest: false
+      graphql: false
+
+# Keep credentials in .env. YAML accepts \${ENV_VAR} references.
+auth:
+  enabled: true
+  allow_registration: true
+  providers:
+    google:
+      enabled: true
+      client_id: \${GB_OAUTH_GOOGLE_CLIENT_ID}
+      client_secret: \${GB_OAUTH_GOOGLE_CLIENT_SECRET}`;
+
+const GRAPHQL_CODE = `# GraphQL is configured in .harbour/config.yaml
+curl https://api.example.com/graphql \\\
+  -H 'Content-Type: application/json' \\\
+  -d '{"query":"query { notes { id title created_at } }"}'`;
 
 const BACKUP_UPGRADE_CODE = `# Diagnostics & Health
 cyan backend doctor
@@ -375,7 +417,29 @@ export default function HarbourDocsPage() {
               </p>
             </section>
 
-            {/* Section 6: Dashboard */}
+            {/* Section 6: Project YAML */}
+            <section id="project-config" className="scroll-mt-36 border-t border-border pt-12">
+              <Text variant="h2" className="text-2xl font-semibold tracking-tight text-fg">
+                Project Configuration YAML
+              </Text>
+              <Text variant="para" className="mt-3 text-sm leading-relaxed text-fg-muted">
+                Harbour keeps project behavior in one validated file at{" "}
+                <code className="text-fg">.harbour/config.yaml</code>. The dashboard writes this
+                file for you, while the file can also be committed and reviewed as code. Invalid
+                configuration is rejected without replacing the last valid version.
+              </Text>
+              <div className="mt-6">
+                <CodeBlock code={PROJECT_CONFIG_CODE} language="yaml" filename=".harbour/config.yaml" />
+              </div>
+              <Text variant="para" className="mt-4 text-sm leading-relaxed text-fg-muted">
+                Use YAML to control API exposure and project defaults. Keep secrets in environment
+                variables and reference them with <code className="text-fg">ENV_VAR</code> references.
+                Collection permissions remain authoritative: YAML decides whether a collection is
+                exposed, while Harbour policies decide whether a caller may access it.
+              </Text>
+            </section>
+
+            {/* Section 7: Dashboard */}
             <section id="dashboard" className="scroll-mt-36 border-t border-border pt-12">
               <Text variant="h2" className="text-2xl font-semibold tracking-tight text-fg">
                 Using the Harbour Dashboard
@@ -404,6 +468,10 @@ export default function HarbourDocsPage() {
                     title: "Logs, Jobs & Health",
                     desc: "Inspect audit trails, HTTP request logs, background job queues, storage buckets, and database status.",
                   },
+                  {
+                    title: "API Exposure",
+                    desc: "Open GraphQL API or Project Settings to enable GraphQL and choose which collections are exposed through REST or GraphQL.",
+                  },
                 ].map((card) => (
                   <div
                     key={card.title}
@@ -416,7 +484,29 @@ export default function HarbourDocsPage() {
               </div>
             </section>
 
-            {/* Section 7: Permissions */}
+            {/* Section 8: GraphQL */}
+            <section id="graphql" className="scroll-mt-36 border-t border-border pt-12">
+              <Text variant="h2" className="text-2xl font-semibold tracking-tight text-fg">
+                GraphQL API
+              </Text>
+              <Text variant="para" className="mt-3 text-sm leading-relaxed text-fg-muted">
+                External frontend applications can query exposed collections through the Harbour
+                GraphQL endpoint. Enable GraphQL in the dashboard, expose collections under API
+                Exposure, and then send POST requests to <code className="text-fg">/graphql</code>.
+              </Text>
+              <div className="mt-6">
+                <CodeBlock code={GRAPHQL_CODE} language="bash" filename="graphql.sh" />
+              </div>
+              <Text variant="para" className="mt-4 text-sm leading-relaxed text-fg-muted">
+                GraphQL uses the same Harbour authentication and collection visibility rules as the
+                REST API. A collection must be enabled for GraphQL in YAML or the dashboard, and
+                its existing read policy still applies. The current endpoint supports collection
+                read queries; mutations, relationship selection, and generated client types are
+                planned follow-ups.
+              </Text>
+            </section>
+
+            {/* Section 9: Permissions */}
             <section id="permissions" className="scroll-mt-36 border-t border-border pt-12">
               <Text variant="h2" className="text-2xl font-semibold tracking-tight text-fg">
                 Administrators, Users &amp; Permissions

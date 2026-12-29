@@ -56,7 +56,7 @@ export function HeatmapChart({
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center pl-8 justify-between text-[10px] text-fg-subtle">
-          {MONTHS.map((m) => (
+          {(colLabels ?? MONTHS).map((m) => (
             <span key={m}>{m}</span>
           ))}
         </div>

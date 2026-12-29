@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const breakpoints = [
   { label: "320", width: 34 },
@@ -22,13 +23,11 @@ export default function Responsive() {
   }, []);
 
   return (
-    <article className="group relative flex min-h-[27rem] flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-colors duration-300 hover:bg-subtle lg:col-span-5 lg:row-span-2">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,color-mix(in_srgb,var(--color-secondary)_12%,transparent),transparent_42%)] opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
-
+    <article className="group relative flex flex-col justify-between bg-canvas p-6 sm:p-7 lg:col-span-1">
       <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center py-2 sm:py-3">
         <div className="flex h-36 w-full max-w-md items-center justify-center sm:h-40">
           <div
-            className="relative h-28 max-w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-canvas shadow-lg transition-[width] duration-1000 ease-in-out motion-reduce:transition-none sm:h-32"
+            className="relative h-28 max-w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-lg transition-[width] duration-1000 ease-in-out motion-reduce:transition-none sm:h-32"
             style={{ width: `${breakpoint.width}%` }}
           >
             <div className="absolute inset-x-3 top-4 flex items-center gap-1 sm:inset-x-5 sm:top-5 sm:gap-1.5">
@@ -44,19 +43,30 @@ export default function Responsive() {
           </div>
         </div>
 
-        <div className="mt-2 min-w-24 rounded-xl border border-border bg-canvas px-4 py-2 text-center font-mono text-base tabular-nums text-fg shadow-lg">
+        <div className="mt-2 min-w-24 rounded-xl border border-border bg-surface px-4 py-2 text-center font-mono text-base tabular-nums text-fg shadow-lg">
           {breakpoint.label}
         </div>
       </div>
 
-      <div className="relative mt-auto">
-        <h3 className="text-lg font-medium tracking-[-0.02em] text-fg sm:text-xl">
-          320px to 4K
-        </h3>
-        <p className="mt-1.5 text-xs leading-5 text-fg-muted sm:text-sm">
+      <Link
+        href="/ui/components"
+        className="mt-6 flex items-end justify-between gap-4"
+      >
+        <p className="flex flex-col text-sm leading-relaxed text-fg-muted">
+          <strong className="font-medium text-fg">320px to 4K.</strong>
           Sharp on every screen.
         </p>
-      </div>
+        <span className="flex shrink-0 items-center justify-center text-fg-muted transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] -rotate-45 group-hover:-rotate-90 group-hover:text-fg">
+          <svg
+            viewBox="0 0 16 16"
+            className="h-3.5 w-3.5"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M2.5 3.5H5.8L11.2 8.9V3.5H13.5V12.2C13.5 13.05 12.8 13.7 11.95 13.7C11.55 13.7 11.15 13.55 10.85 13.25L2.5 4.9V3.5Z" />
+          </svg>
+        </span>
+      </Link>
     </article>
   );
 }

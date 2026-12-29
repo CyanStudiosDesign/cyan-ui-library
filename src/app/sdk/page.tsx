@@ -3,13 +3,8 @@ import { ArrowRight, Code2, Globe, Lock, Radio } from "lucide-react";
 import { CodeBlock } from "@/components/blocks/code-block";
 import { CodeTabs, type CodeTabItem } from "@/components/blocks/code-tabs";
 import { FluidButton } from "@/components/blocks/glass-button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { HarbourSymbol } from "@/site/harbour/HarbourLogo";
+import FaqSection from "@/site/ui/FaqSection";
 import SdkQuickstart from "./SdkQuickstart";
 
 const jsonCardClass =
@@ -277,43 +272,15 @@ export default function SdkHomePage() {
         </section>
 
         {/* SDK FAQs Section */}
-        <section
-          aria-labelledby="sdk-faqs"
-          className="my-32 w-full border-t pt-32 border-border  text-left"
-        >
-          <h2
-            id="sdk-faqs"
-            className="text-2xl font-medium tracking-tight text-fg sm:text-3xl"
-          >
-            Frequently asked questions
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-fg-muted">
-            Common questions about Harbour with the SDK.
-          </p>
-
-          <Accordion type="single" className="mt-8 w-full">
-            {SDK_FAQS.map((item) => (
-              <AccordionItem key={item.id} value={item.id}>
-                <AccordionTrigger className="py-4 text-left text-sm font-medium text-fg sm:text-base">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="pb-4 text-sm leading-relaxed text-fg-muted">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-
-          <div className="mt-8 flex justify-center">
-            <Link
-              href="/sdk/faq"
-              className="inline-flex items-center gap-2 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
-            >
-              <span>See more FAQs</span>
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </section>
+        <FaqSection
+          badge="Client SDK · FAQ"
+          title="SDK Frequently Asked Questions"
+          items={SDK_FAQS}
+          subtitle="Common questions about Harbour with the SDK."
+          moreHref="/sdk/faq"
+          moreLabel="See more FAQs"
+          className="my-32 w-full border-t border-border pt-32 text-left"
+        />
       </div>
     </div>
   );

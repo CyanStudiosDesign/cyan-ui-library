@@ -1,137 +1,133 @@
+"use client";
+
+import Link from "next/link";
 import {
   Box,
-  Check,
   CircleAlert,
-  Copy,
   LayoutTemplate,
   MessageSquare,
+  SlidersHorizontal,
   Sparkles,
   Terminal,
+  ToggleLeft,
+  type LucideIcon,
 } from "lucide-react";
+import {
+  CommandTabs,
+  type CommandTabItem,
+} from "@/components/blocks/command-tabs";
+import { FluidButton } from "@/components/blocks/glass-button";
+import { playSound } from "@/lib/sound-engine";
 
-const pieces = [
-  { label: "Button", icon: Box },
-  { label: "Split Text", icon: Sparkles },
-  { label: "Card", icon: LayoutTemplate },
-  { label: "Footer", icon: LayoutTemplate },
-  { label: "Dialog", icon: CircleAlert },
-  { label: "Toast", icon: MessageSquare },
+const CLI_TAB: CommandTabItem[] = [
+  {
+    value: "cli",
+    label: "Terminal",
+    icon: <Terminal className="size-3.5 text-fg-muted" />,
+    command: "cyan init",
+    output: [
+      "Initialized Cyan UI config",
+      "Ready to add components with cyan ui",
+    ],
+  },
 ];
+
+const SURROUNDING_ICONS: {
+  id: string;
+  label: string;
+  icon: LucideIcon;
+  dx: number;
+  dy: number;
+}[] = [
+  { id: "btn", label: "Button", icon: Box, dx: -210, dy: -74 },
+  { id: "txt", label: "Split Text", icon: Sparkles, dx: -105, dy: -96 },
+  { id: "card", label: "Card", icon: LayoutTemplate, dx: 105, dy: -96 },
+  { id: "dlg", label: "Dialog", icon: CircleAlert, dx: 210, dy: -74 },
+  { id: "toast", label: "Toast", icon: MessageSquare, dx: -220, dy: 64 },
+  { id: "slider", label: "Slider", icon: SlidersHorizontal, dx: -110, dy: 94 },
+  { id: "toggle", label: "Toggle", icon: ToggleLeft, dx: 110, dy: 94 },
+  { id: "footer", label: "Footer", icon: LayoutTemplate, dx: 220, dy: 64 },
+];
+
+function CardCornerArrow() {
+  return (
+    <span className="flex shrink-0 items-center justify-center text-fg-muted transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] -rotate-45 group-hover:-rotate-90 group-hover:text-fg">
+      <svg
+        viewBox="0 0 16 16"
+        className="h-3.5 w-3.5"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M2.5 3.5H5.8L11.2 8.9V3.5H13.5V12.2C13.5 13.05 12.8 13.7 11.95 13.7C11.55 13.7 11.15 13.55 10.85 13.25L2.5 4.9V3.5Z" />
+      </svg>
+    </span>
+  );
+}
 
 export default function CliInstall() {
   return (
-    <article className="group relative flex min-h-[27rem] flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-colors duration-300 hover:bg-subtle sm:p-8 lg:col-span-7 lg:row-span-2">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,color-mix(in_srgb,var(--color-secondary)_13%,transparent),transparent_38%)] opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
-
-      <div className="relative flex min-h-64 flex-1 items-center justify-center py-3">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 640 250"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full text-fg-subtle transition-colors duration-500 group-hover:text-fg-muted sm:block"
-          fill="none"
-        >
-          <defs>
-            <filter id="cli-line-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M105 25H145Q170 25 170 50V80Q170 105 195 105H215" />
-            <path d="M105 125H215" />
-            <path d="M105 225H145Q170 225 170 200V170Q170 145 195 145H215" />
-            <path d="M535 25H495Q470 25 470 50V80Q470 105 445 105H425" />
-            <path d="M535 125H425" />
-            <path d="M535 225H495Q470 225 470 200V170Q470 145 445 145H425" />
-          </g>
-
-          <g fill="currentColor">
-            {["105,25", "105,125", "105,225", "535,25", "535,125", "535,225"].map(
-              (point) => {
-                const [cx, cy] = point.split(",");
-                return <circle key={point} cx={cx} cy={cy} r="3" />;
-              },
-            )}
-          </g>
-
-          <g className="text-secondary" fill="currentColor" filter="url(#cli-line-glow)">
-            {["215,105", "215,125", "215,145", "425,105", "425,125", "425,145"].map(
-              (point) => {
-                const [cx, cy] = point.split(",");
-                return <circle key={point} cx={cx} cy={cy} r="2.5" />;
-              },
-            )}
-          </g>
-        </svg>
-
-        <div className="absolute inset-y-2 left-0 hidden w-28 flex-col justify-between sm:flex">
-          {pieces.slice(0, 3).map(({ label, icon: Icon }) => (
-            <span
-              key={label}
-              className="flex items-center gap-2 self-start rounded-xl border border-border bg-canvas/95 px-3 py-2 text-xs whitespace-nowrap text-fg-muted shadow-xl backdrop-blur-sm transition-colors duration-300 group-hover:text-fg"
+    <article className="group relative flex flex-col justify-between bg-canvas p-6 sm:p-7 lg:col-span-1">
+      <div className="relative flex min-h-64 flex-1 items-center justify-center overflow-hidden">
+        {/* Harbour-hero-style surrounding FluidButton icons */}
+        {SURROUNDING_ICONS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.id}
+              style={{
+                left: `calc(50% + ${item.dx}px)`,
+                top: `calc(50% + ${item.dy}px)`,
+              }}
+              className="group/icon absolute hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center sm:flex"
             >
-              <Icon aria-hidden="true" className="size-3.5 text-secondary" />
-              {label}
-            </span>
-          ))}
-        </div>
-
-        <div className="absolute inset-y-2 right-0 hidden w-28 flex-col items-end justify-between sm:flex">
-          {pieces.slice(3).map(({ label, icon: Icon }) => (
-            <span
-              key={label}
-              className="flex items-center gap-2 rounded-xl border border-border bg-canvas/95 px-3 py-2 text-xs whitespace-nowrap text-fg-muted shadow-xl backdrop-blur-sm transition-colors duration-300 group-hover:text-fg"
-            >
-              <Icon aria-hidden="true" className="size-3.5 text-secondary" />
-              {label}
-            </span>
-          ))}
-        </div>
-
-        <div className="relative z-10 w-full max-w-xs overflow-hidden rounded-2xl border border-border bg-canvas shadow-lg sm:max-w-[19rem]">
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <span className="flex items-center gap-2 text-xs text-fg-subtle">
-              <Terminal aria-hidden="true" className="size-3.5" />
-              terminal
-            </span>
-            <Copy aria-hidden="true" className="size-3.5 text-fg-subtle" />
-          </div>
-          <div className="space-y-3 p-4 font-mono text-xs sm:text-sm">
-            <p className="text-fg">
-              <span className="mr-2 text-secondary">$</span>
-              cyan ui command-menu
-            </p>
-            <div className="space-y-1.5 text-[0.65rem] text-fg-subtle sm:text-xs">
-              <p className="flex items-center gap-2">
-                <Check aria-hidden="true" className="size-3.5 text-secondary" />
-                Resolving source dependencies
-              </p>
-              <p className="flex items-center gap-2">
-                <Check aria-hidden="true" className="size-3.5 text-secondary" />
-                Installing required packages
-              </p>
-              <p className="flex items-center gap-2 text-fg-muted">
-                <Check aria-hidden="true" className="size-3.5 text-secondary" />
-                Component copied. You own the code.
-              </p>
+              <FluidButton
+                material="clear"
+                size="sm"
+                interaction="follow"
+                shadow={0}
+                refraction={0.4}
+                aria-label={item.label}
+                onClick={() => playSound("click")}
+                className="!h-11 !w-11 !min-w-11 !rounded-2xl !px-0 !text-fg-muted hover:!text-fg shrink-0"
+              >
+                <Icon className="size-4" />
+              </FluidButton>
+              <span className="pointer-events-none absolute top-full mt-1.5 whitespace-nowrap text-[10px] font-medium text-fg opacity-0 transition-opacity duration-200 group-hover/icon:opacity-100">
+                {item.label}
+              </span>
             </div>
-          </div>
+          );
+        })}
+
+        {/* Soft edge vignette fading into bg-canvas */}
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 72% at 50% 50%, transparent 38%, var(--color-canvas) 95%)",
+          }}
+          className="pointer-events-none absolute inset-0 z-10"
+        />
+
+        {/* Center single-section CommandTabs */}
+        <div className="relative z-20 w-full max-w-sm">
+          <CommandTabs items={CLI_TAB} showTabs={false} />
         </div>
       </div>
 
-      <div className="relative mt-6">
-        <h3 className="text-lg font-medium tracking-[-0.02em] text-fg sm:text-xl">
-          One command. Editable source.
-        </h3>
-        <p className="mt-1.5 text-xs leading-5 text-fg-muted sm:text-sm">
+      <Link
+        href="/ui/docs"
+        onClick={() => playSound("click")}
+        className="relative z-20 mt-6 flex items-end justify-between gap-4"
+      >
+        <p className="flex flex-col text-sm leading-relaxed text-fg-muted">
+          <strong className="font-medium text-fg">
+            One command. Editable source.
+          </strong>
           Dependencies included. No runtime lock-in.
         </p>
-      </div>
+        <CardCornerArrow />
+      </Link>
     </article>
   );
 }
