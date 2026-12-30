@@ -1,7 +1,13 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
+      "has": [{ "type": "host", "value": "cyan-ui.vercel.app" }],
+      "destination": "https://cyancli.com/ui",
+      "permanent": true
+    },
+    {
+      "source": "/((?!_next/).+)",
       "has": [{ "type": "host", "value": "cyan-ui.vercel.app" }],
       "destination": "https://cyancli.com/ui",
       "permanent": true
