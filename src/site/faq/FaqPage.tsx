@@ -36,6 +36,20 @@ export interface FaqPageData {
 export function FaqPage({ data }: { data: FaqPageData }) {
   const { theme } = useTheme();
   const firstItemId = data.groups[0]?.items[0]?.id;
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.groups.flatMap((group) =>
+      group.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    ),
+  };
 
   return (
     <div
@@ -45,6 +59,10 @@ export function FaqPage({ data }: { data: FaqPageData }) {
         theme === "light" ? "bg-canvas text-fg" : "bg-black text-white",
       )}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="mx-auto flex max-w-4xl flex-col gap-12">
         <header className="flex flex-col items-start gap-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-fg-muted">

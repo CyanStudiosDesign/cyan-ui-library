@@ -294,8 +294,8 @@ export default function HomePage() {
         title="Frequently Asked Questions"
         items={HOME_FAQS}
         subtitle="Common questions about Cyan UI, Harbour, and the TypeScript SDK."
-        moreHref="/docs"
-        moreLabel="Read Docs"
+        moreHref="/faq"
+        moreLabel="See more FAQs"
       />
     </main>
   );

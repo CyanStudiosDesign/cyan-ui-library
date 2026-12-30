@@ -162,8 +162,8 @@ export default function UiHomePage() {
         title="UI Frequently Asked Questions"
         items={UI_FAQS}
         subtitle="Answers to common questions about installing, customizing, and shipping Cyan UI components."
-        moreHref="/ui/docs"
-        moreLabel="Read UI Docs"
+        moreHref="/ui/faq"
+        moreLabel="See more FAQs"
       />
     </div>
   );

@@ -5,9 +5,11 @@ const BASE_URL = "https://cyancli.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/faq",
     "/ui",
     "/ui/components",
     "/ui/docs",
+    "/ui/faq",
     "/ui/kit",
     "/harbour",
     "/harbour/docs",
@@ -40,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://studio.cyancli.com/about",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://studio.cyancli.com/faq",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Molle, Qahiri } from "next/font/google";
 import Link from "next/link";
+import Script from "next/script";
 import "./globals.css";
 
 import { ClarityInit } from "@/components/providers/clarity";
@@ -99,6 +100,17 @@ export default function RootLayout({
       className={`${appFont.variable} ${molleFont.variable} ${qahiriFont.variable}`}
     >
       <body className={`${appFont.className} min-h-screen bg-canvas text-fg`}>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M4DBW8QV"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <ClarityInit />
         <Analytics />
         <ThemeProvider>
