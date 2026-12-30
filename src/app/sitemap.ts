@@ -46,32 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const githubEntries: MetadataRoute.Sitemap = [
-    {
-      url: "https://github.com/CyanStudiosDesign",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: "https://github.com/CyanStudiosDesign/cyan-ui-library",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: "https://github.com/CyanStudiosDesign/Harbour",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: "https://github.com/CyanStudiosDesign/Harbour-SDK",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-  ];
-
-  return [...cyanCliEntries, ...studioEntries, ...githubEntries];
+  return [...cyanCliEntries, ...studioEntries];
 }
