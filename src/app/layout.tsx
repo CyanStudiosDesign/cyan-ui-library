@@ -32,8 +32,8 @@ const qahiriFont = Qahiri({
 export const metadata: Metadata = {
   metadataBase: new URL("https://cyancli.com"),
   title: {
-    default: "Cyan CLI",
-    template: "%s | Cyan CLI",
+    default: "Cyan CLI: UI Components and Backend | Cyan Studios",
+    template: "%s | Cyan Studios",
   },
   description:
     "One CLI to own your UI components and self-host your backend. Where your whole app starts from one command.",
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://cyancli.com",
-    siteName: "Cyan CLI",
-    title: "Cyan CLI",
+    siteName: "Cyan Studios",
+    title: "Cyan CLI: UI Components and Backend | Cyan Studios",
     description:
       "One CLI to own your UI components and self-host your backend. Where your whole app starts from one command.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cyan CLI",
+    title: "Cyan CLI: UI Components and Backend | Cyan Studios",
     description:
       "One CLI to own your UI components and self-host your backend. Where your whole app starts from one command.",
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 function CyanStudiosLogo() {
   return (
     <a
-      href="https://cyan-studios.vercel.app"
+      href="https://studio.cyancli.com"
       target="_blank"
       rel="noreferrer"
       className="inline-flex items-center gap-2.5 whitespace-nowrap text-fg transition-opacity hover:opacity-80"

@@ -2,6 +2,10 @@
 
 Source-first React UI library, self-hosted backend platform (**Harbour**), and **TypeScript SDK** documentation site built with Next.js 16 (App Router + Turbopack), React 19, TypeScript, and Tailwind CSS v4.
 
+- **Cyan UI Library**: [cyancli.com/ui](https://cyancli.com/ui)
+- **Cyan Studios**: [studio.cyancli.com](https://studio.cyancli.com)
+- **Cyan CLI**: [cyancli.com](https://cyancli.com)
+
 ## Ecosystem
 
 - **Home (`/`)**: Overview of the Cyan ecosystem (`Cyan UI`, `Cyan CLI`, `Harbour`, and `@cyanstudios/sdk`).

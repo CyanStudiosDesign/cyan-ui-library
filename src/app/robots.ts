@@ -6,6 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://cyancli.com/sitemap.xml",
+    sitemap: [
+      "https://cyancli.com/sitemap.xml",
+      "https://studio.cyancli.com/sitemap.xml",
+    ],
   };
 }

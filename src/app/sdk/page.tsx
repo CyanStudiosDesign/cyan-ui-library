@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Code2, Globe, Lock, Radio } from "lucide-react";
 import { CodeBlock } from "@/components/blocks/code-block";
@@ -6,6 +7,24 @@ import { FluidButton } from "@/components/blocks/glass-button";
 import { HarbourSymbol } from "@/site/harbour/HarbourLogo";
 import FaqSection from "@/site/ui/FaqSection";
 import SdkQuickstart from "./SdkQuickstart";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Harbour SDK | Cyan Studios",
+  },
+  description:
+    "TypeScript SDK for Harbour with typed queries, autocomplete, automatic token refresh and realtime subscriptions. Zero runtime dependencies",
+  alternates: {
+    canonical: "/sdk",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://cyancli.com/sdk",
+    title: "Harbour SDK | Cyan Studios",
+    description:
+      "TypeScript SDK for Harbour with typed queries, autocomplete, automatic token refresh and realtime subscriptions. Zero runtime dependencies",
+  },
+};
 
 const jsonCardClass =
   "h-full !rounded-2xl !border-zinc-800 !bg-[#0a0a0c] [&_pre]:!whitespace-pre-wrap [&_pre]:!break-words";

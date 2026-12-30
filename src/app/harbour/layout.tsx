@@ -4,19 +4,19 @@ import { HarbourFullLogo } from "@/site/harbour/HarbourLogo";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "harbour",
+    absolute: "Harbour: Self-Hosted Backend | Cyan Studios",
   },
   description:
-    "Harbour is an open-source, self-hosted backend with PostgreSQL, a dashboard, auth, and generated APIs.",
+    "Harbour is an open-source, self-hosted backend with PostgreSQL, a dashboard, auth, and generated APIs developed in Go. A single command to start your own backend.",
   alternates: {
     canonical: "/harbour",
   },
   openGraph: {
     type: "website",
     url: "https://cyancli.com/harbour",
-    title: "harbour",
+    title: "Harbour: Self-Hosted Backend | Cyan Studios",
     description:
-      "Harbour is an open-source, self-hosted backend with PostgreSQL, a dashboard, auth, and generated APIs.",
+      "Harbour is an open-source, self-hosted backend with PostgreSQL, a dashboard, auth, and generated APIs developed in Go. A single command to start your own backend.",
   },
 };
 

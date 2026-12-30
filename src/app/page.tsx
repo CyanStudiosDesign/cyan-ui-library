@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, Server, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Server } from "lucide-react";
 import { GradientASCII } from "@/components/backgrounds/gradient-ascii";
 import { FluidButton } from "@/components/blocks/glass-button";
 import { useTheme } from "@/components/providers/theme";
@@ -149,7 +149,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="relative mx-12">
+      <section className="relative mx-4 sm:mx-8 md:mx-12">
         <div className="w-full overflow-hidden border-2 rounded-4xl border-zinc-800 bg-canvas">
           <img
             src="/Harbour.png"
@@ -171,27 +171,37 @@ export default function HomePage() {
         <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
           Built by Cyan Studios
         </p>
-        <div className="flex flex-wrap items-center justify-between gap-8 text-fg">
+        <div className="grid grid-cols-6 justify-items-center gap-x-2 gap-y-5 text-fg sm:gap-x-6 sm:gap-y-6 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-8">
           {/* Left-most: Cyan UI */}
           <Link
             href="/ui"
             onClick={() => playSound("click")}
-            className="inline-flex items-center gap-2 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100"
+            className="order-1 col-span-2 inline-flex items-center gap-1.5 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100 sm:gap-2.5"
           >
-            <Sparkles className="size-5 shrink-0 stroke-[1.75]" />
-            <span className="text-lg font-normal tracking-tight">Cyan UI</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 72"
+              className="h-3.5 w-auto shrink-0 sm:h-5"
+              fill="currentColor"
+            >
+              <path d="M29.4 7.5C31.3 4.8 34.4 3.2 37.7 3.2H42.2C44.4 3.2 45.7 5.7 44.4 7.5L19.8 43.3C17.9 46 14.8 47.6 11.5 47.6H7C4.8 47.6 3.5 45.1 4.8 43.3L29.4 7.5Z" />
+              <path d="M47.6 21.8C50.7 17.5 55.6 14.9 60.9 14.9H88.3C92.1 14.9 94.3 19.2 92.1 22.3L86.4 30.2C84.7 32.5 82 33.9 79.1 33.9H65.5C61.8 33.9 58.3 35.7 56.2 38.7L54.1 41.7C51.4 45.5 54.1 50.8 58.8 50.8H79.4C83.2 50.8 85.4 55.1 83.2 58.2L77.5 66.1C75.8 68.4 73.1 69.8 70.2 69.8H35.6C25.3 69.8 19.4 58 25.4 49.6L47.6 21.8Z" />
+            </svg>
+            <span className="text-[13px] font-normal tracking-tight sm:text-lg">
+              Cyan UI
+            </span>
           </Link>
 
-          {/* Left: Cyan CLI */}
+          {/* Left on lg, right on <lg: Cyan CLI */}
           <Link
             href="/docs"
             onClick={() => playSound("click")}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100"
+            className="order-3 col-span-2 inline-flex items-center gap-1.5 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100 sm:gap-2.5 lg:order-2"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 32 32"
-              className="size-6 shrink-0"
+              className="size-4 shrink-0 sm:size-6"
               fill="none"
             >
               <rect
@@ -217,21 +227,23 @@ export default function HomePage() {
                 strokeLinecap="round"
               />
             </svg>
-            <span className="text-lg font-light tracking-tight">Cyan CLI</span>
+            <span className="text-[13px] font-light tracking-tight sm:text-lg">
+              Cyan CLI
+            </span>
           </Link>
 
-          {/* Center: Cyan Studios */}
+          {/* Center on both <lg (3-item top row) and lg+: Cyan Studios */}
           <a
-            href="https://cyan-studios.vercel.app"
+            href="https://studio.cyancli.com"
             target="_blank"
             rel="noreferrer"
             onClick={() => playSound("click")}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100"
+            className="order-2 col-span-2 inline-flex items-center gap-1.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 sm:gap-2.5 lg:order-3"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="size-6 shrink-0"
+              className="size-4 shrink-0 sm:size-6"
               fill="currentColor"
             >
               <rect x="0" y="0" width="24" height="8" />
@@ -239,7 +251,7 @@ export default function HomePage() {
               <rect x="0" y="16" width="8" height="8" />
               <rect x="16" y="16" width="8" height="8" />
             </svg>
-            <span className="text-lg font-semibold tracking-tight">
+            <span className="text-[13px] font-semibold tracking-tight sm:text-lg">
               Cyan Studios
             </span>
           </a>
@@ -248,12 +260,12 @@ export default function HomePage() {
           <Link
             href="/harbour"
             onClick={() => playSound("click")}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100"
+            className="order-4 col-span-3 inline-flex items-center gap-2 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100 sm:gap-2.5"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-xl border border-white/10 bg-[#09090b]">
-              <HarbourSymbol className="h-5 w-5" />
+            <span className="inline-flex size-6 items-center justify-center rounded-lg border border-white/10 bg-[#09090b] sm:size-8 sm:rounded-xl">
+              <HarbourSymbol className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </span>
-            <span className="text-lg font-semibold tracking-tight">
+            <span className="text-[13px] font-semibold tracking-tight sm:text-lg">
               Harbour
             </span>
           </Link>
@@ -262,18 +274,18 @@ export default function HomePage() {
           <Link
             href="/sdk"
             onClick={() => playSound("click")}
-            className="inline-flex items-center gap-2 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100"
+            className="order-5 col-span-3 inline-flex items-center gap-1.5 whitespace-nowrap opacity-85 transition-opacity hover:opacity-100 sm:gap-2"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-xl border border-white/10 bg-[#09090b]">
-              <HarbourSymbol className="h-5 w-5" />
+            <span className="inline-flex size-6 items-center justify-center rounded-lg border border-white/10 bg-[#09090b] sm:size-8 sm:rounded-xl">
+              <HarbourSymbol className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
             </span>
-            <span className="rounded-full border-[1.8px] border-current px-2 py-0.5 text-[11px] font-semibold leading-none tracking-wider">
+            <span className="rounded-full border-[1.6px] border-current px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wider sm:border-[1.8px] sm:px-2 sm:text-[11px]">
               SDK
             </span>
           </Link>
         </div>
       </section>
-      <div className="mx-12">
+      <div className="mx-4 sm:mx-8 md:mx-12">
         <FoundationSection />
       </div>
 
