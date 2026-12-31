@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "voice": "Cyan Studios is a team. Use we/our language and credit individual members only when names and responsibilities are confirmed.",
+  "projects": [
+    {
+      "slug": "cyan-cli",
+      "name": "Cyan CLI",
+      "descriptor": "A command-line foundation for adding Cyan UI components and managing Harbour Backend projects.",
+      "overview": "Cyan CLI is the foundation of the Cyan Studios developer ecosystem. Distributed as the cyanstudios npm package, it brings the UI component workflow and Harbour Backend project setup into the terminal.",
+      "challenge": "Developers need a repeatable way to add reusable UI source to their projects and set up the studio’s backend product without hiding the implementation behind a black box.",
+      "approach": "We built one Node.js CLI with separate workflows for configuring a frontend project, browsing and adding Cyan UI components, and creating and managing Harbour Backend installations.",
+      "whatWeBuilt": [
+        "Frontend project initialization with cyan init",
+        "Component discovery with cyan list and source installation with cyan add <name>",
+        "Harbour Backend project setup and lifecycle commands",
+        "CLI update, diagnostics, schema, backup, and type-generation commands available in the current release"
+      ],
+      "workflow": [
+        "Install cyanstudios with npm or invoke it with npx.",
+        "Run cyan init in a React project and use cyan list to browse components.",
+        "Run cyan add <name> to add selected source, or use cyan create backend <name> to begin Harbour setup."
+      ],
+      "teamContribution": "Cyan Studios designed and built Cyan CLI as the foundation connecting Cyan UI Library and Harbour Backend. Add confirmed team member names and ownership areas here when preparing the published case study.",
+      "outcome": "Cyan CLI provides one terminal entry point for the currently released Cyan UI and Harbour workflows. Add verified adoption, usage, or time-saved figures only when measured.",
+      "techStack": ["Node.js", "npm", "JavaScript", "TypeScript", "Go runtime tooling"],
+      "license": "Free for personal and commercial use. Verify the CLI source license separately before making an open-source license claim.",
+      "links": {
+        "product": "https://cyancli.com",
+        "docs": "https://cyancli.com/docs",
+        "repository": null,
+        "demo": null
+      },
+      "visuals": [
+        "Terminal walkthrough: cyan init, cyan list, and cyan add.",
+        "A component appearing in the project after installation.",
+        "Harbour setup and status commands in a terminal."
+      ]
+    },
+    {
+      "slug": "harbour-backend",
+      "name": "Harbour Backend",
+      "descriptor": "An early-stage, open-source, self-hosted Go and PostgreSQL backend from Cyan Studios.",
+      "overview": "Harbour Backend is an early-stage Cyan Studios product built for teams who want to run a backend on infrastructure they control. Cyan CLI provides the current project setup and runtime management workflow.",
+      "challenge": "Make it easier to start and manage a self-hosted backend while keeping the runtime and data under the team’s control.",
+      "approach": "We are developing Harbour as a Go backend with PostgreSQL support and a local dashboard, alongside Cyan CLI tooling for setup and lifecycle management. The product is still early-stage, so the case study should distinguish shipped behavior from planned work.",
+      "whatWeBuilt": [
+        "Go-based Harbour runtime",
+        "PostgreSQL-backed project setup",
+        "Local dashboard and currently released API capabilities",
+        "Cyan CLI commands to create, start, inspect, back up, and upgrade a Harbour installation where supported"
+      ],
+      "workflow": [
+        "Install Cyan CLI using Node.js 22 or newer.",
+        "Run cyan create backend <name> and follow the setup prompts.",
+        "Start the project with cyan backend start <name> and follow the generated URLs and current docs."
+      ],
+      "teamContribution": "Cyan Studios is building Harbour Backend as part of its developer ecosystem. Add confirmed team ownership and individual contributions when preparing the published case study.",
+      "outcome": "Harbour is an early-stage release. Describe current functionality accurately and avoid production-readiness guarantees or unverified performance claims. Include measured adoption or reliability outcomes only after validation.",
+      "techStack": ["Go", "PostgreSQL", "Cyan CLI"],
+      "license": "Apache License 2.0",
+      "links": {
+        "product": "https://cyancli.com/harbour",
+        "docs": "https://cyancli.com/harbour/docs",
+        "repository": null,
+        "demo": null
+      },
+      "visuals": [
+        "Harbour dashboard showing a currently released screen.",
+        "Architecture diagram showing the Go runtime and PostgreSQL.",
+        "Terminal sequence from backend creation to local status."
+      ]
+    },
+    {
+      "slug": "harbour-sdk",
+      "name": "Harbour SDK",
+      "descriptor": "An MIT-licensed TypeScript and JavaScript npm client for Harbour Backend.",
+      "overview": "Harbour SDK is the client package that connects JavaScript and TypeScript applications to Harbour Backend. It is part of the Cyan Studios ecosystem, with its available APIs documented by the current SDK release.",
+      "challenge": "Give frontend and application developers a consistent client workflow for communicating with Harbour without repeatedly writing request setup by hand.",
+      "approach": "We provide the @cyanstudios/sdk npm package and document client initialization and the methods supported by the current release. The SDK and backend are separate products: the SDK is the client, Harbour is the server.",
+      "whatWeBuilt": [
+        "The @cyanstudios/sdk npm package",
+        "TypeScript and JavaScript client setup for Harbour Backend",
+        "Client APIs that should be described according to the installed release and current SDK documentation"
+      ],
+      "workflow": [
+        "Install with npm install @cyanstudios/sdk.",
+        "Create a client using the Harbour API origin, following the current SDK quickstart.",
+        "Call the supported SDK methods from the application and handle responses and errors as documented."
+      ],
+      "teamContribution": "Cyan Studios develops Harbour SDK alongside Harbour Backend and Cyan CLI. Add confirmed team member names and responsibilities when preparing the published case study.",
+      "outcome": "Harbour SDK gives JavaScript and TypeScript projects a package-based integration path to Harbour Backend. Add package downloads, integrations, or verified developer feedback when available.",
+      "techStack": ["TypeScript", "JavaScript", "npm", "Harbour Backend"],
+      "license": "MIT License",
+      "links": {
+        "package": "https://www.npmjs.com/package/@cyanstudios/sdk",
+        "docs": "https://cyancli.com/sdk/docs",
+        "repository": null,
+        "demo": null
+      },
+      "visuals": [
+        "Short code example initializing a Harbour SDK client.",
+        "A real application screen connected to a Harbour project.",
+        "Diagram showing the app, SDK, Harbour API, and PostgreSQL relationship."
+      ]
+    },
+    {
+      "slug": "cyan-ui-library",
+      "name": "Cyan UI Library",
+      "descriptor": "An open-source React library with 96+ MIT-licensed components installed as editable source.",
+      "overview": "Cyan UI Library helps developers add reusable interface components to React projects while keeping the implementation in their own codebase. Cyan CLI provides the browse-and-add workflow.",
+      "challenge": "Reduce repeated interface setup without requiring developers to give up control of the component implementation or customize through a hidden package abstraction.",
+      "approach": "We use a source-first model: developers browse the current catalog, add selected component source and its declared local requirements with Cyan CLI, then inspect and customize those files in their project.",
+      "whatWeBuilt": [
+        "A catalog of 96+ React components",
+        "Component source built with TypeScript and Tailwind CSS",
+        "Cyan CLI commands for listing and adding components",
+        "Documentation and previews for the currently released catalog"
+      ],
+      "workflow": [
+        "Create a React project and run cyan init.",
+        "Use cyan list to find a component.",
+        "Run cyan add <name>, then inspect and customize the copied source in the project."
+      ],
+      "teamContribution": "Cyan Studios designs, develops, documents, and maintains the library as a team. Add confirmed team member names and specific ownership areas when preparing the published case study.",
+      "outcome": "Cyan UI provides developers with 96+ open-source components whose source can be reviewed and customized in their own project. Add verified usage or adoption measures when available.",
+      "techStack": ["React", "TypeScript", "Tailwind CSS", "Cyan CLI"],
+      "license": "MIT License",
+      "links": {
+        "product": "https://cyancli.com/ui",
+        "docs": "https://cyancli.com/ui/docs",
+        "repository": null,
+        "demo": "https://cyancli.com/ui/components"
+      },
+      "visuals": [
+        "Catalog overview showing the breadth of the 96+ component collection.",
+        "Terminal command followed by the generated component source.",
+        "One component customized inside a real product interface."
+      ]
+    },
+    {
+      "slug": "amprio",
+      "name": "Amprio",
+      "descriptor": "A faster Shopify storefront that makes browsing and buying Amprio lighting easier.",
+      "overview": "Amprio wanted to bring its lighting business to more customers through a better online store. Cyan Studios rebuilt the storefront around a more responsive shopping experience, connecting a custom Next.js frontend to Shopify commerce APIs and integrating Razorpay for payments.",
+      "challenge": "The previous storefront took about 23 seconds to load, making product discovery and checkout feel slow. Amprio also needed a reliable way for customers to pay online.",
+      "approach": "We focused on the customer journey from product discovery through payment. The team built a streamlined Next.js and Tailwind CSS storefront, used Shopify APIs for commerce data, and integrated Razorpay so shoppers could complete purchases through a familiar payment provider.",
+      "whatWeBuilt": [
+        "A custom storefront built with Next.js and React",
+        "Shopify API integration for product and commerce information",
+        "Razorpay integration for online payments",
+        "Performance improvements reported as reducing load time by more than 93%"
+      ],
+      "workflow": [
+        "Customers browse Amprio’s lighting products in the custom storefront.",
+        "The storefront retrieves product and commerce information from Shopify.",
+        "Customers proceed through checkout and pay using the Razorpay integration."
+      ],
+      "teamContribution": "Cyan Studios designed and developed the storefront, connected it to Shopify APIs, integrated Razorpay, and worked on frontend performance. Add individual team credits only where responsibilities are confirmed.",
+      "outcome": "The project replaced a storefront with an approximately 23-second load time with a faster shopping experience. The supplied project notes report a load-time reduction of more than 93%; publish this figure with a clear measurement method and test conditions if available.",
+      "techStack": ["Next.js", "React", "Tailwind CSS", "Shopify APIs", "Razorpay"],
+      "license": "Not applicable to this client project; no public source license specified.",
+      "links": {
+        "product": "https://amprio.in",
+        "docs": null,
+        "repository": null,
+        "demo": "https://amprio.in"
+      },
+      "visuals": [
+        "Full storefront homepage with lighting products visible above the fold.",
+        "Product detail and purchase flow, showing how shoppers move toward checkout.",
+        "A performance comparison showing the old approximate 23-second load and the measured new result, with test conditions."
+      ]
+    },
+    {
+      "slug": "mor-confezzione",
+      "name": "Mor Confezzione",
+      "descriptor": "A refined B2B brand website presenting an Italian garment maker’s craft and capabilities.",
+      "overview": "Mor Confezzione is an Italian garment brand seeking to present its work to prospective business clients. Cyan Studios created a Framer website that puts the brand, apparel, and manufacturing capabilities into a clear visual presentation rather than treating the business like a standard consumer online shop.",
+      "challenge": "Potential partners needed to understand the brand’s products and manufacturing work before starting a conversation. Mor Confezzione needed a focused digital presence that communicated quality and capability to a business audience.",
+      "approach": "We shaped the site as a visual brand presentation: editorial layouts and apparel imagery lead the story, while the content helps business visitors understand the company and its work. Framer enabled the team to build and publish the experience efficiently.",
+      "whatWeBuilt": [
+        "A custom Framer marketing website",
+        "Visual presentation of garments and apparel work",
+        "Business-focused content introducing the brand and its capabilities"
+      ],
+      "workflow": [
+        "Visitors learn about Mor Confezzione and its point of view.",
+        "They explore the garment and apparel presentation.",
+        "Prospective B2B partners use the site as a starting point for a business conversation."
+      ],
+      "teamContribution": "Cyan Studios worked with the founder to shape and build the website around the brand’s identity and B2B audience. Add individual team credits if confirmed.",
+      "outcome": "The work gave Mor Confezzione a dedicated online presentation for its apparel and business capabilities. Any claim about prospect numbers or commercial impact should be added only when verified.",
+      "techStack": ["Framer"],
+      "license": "Not applicable to this client project; no public source license specified.",
+      "links": {
+        "product": null,
+        "docs": null,
+        "repository": null,
+        "demo": null
+      },
+      "visuals": [
+        "Editorial homepage featuring the brand and garment work.",
+        "Close-up apparel imagery and collection presentation.",
+        "Responsive views of the site on desktop and mobile."
+      ]
+    },
+    {
+      "slug": "ahro",
+      "name": "AHRO Institute",
+      "descriptor": "A clear, CMS-managed website for a UK research institute and its academic programmes.",
+      "overview": "AHRO Institute is a UK-based research institution. Cyan Studios is creating a modern digital presence to introduce the institute, organize academic and research information, and help prospective applicants understand available programmes and next steps.",
+      "challenge": "Institutions need to communicate programmes, research, and application information without making the site difficult to navigate. AHRO needed a structured presentation and a content workflow its team could maintain.",
+      "approach": "We are translating the approved visual direction into a responsive site, designing in Figma and building with Next.js and Tailwind CSS. Sanity CMS provides a structured content layer for the institute’s team to manage site information.",
+      "whatWeBuilt": [
+        "A custom institutional website design and responsive frontend",
+        "Structured presentation for academic and research information",
+        "Sanity CMS integration for ongoing content management"
+      ],
+      "workflow": [
+        "Visitors discover AHRO Institute and its focus.",
+        "They browse programme and research information.",
+        "Prospective applicants find the relevant application guidance and next steps."
+      ],
+      "teamContribution": "Cyan Studios is responsible for the design and development. The supplied notes credit Ayush with Figma design and Bhabani with frontend implementation.",
+      "outcome": "The project is in development. Its intended outcome is a more accessible institutional presence and a flexible CMS workflow; describe the final shipped experience once launch is complete.",
+      "techStack": ["Figma", "Next.js", "React", "Tailwind CSS", "Sanity CMS"],
+      "license": "Not applicable to this client project; no public source license specified.",
+      "links": {
+        "product": null,
+        "docs": null,
+        "repository": null,
+        "demo": null
+      },
+      "visuals": [
+        "Institute homepage and visual direction.",
+        "Programme browsing and information architecture.",
+        "Sanity editing workflow for structured institute content."
+      ]
+    },
+    {
+      "slug": "zenvitals",
+      "name": "ZenVitals",
+      "descriptor": "A wellness storefront and operations platform built around clearer product discovery.",
+      "overview": "ZenVitals is a health and wellness commerce project bringing a customer-facing supplement storefront together with tools for managing its content and operations. Cyan Studios is building the platform with a composable stack so the shopping experience and internal workflows can evolve together.",
+      "challenge": "An online wellness business needs more than product pages: it needs clear product discovery, flexible content management, commerce operations, and practical tools for the team behind the store.",
+      "approach": "We are combining a Next.js storefront with Medusa commerce and Sanity content management. The team is also developing an administrative dashboard for internal product and business workflows.",
+      "whatWeBuilt": [
+        "A customer-facing supplement storefront",
+        "Medusa-powered commerce foundation",
+        "Sanity content management integration",
+        "A custom administrative dashboard, currently in development"
+      ],
+      "workflow": [
+        "Customers browse the wellness catalogue and product information.",
+        "They use the storefront’s currently available shopping flow.",
+        "The business team manages content and operations through the platform’s admin tools as those features are released."
+      ],
+      "teamContribution": "Cyan Studios is responsible for the platform architecture and development. The supplied notes credit Ankita with contributing to the administrative dashboard.",
+      "outcome": "ZenVitals is under active development. The current work establishes a commerce and content foundation; describe launch status and customer or business outcomes after they are verified.",
+      "techStack": ["Next.js", "React", "Medusa", "Sanity", "Tailwind CSS"],
+      "license": "Not applicable to this client project; no public source license specified.",
+      "links": {
+        "product": "https://zenvitals.in",
+        "docs": null,
+        "repository": null,
+        "demo": "https://zenvitals.in"
+      },
+      "visuals": [
+        "Storefront homepage and product discovery experience.",
+        "Supplement product detail page and shopping flow.",
+        "Administrative dashboard and content operations, if available for preview.",
+        "Simple architecture view showing the storefront, Medusa, and Sanity."
+      ]
+    }
+  ]
+}

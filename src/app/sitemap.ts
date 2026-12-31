@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
+import { getPublishedBlogs } from "@/lib/blogs";
 
 const BASE_URL = "https://cyancli.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
+    "/blogs",
     "/faq",
     "/ui",
     "/ui/components",
@@ -54,5 +56,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...cyanCliEntries, ...studioEntries];
+  const blogPosts = await getPublishedBlogs();
+  const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${BASE_URL}/blogs/${post.slug}`,
+    lastModified: post.updatedAt
+      ? new Date(post.updatedAt)
+      : post.publishedAt
+        ? new Date(post.publishedAt)
+        : new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...cyanCliEntries, ...blogEntries, ...studioEntries];
 }

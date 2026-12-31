@@ -183,16 +183,18 @@ type MegaCategory = {
   }[];
 };
 
-type NavSectionId = "ui-library" | "harbour" | "sdk" | "docs";
+type NavSectionId = "ui-library" | "harbour" | "sdk" | "docs" | "blogs";
 
-const MENUS_BY_NAV: Record<
-  NavSectionId,
-  {
-    categories: MegaCategory[];
-    jumps: { label: string; href: string; external?: boolean }[];
-    footerHref: string;
-    footerLabel: string;
-  }
+const MENUS_BY_NAV: Partial<
+  Record<
+    NavSectionId,
+    {
+      categories: MegaCategory[];
+      jumps: { label: string; href: string; external?: boolean }[];
+      footerHref: string;
+      footerLabel: string;
+    }
+  >
 > = {
   "ui-library": {
     footerHref: "/ui/components",
@@ -648,6 +650,7 @@ const NAV_ITEMS: readonly {
   { id: "harbour", label: "Harbour", href: "/harbour", hasDropdown: true },
   { id: "sdk", label: "SDK", href: "/sdk", hasDropdown: true },
   { id: "docs", label: "Docs", href: "/docs", hasDropdown: false },
+  { id: "blogs", label: "Blogs", href: "/blogs", hasDropdown: false },
 ];
 
 type ResourceMenuConfig = {
@@ -870,7 +873,7 @@ export function UiNavbar() {
   );
   const searchItems = useMemo(() => buildSearchItems(), []);
 
-  const navMenu = MENUS_BY_NAV[activeNav];
+  const navMenu = MENUS_BY_NAV[activeNav] ?? MENUS_BY_NAV["ui-library"]!;
   const compactMenu = COMPACT_RESOURCE_MENUS[activeNav];
   const activeCategory =
     navMenu.categories.find((c) => c.id === activeCatId) ??
@@ -895,7 +898,8 @@ export function UiNavbar() {
     }
     if (navId !== activeNav) {
       setActiveNav(navId);
-      setActiveCatId(MENUS_BY_NAV[navId].categories[0].id);
+      const firstCategory = MENUS_BY_NAV[navId]?.categories[0];
+      if (firstCategory) setActiveCatId(firstCategory.id);
       setHoveredEntryHref(null);
     }
     if (!menuOpen) {

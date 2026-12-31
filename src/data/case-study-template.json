@@ -1,0 +1,32 @@
+{
+  "slug": "project-slug",
+  "name": "Project name",
+  "descriptor": "One concise, search-friendly sentence explaining what the project is.",
+  "overview": "What the project does, who it is for, and why Cyan Studios made it. Write from the team perspective using we/our.",
+  "challenge": "The user or developer problem the project set out to address.",
+  "approach": "The main product, design, and technical decisions the Cyan Studios team made to address the challenge.",
+  "whatWeBuilt": [
+    "Currently released feature or deliverable 1",
+    "Currently released feature or deliverable 2",
+    "Currently released feature or deliverable 3"
+  ],
+  "workflow": [
+    "Step 1: what a user or developer does",
+    "Step 2: what happens next",
+    "Step 3: what result they get"
+  ],
+  "teamContribution": "Describe what Cyan Studios delivered as a team. Name individual members and responsibilities only when confirmed.",
+  "outcome": "State verified outcomes or the current product status. Do not invent metrics, adoption, performance, customer claims, or production-readiness claims.",
+  "techStack": ["Confirmed technology 1", "Confirmed technology 2"],
+  "license": "Confirmed license or commercial terms; do not infer.",
+  "links": {
+    "product": null,
+    "docs": null,
+    "repository": null,
+    "demo": null
+  },
+  "visuals": [
+    "Suggested screenshot, diagram, or demo that supports the story",
+    "Suggested screenshot, diagram, or demo that supports the story"
+  ]
+}
