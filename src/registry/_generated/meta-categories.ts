@@ -5,6 +5,7 @@ export const metaComponentCategories = {
     "drift-wall",
     "footer",
     "glass-button",
+    "liquid-glass",
     "picker",
     "story-cards",
     "terminal-code",

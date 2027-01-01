@@ -11,6 +11,7 @@ import { codeBlockMeta } from "@/components/blocks/code-block/CodeBlock.meta";
 import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.meta";
 import { driftWallMeta } from "@/components/blocks/drift-wall/DriftWall.meta";
 import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
+import { liquidGlassMeta } from "@/components/blocks/liquid-glass/LiquidGlass.meta";
 import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
 import { storyCardsMeta } from "@/components/blocks/story-cards/StoryCards.meta";
 import { funnelChartMeta } from "@/components/charts/funnel-chart/FunnelChart.meta";
@@ -84,6 +85,7 @@ export const playgroundConfigMap: Record<string, PlaygroundConfig> = {
   "command-tabs": commandTabsMeta.playground!,
   "drift-wall": driftWallMeta.playground!,
   "glass-button": glassButtonMeta.playground!,
+  "liquid-glass": liquidGlassMeta.playground!,
   "picker": pickerMeta.playground!,
   "story-cards": storyCardsMeta.playground!,
   "funnel-chart": funnelChartMeta.playground!,

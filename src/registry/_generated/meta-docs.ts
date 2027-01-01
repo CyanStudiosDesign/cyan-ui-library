@@ -12,6 +12,7 @@ import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.me
 import { driftWallMeta } from "@/components/blocks/drift-wall/DriftWall.meta";
 import { footerMeta } from "@/components/blocks/footer/Footer.meta";
 import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
+import { liquidGlassMeta } from "@/components/blocks/liquid-glass/LiquidGlass.meta";
 import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
 import { storyCardsMeta } from "@/components/blocks/story-cards/StoryCards.meta";
 import { terminalCodeMeta } from "@/components/blocks/terminal-code/TerminalCode.meta";
@@ -138,6 +139,7 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(driftWallMeta),
   toComponentDoc(footerMeta),
   toComponentDoc(glassButtonMeta),
+  toComponentDoc(liquidGlassMeta),
   toComponentDoc(pickerMeta),
   toComponentDoc(storyCardsMeta),
   toComponentDoc(terminalCodeMeta),

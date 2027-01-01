@@ -34,6 +34,7 @@ export const utilitySourceFiles = {
   liquidEmerge: ["src/lib/liquid-emerge.ts"],
   liquidGlass: [
     "src/lib/liquid-glass/index.ts",
+    "src/lib/liquid-glass/presets.ts",
     "src/lib/liquid-glass/glass-layer.tsx",
     "src/lib/liquid-glass/glass-surface.tsx",
     "src/lib/liquid-glass/glass-adapt.ts",

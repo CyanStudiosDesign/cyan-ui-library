@@ -210,6 +210,23 @@ export const metaComponentDependencies = {
       "tailwindcss"
     ]
   },
+  "liquid-glass": {
+    "sourceFiles": [
+      "src/components/blocks/liquid-glass/LiquidGlass.tsx",
+      "src/components/blocks/liquid-glass/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "liquidGlass",
+      "cn"
+    ],
+    "packages": [],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
   "picker": {
     "sourceFiles": [
       "src/components/blocks/picker/Picker.module.css",

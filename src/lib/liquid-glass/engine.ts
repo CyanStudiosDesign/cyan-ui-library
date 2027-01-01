@@ -218,6 +218,32 @@ export type GlassLens = {
      * uploads its whole picture as before.
      */
     part?: boolean
+    /**
+     * Normalized crop rect `[x, y, w, h]` inside a container-sized snapshot texture `backSize`.
+     * When provided, dragging pans UVs on GPU without re-walking/re-uploading the backdrop.
+     */
+    backRect?: [number, number, number, number]
+    /** Optional full snapshot pixel size in CSS px `[w, h]` when larger than the lens canvas. */
+    backSize?: [number, number]
+    /** True when the container snapshot in `uBack` is already up to date (panning only). */
+    ready?: boolean
+  }
+  /**
+   * Unified optical material lens configuration (presets + overrides):
+   * executes `backdrop -> blur -> displacement (+ dispersion) -> tint -> 1px rim -> shadow`
+   * using a per-shape cached displacement LUT and separable pre-blur texture.
+   */
+  materialLens?: {
+    side: number
+    bevelPx: number
+    displacementPx: number
+    blurPx: number
+    dispersion: number
+    squircle: boolean
+    cornerRadiusPx: number
+    rim: number
+    tiltX?: number
+    tiltY?: number
   }
   /**
    * What the rim mirrors, while the glass is clear: the page around it (see MIRROR). `paint` draws it into a context
@@ -1021,6 +1047,87 @@ in vec2 a;
 void main() { gl_Position = vec4(a, 0.0, 1.0); }
 `
 
+const DISP_FRAG = `#version 300 es
+precision highp float;
+uniform vec2 uLutRes, uLutSpan, uLutHalf;
+uniform float uLutRadius, uLutBevel, uLutSquircle;
+out vec4 outColor;
+float roundRect(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+vec2 squircleTurn(float s, float psi) {
+  float from = 1.5707963 - 0.7853982 * s;
+  if (s < 1e-3 || psi <= from) return vec2(1.0, 0.0);
+  float span = 1.5707963 + atan(s) - from;
+  float root = sqrt(1.0 + s * s);
+  float m1 = s * root * span;
+  float k1 = s * s * (-0.76417 + s * (0.00658 + s * (1.63745 - 0.77474 * s)));
+  float k2 = s * s * (0.29963 + s * (-0.15395 + s * (0.60184 + 0.57503 * s)));
+  float u = clamp((psi - from) / span, 0.0, 1.0);
+  float v = 1.0 - u;
+  float bump = u * u * v * v;
+  float bumps = 2.0 * u * v * v - 2.0 * u * u * v;
+  float at = 1.0 + u * u * ((3.0 - 2.0 * u) * (root - 1.0) + (u - 1.0) * m1) + k1 * bump + k2 * bump * u;
+  float slope = u * (6.0 * v * (root - 1.0) + (3.0 * u - 2.0) * m1) + k1 * bumps + k2 * (bumps * u + bump);
+  return vec2(at, slope / span);
+}
+float squircle(vec2 p, vec2 b, float r, float much) {
+  r = min(r, min(b.x, b.y));
+  vec2 q = abs(p) - b + r;
+  float edge = max(q.x, q.y) - r;
+  if (r < 1e-3) return edge;
+  vec2 s = clamp(b / r - 1.0, 0.0, 0.8125 * much);
+  float span = length(q);
+  if (span < 1e-4 || q.y < -s.y * q.x || q.x < -s.x * q.y) return edge;
+  float phi = atan(q.y, q.x);
+  bool top = phi > 0.7853982;
+  vec2 turn = squircleTurn(top ? s.x : s.y, top ? phi : 1.5707963 - phi);
+  float slope = turn.y / turn.x;
+  return max((span - r * turn.x) * inversesqrt(1.0 + slope * slope), edge);
+}
+float lutSdf(vec2 p, vec2 b, float r, float isSq) {
+  return isSq > 0.5 ? squircle(p, b, r, 1.0) : roundRect(p, b, r);
+}
+void main() {
+  vec2 p = (gl_FragCoord.xy / uLutRes - 0.5) * uLutSpan;
+  float dist = lutSdf(p, uLutHalf, uLutRadius, uLutSquircle);
+  float fieldR = min(max(uLutRadius, uLutBevel), min(uLutHalf.x, uLutHalf.y));
+  float e = 0.5;
+  vec2 g = vec2(
+    lutSdf(p + vec2(e, 0.0), uLutHalf, fieldR, uLutSquircle) - lutSdf(p - vec2(e, 0.0), uLutHalf, fieldR, uLutSquircle),
+    lutSdf(p + vec2(0.0, e), uLutHalf, fieldR, uLutSquircle) - lutSdf(p - vec2(0.0, e), uLutHalf, fieldR, uLutSquircle)
+  );
+  float gLen = length(g);
+  vec2 outN = gLen > 1e-5 ? g / gLen : vec2(0.0, -1.0);
+  float d = max(-dist, 0.0);
+  float t = clamp(d / max(uLutBevel, 1e-4), 0.0, 1.0);
+  outColor = vec4(outN, t, dist);
+}
+`
+
+const BLUR_FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D uSrc;
+uniform vec2 uStep, uOutRes;
+uniform float uSigmaSteps, uLod;
+out vec4 o;
+void main() {
+  vec2 uv = gl_FragCoord.xy / uOutRes;
+  vec4 sum = vec4(0.0);
+  float total = 0.0;
+  float inv2s2 = 0.5 / max(uSigmaSteps * uSigmaSteps, 1e-4);
+  for (int i = -12; i <= 12; i++) {
+    float fi = float(i);
+    float w = exp(-fi * fi * inv2s2);
+    vec2 p = clamp(uv + uStep * fi, vec2(0.0005), vec2(0.9995));
+    sum += textureLod(uSrc, p, uLod) * w;
+    total += w;
+  }
+  o = sum / total;
+}
+`
+
 // Two pictures of the surroundings mixed into the one the glass reads (MIRROR.fade). uMix: where
 // the old picture lies from the new one, in its own widths and heights, and how much of the new one.
 const MIX = `#version 300 es
@@ -1060,6 +1167,13 @@ uniform float uBorderWidth, uBorderAlpha;
 uniform vec4 uOutline;
 uniform float uOutlineWidth;
 uniform sampler2D uBack, uFront;
+uniform sampler2D uDispMap, uBlurTex;
+uniform vec4 uBackRect;
+uniform vec4 uMaterialLens;
+uniform vec4 uMaterialLut;
+uniform vec4 uMaterialShadow;
+uniform vec2 uMaterialTilt;
+uniform float uMaterialBlur;
 uniform float uTextured, uRefract, uMag, uDisp, uBlurCenter, uBlurEdge, uBlurShift, uFrost, uFrostBlur, uFrostMix;
 uniform float uFrostEdge, uSaturation, uBendCurve, uEdgeBand;
 uniform vec2 uRadial;
@@ -1124,10 +1238,19 @@ out vec4 outColor;
 // design units -> texture uv (textures are uploaded flipped: top row at v = 1)
 vec2 toUv(vec2 d) {
   vec2 q = d * uUnit;
-  return clamp(vec2(q.x / uSize.x, 1.0 - q.y / uSize.y), vec2(0.0005), vec2(0.9995));
+  vec2 st = vec2(q.x / uSize.x, 1.0 - q.y / uSize.y);
+  if (uBackRect.z < 0.9999 || uBackRect.w < 0.9999) {
+    vec2 mapped = vec2(uBackRect.x + st.x * uBackRect.z, (1.0 - uBackRect.y - uBackRect.w) + st.y * uBackRect.w);
+    return clamp(mapped, vec2(0.0005), vec2(0.9995));
+  }
+  return clamp(st, vec2(0.0005), vec2(0.9995));
 }
 vec3 backdrop(vec2 st, float lod) {
   vec4 c = textureLod(uBack, st, max(lod - uBackSkip, 0.0));
+  return c.rgb + (1.0 - c.a) * uSurface;
+}
+vec3 matSample(vec2 st) {
+  vec4 c = uMaterialBlur > 0.5 ? textureLod(uBlurTex, st, 0.0) : textureLod(uBack, st, 0.0);
   return c.rgb + (1.0 - c.a) * uSurface;
 }
 // What surrounds the glass (GlassLens.reflection), at a point of the canvas in design units and
@@ -1292,7 +1415,6 @@ float roundRect(vec2 p, vec2 b, float r) {
   vec2 q = abs(p) - b + r;
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
-#ifdef FACE
 // Corners that ease into the edges: a squircle at smoothing 0.8125, that of
 // github.com/unzoid/liquid-glass (corners.glsl, MIT, notice in glass-surface.tsx), its fit as it
 // stands. A corner of radius r keeps a circular arc in its middle and leaves it over a stretch that
@@ -1329,7 +1451,6 @@ float squircle(vec2 p, vec2 b, float r, float much) {
   float slope = turn.y / turn.x;
   return max((span - r * turn.x) * inversesqrt(1.0 + slope * slope), edge);
 }
-#endif
 // The body: a rounded box with a radius of its own in each corner. (The four distances agree
 // where the quadrants meet: away from a corner, a rounded box does not depend on its radius.)
 float bodyRect(vec2 p, vec4 r) {
@@ -1539,6 +1660,79 @@ void main() {
   float frostReach = pre ? 1.0 + 2.0 * uFrostPass.y * uDevicePx : 1.0;
   vec2 px = vec2(fc.x, uSize.y - fc.y);
   vec2 local = px / uUnit - uCenter;
+  if (!pre && uMaterialLens.x > 0.5) {
+    vec2 pCss = (local - vec2(uBodyX, 0.0)) / uCssPx;
+    vec2 lutUv = clamp(pCss / uMaterialLut.xy + 0.5, vec2(0.0), vec2(1.0));
+    vec4 lut = texture(uDispMap, lutUv);
+    vec2 outN = length(lut.xy) > 1e-4 ? normalize(lut.xy) : vec2(0.0, -1.0);
+    float tBevel = clamp(lut.z, 0.0, 1.0);
+    float epsT = 0.012;
+    float rimT = clamp((tBevel + epsT) / (1.0 + epsT), 0.0, 1.0);
+    float t0 = epsT / (1.0 + epsT);
+    float fNorm = max(1.0 - sqrt((2.0 - t0) * t0), 1e-4);
+    float fProfile = clamp((1.0 - sqrt(clamp((2.0 - rimT) * rimT, 0.0, 1.0))) / fNorm, 0.0, 1.0);
+    float lutDist = lut.w * uCssPx;
+    float aaMat = max(fwidth(lutDist), 1e-4);
+    float maskMat = 1.0 - smoothstep(-aaMat, aaMat, lutDist);
+
+    float shAlpha = 0.0;
+    if (uMaterialShadow.x > 1e-4) {
+      vec2 pShCss = pCss - vec2(0.0, uMaterialShadow.y);
+      float shDist = texture(uDispMap, clamp(pShCss / uMaterialLut.xy + 0.5, vec2(0.0), vec2(1.0))).w;
+      float borderFade = min(min(px.x - uRoom.x, px.y - uRoom.y), min(uSize.x - px.x - uRoom.x, uSize.y - px.y));
+      float nearSh = 1.0 - smoothstep(-4.0, uMaterialShadow.z * 0.55, shDist);
+      float farSh = 1.0 - smoothstep(-8.0, uMaterialShadow.z * 1.15, shDist);
+      float contactSh = 1.0 - smoothstep(0.0, 4.5, max(lut.w, 0.0));
+      shAlpha = clamp((nearSh * 0.48 + farSh * 0.36 + contactSh * 0.16) * uMaterialShadow.x, 0.0, 0.72) * smoothstep(0.0, 10.0, borderFade);
+    }
+    vec4 outsideMat = vec4(0.0, 0.0, 0.0, 1.0 - dim(1.0 - shAlpha));
+    if (maskMat <= 0.0) {
+      outColor = outsideMat;
+      return;
+    }
+
+    vec2 dispDesign = -outN * (uMaterialLens.y * uCssPx * fProfile);
+    vec2 baseAt = uCenter + local + dispDesign;
+    vec3 glass;
+    float splitScale = uMaterialLens.z;
+    float dispDevLen = length(dispDesign) * uUnit;
+    if (splitScale > 1e-4 && fProfile > 0.002 && dispDevLen * splitScale > 0.12) {
+      vec2 spread = dispDesign * (splitScale / 0.78);
+      vec3 a = matSample(toUv(baseAt + spread));
+      vec3 b = matSample(toUv(baseAt + spread * 0.6667));
+      vec3 c = matSample(toUv(baseAt + spread * 0.3333));
+      vec3 d = matSample(toUv(baseAt));
+      vec3 f = matSample(toUv(baseAt - spread * 0.3333));
+      vec3 g = matSample(toUv(baseAt - spread * 0.6667));
+      vec3 k = matSample(toUv(baseAt - spread));
+      glass = vec3(
+        (a.r + b.r * 0.6667 + c.r * 0.3333) * 0.5,
+        (b.g * 0.3333 + c.g * 0.6667 + d.g + f.g * 0.6667 + g.g * 0.3333) / 3.0,
+        (f.b * 0.3333 + g.b * 0.6667 + k.b) * 0.5
+      );
+    } else {
+      glass = matSample(toUv(baseAt));
+    }
+
+    if (uFrost > 0.0) {
+      glass = mix(glass, uColor, clamp(uFrost, 0.0, 1.0));
+    }
+
+    float dInPx = max(-lut.w, 0.0);
+    float rimAmt = uMaterialLens.w;
+    if (rimAmt > 0.0 && dInPx < 6.5) {
+      vec2 keyDir = normalize(vec2(-0.707, -0.707) + uMaterialTilt * 0.25);
+      float diag = abs(dot(outN, keyDir));
+      float arc = 0.24 + 0.76 * pow(clamp(diag * 1.12, 0.0, 1.0), 1.55);
+      float hairlineW = mix(1.1, 1.45, diag);
+      float hairline = 1.0 - smoothstep(0.0, hairlineW, dInPx);
+      float softSheen = (1.0 - smoothstep(0.0, 4.5, dInPx)) * 0.16 * pow(diag, 1.5);
+      glass = mix(glass, vec3(1.0), clamp((hairline * 0.68 * arc + softSheen) * rimAmt, 0.0, 0.92));
+    }
+
+    outColor = mix(outsideMat, vec4(clamp(glass, 0.0, 1.0), 1.0), maskMat);
+    return;
+  }
   float dist = shape(local);
 #ifdef FACE
   bool faced = uFaceBend.x > 0.0;
@@ -2299,12 +2493,12 @@ function createEngine(): GlassEngine | null {
   const BACK_SKIP = { most: 2 }
   const backSkipOf = (m: GlassLens, dpr: number) => {
     const r = m.refraction
-    if (!r || m.blob?.material || clamp(r.blurMix ?? 1) < 1) return 0
+    if (!r || m.materialLens || m.blob?.material || clamp(r.blurMix ?? 1) < 1) return 0
     const soft = Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, m.tune?.frostEdge ?? 1)) * dpr
     return soft > 0 ? clamp(Math.floor(Math.log2(soft * 0.8) - 0.5), 0, BACK_SKIP.most) : 0
   }
   /** `held`: what of the page's picture its texture holds (refraction.part), null = all of it. */
-  type Painted = { back: Picture; front: Picture; w: number; h: number; skip: number; at: number; held: Part | null; near: number }
+  type Painted = { back: Picture; front: Picture; w: number; h: number; skip: number; at: number; held: Part | null; near: number; gen: number }
   const painted = new Map<GlassView, Painted>()
   // A third, small one for what surrounds a lens (its reflection), and each view's own texture of it:
   // where the picture was taken (the canvas's box then, CSS px) and how far past it it reaches.
@@ -2455,7 +2649,301 @@ function createEngine(): GlassEngine | null {
   // (The frost's picture has a texture unit of its own, never left empty either.)
   gl.activeTexture(gl.TEXTURE3)
   gl.bindTexture(gl.TEXTURE_2D, blank.front)
+  gl.activeTexture(gl.TEXTURE6)
+  gl.bindTexture(gl.TEXTURE_2D, blank.front)
+  gl.activeTexture(gl.TEXTURE7)
+  gl.bindTexture(gl.TEXTURE_2D, blank.front)
   gl.activeTexture(gl.TEXTURE0)
+
+  // Cached per-shape displacement LUT (RGBA16F) and per-view separable pre-blur FBOs.
+  gl.getExtension('EXT_color_buffer_float')
+  gl.getExtension('EXT_color_buffer_half_float')
+  const f32ToF16 = (val: number) => {
+    if (val === 0) return 0
+    const sign = val < 0 ? 0x8000 : 0
+    const abs = Math.abs(val)
+    if (abs >= 65504) return sign | 0x7bff
+    if (abs < 6.103515625e-5) {
+      const m = Math.round(abs / 5.960464477539063e-8)
+      return sign | (m & 0x3ff)
+    }
+    const exp = Math.floor(Math.log2(abs))
+    const mant = Math.round((abs / 2 ** exp - 1) * 1024)
+    return sign | ((exp + 15) << 10) | (mant & 0x3ff)
+  }
+  const cpuSquircle = (px: number, py: number, bx: number, by: number, r: number, sq: boolean) => {
+    if (!sq) {
+      const qx = Math.abs(px) - bx + r
+      const qy = Math.abs(py) - by + r
+      return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r
+    }
+    const rc = Math.min(r, bx, by)
+    const qx = Math.abs(px) - bx + rc
+    const qy = Math.abs(py) - by + rc
+    const edge = Math.max(qx, qy) - rc
+    if (rc < 1e-3) return edge
+    const sx = clamp(bx / rc - 1, 0, 0.8125)
+    const sy = clamp(by / rc - 1, 0, 0.8125)
+    const span = Math.hypot(qx, qy)
+    if (span < 1e-4 || qy < -sy * qx || qx < -sx * qy) return edge
+    const phi = Math.atan2(qy, qx)
+    const top = phi > 0.7853982
+    const s = top ? sx : sy
+    const psi = top ? phi : 1.5707963 - phi
+    const from = 1.5707963 - 0.7853982 * s
+    if (s < 1e-3 || psi <= from) return Math.max(span - rc, edge)
+    const sp = 1.5707963 + Math.atan(s) - from
+    const root = Math.sqrt(1 + s * s)
+    const m1 = s * root * sp
+    const k1 = s * s * (-0.76417 + s * (0.00658 + s * (1.63745 - 0.77474 * s)))
+    const k2 = s * s * (0.29963 + s * (-0.15395 + s * (0.60184 + 0.57503 * s)))
+    const u = clamp((psi - from) / sp, 0, 1)
+    const v = 1 - u
+    const bump = u * u * v * v
+    const bumps = 2 * u * v * v - 2 * u * u * v
+    const at = 1 + u * u * ((3 - 2 * u) * (root - 1) + (u - 1) * m1) + k1 * bump + k2 * bump * u
+    const sl = (u * (6 * v * (root - 1) + (3 * u - 2) * m1) + k1 * bumps + k2 * (bumps * u + bump)) / sp
+    const slope = sl / at
+    return Math.max((span - rc * at) / Math.hypot(1, slope), edge)
+  }
+  type DispProg = {
+    prog: WebGLProgram
+    fbo: WebGLFramebuffer
+    uRes: WebGLUniformLocation | null
+    uSpan: WebGLUniformLocation | null
+    uHalf: WebGLUniformLocation | null
+    uRad: WebGLUniformLocation | null
+    uBev: WebGLUniformLocation | null
+    uSq: WebGLUniformLocation | null
+  }
+  let dispProg: DispProg | null | undefined
+  let dispGpuSupported: boolean | null = null
+  const dispProgOf = () => {
+    if (dispProg !== undefined) return dispProg
+    dispProg = null
+    const fsLut = compile(gl.FRAGMENT_SHADER, DISP_FRAG)
+    const prog = gl.createProgram()
+    const fbo = gl.createFramebuffer()
+    if (!fsLut || !prog || !fbo) return null
+    gl.attachShader(prog, vs)
+    gl.attachShader(prog, fsLut)
+    gl.bindAttribLocation(prog, attr, 'a')
+    gl.linkProgram(prog)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
+    return (dispProg = {
+      prog,
+      fbo,
+      uRes: gl.getUniformLocation(prog, 'uLutRes'),
+      uSpan: gl.getUniformLocation(prog, 'uLutSpan'),
+      uHalf: gl.getUniformLocation(prog, 'uLutHalf'),
+      uRad: gl.getUniformLocation(prog, 'uLutRadius'),
+      uBev: gl.getUniformLocation(prog, 'uLutBevel'),
+      uSq: gl.getUniformLocation(prog, 'uLutSquircle'),
+    })
+  }
+  type DispCache = { tex: WebGLTexture | null; w: number; h: number; key: string; spanW: number; spanH: number }
+  const dispCaches = new Map<GlassView, DispCache>()
+  const ensureDispLut = (v: GlassView, m: GlassLens, dpr: number) => {
+    const ml = m.materialLens
+    if (!ml) return null
+    const pad = 12
+    const spanW = Math.max(4, m.hx * 2 + pad * 2)
+    const spanH = Math.max(4, m.hy * 2 + pad * 2)
+    const lutW = Math.min(512, Math.max(16, Math.round(spanW * Math.min(dpr, 2))))
+    const lutH = Math.min(512, Math.max(16, Math.round(spanH * Math.min(dpr, 2))))
+    const cornerR = Math.max(0, Math.min(ml.cornerRadiusPx, m.hx, m.hy))
+    const bevelPx = Math.max(0.5, ml.bevelPx)
+    const key = `${lutW}x${lutH}|${m.hx.toFixed(1)}|${m.hy.toFixed(1)}|${cornerR.toFixed(2)}|${bevelPx.toFixed(2)}|${ml.squircle ? 1 : 0}`
+    let c = dispCaches.get(v)
+    if (!c) dispCaches.set(v, (c = { tex: null, w: 0, h: 0, key: '', spanW, spanH }))
+    if (c.tex && c.key === key) return c
+    gl.activeTexture(gl.TEXTURE6)
+    if (!c.tex || c.w !== lutW || c.h !== lutH) {
+      if (c.tex) gl.deleteTexture(c.tex)
+      c.tex = gl.createTexture()
+      gl.bindTexture(gl.TEXTURE_2D, c.tex)
+      filters(false)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, lutW, lutH, 0, gl.RGBA, gl.HALF_FLOAT, null)
+      c.w = lutW
+      c.h = lutH
+    } else {
+      gl.bindTexture(gl.TEXTURE_2D, c.tex)
+    }
+    const dp = dispGpuSupported === false ? null : dispProgOf()
+    if (dp) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dp.fbo)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c.tex, 0)
+      if (dispGpuSupported === null) {
+        dispGpuSupported = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE
+      }
+      if (dispGpuSupported) {
+        gl.viewport(0, 0, lutW, lutH)
+        gl.useProgram(dp.prog)
+        gl.uniform2f(dp.uRes, lutW, lutH)
+        gl.uniform2f(dp.uSpan, spanW, spanH)
+        gl.uniform2f(dp.uHalf, m.hx, m.hy)
+        gl.uniform1f(dp.uRad, cornerR)
+        gl.uniform1f(dp.uBev, bevelPx)
+        gl.uniform1f(dp.uSq, ml.squircle ? 1 : 0)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+        c.key = key
+        c.spanW = spanW
+        c.spanH = spanH
+        return c
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    }
+    // Portable CPU half-float LUT bake fallback when EXT_color_buffer_half_float is unavailable.
+    const arr = new Uint16Array(lutW * lutH * 4)
+    const fieldR = Math.min(Math.max(cornerR, bevelPx), m.hx, m.hy)
+    const sq = ml.squircle
+    for (let y = 0; y < lutH; y++) {
+      const py = ((y + 0.5) / lutH - 0.5) * spanH
+      for (let x = 0; x < lutW; x++) {
+        const px = ((x + 0.5) / lutW - 0.5) * spanW
+        const d = cpuSquircle(px, py, m.hx, m.hy, cornerR, sq)
+        const gx = cpuSquircle(px + 0.5, py, m.hx, m.hy, fieldR, sq) - cpuSquircle(px - 0.5, py, m.hx, m.hy, fieldR, sq)
+        const gy = cpuSquircle(px, py + 0.5, m.hx, m.hy, fieldR, sq) - cpuSquircle(px, py - 0.5, m.hx, m.hy, fieldR, sq)
+        const gLen = Math.hypot(gx, gy)
+        const nx = gLen > 1e-5 ? gx / gLen : 0
+        const ny = gLen > 1e-5 ? gy / gLen : -1
+        const t = clamp(Math.max(-d, 0) / Math.max(bevelPx, 1e-4), 0, 1)
+        const idx = (y * lutW + x) * 4
+        arr[idx] = f32ToF16(nx)
+        arr[idx + 1] = f32ToF16(ny)
+        arr[idx + 2] = f32ToF16(t)
+        arr[idx + 3] = f32ToF16(d)
+      }
+    }
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, lutW, lutH, 0, gl.RGBA, gl.HALF_FLOAT, arr)
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+    c.key = key
+    c.spanW = spanW
+    c.spanH = spanH
+    return c
+  }
+
+  type BlurProg = {
+    prog: WebGLProgram
+    fbo: WebGLFramebuffer
+    tempTex: WebGLTexture | null
+    tempW: number
+    tempH: number
+    uSrc: WebGLUniformLocation | null
+    uStep: WebGLUniformLocation | null
+    uOutRes: WebGLUniformLocation | null
+    uSigma: WebGLUniformLocation | null
+    uLod: WebGLUniformLocation | null
+  }
+  let blurProg: BlurProg | null | undefined
+  const blurProgOf = () => {
+    if (blurProg !== undefined) return blurProg
+    blurProg = null
+    const fsBlur = compile(gl.FRAGMENT_SHADER, BLUR_FRAG)
+    const prog = gl.createProgram()
+    const fbo = gl.createFramebuffer()
+    if (!fsBlur || !prog || !fbo) return null
+    gl.attachShader(prog, vs)
+    gl.attachShader(prog, fsBlur)
+    gl.bindAttribLocation(prog, attr, 'a')
+    gl.linkProgram(prog)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
+    return (blurProg = {
+      prog,
+      fbo,
+      tempTex: null,
+      tempW: 0,
+      tempH: 0,
+      uSrc: gl.getUniformLocation(prog, 'uSrc'),
+      uStep: gl.getUniformLocation(prog, 'uStep'),
+      uOutRes: gl.getUniformLocation(prog, 'uOutRes'),
+      uSigma: gl.getUniformLocation(prog, 'uSigmaSteps'),
+      uLod: gl.getUniformLocation(prog, 'uLod'),
+    })
+  }
+  type BlurCache = { tex: WebGLTexture | null; w: number; h: number; backGen: number; sigma: number }
+  const blurCaches = new Map<GlassView, BlurCache>()
+  const ensureBlurredBack = (v: GlassView, m: GlassLens, p: Painted) => {
+    const ml = m.materialLens
+    const r = m.refraction
+    if (!ml || !r || ml.blurPx <= 0.05 || !p.back.tex || !p.w || !p.h) return null
+    const bp = blurProgOf()
+    if (!bp) return null
+    const backCssW = r.backSize?.[0] ?? m.width
+    const texRatio = p.w / Math.max(backCssW, 1)
+    const sigmaDev = ml.blurPx * 0.5 * texRatio
+    // Downsample working resolution so per-pass step <= 1.25 working texels (eliminates grid combing).
+    const scaleFactor = clamp(4.2 / Math.max(sigmaDev, 4.2), 0.25, 1.0)
+    const bw = Math.max(8, Math.round(p.w * scaleFactor))
+    const bh = Math.max(8, Math.round(p.h * scaleFactor))
+    let c = blurCaches.get(v)
+    if (!c) blurCaches.set(v, (c = { tex: null, w: 0, h: 0, backGen: -1, sigma: -1 }))
+    if (c.tex && c.w === bw && c.h === bh && c.backGen === p.gen && Math.abs(c.sigma - ml.blurPx) < 0.05) {
+      return c
+    }
+    gl.activeTexture(gl.TEXTURE7)
+    if (!bp.tempTex || bp.tempW !== bw || bp.tempH !== bh) {
+      if (bp.tempTex) gl.deleteTexture(bp.tempTex)
+      bp.tempTex = gl.createTexture()
+      gl.bindTexture(gl.TEXTURE_2D, bp.tempTex)
+      filters(false)
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, bw, bh)
+      bp.tempW = bw
+      bp.tempH = bh
+    }
+    if (!c.tex || c.w !== bw || c.h !== bh) {
+      if (c.tex) gl.deleteTexture(c.tex)
+      c.tex = gl.createTexture()
+      gl.bindTexture(gl.TEXTURE_2D, c.tex)
+      filters(false)
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, bw, bh)
+      c.w = bw
+      c.h = bh
+    }
+    const sigmaWork = sigmaDev * (bw / Math.max(p.w, 1))
+    const passes = sigmaWork > 3.6 ? 2 : 1
+    const sigmaPass = sigmaWork / Math.sqrt(passes)
+    const stepWork = clamp((2.6 * sigmaPass) / 12, 0.5, 1.25)
+    const sigmaSteps = sigmaPass / stepWork
+    const lodDown = Math.max(0, Math.log2(p.w / bw))
+
+    gl.useProgram(bp.prog)
+    gl.uniform1i(bp.uSrc, 0)
+    gl.uniform2f(bp.uOutRes, bw, bh)
+    gl.uniform1f(bp.uSigma, sigmaSteps)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, bp.fbo)
+    gl.viewport(0, 0, bw, bh)
+
+    // Pre-downsample p.back cleanly to bw x bh using its hardware mipmap before H+V passes.
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, p.back.tex)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c.tex, 0)
+    gl.uniform2f(bp.uStep, 0, 0)
+    gl.uniform1f(bp.uLod, lodDown)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+
+    const stepU = stepWork / bw
+    const stepV = stepWork / bh
+    gl.uniform1f(bp.uLod, 0)
+    for (let pass = 0; pass < passes; pass++) {
+      gl.bindTexture(gl.TEXTURE_2D, c.tex)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, bp.tempTex, 0)
+      gl.uniform2f(bp.uStep, stepU, 0)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+
+      gl.bindTexture(gl.TEXTURE_2D, bp.tempTex)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c.tex, 0)
+      gl.uniform2f(bp.uStep, 0, stepV)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    c.backGen = p.gen
+    c.sigma = ml.blurPx
+    return c
+  }
   /** The page behind a still lens is read again this often while only the light moves (ms). */
   const REPAINT_EVERY = 120
   /**
@@ -2509,6 +2997,8 @@ function createEngine(): GlassEngine | null {
     gl.uniform1i(gl.getUniformLocation(of, 'uFront'), 1)
     gl.uniform1i(gl.getUniformLocation(of, 'uAround'), 2)
     gl.uniform1i(gl.getUniformLocation(of, 'uFrostPic'), 3)
+    gl.uniform1i(gl.getUniformLocation(of, 'uDispMap'), 6)
+    gl.uniform1i(gl.getUniformLocation(of, 'uBlurTex'), 7)
     return { program: of, at: new Map(), held: new Map(), frostPassAt: gl.getUniformLocation(of, 'uFrostPass'), frostPassHeld: 0 }
   }
   /** The kit's own glass, and the one in use now (it, or the one below). */
@@ -2578,7 +3068,7 @@ function createEngine(): GlassEngine | null {
     }
   }
   /** What a view's canvas shows now: its uniforms (empty = nothing usable) and its CSS box. */
-  const shown = new WeakMap<GlassView, { sent: number[]; box: string }>()
+  const shown = new WeakMap<GlassView, { sent: number[]; box: string; dispKey: string }>()
 
   const views = new Set<GlassView>()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -3119,6 +3609,11 @@ function createEngine(): GlassEngine | null {
       up = Math.max(up, hy + Math.max(0, soft - off, 1.5 * soft - 1.6 * off))
       down = Math.max(down, hy + Math.max(0, soft + off, 1.5 * soft + 1.6 * off))
     }
+    if (m.materialLens) {
+      side = Math.max(side, hx + 8 / unit)
+      up = Math.max(up, hy + 8 / unit)
+      down = Math.max(down, hy + (m.shadow * m.strength > 0 ? 28 / unit : 8 / unit))
+    }
     const k = unit * dpr
     const cx = (m.cx + m.bodyX) / unit
     const cy = m.cy / unit
@@ -3137,7 +3632,7 @@ function createEngine(): GlassEngine | null {
   const draw = (v: GlassView, refresh: boolean, repaint: boolean, read?: GlassLens | null, kept = false, lightOnly = false) => {
     const m = read !== undefined ? read : v.lens(refresh)
     let on = shown.get(v)
-    if (!on) shown.set(v, (on = { sent: [], box: '' }))
+    if (!on) shown.set(v, (on = { sent: [], box: '', dispKey: '' }))
     if (!m || m.width < 2 || m.height < 2) {
       v.ctx.clearRect(0, 0, v.canvas.width, v.canvas.height)
       on.sent.length = 0
@@ -3178,23 +3673,27 @@ function createEngine(): GlassEngine | null {
     const part = r?.part ? partOf(v, m, dpr, devW, devH, skip) : null
     if (r) {
       p = painted.get(v)
-      if (!p) painted.set(v, (p = { back: { tex: null, w: 0, h: 0 }, front: { tex: null, w: 0, h: 0 }, w: 0, h: 0, skip: 0, at: 0, held: null, near: -Infinity }))
+      if (!p) painted.set(v, (p = { back: { tex: null, w: 0, h: 0 }, front: { tex: null, w: 0, h: 0 }, w: 0, h: 0, skip: 0, at: 0, held: null, near: -Infinity, gen: 0 }))
       const now = performance.now()
-      const sized = p.w === devW && p.h === devH && p.skip === skip
+      const snapW = r.backSize ? Math.max(2, Math.round(r.backSize[0] * dpr)) : devW
+      const snapH = r.backSize ? Math.max(2, Math.round(r.backSize[1] * dpr)) : devH
+      const sized = p.w === snapW && p.h === snapH && p.skip === skip
       // (A texture that holds only a part of the picture is painted again once the glass reads past it.)
       const held = holds(p.held, part)
       if (pointer.active && Math.abs(pointer.x - m.screenX) <= m.width / 2 + POINTER_NEAR.reach && Math.abs(pointer.y - m.screenY) <= m.height / 2 + POINTER_NEAR.reach) p.near = now
       const away = lightOnly && now - p.near > POINTER_NEAR.after
-      fresh = !repaint && sized && held && (kept || away || now - p.at < REPAINT_EVERY)
+      fresh = !repaint && sized && held && (Boolean(r.ready && p.back.tex) || kept || away || now - p.at < REPAINT_EVERY)
       if (!fresh) {
         // The page's picture, smaller where the frost never reads it at full size (BACK_SKIP),
         // and fitted to its canvas, so that it covers the glass's canvas exactly as before.
-        const bw = skip ? Math.max(2, Math.ceil(devW / 2 ** skip)) : devW
-        const bh = skip ? Math.max(2, Math.ceil(devH / 2 ** skip)) : devH
+        const bw = skip ? Math.max(2, Math.ceil(snapW / 2 ** skip)) : snapW
+        const bh = skip ? Math.max(2, Math.ceil(snapH / 2 ** skip)) : snapH
+        const snapCssW = r.backSize ? r.backSize[0] : m.width
+        const snapCssH = r.backSize ? r.backSize[1] : m.height
         const l = layersFor(bw, bh, fronted ? devW : 0, fronted ? devH : 0)
         l.back.ctx!.setTransform(1, 0, 0, 1, 0, 0)
         l.back.ctx!.clearRect(0, 0, bw, bh)
-        if (skip) l.back.ctx!.setTransform(bw / m.width, 0, 0, bh / m.height, 0, 0)
+        if (skip) l.back.ctx!.setTransform(bw / snapCssW, 0, 0, bh / snapCssH, 0, 0)
         else l.back.ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
         if (fronted && l.front) {
           l.front.ctx!.setTransform(1, 0, 0, 1, 0, 0)
@@ -3205,8 +3704,8 @@ function createEngine(): GlassEngine | null {
         fresh = r.paint(l.back.ctx!, (l.front ?? front).ctx!) === false && sized && held
         if (!fresh) {
           layers = l
-          p.w = devW
-          p.h = devH
+          p.w = snapW
+          p.h = snapH
           p.skip = skip
           p.at = now
         }
@@ -3348,6 +3847,13 @@ function createEngine(): GlassEngine | null {
       set('uReach', 0)
     }
     set('uTextured', r ? 1 : 0)
+    const backRect = r?.backRect
+    set('uBackRect', backRect ? backRect[0] : 0, backRect ? backRect[1] : 0, backRect ? backRect[2] : 1, backRect ? backRect[3] : 1)
+    const ml = m.materialLens
+    set('uMaterialLens', ml ? 1 : 0, ml ? ml.displacementPx : 0, ml ? ml.dispersion : 0, ml ? ml.rim : 0)
+    set('uMaterialShadow', ml ? m.shadow : 0, 8, 22, 0)
+    set('uMaterialTilt', ml?.tiltX ?? 0, ml?.tiltY ?? 0)
+    set('uMaterialBlur', ml && ml.blurPx > 0.05 ? 1 : 0)
     set('uRefract', r?.refract ?? 0)
     set('uMag', r?.magnify ?? 0)
     set('uDisp', r?.dispersion ?? 0)
@@ -3510,9 +4016,25 @@ function createEngine(): GlassEngine | null {
       }
       set(NEAR_PAIR[i], near![i * NEAR_VALUES + NEAR_VALUES - 2], near![i * NEAR_VALUES + NEAR_VALUES - 1])
     }
+    const mlSpec = m.materialLens
+    let dispKey = ''
+    if (mlSpec) {
+      const spanW = Math.max(4, m.hx * 2 + 24)
+      const spanH = Math.max(4, m.hy * 2 + 24)
+      const lutW = Math.min(512, Math.max(16, Math.round(spanW * Math.min(dpr, 2))))
+      const lutH = Math.min(512, Math.max(16, Math.round(spanH * Math.min(dpr, 2))))
+      const cornerR = Math.max(0, Math.min(mlSpec.cornerRadiusPx, m.hx, m.hy))
+      const bevelPx = Math.max(0.5, mlSpec.bevelPx)
+      set('uMaterialLut', spanW, spanH, lutW, lutH)
+      dispKey = `${lutW}x${lutH}|${m.hx.toFixed(1)}|${m.hy.toFixed(1)}|${cornerR.toFixed(2)}|${bevelPx.toFixed(2)}|${mlSpec.squircle ? 1 : 0}|${mlSpec.blurPx.toFixed(2)}`
+    } else {
+      set('uMaterialLut', 1, 1, 1, 1)
+    }
     // The same layers and the same uniforms as the frame on the canvas: nothing to draw.
-    if (fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
+    if (fresh && dispKey === on.dispKey && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
+    const dispEntry = mlSpec ? ensureDispLut(v, m, dpr) : null
     on.sent = sent.slice()
+    on.dispKey = dispKey
     // The shared GL canvas only grows; each view is drawn into its bottom-left corner.
     if (glCanvas.width < devW || glCanvas.height < devH) {
       glCanvas.width = Math.max(glCanvas.width, devW)
@@ -3522,8 +4044,11 @@ function createEngine(): GlassEngine | null {
     // What lies beneath, what rides on top and what surrounds the glass: the pictures taken on
     // this frame are uploaded, the others are the ones this view already has.
     gl.activeTexture(gl.TEXTURE0)
-    if (p && layers) p.held = upload(p.back, layers.back.canvas, true, part)
-    else gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
+    if (p && layers) {
+      p.held = upload(p.back, layers.back.canvas, true, part)
+      p.gen++
+    } else gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
+    const blurEntry = m.materialLens && p ? ensureBlurredBack(v, m, p) : null
     gl.activeTexture(gl.TEXTURE1)
     if (p && layers?.front && fronted) upload(p.front, layers.front.canvas, false)
     else gl.bindTexture(gl.TEXTURE_2D, (fronted && p?.front.tex) || blank.front)
@@ -3542,17 +4067,24 @@ function createEngine(): GlassEngine | null {
       if (share >= 1) settle(seen)
       else mix(seen, share, devW, devH)
     }
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back)
     gl.activeTexture(gl.TEXTURE2)
     gl.bindTexture(gl.TEXTURE_2D, seen?.pic.tex || blank.back)
+    gl.activeTexture(gl.TEXTURE6)
+    gl.bindTexture(gl.TEXTURE_2D, dispEntry?.tex ?? blank.front)
+    gl.activeTexture(gl.TEXTURE7)
+    gl.bindTexture(gl.TEXTURE_2D, blurEntry?.tex ?? blank.front)
     const wanted = face || r?.tab || m.frame ? facedOf() : plain
-    if (drawing !== wanted) {
+    if (drawing !== wanted || gl.getParameter(gl.CURRENT_PROGRAM) !== wanted.program) {
       drawing = wanted
       gl.useProgram(wanted.program)
     }
+    gl.viewport(0, 0, devW, devH)
     send()
     // The frost's own pass (FROST_PASS): on large, softly frosted glass the frost is drawn first,
     // into a smaller picture that the glass then reads.
-    const sigma = r && !blob?.material ? Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, k.frostEdge ?? 1)) * dpr : 0
+    const sigma = !m.materialLens && r && !blob?.material ? Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, k.frostEdge ?? 1)) * dpr : 0
     const texel = sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
     const fw = texel >= 2 ? Math.ceil(devW / texel) + 1 : 0
     const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
@@ -4070,6 +4602,16 @@ function createEngine(): GlassEngine | null {
         gl.deleteTexture(a.pic.tex)
         gl.deleteTexture(a.was.tex)
         gl.deleteTexture(a.next.tex)
+      }
+      const d = dispCaches.get(v)
+      if (d) {
+        dispCaches.delete(v)
+        if (d.tex) gl.deleteTexture(d.tex)
+      }
+      const b = blurCaches.get(v)
+      if (b) {
+        blurCaches.delete(v)
+        if (b.tex) gl.deleteTexture(b.tex)
       }
       const p = painted.get(v)
       if (!p) return

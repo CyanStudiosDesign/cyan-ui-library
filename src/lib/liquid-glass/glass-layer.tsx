@@ -70,6 +70,7 @@ import {
 
 import { createAdapting, readLevels } from './glass-adapt'
 import { FROSTED, faceOf, frameOf, labelsOn, useGlassSurface, type GlassLook, type GlassSurface } from './glass-surface'
+import { resolveGlassPreset, type GlassPresetConfig, type GlassVariant } from './presets'
 
 export type GlassMaterial = 'clear' | 'tinted'
 export type GlassDroplet = 'none' | 'apart' | 'merged'
@@ -230,6 +231,14 @@ export type GlassLayerProps = {
   restHeight?: number
   /** Fine-tuning: tint colour, a rim line, frost mix, bend, light and shadow (see GlassOptics). */
   optics?: GlassOptics
+  /** Optical material preset (`prism-warp` | `deep-dome` | `clear-crystal` | `frost-veil`). */
+  variant?: GlassVariant
+  /** Per-parameter overrides merged on top of the selected `variant` preset. */
+  presetOverrides?: Partial<GlassPresetConfig>
+  /** Cache bounded container snapshot once and pan UVs during drag (60fps mobile path). */
+  cacheBackdrop?: boolean
+  /** Optional normalized pointer/velocity lean [-1..1] for specular rim lighting. */
+  tilt?: { x: number; y: number }
 }
 
 /** Size of the hover/press response. Matches the kit's Button. */
@@ -340,6 +349,7 @@ ${TEMPO_CSS}
 [data-glass-host][data-glass-ready]{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Focus as an outline: the reset above clears box-shadow, focus rings included, and forced colors draws no shadows. Unlayered, so it beats a host's outline-none. */
 [data-glass-host]:focus-visible{outline:2px solid #3291FF;outline-offset:2px}
+[data-glass-host][data-glass-lens]:focus-visible{outline:1.5px solid rgba(255,255,255,.55);outline-offset:2px}
 @keyframes glass-marquee{to{transform:translateX(-50%)}}
 [data-glass-marquee]{animation:glass-marquee var(--glass-marquee-duration,5s) linear infinite}
 /* Swapped labels and icons rise from a soft blur; a check draws itself in. */
@@ -359,6 +369,7 @@ ${TEMPO_CSS}
 @keyframes glass-fade{from{opacity:0}}
 @keyframes glass-breathe{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){[data-glass-marquee],[data-glass-draw]{animation:none}[data-glass-in],[data-glass-letter]{animation:glass-fade .15s ease-out both}[data-glass-spin]{animation:glass-breathe 1.6s ease-in-out infinite}}
+@media (prefers-reduced-transparency:reduce){[data-glass-host][data-glass-lens][data-glass-ready]{background:var(--glass-reduced-bg,rgba(32,32,38,.92))!important;border:1px solid var(--glass-reduced-border,rgba(255,255,255,.18))!important}[data-glass-host][data-glass-lens] canvas{opacity:0!important}}
 `
 
 /**
@@ -569,6 +580,10 @@ export function GlassLayer({
   pull = true,
   restHeight,
   optics,
+  variant,
+  presetOverrides,
+  cacheBackdrop = false,
+  tilt,
   surface: ownSurface,
   darkSurface,
   look,
@@ -577,9 +592,10 @@ export function GlassLayer({
   smoothness = 0.5,
   wobble = 0.5,
 }: GlassLayerProps) {
+  const resolvedPreset = variant ? resolveGlassPreset(variant, presetOverrides) : undefined
   const given = useGlassSurface(ownSurface === 'clear' ? undefined : ownSurface)
   const around = ownSurface === 'clear' ? ownSurface : given
-  const surfaced = material === 'clear' && around !== 'liquid' ? around : null
+  const surfaced = !variant && material === 'clear' && around !== 'liquid' ? around : null
   const surfacedDark = surfaced && (darkSurface ?? surfaced)
   // (Four plain values: an object written in place is a new one on every render.)
   const looked = surfaced === 'frosted' || surfaced === 'clear' ? look : undefined
@@ -587,10 +603,10 @@ export function GlassLayer({
   const dye = looked?.color ?? ''
   const adaptive = !!looked?.adaptive
   const squircle = !!looked
-  const tint = ownTint ?? 0.6
+  const tint = ownTint ?? resolvedPreset?.tint ?? 0.6
   const blur = ownBlur ?? 0
   // Over text the glass covers more, unless its owner says how much (see OVER_TEXT).
-  const covers = !surfaced && ownTint === undefined && ownBlur === undefined && optics?.dark?.tint === undefined
+  const covers = !variant && !surfaced && ownTint === undefined && ownBlur === undefined && optics?.dark?.tint === undefined
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // The droplet mode changes without rebuilding the glass, so the change itself animates.
   const dropletRef = useRef(droplet)
@@ -599,17 +615,17 @@ export function GlassLayer({
   const roomY = Math.max(0, typeof slack === 'number' ? slack : (slack.y ?? 0))
   const fixedWidth = typeof slack === 'object' && !!slack.fixedWidth
   // Tint, frost and optics are read on every frame: changing them redraws, never rebuilds.
-  const tuneRef = useRef({ gap, smoothness, wobble, tint, blur, covers, optics, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle })
+  const tuneRef = useRef({ gap, smoothness, wobble, tint, blur, covers, optics, variant, resolvedPreset, cacheBackdrop, tilt, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle })
   const pokeRef = useRef<(() => void) | null>(null)
   // A pulse plays when the value changes, never for the one the glass was mounted with.
   const pulseRef = useRef<(() => void) | null>(null)
   const pulseHoldRef = useRef(pulseHold)
   useLayoutEffect(() => {
     dropletRef.current = droplet
-    tuneRef.current = { gap, smoothness, wobble, tint, blur, covers, optics, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle }
+    tuneRef.current = { gap, smoothness, wobble, tint, blur, covers, optics, variant, resolvedPreset, cacheBackdrop, tilt, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle }
     pulseHoldRef.current = pulseHold
   })
-  useEffect(() => pokeRef.current?.(), [droplet, gap, tint, blur, covers, optics, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle])
+  useEffect(() => pokeRef.current?.(), [droplet, gap, tint, blur, covers, optics, variant, presetOverrides, cacheBackdrop, tilt, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle])
   // The droplet splitting off or melting in: the glass swells once, as under a hover.
   const nodRef = useRef<(() => void) | null>(null)
   const lastDroplet = useRef(droplet)
@@ -631,6 +647,11 @@ export function GlassLayer({
     const ctx = canvas?.getContext('2d')
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
+
+    const reducedTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)')
+    if (tuneRef.current.resolvedPreset) host.dataset.glassLens = ''
+    const heroCache = { key: '', ready: false, stale: true }
+    const snapRoot = (backdrop ? host.closest(backdrop) : host.parentElement) ?? null
 
     const clear = material === 'clear'
     let w = 0
@@ -933,9 +954,10 @@ export function GlassLayer({
           surface = [s[0], s[1], s[2]]
           if (clear) {
             const o = tuneRef.current.optics
+            const preset = tuneRef.current.resolvedPreset
             const luminance = 0.2126 * surface[0] + 0.7152 * surface[1] + 0.0722 * surface[2]
-            // Yours first; on a dark page, the dark glass's own colour before plain black.
-            const custom = o?.tintColor || getComputedStyle(host).getPropertyValue('--glass-tint').trim() || (luminance > 0.5 ? '' : (o?.dark?.tintColor ?? ''))
+            // Yours first; presets keep explicit white tint unless overridden; otherwise auto-adapt light/dark.
+            const custom = o?.tintColor || preset?.tintColor || getComputedStyle(host).getPropertyValue('--glass-tint').trim() || (luminance > 0.5 ? '' : (o?.dark?.tintColor ?? ''))
             const t = custom ? engine.resolveColor(custom) : null
             const tc: Rgb = t ? [t[0], t[1], t[2]] : luminance > 0.5 ? [1, 1, 1] : [0, 0, 0]
             // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
@@ -993,6 +1015,10 @@ export function GlassLayer({
           }
         }
         if (w < 2 || h < 2) return null
+        if (reducedTransparency.matches && tuneRef.current.resolvedPreset) {
+          host.dataset.glassReady = ''
+          return null
+        }
         if (unpaintable) {
           if (ready) {
             ready = false
@@ -1039,13 +1065,26 @@ export function GlassLayer({
         // A drop shadow tuned softer or further than the kit's own (GlassOptics) needs more room
         // below and beside the glass; the kit's own keeps the room it always had.
         const tuned = tuneRef.current.optics
-        const cast = (tuned?.shadow ?? 1) > 0
+        const presetCfg = tuneRef.current.resolvedPreset
+        const cast = presetCfg ? presetCfg.shadow > 0 : (tuned?.shadow ?? 1) > 0
         const softly = (swell ? 34 : 34 * 0.6) * Math.max(0.05, tuned?.shadowSoftness ?? 1) * 1.5
         const below = ((swell ? 22 : 22 * 0.5) * Math.max(0, tuned?.shadowOffset ?? 1) * 1.6 + softly) / DESIGN_HEIGHT
         const beside = cast && (tuned?.shadowSoftness ?? 1) > 1 ? Math.ceil((sh * softly) / DESIGN_HEIGHT) + 8 : 0
+        const shadowRoomBottom = presetCfg && presetCfg.shadow > 0 ? 28 : 0
         // A bezel (see GlassOptics.bendMode): its bevel's width and the pull at the very edge, in px.
-        const bevelWidth = tuned?.bendMode !== 'bezel' ? 0 : tuned.bendDepth === undefined ? Math.min(0.3 * Math.min(w, h), 36) : (clamp(tuned.bendDepth) * Math.min(w, h)) / 2
-        const bezel = bevelWidth > 0 ? { depth: bevelWidth, bend: (tuned?.refraction ?? 2) * 0.5 * bevelWidth, zoom: tuned?.zoom, split: 0.2 * Math.max(0, tuned?.dispersion ?? 0.6), shine: tuned?.rimShine } : undefined
+        const minSide = Math.min(w, h)
+        const bevelWidth = presetCfg
+          ? Math.max(1, presetCfg.bevel * minSide)
+          : tuned?.bendMode !== 'bezel'
+            ? 0
+            : tuned.bendDepth === undefined
+              ? Math.min(0.3 * minSide, 36)
+              : (clamp(tuned.bendDepth) * minSide) / 2
+        const bezel = presetCfg
+          ? undefined
+          : bevelWidth > 0
+            ? { depth: bevelWidth, bend: (tuned?.refraction ?? 2) * 0.5 * bevelWidth, zoom: tuned?.zoom, split: 0.2 * Math.max(0, tuned?.dispersion ?? 0.6), shine: tuned?.rimShine }
+            : undefined
         // (One that bends the other way reads the page past its own edge: room for that.)
         const outward = bezel && bezel.bend < 0 ? Math.ceil(-bezel.bend) + 2 : 0
         // A frosted face: its frost gathers, and its shadow reaches, this far past the glass.
@@ -1067,7 +1106,7 @@ export function GlassLayer({
         // Below the glass the canvas keeps room for its drop shadow. Glass that casts none (a card:
         // its shadow is CSS) needs no more there than above it, and a canvas that much smaller is
         // that much less to paint, upload, shade and copy on every frame.
-        const padBottom = Math.max(face ? faceRoom + face.shadow.y : !cast ? above : Math.round(sh * Math.max(0.8, below + 0.08) + 4) + (beside ? 8 : 0), outward)
+        const padBottom = Math.max(face ? faceRoom + face.shadow.y : !cast ? above : Math.round(sh * Math.max(0.8, below + 0.08) + 4) + (beside ? 8 : 0), outward, shadowRoomBottom)
         // Glass that grows keeps its canvas to steps of GROW: the rest of a step is spare room above it.
         const padTop = above + (roomX > 0 || roomY > 0 ? (GROW - ((Math.ceil(h) + above + padBottom) % GROW)) % GROW : 0)
         // The room a pull takes is for the glass alone: the shadow ends where it did before the
@@ -1090,10 +1129,10 @@ export function GlassLayer({
         const each = corners ? (corners.map((r) => r * (hy / (h / 2))) as [number, number, number, number]) : undefined
         const { optics: o, covers } = tuneRef.current
         const over = covers || face?.kitLight !== undefined ? cover : 0
-        const tint = over ? lerp(tuneRef.current.tint, Math.max(tuneRef.current.tint, OVER_TEXT.tint), over) : tuneRef.current.tint
+        const tint = presetCfg ? presetCfg.tint : over ? lerp(tuneRef.current.tint, Math.max(tuneRef.current.tint, OVER_TEXT.tint), over) : tuneRef.current.tint
         const blur = over ? lerp(tuneRef.current.blur, Math.max(tuneRef.current.blur, OVER_TEXT.blur), over) : tuneRef.current.blur
         // How much its own colour covers it. (A face has none; under the kit's light its rim mirrors as much as glass so covered would.)
-        const own = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
+        const own = clamp(presetCfg ? tint : darkGlass ? (o?.dark?.tint ?? tint) : tint)
         if (face?.kitLight !== undefined) face.kitLight = own
         // The engine scales the shadow with the light too; divide it back out, so they tune apart.
         const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
@@ -1147,11 +1186,25 @@ export function GlassLayer({
           band: corner === null || hasDroplet ? undefined : bevel * 0.35 * Math.max(0.05, o?.bendDepth ?? 1),
           face,
           frame,
-          shadow: (0.12 * lerp(0.55, 1, pc) * Math.max(0, o?.shadow ?? 1)) / strength,
+          shadow: presetCfg ? presetCfg.shadow : (0.12 * lerp(0.55, 1, pc) * Math.max(0, o?.shadow ?? 1)) / strength,
           shadowSoftness: 34 * lerp(0.6, 1, pc) * Math.max(0.05, o?.shadowSoftness ?? 1),
           shadowOffset: 22 * lerp(0.5, 1, pc) * Math.max(0, o?.shadowOffset ?? 1),
           shadowFlush: o?.shadowFlush,
           strength,
+          materialLens: presetCfg
+            ? {
+                side: minSide,
+                bevelPx: bevelWidth,
+                displacementPx: presetCfg.displacement * minSide,
+                blurPx: presetCfg.blur * minSide,
+                dispersion: presetCfg.dispersion,
+                squircle: presetCfg.squircle,
+                cornerRadiusPx: presetCfg.cornerRadius * minSide,
+                rim: presetCfg.rim,
+                tiltX: tuneRef.current.tilt?.x ?? 0,
+                tiltY: tuneRef.current.tilt?.y ?? 0,
+              }
+            : undefined,
           tune: o && {
             rim: o.rim,
             rimWidth: o.rimWidth,
@@ -1174,8 +1227,8 @@ export function GlassLayer({
           edgeClear: 0.2,
           cursorLight: o?.cursorLight ?? true,
           pointerLight: o?.pointerLight ?? true,
-          // What the rim of clear glass mirrors: the page around it. Tinted glass mirrors nothing.
-          reflection: !clear ? undefined : {
+          // What the rim of clear glass mirrors: the page around it. Tinted glass and preset lenses mirror nothing.
+          reflection: !clear || presetCfg ? undefined : {
             height: sh,
             live,
             paint: (around, reach) => {
@@ -1188,9 +1241,55 @@ export function GlassLayer({
             },
           },
           refraction: clear
-            ? {
-                paint: (back) => {
-                  back.translate(padX, padTop)
+            ? (() => {
+                const rootEl = (backdrop ? host.closest(backdrop) : null) ?? document.body
+                const r = host.getBoundingClientRect()
+                const rootRect = tuneRef.current.cacheBackdrop && rootEl !== document.body && rootEl !== document.documentElement ? rootEl.getBoundingClientRect() : null
+                const useSnap =
+                  !live &&
+                  !!rootRect &&
+                  rootRect.width >= 24 &&
+                  rootRect.height >= 24 &&
+                  rootRect.width <= 2048 &&
+                  rootRect.height <= 2048
+                const snapCssW = rootRect ? Math.max(2, Math.round(rootRect.width)) : 0
+                const snapCssH = rootRect ? Math.max(2, Math.round(rootRect.height)) : 0
+                const canvasW = w + 2 * padX + spare
+                const canvasH = h + padTop + padBottom
+                const fillCss = rgbCss(surface)
+                const snapKey = `${snapCssW}x${snapCssH}|${fillCss}`
+                const snapReady = useSnap && !heroCache.stale && heroCache.ready && heroCache.key === snapKey
+                const lensCx = r.left + r.width / 2
+                const lensCy = r.top + r.height / 2
+                const relX = rootRect ? (lensCx - w / 2 - padX - rootRect.left) / snapCssW : 0
+                const relY = rootRect ? (lensCy - h / 2 - padTop - rootRect.top) / snapCssH : 0
+                return {
+                  backSize: useSnap ? ([snapCssW, snapCssH] as [number, number]) : undefined,
+                  backRect: useSnap ? ([relX, relY, canvasW / snapCssW, canvasH / snapCssH] as [number, number, number, number]) : undefined,
+                  ready: snapReady,
+                  paint: (back: CanvasRenderingContext2D) => {
+                    if (useSnap && rootRect) {
+                      if (!heroCache.stale && heroCache.ready && heroCache.key === snapKey) return false
+                      heroCache.stale = false
+                      heroCache.key = snapKey
+                      heroCache.ready = true
+                      back.save()
+                      back.fillStyle = fillCss
+                      back.fillRect(0, 0, snapCssW, snapCssH)
+                      drawDom(back, rootEl, {
+                        origin: { left: rootRect.left, top: rootRect.top },
+                        region: rootRect,
+                        skip: (el) => el === host || el.hasAttribute('data-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
+                        onStale: () => {
+                          heroCache.stale = true
+                          view.repaint = true
+                          engine.wake()
+                        },
+                      })
+                      back.restore()
+                      return true
+                    }
+                    back.translate(padX, padTop)
                   const fill = rgbCss(surface)
                   const recoloured = fill !== page.fill
                   page.fill = fill
@@ -1346,18 +1445,19 @@ export function GlassLayer({
                   page.read = read
                   if (kept && shifted) movedAt = now
                   return again || recoloured || shifted
-                },
-                refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
-                magnify: Math.max(0, o?.magnify ?? 0),
-                dispersion: Math.max(0, o?.dispersion ?? 0.12),
-                blurCenter: Math.max(0, o?.clearBlur ?? 0.35),
-                blurEdge: Math.max(0, o?.clearBlurEdge ?? 2.2),
-                frost: face ? 0 : own,
-                blur: face ? (face.frost ?? FROSTED.frost) : blur,
-                blurMix: o?.frostMix,
-                radial: o?.bendMode === 'radial' ? 0.065 * Math.max(0, o?.refraction ?? 1) : undefined,
-                bezel,
-              }
+                  },
+                  refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
+                  magnify: Math.max(0, o?.magnify ?? 0),
+                  dispersion: Math.max(0, o?.dispersion ?? 0.12),
+                  blurCenter: Math.max(0, o?.clearBlur ?? 0.35),
+                  blurEdge: Math.max(0, o?.clearBlurEdge ?? 2.2),
+                  frost: face ? 0 : own,
+                  blur: face ? (face.frost ?? FROSTED.frost) : blur,
+                  blurMix: o?.frostMix,
+                  radial: o?.bendMode === 'radial' ? 0.065 * Math.max(0, o?.refraction ?? 1) : undefined,
+                  bezel,
+                }
+              })()
             : undefined,
           screenX: rect.left + rect.width / 2,
           screenY: rect.top + rect.height / 2,
@@ -1473,7 +1573,7 @@ export function GlassLayer({
     const onScroll = (e: Event) => {
       const box = e.target instanceof Element ? e.target : null
       if (!box) page.scrolled = true
-      else if (box.contains(host)) page.stale = true
+      else if (box.contains(host)) page.stale = heroCache.stale = true
       else {
         const a = box.getBoundingClientRect()
         const b = canvas.getBoundingClientRect()
@@ -1482,10 +1582,44 @@ export function GlassLayer({
       view.repaint = true
       engine.wake()
     }
+    const onReducedChange = () => {
+      if (reducedTransparency.matches) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+      }
+      dirty()
+    }
+    reducedTransparency.addEventListener('change', onReducedChange)
+    const invalidateSnap = () => {
+      heroCache.stale = true
+      view.repaint = true
+      engine.wake()
+    }
+    const snapRo = snapRoot ? new ResizeObserver(invalidateSnap) : null
+    if (snapRoot && snapRo) snapRo.observe(snapRoot)
+    const snapMo = snapRoot
+      ? new MutationObserver((records) => {
+          if (records.every((rec) => rec.target instanceof Node && host.contains(rec.target))) return
+          invalidateSnap()
+        })
+      : null
+    if (snapRoot && snapMo) {
+      snapMo.observe(snapRoot, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['class', 'style', 'src', 'data-theme'],
+      })
+    }
+    let mounted = true
+    document.fonts?.ready?.then(() => {
+      if (mounted) invalidateSnap()
+    })
     if (clear) addEventListener('scroll', onScroll, { passive: true, capture: true })
     engine.add(view)
 
     return () => {
+      mounted = false
       engine.remove(view)
       clearTimeout(page.timer)
       clearTimeout(letGo)
@@ -1493,6 +1627,9 @@ export function GlassLayer({
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
       ro.disconnect()
+      snapRo?.disconnect()
+      snapMo?.disconnect()
+      reducedTransparency.removeEventListener('change', onReducedChange)
       host.removeEventListener('glass-measure', dirty)
       mo.disconnect()
       removeEventListener('scroll', onScroll, { capture: true })
@@ -1503,6 +1640,7 @@ export function GlassLayer({
       target.removeEventListener('pointerleave', onLeave)
       delete host.dataset.glassReady
       delete host.dataset.glassTone
+      delete host.dataset.glassLens
       host.style.removeProperty('--glass-bend')
       for (const b of buds) for (const name of ['--glass-drop-x', '--glass-drop-size', '--glass-drop-out']) b.el.style.removeProperty(name)
       canvas.style.scale = ''

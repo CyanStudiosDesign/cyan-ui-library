@@ -71,6 +71,14 @@ const GlassButtonGlassButtonVariationsPreview = lazy(() =>
   import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.GlassButtonVariations })),
 );
 
+const LiquidGlassDefaultPreviewPreview = lazy(() =>
+  import("@/components/blocks/liquid-glass/LiquidGlass.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const LiquidGlassLiquidGlassMatrixPreview = lazy(() =>
+  import("@/components/blocks/liquid-glass/LiquidGlass.demo").then((m) => ({ default: m.LiquidGlassMatrix })),
+);
+
 const PickerPickerDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/picker/Picker.demo").then((m) => ({ default: m.PickerDefaultPreview })),
 );
@@ -705,6 +713,8 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "footer--FooterCustomPreview": FooterFooterCustomPreviewPreview,
   "glass-button--GlassButtonPreview": GlassButtonGlassButtonPreviewPreview,
   "glass-button--GlassButtonVariations": GlassButtonGlassButtonVariationsPreview,
+  "liquid-glass--DefaultPreview": LiquidGlassDefaultPreviewPreview,
+  "liquid-glass--LiquidGlassMatrix": LiquidGlassLiquidGlassMatrixPreview,
   "picker--PickerDefaultPreview": PickerPickerDefaultPreviewPreview,
   "picker--PickerSinglePreview": PickerPickerSinglePreviewPreview,
   "story-cards--DefaultPreview": StoryCardsDefaultPreviewPreview,
