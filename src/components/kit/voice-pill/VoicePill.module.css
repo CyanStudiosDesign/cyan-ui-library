@@ -1,0 +1,260 @@
+.vnFrame {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vn {
+  --w: 216px;
+  --r: 28px;
+  --inner: 22px;
+  --ov: 1.28;
+  --pull: 0;
+  position: relative;
+  width: var(--w);
+  height: 56px;
+  border-radius: var(--r);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+  transition:
+    width 420ms cubic-bezier(0.22, var(--ov), 0.36, 1),
+    border-radius 320ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 180ms ease;
+}
+
+.vn:focus,
+.vn:focus-visible,
+.vn:active {
+  outline: none;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.25);
+}
+
+.vn[data-phase="rec"] {
+  cursor: grabbing;
+  border-color: var(--color-border);
+}
+
+.vn[data-phase="clip"] {
+  cursor: default;
+}
+
+.vn[data-phase="cancel"] {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+.vnIn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 10px;
+  animation: vnFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vnFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vnIdle {
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.vnRec {
+  justify-content: flex-start;
+  padding: 0 14px;
+  gap: 9px;
+}
+
+.vnClip {
+  padding: 0 10px 0 6px;
+  gap: 9px;
+}
+
+.vnDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ef4444;
+  flex-shrink: 0;
+  opacity: clamp(0, calc(1 - var(--pull) * 2.5), 1);
+  animation: vnPulse 1s ease-in-out infinite;
+}
+
+@keyframes vnPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.vnTime {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-muted);
+  flex-shrink: 0;
+  min-width: 30px;
+  opacity: clamp(0, calc(1 - var(--pull) * 2.5), 1);
+}
+
+.vnWave {
+  --n: 28;
+  --prog: 0;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.vnScrub {
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.vnBar {
+  --l: 0.1;
+  --i: 0;
+  flex: 1;
+  min-width: 2px;
+  max-width: 3.5px;
+  height: calc(4px + var(--l) * 22px);
+  border-radius: 999px;
+  background: currentColor;
+  opacity: clamp(0.28, calc(1 - ((var(--i) / var(--n)) - var(--prog)) * 18), 0.96);
+  transition: height 75ms ease-out;
+}
+
+.vn[data-phase="rec"] .vnBar {
+  opacity: 0.85;
+}
+
+.vnPlay {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--inner);
+  border: none;
+  background: var(--color-fg);
+  color: var(--color-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.vnPlay:hover {
+  opacity: 0.9;
+}
+
+.vnPlay:active {
+  transform: scale(0.92);
+}
+
+.vnX {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--color-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.vnX:hover {
+  background: var(--color-subtle);
+  color: var(--color-fg);
+}
+
+.vnCancel {
+  position: absolute;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-subtle);
+  color: var(--color-fg-muted);
+  opacity: clamp(0, calc((var(--pull) - 0.15) * 1.3), 1);
+  transform: scale(calc(0.75 + var(--pull) * 0.25));
+  pointer-events: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.vnCancel[data-on="true"] {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.vnHint {
+  font-size: 12px;
+  color: var(--color-fg-muted);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, color 150ms ease;
+}
+
+.vnHint[data-on="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vnHint[data-armed="true"] {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn,
+  .vnIn,
+  .vnDot,
+  .vnBar,
+  .vnPlay,
+  .vnHint {
+    animation: none !important;
+    transition: none !important;
+  }
+}

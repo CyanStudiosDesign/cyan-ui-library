@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useComponentSound, type SoundProfile } from "@/lib/sound-engine";
 import styles from "./Slider.module.css";
 
 export type SliderProps = {
@@ -25,6 +26,8 @@ export type SliderProps = {
   showValue?: boolean;
   formatValue?: (value: number) => string;
   disabled?: boolean;
+  sound?: SoundProfile;
+  volume?: number;
   ariaLabel?: string;
   className?: string;
   id?: string;
@@ -60,6 +63,8 @@ export function Slider({
   showValue = false,
   formatValue = formatNumber,
   disabled = false,
+  sound = "hush",
+  volume = 0.2,
   ariaLabel = "Value",
   className,
   id,
@@ -88,6 +93,7 @@ export function Slider({
   const tick = useRef<(time: number) => void>(() => {});
   const reduceMotion = useRef<MediaQueryList>(null);
   const motion = useRef({ position, speed: 0, sample: 0, sampleTime: 0, pulse: 0, lastTime: 0 });
+  const { slide } = useComponentSound({ sound, volume });
 
   function schedule() {
     if (frame.current) return;
@@ -156,6 +162,8 @@ export function Slider({
     lastCommitted.current = snapped;
     if (pulse) motion.current.pulse = 0.55;
     if (value === undefined) setInternalValue(snapped);
+    const progress = span === 0 ? 0 : (snapped - min) / span;
+    slide(progress);
     onChange?.(snapped);
     schedule();
   }

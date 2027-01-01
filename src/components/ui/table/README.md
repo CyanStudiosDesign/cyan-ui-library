@@ -73,6 +73,9 @@ export default function TableDemo() {
 | `selected` | `boolean` | `false` | TableRow prop that marks a row as selected and applies selected row styling. |
 | `scope` | `"col" \| "row" \| string` | `"col"` | TableHead prop forwarded to the underlying th element for semantic header relationships. |
 | `className` | `string` | `undefined` | Custom classes forwarded to every primitive so layout can be tailored per table. |
+| `resizableColumns` | `boolean` | `true` | DataTable prop enabling drag-to-resize column handles (double-click to reset). |
+| `reorderableColumns` | `boolean` | `true` | DataTable prop enabling drag-and-drop column reordering. |
+| `reorderableRows` | `boolean` | `true` | DataTable prop adding a row drag handle with pointer and `ArrowUp`/`ArrowDown` reordering. |
 
 ## Accessibility
 

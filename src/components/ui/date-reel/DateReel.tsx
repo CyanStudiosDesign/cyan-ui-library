@@ -604,8 +604,15 @@ export function DateReel({
 
   const isControlled = controlledValue !== undefined;
   const [internalDate, setInternalDate] = useState<Date>(
-    () => defaultValue ?? new Date(),
+    () => defaultValue ?? new Date(2026, 0, 1, 9, 30, 0, 0),
   );
+
+  useEffect(() => {
+    if (!isControlled && !defaultValue) {
+      setInternalDate(new Date());
+    }
+  }, [isControlled, defaultValue]);
+
   const current = isControlled ? controlledValue : internalDate;
 
   const year = current.getFullYear();

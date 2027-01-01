@@ -55,6 +55,18 @@ export const switchMeta: ComponentMeta = {
         "defaultValue": true
       },
       {
+        "type": "select",
+        "name": "sound",
+        "label": "Sound",
+        "defaultValue": "hush",
+        "options": [
+          ["hush", "Hush"],
+          ["wave", "Wave"],
+          ["flux", "Flux"],
+          ["none", "None"]
+        ]
+      },
+      {
         "type": "boolean",
         "name": "disabled",
         "label": "Disabled",
@@ -67,6 +79,7 @@ export const switchMeta: ComponentMeta = {
         values.speed !== "50" ? `speed={${values.speed}}` : "",
         values.stretch !== "36" ? `stretch={${values.stretch}}` : "",
         values.pressAnimation === "false" ? "pressAnimation={false}" : "",
+        values.sound && values.sound !== "hush" ? `sound="${values.sound}"` : "",
         values.disabled === "true" ? "disabled" : "",
       ]
         .filter(Boolean)

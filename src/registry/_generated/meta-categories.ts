@@ -2,6 +2,7 @@
 export const metaComponentCategories = {
   "blocks": [
     "command-tabs",
+    "drift-wall",
     "footer",
     "glass-button",
     "picker",
@@ -16,6 +17,8 @@ export const metaComponentCategories = {
     "like-button",
     "calendar",
     "checkbox",
+    "color-picker",
+    "comet-dial",
     "date-picker",
     "date-reel",
     "field-label",
@@ -27,6 +30,7 @@ export const metaComponentCategories = {
     "password",
     "range-slider",
     "rating",
+    "search",
     "select",
     "slider",
     "switch",
@@ -64,8 +68,10 @@ export const metaComponentCategories = {
   "layout": [
     "accordion",
     "aspect-ratio",
+    "card-swap",
     "card",
     "carousel",
+    "circular-carousel",
     "collapsible",
     "context-menu",
     "depth-carousel",
@@ -84,6 +90,7 @@ export const metaComponentCategories = {
     "badge",
     "button",
     "key-reveal",
+    "spotlight-card",
     "theme-toggle",
     "typography"
   ],
@@ -98,7 +105,12 @@ export const metaComponentCategories = {
     "text-type"
   ],
   "animate": [
-    "counter"
+    "counter",
+    "count-down",
+    "logo-loop",
+    "metallic-paint",
+    "spiral-carousel",
+    "sticker-peel"
   ],
   "effect": [],
   "charts": [

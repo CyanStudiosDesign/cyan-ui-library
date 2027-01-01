@@ -12,6 +12,7 @@ export interface DepthCarouselItem {
   title: string;
   subtitle?: string;
   badge?: string;
+  image?: string;
   content?: React.ReactNode;
 }
 
@@ -175,14 +176,31 @@ export function DepthCarousel({
                       </span>
                     )}
                   </div>
-                  {item.content && (
+                  {(item.content || item.image) && (
                     <div className="mt-4 flex flex-1 items-center justify-center overflow-hidden rounded-2xl border border-border bg-canvas/80 p-4">
-                      {item.content}
+                      {item.content ?? (
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          draggable={false}
+                          className="h-full w-full rounded-xl object-cover"
+                        />
+                      )}
                     </div>
                   )}
                 </>
               ) : (
                 <>
+                  {item.image && (
+                    <div className="relative mb-3 h-32 w-full overflow-hidden rounded-xl border border-border/60 bg-canvas">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        draggable={false}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
                   {item.badge && (
                     <span className="inline-block rounded-full border border-border bg-subtle px-2.5 py-0.5 text-[11px] font-medium text-fg-muted">
                       {item.badge}

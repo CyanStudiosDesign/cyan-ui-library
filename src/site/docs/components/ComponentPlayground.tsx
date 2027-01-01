@@ -50,7 +50,7 @@ export function ComponentPlayground({ title, preview, code, reset, changed, desc
         title={title}
         preview={preview}
         code={code}
-        previewClassName="grid min-h-72 place-items-center rounded-radius border border-border bg-canvas p-4 sm:min-h-88 sm:p-8"
+        previewClassName="grid min-h-72 place-items-center rounded-radius border border-border bg-transparent p-4 sm:min-h-88 sm:p-8"
       />
 
       <section id="customize" aria-labelledby={headingId} className="scroll-mt-20 rounded-radius border border-border bg-surface p-4 sm:p-5">

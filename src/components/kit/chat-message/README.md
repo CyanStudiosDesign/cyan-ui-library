@@ -1,6 +1,6 @@
 # Message & Reactions
 
-General-purpose tactile wavy chat message and voice bubble component with animated hold-to-react picker, expanding circular-to-pill reactions, numeric roundness, and hex color support.
+A composable chat message system (`ChatThread`, `ChatMessage`, `ChatMessageAvatar`, `ChatBubble`, `ChatMessageText`, `ChatMessageTimestamp`) where any `ChatBubble` can morph into an emoji reaction picker and fly reactions down to rolling-count chips.
 
 ## Installation
 
@@ -17,7 +17,7 @@ import {
   ChatMessageAvatar,
   ChatBubble,
   ChatMessageText,
-  ChatVoiceBubble,
+  ChatMessageTimestamp,
 } from "@/components/kit/chat-message";
 ```
 
@@ -27,8 +27,11 @@ import {
 <ChatThread>
   <ChatMessage from="peer">
     <ChatMessageAvatar name="Alex" />
-    <ChatBubble from="peer" roundness={22} initialReactions={["❤️"]}>
-      <ChatMessageText>Please provide more details about your request</ChatMessageText>
+    <ChatBubble
+      from="peer"
+      initialReactions={[{ e: "🚀", n: 3 }, { e: "🔥", n: 2 }]}
+    >
+      <ChatMessageText>Shipped the new onboarding flow</ChatMessageText>
     </ChatBubble>
   </ChatMessage>
 </ChatThread>
@@ -36,22 +39,26 @@ import {
 
 ## Examples
 
-```tsx
-<ChatMessage from="user">
-  <ChatVoiceBubble duration="2:19" from="user" />
-</ChatMessage>
-```
+### Morphing Reactions
+
+Click `+` below any `ChatBubble` to morph the bubble itself into the reaction picker, then pick an emoji to launch it to its chip.
 
 ## API
 
-- `ChatThread`: Vertical message stack.
-- `ChatMessage` (`from: "user" | "peer" | "assistant"`): Aligns incoming and outgoing messages.
-- `ChatBubble` (`from`, `roundness`, `color`, `initialReactions`, `holdToReact`, `tail`): Theme-sensitive message bubble with animated press-and-hold reaction picker.
-- `ChatVoiceBubble` (`duration`, `from`, `color`): Playable waveform audio bubble.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `from` | `"user" \| "peer" \| "assistant"` | `"peer"` | Controls alignment and contrast tokens. |
+| `roundness` | `number` | `22` | Border radius in pixels. |
+| `color` | `string` | `Theme token` | Optional custom hex background color. |
+| `reactable` | `boolean` | `true` | Enables the morphing emoji reaction picker and chips. |
+| `reactionSet` | `"Work" \| "Classic" \| "Hearts"` | `"Work"` | Preset emoji collection shown in the picker. |
+| `magnify` | `number` | `50` | Hover magnification strength (`0–100`). |
+| `tail` | `boolean` | `true` | Shows the trailing dot on outgoing bubbles. |
 
 ## Accessibility
 
-All reaction pills and voice play/pause buttons are native `<button>` elements with `aria-label` and `prefers-reduced-motion` support.
+- Uses `role="menu"` / `role="menuitem"` for the reaction picker and `aria-pressed` on each reaction chip.
+- Respects `prefers-reduced-motion: reduce`.
 
 ## Dependencies
 

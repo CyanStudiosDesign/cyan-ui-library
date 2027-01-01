@@ -1,0 +1,310 @@
+.lkFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lk {
+  --r: 22px;
+  --lk-on: #e5484d;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px 0 14px;
+  border-radius: var(--r);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 140ms ease;
+}
+
+.lk:hover {
+  background: var(--color-subtle);
+}
+
+.lk:active {
+  transform: scale(0.96);
+}
+
+.lk[data-liked="true"] {
+  border-color: color-mix(in srgb, var(--lk-on) 35%, var(--color-border));
+}
+
+.lkHeart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.lkGlyph {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-fg-muted);
+  transition: color 180ms ease;
+}
+
+.lkGlyph[data-on="true"] {
+  color: var(--lk-on);
+  animation: lkPop 460ms cubic-bezier(0.22, 1.45, 0.36, 1) both;
+}
+
+@keyframes lkPop {
+  0% {
+    transform: scale(0);
+  }
+  55% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.lkBurst {
+  --fly: 0.5;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lkBloom {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--lk-on);
+  opacity: 0;
+  animation: lkBloom 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lkBloom {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+    border-width: 10px;
+  }
+  60% {
+    opacity: 0.8;
+    border-width: 2px;
+  }
+  100% {
+    transform: scale(calc(1.35 + var(--fly) * 0.85));
+    opacity: 0;
+    border-width: 0px;
+  }
+}
+
+.lkSpoke {
+  --a: 0deg;
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a));
+}
+
+.lkSpoke i {
+  --c: #e5484d;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4.5px;
+  height: 4.5px;
+  margin: -2.25px 0 0 -2.25px;
+  border-radius: 999px;
+  background: var(--c);
+  animation: lkDotA 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lkSpoke i:nth-child(2) {
+  width: 3.5px;
+  height: 3.5px;
+  margin: -1.75px 0 0 -1.75px;
+  animation: lkDotB 560ms 35ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lkDotA {
+  0% {
+    transform: translateX(6px) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(18px + var(--fly) * 20px)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes lkDotB {
+  0% {
+    transform: translate(6px, 0) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(14px + var(--fly) * 18px), 5px) scale(0);
+    opacity: 0;
+  }
+}
+
+.lkFw {
+  --x: 0px;
+  --d: 0ms;
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: lkFwX 620ms var(--d) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lkFw i {
+  --y: -20px;
+  position: absolute;
+  width: 4.5px;
+  height: 4.5px;
+  margin: -2.25px 0 0 -2.25px;
+  border-radius: 999px;
+  animation: lkFwY 620ms var(--d) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lkFwX {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--x));
+    opacity: 0;
+  }
+}
+
+@keyframes lkFwY {
+  0% {
+    transform: translateY(0) scale(0.5);
+  }
+  45% {
+    transform: translateY(var(--y)) scale(1.1);
+  }
+  100% {
+    transform: translateY(calc(var(--y) + 18px)) scale(0);
+  }
+}
+
+.lkCount {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.lkComma {
+  display: inline-block;
+}
+
+.lkWheel {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 1.15em;
+  overflow: hidden;
+  text-align: center;
+}
+
+.lkDigit {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lkDigitInUp {
+  animation: lkInUp 420ms var(--delay, 0ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lkDigitInDown {
+  animation: lkInDown 420ms var(--delay, 0ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lkDigitOutUp {
+  animation: lkOutUp 420ms var(--delay, 0ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lkDigitOutDown {
+  animation: lkOutDown 420ms var(--delay, 0ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lkInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes lkInDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes lkOutUp {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes lkOutDown {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lkGlyph[data-on="true"],
+  .lkBloom,
+  .lkSpoke i,
+  .lkFw,
+  .lkFw i,
+  .lkDigitInUp,
+  .lkDigitInDown,
+  .lkDigitOutUp,
+  .lkDigitOutDown {
+    animation: none !important;
+  }
+}

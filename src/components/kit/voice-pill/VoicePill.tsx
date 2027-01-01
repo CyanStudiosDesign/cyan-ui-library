@@ -1,200 +1,549 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { playSound } from "@/lib/sound-engine";
-import { useReducedMotion } from "@/motion/wavy";
+import { useComponentSound, type SoundProfile } from "@/lib/sound-engine";
+import styles from "./VoicePill.module.css";
 
-const WAVEFORM_BARS = [
-  32, 58, 40, 82, 52, 36, 92, 68, 48, 28, 62, 78, 44, 72, 95, 60, 38, 70, 50, 86, 44, 66, 36, 74,
-  54, 82, 42,
+const H = 56;
+const IDLE_W = 216;
+const OPEN_W = 300;
+const SAMPLE = 70;
+const CANCEL = 90;
+const MIN_MS = 500;
+const MAX_MS = 30000;
+
+type Phase = "idle" | "rec" | "cancel" | "clip";
+type Clip = { raw: number[]; ms: number };
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+function standIn(t: number) {
+  const syll = Math.abs(Math.sin(t * 6.1) * Math.sin(t * 1.9 + 0.7));
+  const phrase = Math.sin(t * 0.9 + 0.4) > -0.55 ? 1 : 0.1;
+  return Math.min(1, 0.06 + syll * phrase * (0.5 + Math.random() * 0.5));
+}
+
+function deterministicStandIn(n: number) {
+  return Array.from({ length: n }, (_, i) => {
+    const t = i * 0.28;
+    const syll = Math.abs(Math.sin(t * 2.1) * Math.cos(t * 0.9 + 0.4));
+    return clamp(0.14 + syll * 0.8, 0.1, 1);
+  });
+}
+
+function parseDurationMs(duration: string): number {
+  const parts = duration.split(":").map((p) => Number(p));
+  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+    return Math.max(1000, (parts[0] * 60 + parts[1]) * 1000);
+  }
+  return 15000;
+}
+
+function resample(src: number[], n: number) {
+  if (!src.length) return Array(n).fill(0);
+  return Array.from({ length: n }, (_, i) => {
+    const a = Math.floor((i * src.length) / n);
+    const b = Math.max(a + 1, Math.floor(((i + 1) * src.length) / n));
+    let m = 0;
+    for (let k = a; k < b && k < src.length; k++) m = Math.max(m, src[k]);
+    return m;
+  });
+}
+
+const fmt = (ms: number) => {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+const PLAY = [
+  [7, 4, 13, 7.6, 13, 16.4, 7, 20],
+  [13, 7.6, 19, 12, 19, 12, 13, 16.4],
+];
+const PAUSE = [
+  [7, 5, 10.5, 5, 10.5, 19, 7, 19],
+  [13.5, 5, 17, 5, 17, 19, 13.5, 19],
 ];
 
-export interface VoicePillProps {
+function PlayMark({ on }: { on: boolean }) {
+  const [t, setT] = useState(on ? 1 : 0);
+  const now = useRef(t);
+  now.current = t;
+
+  useEffect(() => {
+    const from = now.current;
+    const to = on ? 1 : 0;
+    const t0 = performance.now();
+    let raf = 0;
+    const step = (ts: number) => {
+      const u = Math.min(1, (ts - t0) / 220);
+      setT(from + (to - from) * (1 - Math.pow(1 - u, 4)));
+      if (u < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [on]);
+
+  const d = PLAY.map((q, k) => {
+    const p = q.map((v, i) => (v + (PAUSE[k][i] - v) * t).toFixed(2));
+    return `M${p[0]} ${p[1]}L${p[2]} ${p[3]}L${p[4]} ${p[5]}L${p[6]} ${p[7]}Z`;
+  }).join("");
+
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d={d}
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MicMark() {
+  return (
+    <svg
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor" stroke="none" />
+      <path d="M5 11.5a7 7 0 0 0 14 0" />
+      <path d="M12 18.5V22" />
+    </svg>
+  );
+}
+
+export interface VoiceNoteProps {
+  /** Number of waveform bars (12..48). */
+  bars?: number;
+  /** Bar height gain sensitivity (0..100). */
+  gain?: number;
+  /** Pill open/close spring overshoot (0..100). */
+  bounce?: number;
+  /** Pill corner radius in px (0..28). */
+  corner?: number;
+  /** Optional pre-recorded duration (renders directly in playable clip mode). */
   duration?: string;
+  /** Chat alignment style when used inside chat kits. */
   from?: "user" | "peer" | "assistant";
-  /** Custom hex background color. */
+  /** Optional custom background color. */
   color?: string;
-  /** Removes outer pill background/padding when nested directly inside a ChatBubble. */
+  /** Compact embedded mode for ChatBubble. */
   embedded?: boolean;
+  /** Start recording immediately on mount (e.g. click-to-record in ChatComposer). */
+  autoStart?: boolean;
+  /** Called when the recording or clip is discarded. */
+  onDiscard?: () => void;
+  /** Sound character preset. */
+  sound?: SoundProfile;
+  /** Component volume multiplier (0..1). */
+  volume?: number;
   className?: string;
 }
 
-function parseDurationSeconds(value: string): number {
-  const parts = value.split(":").map((p) => Number(p.trim()));
-  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
-    return Math.max(1, parts[0] * 60 + parts[1]);
-  }
-  const single = Number(value);
-  return Number.isFinite(single) && single > 0 ? single : 15;
-}
+export type VoicePillProps = VoiceNoteProps;
 
-function formatSeconds(total: number): string {
-  const clamped = Math.max(0, Math.ceil(total));
-  const mins = Math.floor(clamped / 60);
-  const secs = clamped % 60;
-  return `${mins}:${secs.toString().padStart(2, "0")}`;
-}
-
-export function VoicePill({
-  duration = "2:19",
-  from = "user",
+export function VoiceNote({
+  bars = 28,
+  gain = 60,
+  bounce = 40,
+  corner = H / 2,
+  duration,
+  from,
   color,
   embedded = false,
+  autoStart = false,
+  onDiscard,
+  sound = "hush",
+  volume = 0.2,
   className,
-}: VoicePillProps) {
-  const totalSeconds = parseDurationSeconds(duration);
+}: VoiceNoteProps) {
+  const isPresetClip = Boolean((duration || from) && !autoStart);
+  const initialClip = useMemo<Clip | null>(() => {
+    if (!isPresetClip) return null;
+    return {
+      raw: deterministicStandIn(32),
+      ms: parseDurationMs(duration ?? "0:15"),
+    };
+  }, [isPresetClip, duration]);
+
+  const [phase, setPhase] = useState<Phase>(initialClip ? "clip" : "idle");
+  const [levels, setLevels] = useState<number[]>([]);
+  const [ms, setMs] = useState(0);
+  const [clip, setClip] = useState<Clip | null>(initialClip);
   const [playing, setPlaying] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
-  const startMsRef = useRef(0);
-  const scrubbingRef = useRef(false);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const isOutgoing = from === "user";
+  const [pull, setPull] = useState(0);
+  const pullRef = useRef(0);
+
+  const ph = useRef<Phase>(initialClip ? "clip" : "idle");
+  const raw = useRef<number[]>([]);
+  const t0 = useRef(0);
+  const timer = useRef(0);
+  const later = useRef(0);
+  const x0 = useRef(0);
+  const wave = useRef<HTMLDivElement>(null);
+  const time = useRef<HTMLSpanElement>(null);
+  const prog = useRef(0);
+  const praf = useRef(0);
+  const scrub = useRef(false);
+  const clipRef = useRef<Clip | null>(clip);
+  clipRef.current = clip;
+
+  const { play } = useComponentSound({ sound, volume });
+
+  const go = (p: Phase) => {
+    ph.current = p;
+    setPhase(p);
+  };
+
+  const n = Math.round(clamp(bars, 12, 48));
+  const g = 0.4 + (clamp(gain, 0, 100) / 100) * 1.2;
+  const r = clamp(corner, 0, H / 2);
+  const inner = Math.max(0, r - 6 * Math.min(1, r / 12));
 
   useEffect(() => {
-    setElapsed(0);
+    if (initialClip) {
+      setClip(initialClip);
+      go("clip");
+    }
+  }, [initialClip]);
+
+  useEffect(() => {
+    if (autoStart && ph.current === "idle") {
+      begin();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart]);
+
+  useEffect(
+    () => () => {
+      clearInterval(timer.current);
+      clearTimeout(later.current);
+      cancelAnimationFrame(praf.current);
+    },
+    [],
+  );
+
+  const paintProg = () => {
+    wave.current?.style.setProperty("--prog", prog.current.toFixed(4));
+    const c = clipRef.current;
+    if (time.current && c) {
+      const p = prog.current;
+      time.current.textContent = fmt(p > 0 && p < 1 ? p * c.ms : c.ms);
+    }
+  };
+
+  const stopPlay = () => {
+    cancelAnimationFrame(praf.current);
+    praf.current = 0;
     setPlaying(false);
-  }, [duration]);
+  };
 
-  useEffect(() => {
-    if (!playing) return;
-    startMsRef.current = performance.now() - elapsed * 1000;
-    let rafId = 0;
+  const close = (_how: "whisk" | "tock") => {
+    play("close");
+    go("cancel");
+    clearTimeout(later.current);
+    later.current = window.setTimeout(() => {
+      setClip(null);
+      pullRef.current = 0;
+      setPull(0);
+      go("idle");
+      onDiscard?.();
+    }, 360);
+  };
 
-    const tick = (now: number) => {
-      const nextElapsed = (now - startMsRef.current) / 1000;
-      if (nextElapsed >= totalSeconds) {
-        setPlaying(false);
-        setElapsed(0);
+  const end = (cancel: boolean) => {
+    if (ph.current !== "rec") return;
+    clearInterval(timer.current);
+    const took = performance.now() - t0.current;
+    const keep = !cancel && took >= MIN_MS;
+    if (!keep) {
+      close(cancel ? "whisk" : "tock");
+      return;
+    }
+    play("select");
+    prog.current = 0;
+    setClip({ raw: raw.current.slice(), ms: took });
+    pullRef.current = 0;
+    setPull(0);
+    go("clip");
+  };
+
+  const begin = () => {
+    if (ph.current !== "idle") return;
+    play("open");
+    raw.current = [];
+    setLevels([]);
+    setMs(0);
+    pullRef.current = 0;
+    setPull(0);
+    t0.current = performance.now();
+    go("rec");
+    clearInterval(timer.current);
+    timer.current = window.setInterval(() => {
+      const took = performance.now() - t0.current;
+      raw.current.push(standIn(took / 1000));
+      setLevels(raw.current.slice(-64));
+      setMs(took);
+      if (took >= MAX_MS) end(false);
+    }, SAMPLE);
+  };
+
+  const toggle = () => {
+    const c = clipRef.current;
+    if (!c) return;
+    if (praf.current) {
+      play("toggleOff");
+      stopPlay();
+      return;
+    }
+    play("toggleOn");
+    if (prog.current >= 1) prog.current = 0;
+    setPlaying(true);
+    let prev = performance.now();
+    const step = (ts: number) => {
+      if (!scrub.current) {
+        prog.current = Math.min(1, prog.current + (ts - prev) / c.ms);
+      }
+      prev = ts;
+      paintProg();
+      if (prog.current >= 1) {
+        stopPlay();
         return;
       }
-      setElapsed(nextElapsed);
-      rafId = window.requestAnimationFrame(tick);
+      praf.current = requestAnimationFrame(step);
     };
+    praf.current = requestAnimationFrame(step);
+  };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [playing, totalSeconds]);
+  const seek = (clientX: number) => {
+    const el = wave.current;
+    const c = clipRef.current;
+    if (!el || !c) return;
+    const b = el.getBoundingClientRect();
+    prog.current = clamp((clientX - b.left) / b.width, 0, 1);
+    paintProg();
+  };
 
-  function seekToClientX(clientX: number) {
-    const el = trackRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const nextElapsed = ratio * totalSeconds;
-    startMsRef.current = performance.now() - nextElapsed * 1000;
-    setElapsed(nextElapsed);
-  }
+  const discard = () => {
+    stopPlay();
+    close("whisk");
+  };
 
-  const progress = Math.min(100, (elapsed / totalSeconds) * 100);
-  const displayTime = playing || elapsed > 0 ? formatSeconds(totalSeconds - elapsed) : duration;
+  const bar = (v: number, i: number, key: string | number) => (
+    <i
+      key={key}
+      className={styles.vnBar}
+      style={
+        {
+          "--l": clamp(v * g, 0, 1).toFixed(3),
+          "--i": i,
+        } as React.CSSProperties
+      }
+    />
+  );
+
+  const recBars = () => {
+    const start = raw.current.length - levels.length;
+    const out = [];
+    for (let j = 0; j < n; j++) {
+      const k = levels.length - n + j;
+      out.push(k >= 0 ? bar(levels[k], j, start + k) : bar(0, j, `e${j}`));
+    }
+    return out;
+  };
+
+  const shift = -pull * CANCEL * 0.5;
+  const armed = pull >= 1;
+  const open = phase !== "idle";
+  const showClip = clip && (phase === "clip" || phase === "cancel");
 
   return (
-    <div
-      style={color && !embedded ? { backgroundColor: color, color: "#ffffff" } : undefined}
-      className={cn(
-        "relative inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-full",
-        !embedded && "px-3 py-2",
-        !embedded &&
-          !reduced &&
-          "transition-transform duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)] hover:scale-[1.015]",
-        !embedded &&
-          !color &&
-          (isOutgoing ? "bg-fg text-canvas" : "border border-border bg-canvas text-fg"),
-        className,
-      )}
-    >
-      <button
-        type="button"
-        aria-label={playing ? "Pause voice message" : "Play voice message"}
-        onClick={() => {
-          playSound("click");
-          setPlaying((v) => !v);
-        }}
-        className={cn(
-          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full cursor-pointer",
-          !reduced && "transition-transform duration-200 active:scale-90",
-          color && !embedded
-            ? "bg-white text-neutral-950"
-            : isOutgoing && !embedded
-            ? "bg-canvas text-fg"
-            : "bg-fg text-canvas",
-        )}
-      >
-        {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="ml-0.5 h-3.5 w-3.5" />}
-      </button>
-
+    <div className={cn(styles.vnFrame, className)}>
       <div
-        ref={trackRef}
-        role="slider"
-        tabIndex={0}
-        aria-label="Seek audio position"
-        aria-valuemin={0}
-        aria-valuemax={Math.round(totalSeconds)}
-        aria-valuenow={Math.round(elapsed)}
+        className={cn(
+          styles.vn,
+          embedded && "!border-0 !bg-transparent !shadow-none",
+        )}
+        data-phase={phase}
+        role={phase === "idle" || phase === "rec" ? "button" : undefined}
+        tabIndex={phase === "idle" || phase === "rec" ? 0 : -1}
+        aria-label={
+          phase === "rec"
+            ? "Recording. Release to keep, Escape to discard."
+            : phase === "idle"
+              ? "Hold to record a voice note"
+              : undefined
+        }
+        style={
+          {
+            "--w": `${open ? (embedded ? 248 : OPEN_W) : IDLE_W}px`,
+            "--r": `${r}px`,
+            "--inner": `${inner}px`,
+            "--ov": (1 + (clamp(bounce, 0, 100) / 100) * 0.7).toFixed(3),
+            "--pull": pull.toFixed(3),
+            ...(color ? { backgroundColor: color } : undefined),
+          } as React.CSSProperties
+        }
         onPointerDown={(e) => {
-          e.stopPropagation();
-          scrubbingRef.current = true;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          playSound("tick", { volume: 0.2 });
-          seekToClientX(e.clientX);
+          if (autoStart && ph.current === "rec") {
+            end(false);
+            return;
+          }
+          if (ph.current !== "idle") return;
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            /* scripted pointer */
+          }
+          x0.current = e.clientX;
+          begin();
         }}
         onPointerMove={(e) => {
-          if (!scrubbingRef.current) return;
-          seekToClientX(e.clientX);
+          if (ph.current !== "rec" || autoStart) return;
+          const p = clamp((x0.current - e.clientX) / CANCEL, 0, 1);
+          pullRef.current = p;
+          setPull(p);
         }}
-        onPointerUp={() => {
-          scrubbingRef.current = false;
+        onPointerUp={(e) => {
+          if (autoStart) return;
+          try {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          } catch {
+            /* never captured */
+          }
+          end(pullRef.current >= 1);
         }}
-        onPointerCancel={() => {
-          scrubbingRef.current = false;
-        }}
+        onPointerCancel={() => end(false)}
         onKeyDown={(e) => {
-          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-          e.preventDefault();
-          const step = e.key === "ArrowRight" ? 2 : -2;
-          const next = Math.max(0, Math.min(totalSeconds, elapsed + step));
-          startMsRef.current = performance.now() - next * 1000;
-          setElapsed(next);
+          if ((e.key === " " || e.key === "Enter") && !e.repeat && ph.current === "idle") {
+            e.preventDefault();
+            begin();
+          } else if (e.key === "Escape" && ph.current === "rec") {
+            end(true);
+          }
         }}
-        className="flex h-6 min-w-[96px] flex-1 cursor-pointer touch-none items-center gap-[2px] overflow-hidden"
+        onKeyUp={(e) => {
+          if ((e.key === " " || e.key === "Enter") && ph.current === "rec") {
+            e.preventDefault();
+            end(false);
+          }
+        }}
+        onBlur={() => {
+          if (ph.current === "rec") end(false);
+        }}
+        onContextMenu={(e) => e.preventDefault()}
       >
-        {WAVEFORM_BARS.map((h, i) => {
-          const pct = (i / WAVEFORM_BARS.length) * 100;
-          const active = (playing || elapsed > 0) && pct <= progress;
-          return (
-            <span
-              key={i}
-              className={cn(
-                "w-[2px] shrink-0 rounded-full transition-all duration-200",
-                color && !embedded
-                  ? active
-                    ? "bg-white"
-                    : "bg-white/45"
-                  : isOutgoing && !embedded
-                  ? active
-                    ? "bg-canvas"
-                    : "bg-canvas/40"
-                  : active
-                  ? "bg-fg"
-                  : "bg-fg/25",
-              )}
-              style={{
-                height: `${playing && active && !reduced ? Math.min(100, h + 16) : h}%`,
-              }}
-            />
-          );
-        })}
-      </div>
+        {phase === "idle" && (
+          <span key="idle" className={cn(styles.vnIn, styles.vnIdle)}>
+            <MicMark />
+            Hold to record
+          </span>
+        )}
 
-      <span className="shrink-0 pr-1 font-mono text-[11px] tabular-nums opacity-90">
-        {displayTime}
-      </span>
+        {(phase === "rec" || (phase === "cancel" && !clip)) && (
+          <span
+            key="rec"
+            className={cn(styles.vnIn, styles.vnRec)}
+            style={{ translate: `${shift}px 0` }}
+          >
+            <span className={styles.vnDot} />
+            <span className={styles.vnTime}>{fmt(ms)}</span>
+            <span className={styles.vnWave} style={{ "--n": n } as React.CSSProperties}>
+              {recBars()}
+            </span>
+          </span>
+        )}
+
+        {(phase === "rec" || (phase === "cancel" && !clip)) && (
+          <span
+            className={styles.vnCancel}
+            data-on={armed || undefined}
+            aria-hidden="true"
+          >
+            <X size={16} strokeWidth={2} />
+          </span>
+        )}
+
+        {showClip && (
+          <span key="clip" className={cn(styles.vnIn, styles.vnClip)}>
+            <button
+              type="button"
+              className={styles.vnPlay}
+              aria-label={playing ? "Pause" : "Play"}
+              onClick={toggle}
+            >
+              <PlayMark on={playing} />
+            </button>
+            <span
+              ref={wave}
+              className={cn(styles.vnWave, styles.vnScrub)}
+              style={{ "--n": n, "--prog": prog.current } as React.CSSProperties}
+              onPointerDown={(e) => {
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  /* scripted pointer */
+                }
+                scrub.current = true;
+                seek(e.clientX);
+              }}
+              onPointerMove={(e) => {
+                if (scrub.current) seek(e.clientX);
+              }}
+              onPointerUp={(e) => {
+                try {
+                  e.currentTarget.releasePointerCapture(e.pointerId);
+                } catch {
+                  /* never captured */
+                }
+                scrub.current = false;
+              }}
+              onPointerCancel={() => {
+                scrub.current = false;
+              }}
+            >
+              {resample(clip.raw, n).map((v, i) => bar(v, i, i))}
+            </span>
+            <span ref={time} className={styles.vnTime}>
+              {fmt(clip.ms)}
+            </span>
+            {!isPresetClip && (
+              <button
+                type="button"
+                className={styles.vnX}
+                aria-label="Discard"
+                onClick={discard}
+              >
+                <X size={18} strokeWidth={2} />
+              </button>
+            )}
+          </span>
+        )}
+      </div>
+      {!isPresetClip && (
+        <span
+          className={styles.vnHint}
+          data-on={phase === "rec" || undefined}
+          data-armed={(phase === "rec" && armed) || undefined}
+          style={{ "--pull": pull.toFixed(3) } as React.CSSProperties}
+          aria-hidden="true"
+        >
+          {phase === "rec" && armed ? "Release to cancel" : "‹ Slide to cancel"}
+        </span>
+      )}
     </div>
   );
 }
 
-export default VoicePill;
+export const VoicePill = VoiceNote;
+export default VoiceNote;

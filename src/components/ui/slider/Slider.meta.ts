@@ -56,6 +56,18 @@ export const sliderMeta: ComponentMeta = {
         "defaultValue": true
       },
       {
+        "type": "select",
+        "name": "sound",
+        "label": "Sound",
+        "defaultValue": "hush",
+        "options": [
+          ["hush", "Hush"],
+          ["wave", "Wave"],
+          ["flux", "Flux"],
+          ["none", "None"]
+        ]
+      },
+      {
         "type": "boolean",
         "name": "disabled",
         "label": "Disabled",
@@ -70,6 +82,7 @@ export const sliderMeta: ComponentMeta = {
         values.height !== "56" ? `height={${values.height}}` : "",
         values.bars !== "32" ? `bars={${values.bars}}` : "",
         values.showValue !== "false" ? "showValue" : "",
+        values.sound && values.sound !== "hush" ? `sound="${values.sound}"` : "",
         values.disabled === "true" ? "disabled" : "",
       ]
         .filter(Boolean)

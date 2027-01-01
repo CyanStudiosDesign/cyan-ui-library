@@ -56,8 +56,8 @@ export interface PickerProps {
   defaultOpen?: boolean;
   /** Called when open state changes. */
   onOpenChange?: (open: boolean) => void;
-  /** Horizontal alignment of the dropdown panel. */
-  align?: "start" | "center" | "end";
+  /** Horizontal alignment of the dropdown panel ("start" | "center" | "end" | "left" | "right"). */
+  align?: "start" | "center" | "end" | "left" | "right";
   /** Vertical placement of the dropdown panel. */
   side?: "bottom" | "top";
   /** Disables the picker trigger and interactions. */
@@ -333,10 +333,17 @@ export function Picker({
     };
   }, [visibleAvatars]);
 
+  const normalizedAlign: "start" | "center" | "end" =
+    align === "left"
+      ? "start"
+      : align === "right"
+        ? "end"
+        : align;
+
   const { surfaceRef, contentRef, neckRef } = useLiquidEmerge({
     open: isOpen,
     side,
-    align: align === "center" ? "center" : "start",
+    align: normalizedAlign,
     duration: 520,
     gap: 10,
     fadeFrom: 0.35,
@@ -432,7 +439,7 @@ export function Picker({
         onClick={() => setOpenState(!isOpen)}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "focus-ring-visible group relative z-10 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-2 py-1.5 text-fg shadow-[2px_4px_12px_rgba(0,0,0,0.08)] transition-[border-color,background-color] duration-150",
+          "group relative z-10 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-2 py-1.5 text-fg shadow-[2px_4px_12px_rgba(0,0,0,0.08)] outline-none transition-[border-color,background-color] duration-150 focus:outline-none focus-visible:outline-none",
           "hover:border-border-strong/50 hover:bg-subtle/60",
           "disabled:cursor-not-allowed disabled:opacity-50",
           triggerClassName,

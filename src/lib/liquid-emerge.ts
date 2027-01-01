@@ -6,7 +6,7 @@ import { useFeelTempo, type FeelTempo } from "./feel";
 type Options = {
   open: boolean;
   side: "top" | "bottom" | "left" | "right";
-  align?: "start" | "center";
+  align?: "start" | "center" | "end";
   effect?: boolean;
   duration?: number;
   gap?: number;
@@ -92,7 +92,13 @@ export function useLiquidEmerge({
         vertical ? [mid + v, edge + sign * u] : [edge + sign * u, mid + v];
 
       const along = edge + sign * (near + (depth * depthScale) / 2);
-      const across = lerp(mid, align === "center" ? mid : cross / 2, eased);
+      const targetAcross =
+        align === "center"
+          ? mid
+          : align === "end"
+            ? hostCross - cross / 2
+            : cross / 2;
+      const across = lerp(mid, targetAcross, eased);
       const cx = vertical ? across : along;
       const cy = vertical ? along : across;
 

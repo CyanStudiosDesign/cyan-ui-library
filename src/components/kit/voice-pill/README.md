@@ -1,6 +1,6 @@
 # Voice Pill
 
-Playable monochrome voice message pill with animated waveform bars that can be used standalone or embedded cleanly inside a `ChatBubble`.
+An interactive hold-to-record voice note pill (`VoiceNote` / `VoicePill`) with live speech-shaped waveform bars, slide-left-to-cancel gesture, and a playable, scrubbable clip.
 
 ## Installation
 
@@ -11,33 +11,40 @@ cyan ui voice-pill
 ## Import
 
 ```tsx
-import { VoicePill } from "@/components/kit/voice-pill";
+import { VoiceNote } from "@/components/kit/voice-pill";
 ```
 
 ## Usage
 
 ```tsx
-<VoicePill duration="2:19" from="user" />
+<VoiceNote bars={28} gain={60} bounce={40} corner={28} />
 ```
 
 ## Examples
 
+### Embedded Playable Clip
+
+Pass `duration` and `embedded` to render a pre-recorded playable clip inside a `ChatBubble`.
+
 ```tsx
-<ChatBubble from="peer">
-  <VoicePill duration="1:42" from="peer" embedded />
-</ChatBubble>
+<VoicePill duration="1:42" from="peer" embedded />
 ```
 
 ## API
 
-- `duration` (`string`): Formatted duration text. Defaults to `"2:19"`.
-- `from` (`"user" | "peer" | "assistant"`): Contrast direction. Defaults to `"user"`.
-- `color` (`string`): Optional custom hex background color.
-- `embedded` (`boolean`): Strips outer pill padding and background when nested inside `ChatBubble`.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bars` | `number` | `28` | Number of waveform bars (`12–48`). |
+| `gain` | `number` | `60` | Bar height gain sensitivity (`0–100`). |
+| `bounce` | `number` | `40` | Pill open/close spring overshoot (`0–100`). |
+| `corner` | `number` | `28` | Pill corner radius in pixels (`0–28`). |
+| `sound` | `"hush" \| "wave" \| "flux" \| "none"` | `"hush"` | Sound profile for record, play, and discard. |
+| `volume` | `number` | `0.2` | Volume multiplier (`0–1`). |
 
 ## Accessibility
 
-Play/pause button exposes `aria-label` and respects `prefers-reduced-motion`.
+- Supports `Space` / `Enter` hold-to-record and `Escape` to cancel while recording.
+- Respects `prefers-reduced-motion: reduce`.
 
 ## Dependencies
 

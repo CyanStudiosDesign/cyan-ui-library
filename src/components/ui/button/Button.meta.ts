@@ -67,6 +67,18 @@ export const buttonMeta: ComponentMeta = {
         defaultValue: true,
       },
       {
+        type: "select",
+        name: "sound",
+        label: "Sound",
+        defaultValue: "hush",
+        options: [
+          ["hush", "Hush"],
+          ["wave", "Wave"],
+          ["flux", "Flux"],
+          ["none", "None"],
+        ],
+      },
+      {
         type: "boolean",
         name: "disabled",
         label: "Disabled",
@@ -80,6 +92,7 @@ export const buttonMeta: ComponentMeta = {
           : "",
         values.size && values.size !== "md" ? `size="${values.size}"` : "",
         values.wavy === "true" ? "wavy" : "",
+        values.sound && values.sound !== "hush" ? `sound="${values.sound}"` : "",
         values.disabled === "true" ? "disabled" : "",
         values.size === "icon" ? 'aria-label="Add project"' : "",
       ].filter(Boolean);

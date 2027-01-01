@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   DateReel,
   type DateReelDateOrder,
@@ -16,7 +16,11 @@ export function Playground({ values }: { values: Record<string, string> }) {
   const monthFormat = (values.monthFormat || "short") as DateReelMonthFormat;
   const hourFormat = (values.hourFormat || "12") as DateReelHourFormat;
   const sound = values.sound === "true";
-  const [date, setDate] = useState<Date>(new Date());
+  const [date, setDate] = useState<Date>(() => new Date(2026, 0, 1, 9, 30, 0, 0));
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   return (
     <div className="flex flex-col items-center gap-3">

@@ -2,8 +2,14 @@
 /* eslint-disable no-restricted-imports */
 import type { ComponentDoc, ComponentMeta } from "@/registry/types";
 import { counterMeta } from "@/components/animate/counter/Counter.meta";
+import { countDownMeta } from "@/components/animations/count-down/CountDown.meta";
+import { logoLoopMeta } from "@/components/animations/logo-loop/LogoLoop.meta";
+import { metallicPaintMeta } from "@/components/animations/metallic-paint/MetallicPaint.meta";
+import { spiralCarouselMeta } from "@/components/animations/spiral-carousel/SpiralCarousel.meta";
+import { stickerPeelMeta } from "@/components/animations/sticker-peel/StickerPeel.meta";
 import { codeBlockMeta } from "@/components/blocks/code-block/CodeBlock.meta";
 import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.meta";
+import { driftWallMeta } from "@/components/blocks/drift-wall/DriftWall.meta";
 import { footerMeta } from "@/components/blocks/footer/Footer.meta";
 import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
 import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
@@ -42,10 +48,14 @@ import { branchedMenuMeta } from "@/components/ui/branched-menu/BranchedMenu.met
 import { breadcrumbMeta } from "@/components/ui/breadcrumb/Breadcrumb.meta";
 import { buttonMeta } from "@/components/ui/button/Button.meta";
 import { calendarMeta } from "@/components/ui/calendar/Calendar.meta";
+import { cardSwapMeta } from "@/components/ui/card-swap/CardSwap.meta";
 import { cardMeta } from "@/components/ui/card/Card.meta";
 import { carouselMeta } from "@/components/ui/carousel/Carousel.meta";
 import { checkboxMeta } from "@/components/ui/checkbox/Checkbox.meta";
+import { circularCarouselMeta } from "@/components/ui/circular-carousel/CircularCarousel.meta";
 import { collapsibleMeta } from "@/components/ui/collapsible/Collapsible.meta";
+import { colorPickerMeta } from "@/components/ui/color-picker/ColorPicker.meta";
+import { cometDialMeta } from "@/components/ui/comet-dial/CometDial.meta";
 import { commandMenuMeta } from "@/components/ui/command-menu/CommandMenu.meta";
 import { contextMenuMeta } from "@/components/ui/context-menu/ContextMenu.meta";
 import { datePickerMeta } from "@/components/ui/date-picker/DatePicker.meta";
@@ -73,6 +83,7 @@ import { ratingMeta } from "@/components/ui/rating/Rating.meta";
 import { resizableMeta } from "@/components/ui/resizable/Resizable.meta";
 import { scrollAreaMeta } from "@/components/ui/scroll-area/ScrollArea.meta";
 import { searchCommandMeta } from "@/components/ui/search-command/SearchCommand.meta";
+import { searchMeta } from "@/components/ui/search/Search.meta";
 import { selectMeta } from "@/components/ui/select/Select.meta";
 import { separatorMeta } from "@/components/ui/separator/Separator.meta";
 import { sheetMeta } from "@/components/ui/sheet/Sheet.meta";
@@ -80,6 +91,7 @@ import { sidebarMeta } from "@/components/ui/sidebar/Sidebar.meta";
 import { skeletonMeta } from "@/components/ui/skeleton/Skeleton.meta";
 import { sliderMeta } from "@/components/ui/slider/Slider.meta";
 import { spinnerMeta } from "@/components/ui/spinner/Spinner.meta";
+import { spotlightCardMeta } from "@/components/ui/spotlight-card/SpotlightCard.meta";
 import { switchMeta } from "@/components/ui/switch/Switch.meta";
 import { tableMeta } from "@/components/ui/table/Table.meta";
 import { tabsMeta } from "@/components/ui/tabs/Tabs.meta";
@@ -116,8 +128,14 @@ function toComponentDoc(meta: ComponentMeta): ComponentDoc {
 
 export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(counterMeta),
+  toComponentDoc(countDownMeta),
+  toComponentDoc(logoLoopMeta),
+  toComponentDoc(metallicPaintMeta),
+  toComponentDoc(spiralCarouselMeta),
+  toComponentDoc(stickerPeelMeta),
   toComponentDoc(codeBlockMeta),
   toComponentDoc(commandTabsMeta),
+  toComponentDoc(driftWallMeta),
   toComponentDoc(footerMeta),
   toComponentDoc(glassButtonMeta),
   toComponentDoc(pickerMeta),
@@ -156,10 +174,14 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(breadcrumbMeta),
   toComponentDoc(buttonMeta),
   toComponentDoc(calendarMeta),
+  toComponentDoc(cardSwapMeta),
   toComponentDoc(cardMeta),
   toComponentDoc(carouselMeta),
   toComponentDoc(checkboxMeta),
+  toComponentDoc(circularCarouselMeta),
   toComponentDoc(collapsibleMeta),
+  toComponentDoc(colorPickerMeta),
+  toComponentDoc(cometDialMeta),
   toComponentDoc(commandMenuMeta),
   toComponentDoc(contextMenuMeta),
   toComponentDoc(datePickerMeta),
@@ -187,6 +209,7 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(resizableMeta),
   toComponentDoc(scrollAreaMeta),
   toComponentDoc(searchCommandMeta),
+  toComponentDoc(searchMeta),
   toComponentDoc(selectMeta),
   toComponentDoc(separatorMeta),
   toComponentDoc(sheetMeta),
@@ -194,6 +217,7 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(skeletonMeta),
   toComponentDoc(sliderMeta),
   toComponentDoc(spinnerMeta),
+  toComponentDoc(spotlightCardMeta),
   toComponentDoc(switchMeta),
   toComponentDoc(tableMeta),
   toComponentDoc(tabsMeta),

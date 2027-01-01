@@ -2,8 +2,14 @@
 /* eslint-disable no-restricted-imports */
 import type { PlaygroundConfig } from "@/registry/types";
 import { counterMeta } from "@/components/animate/counter/Counter.meta";
+import { countDownMeta } from "@/components/animations/count-down/CountDown.meta";
+import { logoLoopMeta } from "@/components/animations/logo-loop/LogoLoop.meta";
+import { metallicPaintMeta } from "@/components/animations/metallic-paint/MetallicPaint.meta";
+import { spiralCarouselMeta } from "@/components/animations/spiral-carousel/SpiralCarousel.meta";
+import { stickerPeelMeta } from "@/components/animations/sticker-peel/StickerPeel.meta";
 import { codeBlockMeta } from "@/components/blocks/code-block/CodeBlock.meta";
 import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.meta";
+import { driftWallMeta } from "@/components/blocks/drift-wall/DriftWall.meta";
 import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
 import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
 import { storyCardsMeta } from "@/components/blocks/story-cards/StoryCards.meta";
@@ -35,9 +41,13 @@ import { badgeMeta } from "@/components/ui/badge/Badge.meta";
 import { breadcrumbMeta } from "@/components/ui/breadcrumb/Breadcrumb.meta";
 import { buttonMeta } from "@/components/ui/button/Button.meta";
 import { calendarMeta } from "@/components/ui/calendar/Calendar.meta";
+import { cardSwapMeta } from "@/components/ui/card-swap/CardSwap.meta";
 import { cardMeta } from "@/components/ui/card/Card.meta";
 import { checkboxMeta } from "@/components/ui/checkbox/Checkbox.meta";
+import { circularCarouselMeta } from "@/components/ui/circular-carousel/CircularCarousel.meta";
 import { collapsibleMeta } from "@/components/ui/collapsible/Collapsible.meta";
+import { colorPickerMeta } from "@/components/ui/color-picker/ColorPicker.meta";
+import { cometDialMeta } from "@/components/ui/comet-dial/CometDial.meta";
 import { dateReelMeta } from "@/components/ui/date-reel/DateReel.meta";
 import { depthCarouselMeta } from "@/components/ui/depth-carousel/DepthCarousel.meta";
 import { drawerMeta } from "@/components/ui/drawer/Drawer.meta";
@@ -49,9 +59,11 @@ import { passwordMeta } from "@/components/ui/password/Password.meta";
 import { progressMeta } from "@/components/ui/progress/Progress.meta";
 import { ratingMeta } from "@/components/ui/rating/Rating.meta";
 import { resizableMeta } from "@/components/ui/resizable/Resizable.meta";
+import { searchMeta } from "@/components/ui/search/Search.meta";
 import { sheetMeta } from "@/components/ui/sheet/Sheet.meta";
 import { sliderMeta } from "@/components/ui/slider/Slider.meta";
 import { spinnerMeta } from "@/components/ui/spinner/Spinner.meta";
+import { spotlightCardMeta } from "@/components/ui/spotlight-card/SpotlightCard.meta";
 import { switchMeta } from "@/components/ui/switch/Switch.meta";
 import { textAreaMeta } from "@/components/ui/text-area/TextArea.meta";
 import { toastMeta } from "@/components/ui/toast/Toast.meta";
@@ -63,8 +75,14 @@ import { wavyChipsMeta } from "@/components/ui/wavy-chips/WavyChips.meta";
 
 export const playgroundConfigMap: Record<string, PlaygroundConfig> = {
   "counter": counterMeta.playground!,
+  "count-down": countDownMeta.playground!,
+  "logo-loop": logoLoopMeta.playground!,
+  "metallic-paint": metallicPaintMeta.playground!,
+  "spiral-carousel": spiralCarouselMeta.playground!,
+  "sticker-peel": stickerPeelMeta.playground!,
   "code-block": codeBlockMeta.playground!,
   "command-tabs": commandTabsMeta.playground!,
+  "drift-wall": driftWallMeta.playground!,
   "glass-button": glassButtonMeta.playground!,
   "picker": pickerMeta.playground!,
   "story-cards": storyCardsMeta.playground!,
@@ -96,9 +114,13 @@ export const playgroundConfigMap: Record<string, PlaygroundConfig> = {
   "breadcrumb": breadcrumbMeta.playground!,
   "button": buttonMeta.playground!,
   "calendar": calendarMeta.playground!,
+  "card-swap": cardSwapMeta.playground!,
   "card": cardMeta.playground!,
   "checkbox": checkboxMeta.playground!,
+  "circular-carousel": circularCarouselMeta.playground!,
   "collapsible": collapsibleMeta.playground!,
+  "color-picker": colorPickerMeta.playground!,
+  "comet-dial": cometDialMeta.playground!,
   "date-reel": dateReelMeta.playground!,
   "depth-carousel": depthCarouselMeta.playground!,
   "drawer": drawerMeta.playground!,
@@ -110,9 +132,11 @@ export const playgroundConfigMap: Record<string, PlaygroundConfig> = {
   "progress": progressMeta.playground!,
   "rating": ratingMeta.playground!,
   "resizable": resizableMeta.playground!,
+  "search": searchMeta.playground!,
   "sheet": sheetMeta.playground!,
   "slider": sliderMeta.playground!,
   "spinner": spinnerMeta.playground!,
+  "spotlight-card": spotlightCardMeta.playground!,
   "switch": switchMeta.playground!,
   "text-area": textAreaMeta.playground!,
   "toast": toastMeta.playground!,

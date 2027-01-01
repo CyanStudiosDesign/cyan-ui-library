@@ -66,7 +66,10 @@ export function TableDefaultPreview() {
     <div className="w-full max-w-2xl mx-auto">
       <DataTable
         data={invoices}
-        pageSize={3}
+        pageSize={4}
+        resizableColumns
+        reorderableColumns
+        reorderableRows
         columns={[
           { key: "id", header: "Invoice", sortable: true },
           {

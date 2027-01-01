@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Suspense, useEffect, useLayoutEffect, useMemo, useState, type MouseEvent } from "react";
-import { flushSync } from "react-dom";
 import {
-  ArrowRight,
-  Boxes,
-  Layers,
-  LayoutTemplate,
-} from "lucide-react";
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  type MouseEvent,
+} from "react";
+import { flushSync } from "react-dom";
+import { ArrowRight, Boxes, Layers, LayoutTemplate } from "lucide-react";
 import { useTheme } from "@/components/providers/theme";
 import { CountUp } from "@/components/text/count-up";
 import { RotatingText } from "@/components/text/rotating-text";
@@ -25,6 +27,7 @@ import {
   ChatterThreadScreen,
   ChatVoiceBubble,
 } from "@/site/explore/chatter";
+import { Search } from "@/components/ui/search";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/typography";
 import { WavyChips } from "@/components/ui/wavy-chips";
@@ -66,7 +69,7 @@ const PRIORITY_ORDER = [
 ] as const;
 
 const PRIORITY_INDEX = new Map<string, number>(
-  PRIORITY_ORDER.map((slug, index) => [slug, index]),
+  PRIORITY_ORDER.map((slug, index) => [slug, index])
 );
 
 const CATEGORY_TABS: { id: "all" | ComponentCategory; label: string }[] = [
@@ -114,7 +117,9 @@ const APP_UI_ITEMS: DummyGridItem[] = [
         <ChatMessage from="peer">
           <ChatMessageAvatar name="Alex" online />
           <ChatBubble from="peer" initialReactions={["❤️"]}>
-            <ChatMessageText>Please provide more details about your request</ChatMessageText>
+            <ChatMessageText>
+              Please provide more details about your request
+            </ChatMessageText>
           </ChatBubble>
         </ChatMessage>
         <div className="flex justify-end">
@@ -126,15 +131,19 @@ const APP_UI_ITEMS: DummyGridItem[] = [
   {
     slug: "chatter-composer",
     title: "Chat Composer",
-    description: "Wavy expanding input with audio-to-send morph & Liquid Glass.",
+    description:
+      "Wavy expanding input with audio-to-send morph & Liquid Glass.",
     category: "chatter",
     href: "/ui/components/chat-composer",
-    preview: <ChatComposer placeholder="Ask Deckster" wavy className="w-full" />,
+    preview: (
+      <ChatComposer placeholder="Ask Deckster" wavy className="w-full" />
+    ),
   },
   {
     slug: "chatter-list-item",
     title: "Chat List",
-    description: "Simple conversation row using Avatar, Typography, and timestamp.",
+    description:
+      "Simple conversation row using Avatar, Typography, and timestamp.",
     category: "chatter",
     href: "/ui/kit/chatter",
     preview: (
@@ -243,6 +252,7 @@ export default function UiComponentsPage() {
   const [sectionMode, setSectionMode] = useState<SectionMode>("components");
   const [prevCount, setPrevCount] = useState<number>(componentDocs.length);
   const [category, setCategory] = useState<"all" | ComponentCategory>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [subTab, setSubTab] = useState<string>("chatter");
   const [isCompactViewport, setIsCompactViewport] = useState(false);
 
@@ -313,7 +323,7 @@ export default function UiComponentsPage() {
   function openComponent(
     event: MouseEvent<HTMLAnchorElement>,
     slug: string,
-    href: string,
+    href: string
   ) {
     event.preventDefault();
     playSound("select");
@@ -325,11 +335,21 @@ export default function UiComponentsPage() {
   }
 
   const visibleDocs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     const filtered = componentDocs.filter((doc) => {
       if (doc.slug === "footer") return false;
-      if (category === "all") return true;
-      return (componentCategories[category] as readonly string[]).includes(
-        doc.slug,
+      if (
+        category !== "all" &&
+        !(componentCategories[category] as readonly string[]).includes(doc.slug)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        doc.title.toLowerCase().includes(q) ||
+        doc.slug.toLowerCase().includes(q) ||
+        doc.description.toLowerCase().includes(q) ||
+        (getComponentCategory(doc.slug) ?? "").toLowerCase().includes(q)
       );
     });
 
@@ -338,7 +358,7 @@ export default function UiComponentsPage() {
       const bRank = PRIORITY_INDEX.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
       return aRank - bRank;
     });
-  }, [category]);
+  }, [category, searchQuery]);
 
   const visibleDummyItems = useMemo(() => {
     const list = sectionMode === "app-ui" ? APP_UI_ITEMS : TEMPLATE_ITEMS;
@@ -366,7 +386,7 @@ export default function UiComponentsPage() {
       data-theme={theme}
       className={cn(
         "relative -mt-20 min-h-screen overflow-x-clip transition-colors duration-300",
-        theme === "light" ? "bg-canvas text-fg" : "bg-black text-white",
+        theme === "light" ? "bg-canvas text-fg" : "bg-black text-white"
       )}
     >
       {/* Subtle ambient glow */}
@@ -382,8 +402,8 @@ export default function UiComponentsPage() {
         className={cn(
           "pointer-events-none overflow-visible",
           isCompactViewport
-            ? "fixed bottom-2 right-2 z-30 h-[340px] w-[340px]"
-            : "absolute left-4 top-24 z-30 h-[460px] w-[460px]",
+            ? "fixed bottom-2 right-2 z-50 h-[340px] w-[340px]"
+            : "absolute left-4 top-24 z-50 h-[460px] w-[460px]"
         )}
       >
         <FluidMenu
@@ -492,25 +512,35 @@ export default function UiComponentsPage() {
           {heroSubtitle}
         </Text>
 
-        {/* Category Filter WavyChips */}
+        {/* Category Filter WavyChips + Search */}
         {sectionMode === "components" && (
-          <div className="mt-8 flex justify-center">
-            <WavyChips
-              aria-label="Filter components by category"
-              items={CATEGORY_TABS.map((tab) => ({
-                value: tab.id,
-                label: tab.label,
-              }))}
-              value={category}
-              onValueChange={handleCategoryChange}
-            />
+          <div className="mt-8 flex flex-col items-center gap-4">
+            <div className="flex justify-center">
+              <WavyChips
+                aria-label="Filter components by category"
+                items={CATEGORY_TABS.map((tab) => ({
+                  value: tab.id,
+                  label: tab.label,
+                }))}
+                value={category}
+                onValueChange={handleCategoryChange}
+              />
+            </div>
+            <div className="flex justify-center">
+              <Search
+                value={searchQuery}
+                onValueChange={setSearchQuery}
+                placeholder="Search components..."
+                ariaLabel="Search components"
+              />
+            </div>
           </div>
         )}
       </section>
 
       {/* Interactive Chatter Phone Screens Row when Chatter is open */}
       {sectionMode === "app-ui" && subTab === "chatter" && (
-        <section className="relative z-10 mx-auto max-w-6xl px-6 pb-14">
+        <section className="relative z-10 mx-auto max-w-[1600px] px-6 pb-14">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
@@ -521,17 +551,26 @@ export default function UiComponentsPage() {
               {
                 id: "inbox",
                 badge: "Inbox",
-                screen: <ChatterInboxScreen className="rounded-none border-0" />,
+                screen: (
+                  <ChatterInboxScreen className="rounded-none border-0" />
+                ),
               },
               {
                 id: "thread",
                 badge: "Highlight",
-                screen: <ChatterThreadScreen className="rounded-none border-0" />,
+                screen: (
+                  <ChatterThreadScreen className="rounded-none border-0" />
+                ),
               },
               {
                 id: "encrypted",
                 badge: "Highlight",
-                screen: <ChatterThreadScreen showIntro className="rounded-none border-0" />,
+                screen: (
+                  <ChatterThreadScreen
+                    showIntro
+                    className="rounded-none border-0"
+                  />
+                ),
               },
             ].map((phone) => (
               <div
@@ -552,7 +591,9 @@ export default function UiComponentsPage() {
                 </span>
 
                 {/* Screen Content */}
-                <div className="min-h-0 flex-1 overflow-hidden">{phone.screen}</div>
+                <div className="min-h-0 flex-1 overflow-hidden">
+                  {phone.screen}
+                </div>
 
                 {/* Hover Save / Copy Actions */}
                 <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:pointer-events-auto group-hover:opacity-100">
@@ -589,7 +630,7 @@ export default function UiComponentsPage() {
       )}
 
       {/* Dynamic Bento Grid */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-28">
+      <section className="relative z-10 mx-auto max-w-[1600px] px-6 pb-28">
         <div className="grid grid-cols-1 gap-[4px] rounded-[20px] bg-border/60 p-[4px] md:grid-cols-3 md:grid-flow-dense md:auto-rows-[380px]">
           {sectionMode !== "components"
             ? visibleDummyItems.map((item) => (
@@ -618,7 +659,10 @@ export default function UiComponentsPage() {
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <Text variant="h3" className="truncate text-sm font-normal text-fg">
+                          <Text
+                            variant="h3"
+                            className="truncate text-sm font-normal text-fg"
+                          >
                             {item.title}
                           </Text>
                           <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] capitalize text-fg-muted">
@@ -638,7 +682,10 @@ export default function UiComponentsPage() {
                     <div className="flex items-end justify-between gap-4 pt-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <Text variant="h3" className="truncate text-sm font-normal text-fg">
+                          <Text
+                            variant="h3"
+                            className="truncate text-sm font-normal text-fg"
+                          >
                             {item.title}
                           </Text>
                           <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] capitalize text-fg-muted">
@@ -657,80 +704,102 @@ export default function UiComponentsPage() {
                   )}
                 </div>
               ))
-            : visibleDocs.map((doc) => {
-            const firstPreviewKey = doc.examples[0]?.previewKey;
-            const Preview = firstPreviewKey
-              ? previewMap[firstPreviewKey]
-              : undefined;
-            const cat = getComponentCategory(doc.slug);
-            const spanClass = GRID_SPAN_CLASSES[doc.gridSpan ?? "1x1"];
-
-            return (
-              <div
-                key={doc.slug}
-                className={cn(
-                  "relative flex h-[380px] flex-col justify-between overflow-visible rounded-2xl bg-canvas p-5 transition-colors duration-200 hover:z-20 focus-within:z-20 has-[a:hover]:bg-surface",
-                  spanClass,
-                  (doc.gridSpan === "2x1" || doc.gridSpan === "2x2") &&
-                    "md:h-[764px]",
-                )}
-              >
-                <div
-                  style={
-                    transitionSlug === doc.slug
-                      ? { viewTransitionName: "component-preview" }
-                      : undefined
-                  }
-                  className="relative mb-4 flex min-h-0 flex-1 items-center justify-center overflow-visible rounded-xl bg-surface/60 p-4"
+            : visibleDocs.length === 0 ? (
+              <div className="col-span-full flex min-h-[280px] flex-col items-center justify-center gap-3 rounded-2xl bg-canvas p-8 text-center">
+                <Text variant="h3" className="text-base font-medium text-fg">
+                  No matching components
+                </Text>
+                <Text variant="muted" className="max-w-sm text-sm text-fg-subtle">
+                  Try a different search term or clear your category filter.
+                </Text>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    handleCategoryChange("all");
+                  }}
+                  className="mt-1 cursor-pointer rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-subtle"
                 >
-                  {Preview ? (
-                    <div className="flex w-full items-center justify-center">
-                      <Suspense
-                        fallback={
-                          <Skeleton className="h-full min-h-[160px] w-full rounded-xl" />
-                        }
-                      >
-                        <Preview />
-                      </Suspense>
-                    </div>
-                  ) : (
-                    <span className="text-xs text-fg-subtle">{doc.title}</span>
-                  )}
-                </div>
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              visibleDocs.map((doc) => {
+                const firstPreviewKey = doc.examples[0]?.previewKey;
+                const Preview = firstPreviewKey
+                  ? previewMap[firstPreviewKey]
+                  : undefined;
+                const cat = getComponentCategory(doc.slug);
+                const spanClass = GRID_SPAN_CLASSES[doc.gridSpan ?? "1x1"];
 
-                <a
-                  href={`/ui/components/${doc.slug}`}
-                  onClick={(e) =>
-                    openComponent(e, doc.slug, `/ui/components/${doc.slug}`)
-                  }
-                  className="group flex items-end justify-between gap-4 pt-2"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <Text
-                        variant="h3"
-                        className="truncate text-sm font-normal text-fg"
-                      >
-                        {doc.title}
-                      </Text>
-                      {cat && (
-                        <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] capitalize text-fg-muted">
-                          {cat}
+                return (
+                  <div
+                    key={doc.slug}
+                    className={cn(
+                      "relative flex h-[380px] flex-col justify-between overflow-visible rounded-2xl bg-canvas p-5 transition-colors duration-200 hover:z-20 focus-within:z-20 has-[a:hover]:bg-surface",
+                      spanClass,
+                      (doc.gridSpan === "2x1" || doc.gridSpan === "2x2") &&
+                        "md:h-[764px]"
+                    )}
+                  >
+                    <div
+                      style={
+                        transitionSlug === doc.slug
+                          ? { viewTransitionName: "component-preview" }
+                          : undefined
+                      }
+                      className="relative mb-4 flex min-h-0 flex-1 items-center justify-center overflow-visible rounded-xl bg-transparent p-4"
+                    >
+                      {Preview ? (
+                        <div className="flex w-full items-center justify-center">
+                          <Suspense
+                            fallback={
+                              <Skeleton className="h-full min-h-[160px] w-full rounded-xl" />
+                            }
+                          >
+                            <Preview />
+                          </Suspense>
+                        </div>
+                      ) : (
+                        <span className="text-xs text-fg-subtle">
+                          {doc.title}
                         </span>
                       )}
                     </div>
-                    <Text
-                      variant="muted"
-                      className="mt-0.5 line-clamp-1 text-sm font-light text-fg-subtle"
+
+                    <a
+                      href={`/ui/components/${doc.slug}`}
+                      onClick={(e) =>
+                        openComponent(e, doc.slug, `/ui/components/${doc.slug}`)
+                      }
+                      className="group flex items-end justify-between gap-4 pt-2"
                     >
-                      {doc.description}
-                    </Text>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <Text
+                            variant="h3"
+                            className="truncate text-sm font-normal text-fg"
+                          >
+                            {doc.title}
+                          </Text>
+                          {cat && (
+                            <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] capitalize text-fg-muted">
+                              {cat}
+                            </span>
+                          )}
+                        </div>
+                        <Text
+                          variant="muted"
+                          className="mt-0.5 line-clamp-1 text-sm font-light text-fg-subtle"
+                        >
+                          {doc.description}
+                        </Text>
+                      </div>
+                      <ArrowRight className="size-4 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-1 group-hover:text-fg" />
+                    </a>
                   </div>
-                  <ArrowRight className="size-4 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-1 group-hover:text-fg" />
-                </a>
-              </div>
-            );
-          })}
+                );
+              }))}
         </div>
       </section>
     </div>

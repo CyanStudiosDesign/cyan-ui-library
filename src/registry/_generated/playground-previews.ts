@@ -9,12 +9,36 @@ const CounterPlaygroundPreview = lazy(() =>
   import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.Playground })),
 );
 
+const CountDownPlaygroundPreview = lazy(() =>
+  import("@/components/animations/count-down/CountDown.demo").then((m) => ({ default: m.Playground })),
+);
+
+const LogoLoopPlaygroundPreview = lazy(() =>
+  import("@/components/animations/logo-loop/LogoLoop.demo").then((m) => ({ default: m.Playground })),
+);
+
+const MetallicPaintPlaygroundPreview = lazy(() =>
+  import("@/components/animations/metallic-paint/MetallicPaint.demo").then((m) => ({ default: m.Playground })),
+);
+
+const SpiralCarouselPlaygroundPreview = lazy(() =>
+  import("@/components/animations/spiral-carousel/SpiralCarousel.demo").then((m) => ({ default: m.Playground })),
+);
+
+const StickerPeelPlaygroundPreview = lazy(() =>
+  import("@/components/animations/sticker-peel/StickerPeel.demo").then((m) => ({ default: m.Playground })),
+);
+
 const CodeBlockPlaygroundPreview = lazy(() =>
   import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.Playground })),
 );
 
 const CommandTabsPlaygroundPreview = lazy(() =>
   import("@/components/blocks/command-tabs/CommandTabs.demo").then((m) => ({ default: m.Playground })),
+);
+
+const DriftWallPlaygroundPreview = lazy(() =>
+  import("@/components/blocks/drift-wall/DriftWall.demo").then((m) => ({ default: m.Playground })),
 );
 
 const GlassButtonPlaygroundPreview = lazy(() =>
@@ -141,6 +165,10 @@ const CalendarPlaygroundPreview = lazy(() =>
   import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.Playground })),
 );
 
+const CardSwapPlaygroundPreview = lazy(() =>
+  import("@/components/ui/card-swap/CardSwap.demo").then((m) => ({ default: m.Playground })),
+);
+
 const CardPlaygroundPreview = lazy(() =>
   import("@/components/ui/card/Card.demo").then((m) => ({ default: m.Playground })),
 );
@@ -149,8 +177,20 @@ const CheckboxPlaygroundPreview = lazy(() =>
   import("@/components/ui/checkbox/Checkbox.demo").then((m) => ({ default: m.Playground })),
 );
 
+const CircularCarouselPlaygroundPreview = lazy(() =>
+  import("@/components/ui/circular-carousel/CircularCarousel.demo").then((m) => ({ default: m.Playground })),
+);
+
 const CollapsiblePlaygroundPreview = lazy(() =>
   import("@/components/ui/collapsible/Collapsible.demo").then((m) => ({ default: m.Playground })),
+);
+
+const ColorPickerPlaygroundPreview = lazy(() =>
+  import("@/components/ui/color-picker/ColorPicker.demo").then((m) => ({ default: m.Playground })),
+);
+
+const CometDialPlaygroundPreview = lazy(() =>
+  import("@/components/ui/comet-dial/CometDial.demo").then((m) => ({ default: m.Playground })),
 );
 
 const DateReelPlaygroundPreview = lazy(() =>
@@ -197,6 +237,10 @@ const ResizablePlaygroundPreview = lazy(() =>
   import("@/components/ui/resizable/Resizable.demo").then((m) => ({ default: m.Playground })),
 );
 
+const SearchPlaygroundPreview = lazy(() =>
+  import("@/components/ui/search/Search.demo").then((m) => ({ default: m.Playground })),
+);
+
 const SheetPlaygroundPreview = lazy(() =>
   import("@/components/ui/sheet/Sheet.demo").then((m) => ({ default: m.Playground })),
 );
@@ -207,6 +251,10 @@ const SliderPlaygroundPreview = lazy(() =>
 
 const SpinnerPlaygroundPreview = lazy(() =>
   import("@/components/ui/spinner/Spinner.demo").then((m) => ({ default: m.Playground })),
+);
+
+const SpotlightCardPlaygroundPreview = lazy(() =>
+  import("@/components/ui/spotlight-card/SpotlightCard.demo").then((m) => ({ default: m.Playground })),
 );
 
 const SwitchPlaygroundPreview = lazy(() =>
@@ -243,8 +291,14 @@ const WavyChipsPlaygroundPreview = lazy(() =>
 
 export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = {
   "counter": CounterPlaygroundPreview,
+  "count-down": CountDownPlaygroundPreview,
+  "logo-loop": LogoLoopPlaygroundPreview,
+  "metallic-paint": MetallicPaintPlaygroundPreview,
+  "spiral-carousel": SpiralCarouselPlaygroundPreview,
+  "sticker-peel": StickerPeelPlaygroundPreview,
   "code-block": CodeBlockPlaygroundPreview,
   "command-tabs": CommandTabsPlaygroundPreview,
+  "drift-wall": DriftWallPlaygroundPreview,
   "glass-button": GlassButtonPlaygroundPreview,
   "picker": PickerPlaygroundPreview,
   "story-cards": StoryCardsPlaygroundPreview,
@@ -276,9 +330,13 @@ export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = 
   "breadcrumb": BreadcrumbPlaygroundPreview,
   "button": ButtonPlaygroundPreview,
   "calendar": CalendarPlaygroundPreview,
+  "card-swap": CardSwapPlaygroundPreview,
   "card": CardPlaygroundPreview,
   "checkbox": CheckboxPlaygroundPreview,
+  "circular-carousel": CircularCarouselPlaygroundPreview,
   "collapsible": CollapsiblePlaygroundPreview,
+  "color-picker": ColorPickerPlaygroundPreview,
+  "comet-dial": CometDialPlaygroundPreview,
   "date-reel": DateReelPlaygroundPreview,
   "depth-carousel": DepthCarouselPlaygroundPreview,
   "drawer": DrawerPlaygroundPreview,
@@ -290,9 +348,11 @@ export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = 
   "progress": ProgressPlaygroundPreview,
   "rating": RatingPlaygroundPreview,
   "resizable": ResizablePlaygroundPreview,
+  "search": SearchPlaygroundPreview,
   "sheet": SheetPlaygroundPreview,
   "slider": SliderPlaygroundPreview,
   "spinner": SpinnerPlaygroundPreview,
+  "spotlight-card": SpotlightCardPlaygroundPreview,
   "switch": SwitchPlaygroundPreview,
   "text-area": TextAreaPlaygroundPreview,
   "toast": ToastPlaygroundPreview,

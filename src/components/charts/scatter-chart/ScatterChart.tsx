@@ -61,7 +61,7 @@ export function ScatterChart({
   return (
     <div
       className={cn(
-        "w-full rounded-radius-lg border border-border bg-surface p-4 shadow-sm select-none",
+        "w-full bg-transparent p-4 select-none",
         className,
       )}
     >

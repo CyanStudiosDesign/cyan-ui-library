@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import type { SoundProfile } from "@/lib/sound-engine";
 import { Button } from "./Button";
 
 type ButtonVariant = NonNullable<ComponentProps<typeof Button>["variant"]>;
@@ -9,12 +10,15 @@ type ButtonSize = NonNullable<ComponentProps<typeof Button>["size"]>;
 export function Playground({ values }: { values: Record<string, string> }) {
   const variant = (values.variant as ButtonVariant) || "primary";
   const size = (values.size as ButtonSize) || "md";
+  const sound = (values.sound as SoundProfile) || "hush";
 
   return (
     <Button
       variant={variant}
       size={size}
       wavy={values.wavy === "true"}
+      sound={sound}
+      volume={0.2}
       disabled={values.disabled === "true"}
       aria-label={size === "icon" ? "Add project" : undefined}
     >

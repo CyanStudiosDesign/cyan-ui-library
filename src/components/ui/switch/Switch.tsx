@@ -8,7 +8,7 @@ import {
   type PointerEvent,
 } from "react";
 import { cn } from "@/lib/cn";
-import { playSound } from "@/lib/sound-engine";
+import { useComponentSound, type SoundProfile } from "@/lib/sound-engine";
 import styles from "./Switch.module.css";
 
 export interface SwitchProps {
@@ -32,6 +32,7 @@ export interface SwitchProps {
   stretch?: number;
   hoverScale?: number;
   colorDuration?: number;
+  sound?: SoundProfile;
   volume?: number;
   className?: string;
 }
@@ -41,7 +42,7 @@ export function Switch({
   disabled = false, id, onCheckedChange, onChange, pressAnimation = true,
   trackColor, trackOnColor, thumbColor, thumbOnColor,
   width = 48, height = 28, radius, speed = 50, stretch = 36,
-  hoverScale = 1.035, colorDuration = 200, volume, className,
+  hoverScale = 1.035, colorDuration = 200, sound = "hush", volume = 0.2, className,
 }: SwitchProps) {
   const generatedId = useId();
   const switchId = id ?? generatedId;
@@ -68,10 +69,12 @@ export function Switch({
   const suppressClickRef = useRef(false);
   const pulseTimerRef = useRef<number | null>(null);
 
+  const { toggle: playToggle } = useComponentSound({ sound, volume });
+
   function commitValue(next: boolean) {
     if (next === isOn) return;
     if (checked === undefined) setInternalChecked(next);
-    playSound(next ? "toggleOn" : "toggleOff", { volume });
+    playToggle(next);
     (onCheckedChange ?? onChange)?.(next);
   }
 

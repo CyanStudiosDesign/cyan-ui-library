@@ -1,167 +1,285 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Heart } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { playSound } from "@/lib/sound-engine";
-import { useReducedMotion } from "@/motion/wavy";
+import { useComponentSound, type SoundProfile } from "@/lib/sound-engine";
+import styles from "./LikeButton.module.css";
 
-export interface LikeButtonProps {
-  liked?: boolean;
-  defaultLiked?: boolean;
-  onLikedChange?: (liked: boolean) => void;
-  count?: number;
-  showCount?: boolean;
-  size?: "sm" | "md" | "lg";
-  className?: string;
-  "aria-label"?: string;
-}
-
-const BURST_PARTICLES = [
-  { angle: 0, dist: 20, color: "#fb7185", size: 4 },
-  { angle: 36, dist: 24, color: "#f43f5e", size: 3 },
-  { angle: 72, dist: 21, color: "#fbbf24", size: 4 },
-  { angle: 108, dist: 25, color: "#ec4899", size: 3.5 },
-  { angle: 144, dist: 20, color: "#f43f5e", size: 4 },
-  { angle: 180, dist: 24, color: "#a855f7", size: 3 },
-  { angle: 216, dist: 21, color: "#fb7185", size: 4 },
-  { angle: 252, dist: 25, color: "#fbbf24", size: 3.5 },
-  { angle: 288, dist: 20, color: "#ec4899", size: 3 },
-  { angle: 324, dist: 24, color: "#f43f5e", size: 4 },
+const H = 44;
+const RED = "#e5484d";
+const CONFETTI = [
+  "#f48ea7",
+  "#cc8ef5",
+  "#8ce8c3",
+  "#91d2fa",
+  "#f5a524",
+  "#e5484d",
+  "#9fc7fa",
 ];
 
-const SIZE_CLASSES = {
-  sm: { btn: "h-8 min-w-8 px-2 text-xs gap-1.5", icon: "size-3.5" },
-  md: { btn: "h-9 min-w-9 px-2.5 text-xs gap-1.5", icon: "size-4" },
-  lg: { btn: "h-11 min-w-11 px-3.5 text-sm gap-2", icon: "size-5" },
+export const EFFECTS = ["Bloom", "Firework"] as const;
+export type LikeEffect = (typeof EFFECTS)[number];
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+const jit = (k: number, seed: number) => {
+  const x = Math.sin(k * 12.9898 + seed * 78.233) * 43758.5453;
+  return x - Math.floor(x);
 };
 
-export function LikeButton({
-  liked: controlledLiked,
-  defaultLiked = false,
-  onLikedChange,
-  count,
-  showCount = false,
-  size = "md",
-  className,
-  "aria-label": ariaLabel,
-}: LikeButtonProps) {
-  const reduced = useReducedMotion();
-  const isControlled = controlledLiked !== undefined;
-  const [internalLiked, setInternalLiked] = useState(defaultLiked);
-  const [burstKey, setBurstKey] = useState(0);
-  const liked = isControlled ? controlledLiked : internalLiked;
+function DigitWheel({
+  digit,
+  up,
+  delayMs,
+}: {
+  digit: string;
+  up: boolean;
+  delayMs: number;
+}) {
+  const prevRef = useRef(digit);
+  const [pair, setPair] = useState<{ prev: string | null; cur: string; seq: number }>({
+    prev: null,
+    cur: digit,
+    seq: 0,
+  });
 
-  const handleToggle = () => {
-    const next = !liked;
-    if (!isControlled) setInternalLiked(next);
-    if (next) {
-      setBurstKey((k) => k + 1);
-      playSound("select", { volume: 0.35 });
-    } else {
-      playSound("tick", { volume: 0.25 });
-    }
-    onLikedChange?.(next);
-  };
+  useEffect(() => {
+    if (digit === prevRef.current) return;
+    const prev = prevRef.current;
+    prevRef.current = digit;
+    setPair((s) => ({ prev, cur: digit, seq: s.seq + 1 }));
+  }, [digit]);
 
-  const sz = SIZE_CLASSES[size];
-  const displayCount =
-    count !== undefined ? count + (liked && !defaultLiked ? 1 : !liked && defaultLiked ? -1 : 0) : undefined;
+  const delayStyle = { "--delay": `${delayMs}ms` } as React.CSSProperties;
 
   return (
-    <button
-      type="button"
-      onClick={handleToggle}
-      aria-pressed={liked}
-      aria-label={ariaLabel ?? (liked ? "Unlike" : "Like")}
-      className={cn(
-        "relative inline-flex items-center justify-center rounded-full border border-border bg-surface text-fg-muted transition-colors duration-200 hover:bg-subtle hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer select-none",
-        liked && "border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/15 hover:text-rose-500",
-        sz.btn,
-        className,
-      )}
-    >
-      <style>{`
-        @keyframes cb-heart-pop {
-          0% { transform: scale(0.72); }
-          45% { transform: scale(1.28); }
-          75% { transform: scale(0.94); }
-          100% { transform: scale(1); }
-        }
-        @keyframes cb-ring-expand {
-          0% { transform: scale(0.35); opacity: 0.85; border-width: 2.5px; }
-          100% { transform: scale(1.85); opacity: 0; border-width: 0.5px; }
-        }
-        @keyframes cb-particle-fly {
-          0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
-          65% { opacity: 1; }
-          100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
-        }
-      `}</style>
-
-      <span className="relative inline-flex items-center justify-center">
-        {burstKey > 0 && liked && !reduced && (
-          <span
-            key={burstKey}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-          >
-            <span
-              className="absolute inset-[-4px] rounded-full border-rose-500"
-              style={{
-                animation: "cb-ring-expand 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
-              }}
-            />
-            {BURST_PARTICLES.map((p, i) => {
-              const rad = (p.angle * Math.PI) / 180;
-              const tx = `${Math.cos(rad) * p.dist}px`;
-              const ty = `${Math.sin(rad) * p.dist}px`;
-              return (
-                <span
-                  key={i}
-                  className="absolute left-1/2 top-1/2 rounded-full"
-                  style={
-                    {
-                      width: p.size,
-                      height: p.size,
-                      backgroundColor: p.color,
-                      "--tx": tx,
-                      "--ty": ty,
-                      animation: `cb-particle-fly 520ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 12}ms forwards`,
-                    } as React.CSSProperties
-                  }
-                />
-              );
-            })}
-          </span>
-        )}
-
-        <svg
-          viewBox="0 0 24 24"
+    <span className={styles.lkWheel}>
+      {pair.prev !== null && (
+        <span
+          key={`out-${pair.seq}`}
           className={cn(
-            sz.icon,
-            "transition-transform duration-200",
-            liked ? "text-rose-500" : "text-current",
+            styles.lkDigit,
+            up ? styles.lkDigitOutUp : styles.lkDigitOutDown,
           )}
-          style={
-            burstKey > 0 && liked && !reduced
-              ? { animation: "cb-heart-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards" }
-              : undefined
-          }
-          fill={liked ? "currentColor" : "none"}
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          style={delayStyle}
+          aria-hidden="true"
         >
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-        </svg>
-      </span>
-
-      {showCount && displayCount !== undefined && (
-        <span className="font-medium tabular-nums">{displayCount}</span>
+          {pair.prev}
+        </span>
       )}
-    </button>
+      <span
+        key={`in-${pair.seq}`}
+        className={cn(
+          styles.lkDigit,
+          pair.prev !== null &&
+            (up ? styles.lkDigitInUp : styles.lkDigitInDown),
+        )}
+        style={delayStyle}
+      >
+        {pair.cur}
+      </span>
+    </span>
   );
 }
 
-export default LikeButton;
+function Roll({ value, up }: { value: number; up: boolean }) {
+  const chars = fmt(value).split("");
+  return (
+    <span className={styles.lkCount} aria-hidden="true">
+      {chars.map((c, i) => {
+        const place = chars.length - 1 - i;
+        if (c === ",") {
+          return (
+            <span key={`c${place}`} className={styles.lkComma}>
+              ,
+            </span>
+          );
+        }
+        return (
+          <DigitWheel
+            key={`p${place}`}
+            digit={c}
+            up={up}
+            delayMs={place * 40}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
+function Burst({ fx, fly, ink }: { fx: string; fly: number; ink: boolean }) {
+  const c = (k: number) =>
+    ink ? "var(--lk-on)" : CONFETTI[k % CONFETTI.length];
+  const style = (o: Record<string, string | number>) => o as React.CSSProperties;
+
+  if (fx === "Firework") {
+    return (
+      <>
+        {Array.from({ length: 12 }, (_, k) => {
+          const a = -Math.PI / 2 + (k / 11 - 0.5) * Math.PI * 1.25;
+          const v = 22 + fly * 22 + jit(k, 7) * 10;
+          return (
+            <span
+              key={k}
+              className={styles.lkFw}
+              style={style({
+                "--x": `${Math.cos(a) * v}px`,
+                "--d": `${jit(k, 8) * 60}ms`,
+              })}
+            >
+              <i
+                style={style({
+                  "--y": `${Math.sin(a) * v}px`,
+                  background: c(k),
+                })}
+              />
+            </span>
+          );
+        })}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <span className={styles.lkBloom} />
+      {Array.from({ length: 7 }, (_, k) => (
+        <span
+          key={k}
+          className={styles.lkSpoke}
+          style={style({ "--a": `${k * (360 / 7) - 90}deg` })}
+        >
+          <i style={style({ "--c": c(k) })} />
+          <i style={style({ "--c": c(k + 3) })} />
+        </span>
+      ))}
+    </>
+  );
+}
+
+export interface LikeProps {
+  /** Base count before liking. */
+  start?: number;
+  /** Alias for `start`. */
+  count?: number;
+  /** Burst effect style. */
+  effect?: LikeEffect | string;
+  /** Particle travel distance (0..100). */
+  burst?: number;
+  /** Heart accent color ("Red" | "Ink" | hex color). */
+  color?: "Red" | "Ink" | string;
+  /** Pill corner radius in px (0..22). */
+  corner?: number;
+  /** Controlled liked state. */
+  liked?: boolean;
+  /** Uncontrolled initial liked state. */
+  defaultLiked?: boolean;
+  /** Fired when liked state toggles. */
+  onLikedChange?: (liked: boolean) => void;
+  /** Show the rolling odometer count. */
+  showCount?: boolean;
+  /** Size preset ("sm" | "md" | "lg"). */
+  size?: "sm" | "md" | "lg";
+  /** Sound character preset. */
+  sound?: SoundProfile;
+  /** Volume multiplier (0..1). */
+  volume?: number;
+  className?: string;
+}
+
+export type LikeButtonProps = LikeProps;
+
+export function Like({
+  start,
+  count: countProp,
+  effect = "Bloom",
+  burst = 50,
+  color = "Red",
+  corner = H / 2,
+  liked: controlledLiked,
+  defaultLiked = false,
+  onLikedChange,
+  showCount = true,
+  size = "md",
+  sound = "hush",
+  volume = 0.2,
+  className,
+}: LikeProps = {}) {
+  const base = Math.max(0, Math.round(start ?? countProp ?? 1300));
+  const [internalLiked, setInternalLiked] = useState(defaultLiked);
+  const isControlled = controlledLiked !== undefined;
+  const liked = isControlled ? controlledLiked : internalLiked;
+  const [beat, setBeat] = useState(0);
+
+  const { select } = useComponentSound({ sound, volume });
+
+  const displayCount = base + (liked ? 1 : 0);
+  const fly = clamp(burst, 0, 100) / 100;
+  const height = size === "sm" ? 36 : size === "lg" ? 48 : H;
+  const r = clamp(corner, 0, height / 2);
+  const ink = color === "Ink";
+  const accent =
+    ink ? "var(--color-fg)" : color === "Red" ? RED : color || RED;
+  const fx = (EFFECTS as readonly string[]).includes(effect) ? effect : "Bloom";
+
+  const press = () => {
+    const next = !liked;
+    if (!isControlled) setInternalLiked(next);
+    if (next) setBeat((b) => b + 1);
+    select(next);
+    onLikedChange?.(next);
+  };
+
+  return (
+    <div className={cn(styles.lkFrame, className)}>
+      <button
+        type="button"
+        className={styles.lk}
+        data-liked={liked || undefined}
+        data-color={color}
+        data-fx={fx}
+        aria-pressed={liked}
+        aria-label={`Like. ${fmt(displayCount)} likes`}
+        style={
+          {
+            height,
+            "--r": `${r}px`,
+            "--lk-on": accent,
+          } as React.CSSProperties
+        }
+        onClick={press}
+      >
+        <span className={styles.lkHeart}>
+          <span
+            key={liked ? `on${beat}` : "off"}
+            className={styles.lkGlyph}
+            data-on={liked || undefined}
+          >
+            <Heart
+              size={size === "sm" ? 16 : 20}
+              strokeWidth={2}
+              fill={liked ? "currentColor" : "none"}
+            />
+          </span>
+          {liked && fly > 0 && (
+            <span
+              key={beat}
+              className={styles.lkBurst}
+              style={{ "--fly": fly } as React.CSSProperties}
+              aria-hidden="true"
+            >
+              <Burst fx={fx} fly={fly} ink={ink} />
+            </span>
+          )}
+        </span>
+        {showCount ? <Roll value={displayCount} up={liked} /> : null}
+      </button>
+    </div>
+  );
+}
+
+export const LikeButton = Like;
+export default Like;

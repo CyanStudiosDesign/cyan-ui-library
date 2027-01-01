@@ -1,16 +1,126 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { SmilePlus } from "lucide-react";
 import { VoicePill } from "@/components/kit/voice-pill/VoicePill";
-import { Transition } from "@/lib/animate";
+import styles from "@/components/kit/chat-message/Reactions.module.css";
 import { cn } from "@/lib/cn";
-import { playSound } from "@/lib/sound-engine";
+import { useComponentSound, type SoundProfile } from "@/lib/sound-engine";
 import { useReducedMotion } from "@/motion/wavy";
 
 export type ChatSender = "user" | "peer" | "assistant";
 
-const QUICK_REACTIONS = ["❤️", "🔥", "👍", "😂"] as const;
+export const REACTION_SETS: Record<string, { e: string; label: string }[]> = {
+  Work: [
+    { e: "👍", label: "Nice" },
+    { e: "🎉", label: "Celebrate" },
+    { e: "👀", label: "Looking" },
+    { e: "✅", label: "Done" },
+    { e: "🚀", label: "Ship it" },
+    { e: "🔥", label: "Fire" },
+  ],
+  Classic: [
+    { e: "👍", label: "Like" },
+    { e: "❤️", label: "Love" },
+    { e: "😂", label: "Haha" },
+    { e: "😮", label: "Wow" },
+    { e: "😢", label: "Sad" },
+    { e: "🙏", label: "Thanks" },
+  ],
+  Hearts: [
+    { e: "❤️", label: "Red" },
+    { e: "🧡", label: "Orange" },
+    { e: "💛", label: "Yellow" },
+    { e: "💚", label: "Green" },
+    { e: "💙", label: "Blue" },
+    { e: "💜", label: "Purple" },
+  ],
+};
+
+export interface ReactionChip {
+  e: string;
+  n: number;
+  mine?: boolean;
+}
+
+type InternalChip = { e: string; n: number; mine: boolean; landing: boolean };
+type Flight = { e: string; fx: number; fy: number; tx: number; ty: number };
+
+const EMO = 34;
+
+const KIND: Record<string, string> = {
+  "🚀": "launch",
+  "🔥": "flicker",
+  "🎉": "confetti",
+  "👀": "glance",
+  "✅": "tick",
+  "👍": "nod",
+  "😂": "laugh",
+  "😮": "wow",
+  "😢": "droop",
+  "🙏": "bow",
+  "❤️": "beat",
+  "🧡": "beat",
+  "💛": "beat",
+  "💚": "beat",
+  "💙": "beat",
+  "💜": "beat",
+};
+
+function Emo({ e, play }: { e: string; play: boolean }) {
+  const k = KIND[e] ?? "nod";
+  return (
+    <i className={styles.rxnP} data-k={k} data-play={play || undefined}>
+      {e}
+      {play && k === "confetti" && (
+        <span className={styles.rxnBits} aria-hidden="true">
+          {[0, 60, 120, 180, 240, 300].map((a, i) => (
+            <b
+              key={a}
+              style={
+                {
+                  "--a": `${a + 15}deg`,
+                  "--c": ["#f5a524", "#e5484d", "#2f6bff", "#12a150", "#a855f7", "#f5a524"][i],
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </span>
+      )}
+    </i>
+  );
+}
+
+function Count({ n }: { n: number }) {
+  const s = String(Math.max(0, n));
+  return (
+    <span className={styles.rxnCount} aria-label={s}>
+      {s.split("").map((d, i) => (
+        <span key={s.length - i} className={styles.rxnCol}>
+          <span
+            className={styles.rxnStrip}
+            style={{ transform: `translateY(${-Number(d) * 1.4}em)` }}
+          >
+            {"0123456789".split("").map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function normalizeInitialReactions(
+  initial?: Array<string | ReactionChip>,
+): InternalChip[] {
+  if (!initial || initial.length === 0) return [];
+  return initial.map((item) =>
+    typeof item === "string"
+      ? { e: item, n: 1, mine: false, landing: false }
+      : { e: item.e, n: Math.max(1, item.n), mine: Boolean(item.mine), landing: false },
+  );
+}
 
 export function ChatThread({
   children,
@@ -33,19 +143,12 @@ export function ChatMessage({ from, children, className }: ChatMessageProps) {
   return (
     <div
       className={cn(
-        "flex w-full flex-col",
-        isOutgoing ? "items-end" : "items-start",
+        "flex w-full items-start gap-2.5",
+        isOutgoing ? "justify-end" : "justify-start",
         className,
       )}
     >
-      <div
-        className={cn(
-          "flex w-full items-start gap-2.5",
-          isOutgoing ? "justify-end" : "justify-start",
-        )}
-      >
-        {children}
-      </div>
+      {children}
     </div>
   );
 }
@@ -53,8 +156,8 @@ export function ChatMessage({ from, children, className }: ChatMessageProps) {
 export function ChatMessageAvatar({
   src,
   name,
-  color = "#0ea5e9",
-  online,
+  color = "#71717a",
+  online = false,
   className,
 }: {
   src?: string;
@@ -82,177 +185,428 @@ export function ChatMessageAvatar({
   );
 }
 
-export function ChatBubble({
-  from = "peer",
-  tail = true,
-  roundness = 22,
-  color,
-  initialReactions = [],
-  holdToReact = true,
-  children,
-  className,
-}: {
+export interface ChatBubbleProps {
   from?: ChatSender;
   tail?: boolean;
   /** Border radius in px. */
   roundness?: number;
   /** Optional hex background color. */
   color?: string;
-  initialReactions?: string[];
-  holdToReact?: boolean;
+  /** Enable morphing emoji reaction picker and chips. */
+  reactable?: boolean;
+  /** Emoji set for the reaction picker ("Work" | "Classic" | "Hearts"). */
+  reactionSet?: "Work" | "Classic" | "Hearts" | string;
+  /** Hover magnification strength (0..100) in the reaction picker. */
+  magnify?: number;
+  /** Initial reactions displayed below the bubble. */
+  initialReactions?: Array<string | ReactionChip>;
+  /** Sound character preset. */
+  sound?: SoundProfile;
+  /** Volume multiplier (0..1). */
+  volume?: number;
   children: React.ReactNode;
   className?: string;
-}) {
+}
+
+export function ChatBubble({
+  from = "peer",
+  tail = true,
+  roundness = 22,
+  color,
+  reactable = true,
+  reactionSet = "Work",
+  magnify = 50,
+  initialReactions,
+  sound = "hush",
+  volume = 0.2,
+  children,
+  className,
+}: ChatBubbleProps) {
   const isOutgoing = from === "user";
   const reduced = useReducedMotion();
+  const emo = REACTION_SETS[reactionSet] ?? REACTION_SETS.Work;
 
-  const [reactions, setReactions] = useState<string[]>(initialReactions);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const holdTimerRef = useRef<number | null>(null);
-  const bubbleRef = useRef<HTMLDivElement>(null);
+  const [chips, setChips] = useState<InternalChip[]>(() =>
+    normalizeInitialReactions(initialReactions),
+  );
+  const [open, setOpen] = useState(false);
+  const [hx, setHx] = useState<number | null>(null);
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [landed, setLanded] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
+  const [restSize, setRestSize] = useState<{ w: number; h: number } | null>(null);
 
-  useEffect(() => {
-    setReactions(initialReactions);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialReactions.join(",")]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const morphRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const pendingRef = useRef<{ e: string; fx: number; fy: number } | null>(null);
+  const shutRef = useRef(0);
+  const closeTimerRef = useRef(0);
+  const holdRef = useRef<{ t: number; sliding: boolean; touch: boolean }>({
+    t: 0,
+    sliding: false,
+    touch: false,
+  });
 
-  useEffect(() => {
-    if (!pickerOpen) return;
-    const handleOutside = (e: PointerEvent) => {
-      if (bubbleRef.current && !bubbleRef.current.contains(e.target as Node)) {
-        setPickerOpen(false);
+  const { play, select } = useComponentSound({ sound, volume });
+
+  useEffect(() => () => {
+    clearTimeout(shutRef.current);
+    clearTimeout(closeTimerRef.current);
+  }, []);
+
+  const show = () => {
+    if (!reactable) return;
+    clearTimeout(shutRef.current);
+    clearTimeout(closeTimerRef.current);
+    if (!open) {
+      if (morphRef.current) {
+        const rect = morphRef.current.getBoundingClientRect();
+        setRestSize({ w: Math.round(rect.width), h: Math.round(rect.height) });
       }
-    };
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setPickerOpen(false);
-      }
-    };
-    window.addEventListener("pointerdown", handleOutside);
-    window.addEventListener("keydown", handleKey);
-    return () => {
-      window.removeEventListener("pointerdown", handleOutside);
-      window.removeEventListener("keydown", handleKey);
-    };
-  }, [pickerOpen]);
-
-  const startHold = () => {
-    if (!holdToReact) return;
-    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
-    holdTimerRef.current = window.setTimeout(() => {
-      playSound("tick", { volume: 0.4 });
-      setPickerOpen(true);
-    }, 280);
-  };
-
-  const cancelHold = () => {
-    if (holdTimerRef.current) {
-      window.clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
+      setClosing(false);
+      play("open");
+      setOpen(true);
     }
   };
 
-  const toggleReaction = (emoji: string) => {
-    playSound("click");
-    setReactions((prev) =>
-      prev.includes(emoji) ? prev.filter((e) => e !== emoji) : [...prev, emoji],
-    );
-    setPickerOpen(false);
+  const hide = (ms = 0) => {
+    clearTimeout(shutRef.current);
+    shutRef.current = window.setTimeout(() => {
+      setClosing(true);
+      setOpen(false);
+      setHx(null);
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = window.setTimeout(() => {
+        setClosing(false);
+      }, 270);
+    }, ms);
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      const wrap = rootRef.current?.querySelector(`.${styles.rxnAddWrap}`);
+      const msg = rootRef.current?.querySelector(`.${styles.rxnMorph}`);
+      const n = e.target as Node;
+      if (wrap && !wrap.contains(n) && !msg?.contains(n)) hide();
+    };
+    document.addEventListener("pointerdown", away, true);
+    return () => document.removeEventListener("pointerdown", away, true);
+  }, [open]);
+
+  const along = (clientX: number) => {
+    const p = pillRef.current;
+    if (!p) return null;
+    const b = p.getBoundingClientRect();
+    const k = b.width / p.offsetWidth || 1;
+    const x = (clientX - b.left) / k;
+    return x < 0 || x > p.offsetWidth ? null : x;
+  };
+
+  const local = (r: DOMRect) => {
+    const b = rootRef.current!.getBoundingClientRect();
+    const k = b.width / rootRef.current!.offsetWidth || 1;
+    return {
+      x: (r.left + r.width / 2 - b.left) / k,
+      y: (r.top + r.height / 2 - b.top) / k,
+    };
+  };
+
+  const pick = (e: string, fromEl: HTMLElement) => {
+    const at = local(fromEl.getBoundingClientRect());
+    hide(0);
+    const had = chips.find((c) => c.e === e);
+    if (had?.mine) return;
+    select(true);
+    pendingRef.current = { e, fx: at.x, fy: at.y };
+    setChips((l) =>
+      had
+        ? l.map((c) =>
+            c.e === e ? { ...c, n: c.n + 1, mine: true, landing: !reduced } : c,
+          )
+        : [...l, { e, n: 1, mine: true, landing: !reduced }],
+    );
+  };
+
+  useLayoutEffect(() => {
+    const p = pendingRef.current;
+    if (!p || reduced) {
+      pendingRef.current = null;
+      return;
+    }
+    const el = rootRef.current?.querySelector<HTMLElement>(
+      `[data-emoji="${p.e}"] .${styles.rxnChipE}`,
+    );
+    if (!el) return;
+    pendingRef.current = null;
+    const to = local(el.getBoundingClientRect());
+    setFlight({ e: p.e, fx: p.fx, fy: p.fy, tx: to.x, ty: to.y });
+  }, [chips, reduced]);
+
+  const land = () => {
+    const f = flight;
+    setFlight(null);
+    if (!f) return;
+    setChips((l) =>
+      l.map((c) => (c.e === f.e ? { ...c, landing: false } : c)),
+    );
+    setLanded(f.e);
+    window.setTimeout(() => setLanded((x) => (x === f.e ? null : x)), 700);
+  };
+
+  const pressChip = (e: string) => {
+    const existing = chips.find((x) => x.e === e);
+    select(!(existing?.mine ?? false));
+    setChips((l) =>
+      l
+        .map((c) =>
+          c.e !== e
+            ? c
+            : c.mine
+              ? { ...c, n: c.n - 1, mine: false }
+              : { ...c, n: c.n + 1, mine: true },
+        )
+        .filter((c) => c.n > 0),
+    );
+    if (existing && !existing.mine) {
+      setLanded(e);
+      window.setTimeout(() => setLanded((x) => (x === e ? null : x)), 700);
+    }
+  };
+
+  const onAddDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const touch = e.pointerType === "touch" || e.pointerType === "pen";
+    holdRef.current.touch = touch;
+    if (!touch) return;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* scripted pointer */
+    }
+    clearTimeout(holdRef.current.t);
+    holdRef.current.sliding = false;
+    holdRef.current.t = window.setTimeout(() => {
+      holdRef.current.sliding = true;
+      show();
+    }, 260);
+  };
+
+  const onAddMove = (e: React.PointerEvent) => {
+    if (!holdRef.current.sliding) return;
+    setHx(along(e.clientX));
+  };
+
+  const onAddUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!holdRef.current.touch) return;
+    clearTimeout(holdRef.current.t);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      /* never captured */
+    }
+    if (holdRef.current.sliding) {
+      holdRef.current.sliding = false;
+      const x = along(e.clientX);
+      const i = x === null ? -1 : Math.floor((x - 6) / EMO);
+      const el =
+        i >= 0
+          ? pillRef.current?.querySelectorAll<HTMLElement>(`.${styles.rxnEmo}`)[i]
+          : undefined;
+      if (el && emo[i]) pick(emo[i].e, el);
+      else hide();
+      return;
+    }
+    if (open) hide();
+    else show();
+  };
+
+  const on =
+    hx === null
+      ? -1
+      : Math.max(0, Math.min(emo.length - 1, Math.floor((hx - 6) / EMO)));
+  const swell = (i: number) =>
+    i === on && !reduced ? 1 + (magnify / 100) * 0.34 : 1;
+
+  const pickerWidth = EMO * emo.length + 12;
 
   return (
     <div
-      ref={bubbleRef}
-      onPointerDown={startHold}
-      onPointerUp={cancelHold}
-      onPointerLeave={cancelHold}
-      onPointerCancel={cancelHold}
-      onContextMenu={(e) => {
-        if (!holdToReact) return;
-        e.preventDefault();
-        playSound("tick", { volume: 0.4 });
-        setPickerOpen(true);
-      }}
-      style={{
-        borderRadius: `${roundness}px`,
-        ...(color ? { backgroundColor: color, color: "#ffffff" } : {}),
-      }}
+      ref={rootRef}
       className={cn(
-        "relative w-fit max-w-[84%] px-4 py-3 text-[13px] leading-snug select-none break-words",
-        reactions.length > 0 && "mb-2.5",
-        !reduced &&
-          "transition-transform duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)] hover:scale-[1.01] active:scale-[0.985]",
-        !color && (isOutgoing ? "bg-fg text-canvas" : "border border-border/60 bg-surface text-fg"),
-        className,
+        "relative flex max-w-full flex-col gap-1.5 select-none",
+        isOutgoing ? "items-end" : "items-start",
       )}
     >
-      {/* Animated Hold-to-React Picker */}
-      <Transition
-        show={pickerOpen}
-        type={["fade", "scale", "slideUp"]}
-        duration={180}
-        scale={0.9}
-        distance={8}
-        origin={isOutgoing ? "bottom right" : "bottom left"}
+      {/* Morphing message bubble */}
+      <div
+        ref={morphRef}
+        style={{
+          width: open
+            ? `${pickerWidth}px`
+            : closing && restSize
+              ? `${restSize.w}px`
+              : undefined,
+          height: open
+            ? "48px"
+            : closing && restSize
+              ? `${restSize.h}px`
+              : undefined,
+          borderRadius: open ? "24px" : `${roundness}px`,
+          transition:
+            "width 260ms cubic-bezier(0.22, 1.24, 0.36, 1), height 260ms cubic-bezier(0.22, 1.24, 0.36, 1), border-radius 240ms ease, background-color 200ms ease",
+          ...(color ? { backgroundColor: color, color: "#ffffff" } : {}),
+        }}
         className={cn(
-          "absolute bottom-[calc(100%+8px)] z-30",
-          isOutgoing ? "right-0" : "left-0",
+          styles.rxnMorph,
+          "w-fit max-w-full text-[13px] leading-snug break-words",
+          !color &&
+            (isOutgoing
+              ? "!border-transparent !bg-primary !text-fg-inverse"
+              : "!border-border/60 !bg-surface !text-fg"),
+          className,
         )}
       >
         <div
-          onPointerDown={(e) => e.stopPropagation()}
-          className="flex items-center gap-1 rounded-full border border-border bg-canvas p-1.5 text-fg shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
-        >
-          {QUICK_REACTIONS.map((em) => {
-            const active = reactions.includes(em);
-            return (
-              <button
-                key={em}
-                type="button"
-                onClick={() => toggleReaction(em)}
-                className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-full text-base transition-transform duration-200 ease-[cubic-bezier(0.22,1.35,0.36,1)] hover:scale-125 active:scale-90 cursor-pointer",
-                  active && "scale-115 bg-subtle/90",
-                )}
-              >
-                {em}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            aria-label="More reactions"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-subtle/70 text-fg-muted transition-transform duration-200 hover:scale-110 hover:text-fg active:scale-90 cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-          </button>
-        </div>
-      </Transition>
-
-      {children}
-
-      {/* Corner Reaction Group (Left for Outgoing, Right for Incoming) */}
-      {reactions.length > 0 && (
-        <span
-          onPointerDown={(e) => e.stopPropagation()}
           className={cn(
-            "absolute -bottom-4 z-10",
-            isOutgoing ? "left-2" : "right-2",
+            "px-4 py-3 transition-all duration-150",
+            (open || closing) &&
+              "pointer-events-none absolute inset-0 opacity-0 blur-[4px] scale-95",
+          )}
+          aria-hidden={open || closing || undefined}
+        >
+          {children}
+        </div>
+
+        {open && (
+          <div
+            ref={pillRef}
+            className={styles.rxnPill}
+            role="menu"
+            onPointerLeave={() => setHx(null)}
+            onPointerMove={(e) => {
+              const b = e.currentTarget.getBoundingClientRect();
+              const k = b.width / e.currentTarget.offsetWidth || 1;
+              setHx((e.clientX - b.left) / k);
+            }}
+          >
+            {emo.map((m, i) => (
+              <button
+                key={m.e}
+                type="button"
+                role="menuitem"
+                className={styles.rxnEmo}
+                aria-label={m.label}
+                style={
+                  {
+                    "--s": swell(i),
+                    "--delay": `${20 + i * 18}ms`,
+                  } as React.CSSProperties
+                }
+                onClick={(e) => pick(m.e, e.currentTarget)}
+              >
+                <span>
+                  <Emo e={m.e} play={i === on} />
+                </span>
+              </button>
+            ))}
+            {on >= 0 && (
+              <span
+                key="tip"
+                className={styles.rxnTip}
+                style={{ left: 6 + on * EMO + EMO / 2 }}
+              >
+                {emo[on].label}
+              </span>
+            )}
+          </div>
+        )}
+
+        {tail && isOutgoing && !open && (
+          <span
+            aria-hidden="true"
+            style={color ? { backgroundColor: color } : undefined}
+            className={cn(
+              "pointer-events-none absolute -bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full",
+              !color && "bg-primary",
+            )}
+          />
+        )}
+      </div>
+
+      {/* Reaction chips + Add reaction button */}
+      {reactable && (
+        <div
+          className={cn(
+            styles.rxnRow,
+            isOutgoing ? "justify-end" : "justify-start",
           )}
         >
-          <ChatReactionGroup reactions={reactions} onToggle={toggleReaction} />
-        </span>
+          {chips.map((c) => (
+            <button
+              key={c.e}
+              type="button"
+              className={styles.rxnChip}
+              data-emoji={c.e}
+              data-mine={c.mine || undefined}
+              aria-pressed={c.mine}
+              aria-label={`${c.e} ${c.n}`}
+              onClick={() => pressChip(c.e)}
+            >
+              <span
+                className={styles.rxnChipE}
+                data-landing={c.landing || undefined}
+              >
+                <Emo e={c.e} play={landed === c.e} />
+              </span>
+              <Count n={c.landing ? c.n - 1 : c.n} />
+            </button>
+          ))}
+          <span className={styles.rxnAddWrap}>
+            <button
+              type="button"
+              className={styles.rxnAdd}
+              aria-label="Add a reaction"
+              aria-expanded={open}
+              onPointerDown={onAddDown}
+              onPointerMove={onAddMove}
+              onPointerUp={onAddUp}
+              onPointerCancel={onAddUp}
+              onContextMenu={(e) => e.preventDefault()}
+              onClick={() => {
+                if (holdRef.current.touch) {
+                  holdRef.current.touch = false;
+                  return;
+                }
+                if (open) hide();
+                else show();
+              }}
+            >
+              <SmilePlus size={16} strokeWidth={2} />
+            </button>
+          </span>
+        </div>
       )}
 
-      {tail && isOutgoing && (
+      {/* Flying arc reaction */}
+      {flight && (
         <span
+          className={styles.rxnFly}
           aria-hidden="true"
-          style={color ? { backgroundColor: color } : undefined}
-          className={cn(
-            "pointer-events-none absolute -bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full",
-            !color && "bg-fg",
-          )}
-        />
+          style={
+            {
+              "--fx": `${flight.fx}px`,
+              "--fy": `${flight.fy}px`,
+              "--mx": `${(flight.fx + flight.tx) / 2}px`,
+              "--my": `${Math.min(flight.fy, flight.ty) - 46}px`,
+              "--tx": `${flight.tx}px`,
+              "--ty": `${flight.ty}px`,
+            } as React.CSSProperties
+          }
+          onAnimationEnd={land}
+        >
+          {flight.e}
+        </span>
       )}
     </div>
   );
@@ -293,51 +647,8 @@ export function ChatMessageTimestamp({
   );
 }
 
-export function ChatReactionGroup({
-  reactions,
-  onToggle,
-  className,
-}: {
-  reactions: string[];
-  onToggle?: (emoji: string) => void;
-  className?: string;
-}) {
-  const reduced = useReducedMotion();
-  const isSingle = reactions.length === 1;
-
-  return (
-    <div
-      className={cn(
-        "inline-flex h-7 items-center justify-center border border-border bg-canvas shadow-[0_2px_8px_rgba(0,0,0,0.12)]",
-        !reduced && "transition-all duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)]",
-        isSingle ? "w-7 rounded-full px-0" : "gap-1 rounded-full px-2",
-        className,
-      )}
-    >
-      {reactions.map((em) => (
-        <button
-          key={em}
-          type="button"
-          onClick={() => onToggle?.(em)}
-          className={cn(
-            "flex items-center justify-center text-xs leading-none cursor-pointer",
-            !reduced &&
-              "transition-transform duration-200 ease-[cubic-bezier(0.22,1.35,0.36,1)] hover:scale-125 active:scale-90",
-          )}
-        >
-          {em}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export { VoicePill, type VoicePillProps } from "@/components/kit/voice-pill/VoicePill";
-
-// Clean aliases
-export const Message = ChatMessage;
-export const MessageAvatar = ChatMessageAvatar;
-export const MessageContent = ChatBubble;
-export const MessageTimestamp = ChatMessageTimestamp;
-export const ChatVoiceBubble = VoicePill;
-export const VoiceMessage = VoicePill;
+export {
+  VoicePill as ChatVoiceBubble,
+  VoicePill as VoiceMessage,
+} from "@/components/kit/voice-pill/VoicePill";

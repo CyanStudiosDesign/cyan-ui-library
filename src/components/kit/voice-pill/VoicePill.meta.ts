@@ -1,7 +1,7 @@
 import type { ComponentMeta } from "@/registry/types";
 
-const importCode = `import { VoicePill } from "@/components/kit/voice-pill";`;
-const exampleCode = `<VoicePill duration="2:19" from="user" />`;
+const importCode = `import { VoiceNote } from "@/components/kit/voice-pill";`;
+const exampleCode = `<VoiceNote bars={28} gain={60} bounce={40} corner={28} />`;
 
 export const voicePillMeta: ComponentMeta = {
   slug: "voice-pill",
@@ -9,69 +9,93 @@ export const voicePillMeta: ComponentMeta = {
   category: "blocks",
   isNew: true,
   description:
-    "Playable monochrome voice message pill with animated waveform bars that can be used standalone or embedded cleanly inside a ChatBubble.",
+    "Hold-to-record voice note pill with live speech-shaped waveform bars, slide-left-to-cancel gesture, and playable/scrubbable clip.",
   installation: { command: "cyan ui voice-pill" },
   dependencies: { packages: ["lucide-react", "clsx", "tailwind-merge"] },
   usage: { importCode, exampleCode },
   playground: {
     controls: [
       {
+        type: "range",
+        name: "bars",
+        label: "Bars",
+        defaultValue: 28,
+        min: 12,
+        max: 48,
+        step: 2,
+      },
+      {
+        type: "range",
+        name: "gain",
+        label: "Gain",
+        defaultValue: 60,
+        min: 0,
+        max: 100,
+        step: 5,
+      },
+      {
+        type: "range",
+        name: "bounce",
+        label: "Bounce",
+        defaultValue: 40,
+        min: 0,
+        max: 100,
+        step: 5,
+      },
+      {
+        type: "range",
+        name: "corner",
+        label: "Corner Radius",
+        defaultValue: 28,
+        min: 0,
+        max: 28,
+        step: 2,
+      },
+      {
         type: "select",
-        name: "from",
-        label: "From",
-        defaultValue: "user",
+        name: "sound",
+        label: "Sound",
+        defaultValue: "hush",
         options: [
-          ["user", "Outgoing (User)"],
-          ["peer", "Incoming (Peer)"],
+          ["hush", "Hush"],
+          ["wave", "Wave"],
+          ["flux", "Flux"],
+          ["none", "None"],
         ],
       },
-      { type: "text", name: "duration", label: "Duration", defaultValue: "2:19" },
-      { type: "color", name: "color", label: "Color", defaultValue: "" },
     ],
     code: (values, imports) => {
-      const props = [
-        values.duration && values.duration !== "2:19" ? `duration="${values.duration}"` : 'duration="2:19"',
-        values.from && values.from !== "user" ? `from="${values.from}"` : "",
-        values.color ? `color="${values.color}"` : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
-      return `${imports}\n\n<VoicePill ${props} />`;
+      const bars = Number(values.bars ?? 28);
+      const gain = Number(values.gain ?? 60);
+      const bounce = Number(values.bounce ?? 40);
+      const corner = Number(values.corner ?? 28);
+      const sound = values.sound ?? "hush";
+      return `${imports}
+
+<VoiceNote
+  bars={${bars}}
+  gain={${gain}}
+  bounce={${bounce}}
+  corner={${corner}}
+  sound="${sound}"
+/>`;
     },
   },
   examples: [
     {
       id: "default",
-      title: "Standalone Voice Pills",
-      description: "Outgoing and incoming monochrome waveform pills.",
+      title: "Hold to Record",
+      description: "Hold the pill to record, slide left to cancel, or release to play and scrub.",
       demo: "DefaultPreview",
       code: exampleCode,
     },
   ],
   props: [
-    {
-      name: "duration",
-      type: "string",
-      defaultValue: '"2:19"',
-      description: "Formatted duration label shown at the trailing edge.",
-    },
-    {
-      name: "from",
-      type: '"user" | "peer" | "assistant"',
-      defaultValue: '"user"',
-      description: "Controls contrast tokens between outgoing and incoming styles.",
-    },
-    {
-      name: "color",
-      type: "string",
-      defaultValue: "Theme token",
-      description: "Optional custom hex background color.",
-    },
-    {
-      name: "embedded",
-      type: "boolean",
-      defaultValue: "false",
-      description: "Removes outer pill background and padding when nested inside a ChatBubble.",
-    },
+    { name: "bars", type: "number", defaultValue: "28", description: "Number of waveform bars (12–48)." },
+    { name: "gain", type: "number", defaultValue: "60", description: "Bar height gain sensitivity (0–100)." },
+    { name: "bounce", type: "number", defaultValue: "40", description: "Pill open/close spring overshoot (0–100)." },
+    { name: "corner", type: "number", defaultValue: "28", description: "Pill corner radius in pixels (0–28)." },
+    { name: "sound", type: '"hush" | "wave" | "flux" | "none"', defaultValue: '"hush"', description: "Sound profile for record, play, and discard actions." },
+    { name: "volume", type: "number", defaultValue: "0.2", description: "Component volume multiplier (0–1)." },
   ],
 };

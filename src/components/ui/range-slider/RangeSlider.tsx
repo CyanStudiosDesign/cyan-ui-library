@@ -8,6 +8,7 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
+import { useComponentSound, type SoundProfile } from "@/lib/sound-engine";
 
 // --- 1. CONTEXT TYPE SETUP ---
 interface RangeSliderContextType {
@@ -46,6 +47,8 @@ export interface RangeSliderProps {
   defaultValue?: number[];
   colorScheme?: string;
   disabled?: boolean;
+  sound?: SoundProfile;
+  volume?: number;
   onChange?: (values: number[]) => void;
   children: React.ReactNode;
 }
@@ -57,12 +60,16 @@ export function RangeSlider({
   defaultValue = [20, 80],
   colorScheme = "var(--color-primary)",
   disabled = false,
+  sound = "hush",
+  volume = 0.2,
   onChange,
   children,
 }: RangeSliderProps) {
   const [values, setValues] = useState<number[]>(defaultValue);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const activeThumbIndex = useRef<number | null>(null);
+  const { slide } = useComponentSound({ sound, volume });
+  const isFirstRender = useRef(true);
 
   const getPercentage = useCallback(
     (val: number) => ((val - min) / (max - min)) * 100,
@@ -113,8 +120,16 @@ export function RangeSlider({
   );
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+    } else {
+      const span = Math.max(1, max - min);
+      const activeIdx = activeThumbIndex.current ?? 0;
+      const val = values[activeIdx] ?? values[0] ?? min;
+      slide((val - min) / span);
+    }
     onChange?.(values);
-  }, [values, onChange]);
+  }, [values, onChange, min, max, slide]);
 
   const handleEnd = useCallback(() => {
     activeThumbIndex.current = null;

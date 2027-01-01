@@ -106,6 +106,24 @@ export const tableMeta: ComponentMeta = {
       "type": "string",
       "defaultValue": "undefined",
       "description": "Custom classes forwarded to every primitive so layout can be tailored per table."
+    },
+    {
+      "name": "resizableColumns",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "DataTable prop enabling drag-to-resize column handles on header cells (double-click to reset)."
+    },
+    {
+      "name": "reorderableColumns",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "DataTable prop enabling drag-and-drop column reordering."
+    },
+    {
+      "name": "reorderableRows",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "DataTable prop adding a row drag handle with pointer and ArrowUp/ArrowDown reordering."
     }
   ]
 };

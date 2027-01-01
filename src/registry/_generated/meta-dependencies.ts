@@ -21,6 +21,95 @@ export const metaComponentDependencies = {
       "tailwindcss"
     ]
   },
+  "count-down": {
+    "sourceFiles": [
+      "src/components/animations/count-down/CountDown.tsx",
+      "src/components/animations/count-down/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "logo-loop": {
+    "sourceFiles": [
+      "src/components/animations/logo-loop/LogoLoop.tsx",
+      "src/components/animations/logo-loop/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [],
+    "packages": [],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "metallic-paint": {
+    "sourceFiles": [
+      "src/components/animations/metallic-paint/MetallicPaint.tsx",
+      "src/components/animations/metallic-paint/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "spiral-carousel": {
+    "sourceFiles": [
+      "src/components/animations/spiral-carousel/SpiralCarousel.module.css",
+      "src/components/animations/spiral-carousel/SpiralCarousel.tsx",
+      "src/components/animations/spiral-carousel/index.ts"
+    ],
+    "components": [
+      "glass-button"
+    ],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "ogl",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "sticker-peel": {
+    "sourceFiles": [
+      "src/components/animations/sticker-peel/StickerPeel.tsx",
+      "src/components/animations/sticker-peel/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [],
+    "packages": [],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
   "code-block": {
     "sourceFiles": [
       "src/components/blocks/code-block/CodeBlock.tsx",
@@ -60,6 +149,20 @@ export const metaComponentDependencies = {
       "clsx",
       "tailwind-merge"
     ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "drift-wall": {
+    "sourceFiles": [
+      "src/components/blocks/drift-wall/DriftWall.tsx",
+      "src/components/blocks/drift-wall/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [],
+    "packages": [],
     "peerDependencies": [
       "react",
       "tailwindcss"
@@ -403,6 +506,7 @@ export const metaComponentDependencies = {
   },
   "like-button": {
     "sourceFiles": [
+      "src/components/effect/like-button/LikeButton.module.css",
       "src/components/effect/like-button/LikeButton.tsx",
       "src/components/effect/like-button/index.ts"
     ],
@@ -410,10 +514,10 @@ export const metaComponentDependencies = {
     "providers": [],
     "utilities": [
       "cn",
-      "soundEngine",
-      "wavyMotion"
+      "soundEngine"
     ],
     "packages": [
+      "lucide-react",
       "clsx",
       "tailwind-merge"
     ],
@@ -443,11 +547,16 @@ export const metaComponentDependencies = {
   "chat-message": {
     "sourceFiles": [
       "src/components/kit/chat-message/ChatMessage.tsx",
+      "src/components/kit/chat-message/Reactions.module.css",
+      "src/components/kit/chat-message/Reactions.tsx",
       "src/components/kit/chat-message/index.ts"
     ],
     "components": [],
     "providers": [],
-    "utilities": [],
+    "utilities": [
+      "cn",
+      "soundEngine"
+    ],
     "packages": [
       "lucide-react",
       "clsx",
@@ -460,6 +569,7 @@ export const metaComponentDependencies = {
   },
   "voice-pill": {
     "sourceFiles": [
+      "src/components/kit/voice-pill/VoicePill.module.css",
       "src/components/kit/voice-pill/VoicePill.tsx",
       "src/components/kit/voice-pill/index.ts"
     ],
@@ -467,8 +577,7 @@ export const metaComponentDependencies = {
     "providers": [],
     "utilities": [
       "cn",
-      "soundEngine",
-      "wavyMotion"
+      "soundEngine"
     ],
     "packages": [
       "lucide-react",
@@ -838,6 +947,22 @@ export const metaComponentDependencies = {
       "tailwindcss"
     ]
   },
+  "card-swap": {
+    "sourceFiles": [
+      "src/components/ui/card-swap/CardSwap.tsx",
+      "src/components/ui/card-swap/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [],
+    "packages": [
+      "lucide-react"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
   "card": {
     "sourceFiles": [
       "src/components/ui/card/Card.tsx",
@@ -903,6 +1028,20 @@ export const metaComponentDependencies = {
       "tailwindcss"
     ]
   },
+  "circular-carousel": {
+    "sourceFiles": [
+      "src/components/ui/circular-carousel/CircularCarousel.tsx",
+      "src/components/ui/circular-carousel/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [],
+    "packages": [],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
   "collapsible": {
     "sourceFiles": [
       "src/components/ui/collapsible/Collapsible.tsx",
@@ -917,6 +1056,46 @@ export const metaComponentDependencies = {
     "packages": [
       "clsx",
       "lucide-react",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "color-picker": {
+    "sourceFiles": [
+      "src/components/ui/color-picker/ColorPicker.tsx",
+      "src/components/ui/color-picker/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "comet-dial": {
+    "sourceFiles": [
+      "src/components/ui/comet-dial/CometDial.tsx",
+      "src/components/ui/comet-dial/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn",
+      "wavyMotion"
+    ],
+    "packages": [
+      "clsx",
       "tailwind-merge"
     ],
     "peerDependencies": [
@@ -1363,7 +1542,9 @@ export const metaComponentDependencies = {
     ],
     "components": [],
     "providers": [],
-    "utilities": [],
+    "utilities": [
+      "soundEngine"
+    ],
     "packages": [],
     "peerDependencies": [
       "react",
@@ -1439,6 +1620,25 @@ export const metaComponentDependencies = {
     "packages": [
       "clsx",
       "lucide-react",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "search": {
+    "sourceFiles": [
+      "src/components/ui/search/Search.tsx",
+      "src/components/ui/search/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "clsx",
       "tailwind-merge"
     ],
     "peerDependencies": [
@@ -1556,7 +1756,9 @@ export const metaComponentDependencies = {
     ],
     "components": [],
     "providers": [],
-    "utilities": [],
+    "utilities": [
+      "soundEngine"
+    ],
     "packages": [],
     "peerDependencies": [
       "react"
@@ -1571,6 +1773,25 @@ export const metaComponentDependencies = {
     "providers": [],
     "utilities": [],
     "packages": [],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "spotlight-card": {
+    "sourceFiles": [
+      "src/components/ui/spotlight-card/SpotlightCard.tsx",
+      "src/components/ui/spotlight-card/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "peerDependencies": [
       "react",
       "tailwindcss"
@@ -1607,7 +1828,8 @@ export const metaComponentDependencies = {
     ],
     "providers": [],
     "utilities": [
-      "cn"
+      "cn",
+      "soundEngine"
     ],
     "packages": [
       "clsx",

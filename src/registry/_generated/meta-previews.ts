@@ -7,6 +7,26 @@ const CounterDefaultPreviewPreview = lazy(() =>
   import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
+const CountDownDefaultPreviewPreview = lazy(() =>
+  import("@/components/animations/count-down/CountDown.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const LogoLoopDefaultPreviewPreview = lazy(() =>
+  import("@/components/animations/logo-loop/LogoLoop.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const MetallicPaintDefaultPreviewPreview = lazy(() =>
+  import("@/components/animations/metallic-paint/MetallicPaint.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const SpiralCarouselDefaultPreviewPreview = lazy(() =>
+  import("@/components/animations/spiral-carousel/SpiralCarousel.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const StickerPeelDefaultPreviewPreview = lazy(() =>
+  import("@/components/animations/sticker-peel/StickerPeel.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const CodeBlockDefaultPreviewPreview = lazy(() =>
   import("@/components/blocks/code-block/CodeBlock.demo").then((m) => ({ default: m.DefaultPreview })),
 );
@@ -29,6 +49,10 @@ const CommandTabsCommandTabsDefaultPreviewPreview = lazy(() =>
 
 const CommandTabsCommandTabsHoverPreviewPreview = lazy(() =>
   import("@/components/blocks/command-tabs/CommandTabs.demo").then((m) => ({ default: m.CommandTabsHoverPreview })),
+);
+
+const DriftWallDefaultPreviewPreview = lazy(() =>
+  import("@/components/blocks/drift-wall/DriftWall.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const FooterFooterDefaultPreviewPreview = lazy(() =>
@@ -129,14 +153,6 @@ const ChatComposerDefaultPreviewPreview = lazy(() =>
 
 const ChatMessageDefaultPreviewPreview = lazy(() =>
   import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.DefaultPreview })),
-);
-
-const ChatMessageCustomStylePreviewPreview = lazy(() =>
-  import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.CustomStylePreview })),
-);
-
-const ChatMessageVoiceInBubblePreviewPreview = lazy(() =>
-  import("@/components/kit/chat-message/ChatMessage.demo").then((m) => ({ default: m.VoiceInBubblePreview })),
 );
 
 const VoicePillDefaultPreviewPreview = lazy(() =>
@@ -279,6 +295,10 @@ const CalendarCalendarMultipleMonthsPreviewPreview = lazy(() =>
   import("@/components/ui/calendar/Calendar.demo").then((m) => ({ default: m.CalendarMultipleMonthsPreview })),
 );
 
+const CardSwapDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/card-swap/CardSwap.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const CardCardDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardDefaultPreview })),
 );
@@ -319,12 +339,24 @@ const CheckboxCheckboxCardDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/checkbox/Checkbox.demo").then((m) => ({ default: m.CheckboxCardDefaultPreview })),
 );
 
+const CircularCarouselDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/circular-carousel/CircularCarousel.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const CollapsibleCollapsibleDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/collapsible/Collapsible.demo").then((m) => ({ default: m.CollapsibleDefaultPreview })),
 );
 
 const CollapsibleCollapsibleStandardPreviewPreview = lazy(() =>
   import("@/components/ui/collapsible/Collapsible.demo").then((m) => ({ default: m.CollapsibleStandardPreview })),
+);
+
+const ColorPickerDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/color-picker/ColorPicker.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const CometDialDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/comet-dial/CometDial.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const CommandMenuCommandDefaultPreviewPreview = lazy(() =>
@@ -519,6 +551,10 @@ const SearchCommandSearchCommandDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/search-command/SearchCommand.demo").then((m) => ({ default: m.SearchCommandDefaultPreview })),
 );
 
+const SearchDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/search/Search.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
 const SelectSelectDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/select/Select.demo").then((m) => ({ default: m.SelectDefaultPreview })),
 );
@@ -565,6 +601,10 @@ const SpinnerSpinnerVariantsPreviewPreview = lazy(() =>
 
 const SpinnerSpinnerScalesPreviewPreview = lazy(() =>
   import("@/components/ui/spinner/Spinner.demo").then((m) => ({ default: m.SpinnerScalesPreview })),
+);
+
+const SpotlightCardDefaultPreviewPreview = lazy(() =>
+  import("@/components/ui/spotlight-card/SpotlightCard.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
 const SwitchSwitchDefaultPreviewPreview = lazy(() =>
@@ -649,12 +689,18 @@ const WavyNavbarWavyNavbarPreviewPreview = lazy(() =>
 
 export const metaPreviewMap: Record<string, PreviewComponent> = {
   "counter--DefaultPreview": CounterDefaultPreviewPreview,
+  "count-down--DefaultPreview": CountDownDefaultPreviewPreview,
+  "logo-loop--DefaultPreview": LogoLoopDefaultPreviewPreview,
+  "metallic-paint--DefaultPreview": MetallicPaintDefaultPreviewPreview,
+  "spiral-carousel--DefaultPreview": SpiralCarouselDefaultPreviewPreview,
+  "sticker-peel--DefaultPreview": StickerPeelDefaultPreviewPreview,
   "code-block--DefaultPreview": CodeBlockDefaultPreviewPreview,
   "code-block--SwitcherPreview": CodeBlockSwitcherPreviewPreview,
   "code-block--LinesPreview": CodeBlockLinesPreviewPreview,
   "code-block--DiffPreview": CodeBlockDiffPreviewPreview,
   "command-tabs--CommandTabsDefaultPreview": CommandTabsCommandTabsDefaultPreviewPreview,
   "command-tabs--CommandTabsHoverPreview": CommandTabsCommandTabsHoverPreviewPreview,
+  "drift-wall--DefaultPreview": DriftWallDefaultPreviewPreview,
   "footer--FooterDefaultPreview": FooterFooterDefaultPreviewPreview,
   "footer--FooterCustomPreview": FooterFooterCustomPreviewPreview,
   "glass-button--GlassButtonPreview": GlassButtonGlassButtonPreviewPreview,
@@ -680,8 +726,6 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "like-button--DefaultPreview": LikeButtonDefaultPreviewPreview,
   "chat-composer--DefaultPreview": ChatComposerDefaultPreviewPreview,
   "chat-message--DefaultPreview": ChatMessageDefaultPreviewPreview,
-  "chat-message--CustomStylePreview": ChatMessageCustomStylePreviewPreview,
-  "chat-message--VoiceInBubblePreview": ChatMessageVoiceInBubblePreviewPreview,
   "voice-pill--DefaultPreview": VoicePillDefaultPreviewPreview,
   "circular-text--DefaultPreview": CircularTextDefaultPreviewPreview,
   "count-up--DefaultPreview": CountUpDefaultPreviewPreview,
@@ -717,6 +761,7 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "calendar--CalendarDefaultPreview": CalendarCalendarDefaultPreviewPreview,
   "calendar--CalendarCustomConfigPreview": CalendarCalendarCustomConfigPreviewPreview,
   "calendar--CalendarMultipleMonthsPreview": CalendarCalendarMultipleMonthsPreviewPreview,
+  "card-swap--DefaultPreview": CardSwapDefaultPreviewPreview,
   "card--CardDefaultPreview": CardCardDefaultPreviewPreview,
   "card--CardFluidPreview": CardCardFluidPreviewPreview,
   "card--CardInteractivePreview": CardCardInteractivePreviewPreview,
@@ -727,8 +772,11 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "checkbox--CheckboxWithDescriptionPreview": CheckboxCheckboxWithDescriptionPreviewPreview,
   "checkbox--CheckboxDisabledPreview": CheckboxCheckboxDisabledPreviewPreview,
   "checkbox--CheckboxCardDefaultPreview": CheckboxCheckboxCardDefaultPreviewPreview,
+  "circular-carousel--DefaultPreview": CircularCarouselDefaultPreviewPreview,
   "collapsible--CollapsibleDefaultPreview": CollapsibleCollapsibleDefaultPreviewPreview,
   "collapsible--CollapsibleStandardPreview": CollapsibleCollapsibleStandardPreviewPreview,
+  "color-picker--DefaultPreview": ColorPickerDefaultPreviewPreview,
+  "comet-dial--DefaultPreview": CometDialDefaultPreviewPreview,
   "command-menu--CommandDefaultPreview": CommandMenuCommandDefaultPreviewPreview,
   "command-menu--CommandActionsHubPreview": CommandMenuCommandActionsHubPreviewPreview,
   "command-menu--CommandControlledPreview": CommandMenuCommandControlledPreviewPreview,
@@ -777,6 +825,7 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "scroll-area--ScrollAreaReleasesPreview": ScrollAreaScrollAreaReleasesPreviewPreview,
   "scroll-area--ScrollAreaDependenciesPreview": ScrollAreaScrollAreaDependenciesPreviewPreview,
   "search-command--SearchCommandDefaultPreview": SearchCommandSearchCommandDefaultPreviewPreview,
+  "search--DefaultPreview": SearchDefaultPreviewPreview,
   "select--SelectDefaultPreview": SelectSelectDefaultPreviewPreview,
   "select--SelectCountriesPreview": SelectSelectCountriesPreviewPreview,
   "select--SelectFrameworksPreview": SelectSelectFrameworksPreviewPreview,
@@ -789,6 +838,7 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "slider--SliderPreview": SliderSliderPreviewPreview,
   "spinner--SpinnerVariantsPreview": SpinnerSpinnerVariantsPreviewPreview,
   "spinner--SpinnerScalesPreview": SpinnerSpinnerScalesPreviewPreview,
+  "spotlight-card--DefaultPreview": SpotlightCardDefaultPreviewPreview,
   "switch--SwitchDefaultPreview": SwitchSwitchDefaultPreviewPreview,
   "table--TableDefaultPreview": TableTableDefaultPreviewPreview,
   "table--TableInteractivePreview": TableTableInteractivePreviewPreview,

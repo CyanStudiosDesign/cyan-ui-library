@@ -1,2 +1,8 @@
-export { LikeButton } from "./LikeButton";
-export type { LikeButtonProps } from "./LikeButton";
+export {
+  EFFECTS,
+  Like,
+  LikeButton,
+  type LikeButtonProps,
+  type LikeEffect,
+  type LikeProps,
+} from "./LikeButton";

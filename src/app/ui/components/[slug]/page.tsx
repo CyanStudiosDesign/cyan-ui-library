@@ -249,15 +249,15 @@ export default function UiComponentStudioPage() {
     <div
       data-theme={theme}
       className={cn(
-        "relative -mt-20 min-h-screen px-4 pb-24 pt-24 transition-colors duration-300 sm:px-8",
+        "relative -mt-20 min-h-screen overflow-x-clip px-4 pb-24 pt-24 transition-colors duration-300 sm:px-8",
         theme === "light" ? "bg-canvas text-fg" : "bg-black text-white",
       )}
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
         {/* Main Studio Card */}
-        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-border bg-surface lg:grid-cols-[1fr_340px]">
+        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] border border-border bg-surface lg:grid-cols-[minmax(0,1fr)_340px]">
           {/* Left Stage */}
-          <div className="relative flex min-h-[520px] flex-col justify-between p-5">
+          <div className="relative flex min-h-[520px] min-w-0 flex-col justify-between overflow-hidden p-5">
             {/* Top Bar */}
             <div className="flex items-center justify-between">
               <FluidButton
@@ -334,7 +334,7 @@ export default function UiComponentStudioPage() {
             {/* Center Stage */}
             <div
               style={{ viewTransitionName: "component-preview" }}
-              className="my-auto flex items-center justify-center py-8"
+              className="my-auto flex w-full min-w-0 items-center justify-center overflow-hidden py-8"
             >
               <Transition
                 key={`${tab}-${variantIndex}-${replayKey}`}
@@ -342,7 +342,7 @@ export default function UiComponentStudioPage() {
                 type={["fade", "scale"]}
                 duration={180}
                 scale={0.97}
-                className="flex w-full items-center justify-center"
+                className="flex w-full min-w-0 items-center justify-center"
               >
                 {tab === "preview" ? (
                   <Suspense

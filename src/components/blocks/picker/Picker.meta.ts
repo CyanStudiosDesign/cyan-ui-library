@@ -28,6 +28,17 @@ export default function PickerDemo() {
   playground: {
     controls: [
       {
+        type: "select",
+        name: "align",
+        label: "Popup Align",
+        defaultValue: "center",
+        options: [
+          ["start", "Left (Start)"],
+          ["center", "Center"],
+          ["end", "Right (End)"],
+        ],
+      },
+      {
         type: "range",
         name: "overlap",
         label: "Overlap (px)",
@@ -69,6 +80,7 @@ export default function PickerDemo() {
     ],
     code: (values, importCode) => {
       const props = [
+        values.align && values.align !== "start" ? `align="${values.align}"` : "",
         values.overlap !== "10" ? `overlap={${values.overlap}}` : "",
         values.volume !== "0.6" ? `volume={${values.volume}}` : "",
         values.maxAvatars !== "4" ? `maxAvatars={${values.maxAvatars}}` : "",

@@ -3,11 +3,13 @@
 import { Picker } from "./Picker";
 
 export function Playground({ values }: { values: Record<string, string> }) {
+  const align = (values.align || "center") as "start" | "center" | "end";
+
   return (
     <div className="flex min-h-[340px] w-full items-start justify-center pt-10 pb-56">
       <Picker
         defaultOpen
-        align="center"
+        align={align}
         overlap={Number(values.overlap ?? 10)}
         volume={Number(values.volume ?? 0.6)}
         maxAvatars={Number(values.maxAvatars ?? 4)}
