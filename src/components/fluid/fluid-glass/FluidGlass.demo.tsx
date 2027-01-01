@@ -7,7 +7,7 @@ import {
   GLASS_PRESET_LIST,
   type GlassVariant,
 } from "@/lib/liquid-glass";
-import { LiquidGlass, type LiquidGlassPosition } from "./LiquidGlass";
+import { FluidGlass, type FluidGlassPosition } from "./FluidGlass";
 import { cn } from "@/lib/cn";
 
 export type SceneId = "prism" | "organic" | "crystal" | "frost";
@@ -102,7 +102,7 @@ function HeroStage({
   scene,
   variant,
   overrides,
-  handle = true,
+  handle = false,
   sizeFraction = 0.3,
   initialFraction = { x: 0.14, y: -0.07 },
   position,
@@ -120,14 +120,14 @@ function HeroStage({
     tint?: number;
     rim?: number;
     shadow?: number;
-    cornerRadius?: number;
+    roundness?: number;
     squircle?: boolean;
   };
   handle?: boolean;
   sizeFraction?: number;
-  initialFraction?: LiquidGlassPosition;
-  position?: LiquidGlassPosition;
-  onPositionChange?: (pos: LiquidGlassPosition) => void;
+  initialFraction?: FluidGlassPosition;
+  position?: FluidGlassPosition;
+  onPositionChange?: (pos: FluidGlassPosition) => void;
   compact?: boolean;
   className?: string;
 }) {
@@ -140,7 +140,7 @@ function HeroStage({
   return (
     <div
       className={cn(
-        "liquid-glass-stage relative flex w-full items-center justify-center overflow-hidden rounded-xl",
+        "fluid-glass-stage relative flex w-full items-center justify-center overflow-hidden rounded-xl",
         className,
       )}
       style={{ backgroundColor: scene.bgColor }}
@@ -226,9 +226,9 @@ function HeroStage({
       {/* Interactive Optical Material Lens */}
       <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center">
         <div className="pointer-events-auto">
-          <LiquidGlass
+          <FluidGlass
             variant={variant}
-            backdrop=".liquid-glass-stage"
+            backdrop=".fluid-glass-stage"
             handle={handle}
             sizeFraction={sizeFraction}
             initialFraction={initialFraction}
@@ -251,6 +251,7 @@ export function DefaultPreview() {
       <HeroStage
         scene={scene}
         variant={variant}
+        handle={false}
         className="h-[460px] md:h-[580px]"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
@@ -301,21 +302,23 @@ export function Playground({ values }: { values: Record<string, string> }) {
     return Number.isFinite(v) ? v : fallback;
   };
 
-  const overrides = custom
-    ? {
-        bevel: num("bevel", defaults.bevel),
-        displacement: num("displacement", defaults.displacement),
-        blur: num("blur", defaults.blur),
-        dispersion: num("dispersion", defaults.dispersion),
-        tint: num("tint", defaults.tint),
-        rim: num("rim", defaults.rim),
-        shadow: num("shadow", defaults.shadow),
-        cornerRadius: num("cornerRadius", defaults.cornerRadius),
-        squircle: values.squircle !== "false",
-      }
-    : undefined;
+  const overrides = {
+    roundness: num("roundness", defaults.cornerRadius),
+    ...(custom
+      ? {
+          bevel: num("bevel", defaults.bevel),
+          displacement: num("displacement", defaults.displacement),
+          blur: num("blur", defaults.blur),
+          dispersion: num("dispersion", defaults.dispersion),
+          tint: num("tint", defaults.tint),
+          rim: num("rim", defaults.rim),
+          shadow: num("shadow", defaults.shadow),
+          squircle: values.squircle !== "false",
+        }
+      : {}),
+  };
 
-  const [pos, setPos] = useState<LiquidGlassPosition | undefined>(undefined);
+  const [pos, setPos] = useState<FluidGlassPosition | undefined>(undefined);
 
   return (
     <div className="flex w-full max-w-[660px] flex-col gap-3">
@@ -323,7 +326,7 @@ export function Playground({ values }: { values: Record<string, string> }) {
         scene={scene}
         variant={variant}
         overrides={overrides}
-        handle={values.handle !== "false"}
+        handle={values.handle === "true"}
         sizeFraction={num("sizeFraction", 0.3)}
         position={pos}
         onPositionChange={setPos}
@@ -347,7 +350,7 @@ export function Playground({ values }: { values: Record<string, string> }) {
   );
 }
 
-export function LiquidGlassMatrix() {
+export function FluidGlassMatrix() {
   return (
     <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
       {GLASS_PRESET_LIST.map((preset) => {
@@ -360,6 +363,7 @@ export function LiquidGlassMatrix() {
             <HeroStage
               scene={scene}
               variant={preset.id}
+              handle={false}
               compact
               className="aspect-square"
             />

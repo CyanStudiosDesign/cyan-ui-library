@@ -5,7 +5,6 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -15,44 +14,25 @@ import {
   type ReactNode,
 } from "react";
 import {
-  GlassLayer,
-  resolveGlassPreset,
-  type GlassPresetConfig,
-  type GlassVariant,
+  FluidGlassEffect,
+  useFluidGlass,
+  type FluidGlassEffectProps,
+  type FluidGlassOption,
 } from "@/lib/liquid-glass";
 import { cn } from "@/lib/cn";
 
-export interface LiquidGlassPosition {
+export interface FluidGlassPosition {
   /** Horizontal offset in px relative to the parent container's center. */
   x: number;
   /** Vertical offset in px relative to the parent container's center. */
   y: number;
 }
 
-export interface LiquidGlassProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  /** Material optical preset. Individual optic props override preset defaults. */
-  variant?: GlassVariant;
-  /** Bevel width as a fraction of lens side (0.01..0.5). */
-  bevel?: number;
-  /** Rim displacement strength as a fraction of lens side (0..0.45). */
-  displacement?: number;
-  /** Pre-displacement Gaussian blur sigma as a fraction of lens side (0..0.25). */
-  blur?: number;
-  /** Symmetric R/B chromatic dispersion scale around displacement (e.g. 0.15 = +/-15%). */
-  dispersion?: number;
-  /** Veil tint opacity applied after displacement (0..1). */
-  tint?: number;
-  /** Veil tint color (CSS color string). */
-  tintColor?: string;
-  /** Specular ~1px rim highlight intensity (0..1.5). */
-  rim?: number;
-  /** Outer contact and drop shadow intensity (0..1). */
-  shadow?: number;
-  /** Corner radius as a fraction of lens side (0..0.5, default 0.25). */
-  cornerRadius?: number;
-  /** Use Apple-style continuous-curvature squircle geometry (default true). */
-  squircle?: boolean;
+export interface FluidGlassProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "children">,
+    FluidGlassEffectProps {
+  /** Material optical preset, or `"none"` to disable glass optics. */
+  variant?: FluidGlassOption;
   /** Explicit pixel side length; omit to size dynamically from `sizeFraction` of parent width. */
   size?: number;
   /** Fraction of parent container width when `size` is omitted (default 0.3). */
@@ -63,24 +43,16 @@ export interface LiquidGlassProps
   draggable?: boolean;
   /** Show the translucent round grab handle below-right of center (default true). */
   handle?: boolean;
-  /** CSS selector for ancestor backdrop container whose pixels refract live. */
-  backdrop?: string;
-  /** Cache bounded backdrop snapshot once so drag frames only pan GPU UVs (default true). */
-  cacheBackdrop?: boolean;
-  /** Re-capture DOM backdrop continuously for video or animated content (default false). */
-  live?: boolean;
   /** Controlled center-relative offset `{ x, y }` in px. */
-  position?: LiquidGlassPosition;
+  position?: FluidGlassPosition;
   /** Initial center-relative offset `{ x, y }` in px. */
-  defaultPosition?: LiquidGlassPosition;
+  defaultPosition?: FluidGlassPosition;
   /** Initial offset as fraction of container dimensions `{ x: -0.5..0.5, y: -0.5..0.5 }`. */
-  initialFraction?: LiquidGlassPosition;
+  initialFraction?: FluidGlassPosition;
   /** Fired whenever target lens offset changes (drag or keyboard). */
-  onPositionChange?: (pos: LiquidGlassPosition) => void;
+  onPositionChange?: (pos: FluidGlassPosition) => void;
   /** Arrow key step size in px (default 16; Shift multiplies by 3). */
   keyboardStep?: number;
-  /** Disable interactions and pointer pull. */
-  disabled?: boolean;
   /** Optional content rendered inside the lens surface above the optics. */
   children?: ReactNode;
 }
@@ -92,13 +64,13 @@ const SPRING_DAMPING = 24;
 const VIEWPORT_PADDING = 8;
 
 /**
- * Unified optical Liquid Glass lens supporting four material presets (`prism-warp`,
- * `deep-dome`, `clear-crystal`, `frost-veil`) with per-parameter overrides, cached
- * per-shape displacement LUT, separable pre-blur, spring dragging with subtle velocity
- * tilt, keyboard positioning, and reduced-motion / reduced-transparency accessibility.
+ * Unified optical Fluid Glass lens supporting four material presets (`prism-warp`,
+ * `deep-dome`, `clear-crystal`, `frost-veil`, or `none`) with per-parameter overrides,
+ * configurable corner roundness, cached per-shape displacement LUT, separable pre-blur,
+ * spring dragging with subtle velocity tilt, and keyboard/accessibility support.
  */
-export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
-  function LiquidGlass(
+export const FluidGlass = forwardRef<HTMLDivElement, FluidGlassProps>(
+  function FluidGlass(
     {
       variant = "prism-warp",
       bevel,
@@ -109,6 +81,7 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
       tintColor,
       rim,
       shadow,
+      roundness,
       cornerRadius,
       squircle,
       size,
@@ -138,7 +111,6 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
     const [autoSide, setAutoSide] = useState(180);
     const [dragging, setDragging] = useState(false);
     const reducedMotionRef = useRef(false);
-    const [reducedTransparency, setReducedTransparency] = useState(false);
 
     const setRefs = useCallback(
       (node: HTMLDivElement | null) => {
@@ -149,42 +121,24 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
       [forwardedRef],
     );
 
-    const presetOverrides = useMemo<Partial<GlassPresetConfig>>(
-      () => ({
-        ...(bevel !== undefined ? { bevel } : {}),
-        ...(displacement !== undefined ? { displacement } : {}),
-        ...(blur !== undefined ? { blur } : {}),
-        ...(dispersion !== undefined ? { dispersion } : {}),
-        ...(tint !== undefined ? { tint } : {}),
-        ...(tintColor !== undefined ? { tintColor } : {}),
-        ...(rim !== undefined ? { rim } : {}),
-        ...(shadow !== undefined ? { shadow } : {}),
-        ...(cornerRadius !== undefined ? { cornerRadius } : {}),
-        ...(squircle !== undefined ? { squircle } : {}),
-      }),
-      [
-        bevel,
-        displacement,
-        blur,
-        dispersion,
-        tint,
-        tintColor,
-        rim,
-        shadow,
-        cornerRadius,
-        squircle,
-      ],
-    );
-
-    const config = useMemo(
-      () => resolveGlassPreset(variant, presetOverrides),
-      [variant, presetOverrides],
-    );
+    const glass = useFluidGlass({
+      variant,
+      bevel,
+      displacement,
+      blur,
+      dispersion,
+      tint,
+      tintColor,
+      rim,
+      shadow,
+      roundness: roundness ?? cornerRadius ?? 0.25,
+      squircle,
+    });
 
     const side = size ?? autoSide;
     const widthPx = Math.round(Math.max(48, side * Math.max(0.4, aspectRatio)));
     const heightPx = Math.round(Math.max(48, side));
-    const radiusPx = Math.round(config.cornerRadius * Math.min(widthPx, heightPx));
+    const radiusPx = Math.round(glass.config.cornerRadius * Math.min(widthPx, heightPx));
 
     const boundsRef = useRef({ minX: -200, maxX: 200, minY: -200, maxY: 200, cw: 600, ch: 400 });
     const springRef = useRef({
@@ -198,6 +152,7 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
       raf: 0,
       last: 0,
     });
+
     const dragRef = useRef<{
       pointerId: number;
       startX: number;
@@ -206,7 +161,7 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
       originTy: number;
     } | null>(null);
 
-    const clampTarget = useCallback((x: number, y: number): LiquidGlassPosition => {
+    const clampTarget = useCallback((x: number, y: number): FluidGlassPosition => {
       const b = boundsRef.current;
       return {
         x: clampNum(x, b.minX, b.maxX),
@@ -287,7 +242,6 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
 
     useEffect(() => {
       const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const mqTrans = window.matchMedia("(prefers-reduced-transparency: reduce)");
       const sync = () => {
         reducedMotionRef.current = mqMotion.matches;
         if (mqMotion.matches) {
@@ -296,15 +250,10 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
           s.vy = 0;
           applyTransform(s.x, s.y, 0, 0);
         }
-        setReducedTransparency(mqTrans.matches);
       };
       sync();
       mqMotion.addEventListener("change", sync);
-      mqTrans.addEventListener("change", sync);
-      return () => {
-        mqMotion.removeEventListener("change", sync);
-        mqTrans.removeEventListener("change", sync);
-      };
+      return () => mqMotion.removeEventListener("change", sync);
     }, [applyTransform]);
 
     useLayoutEffect(() => {
@@ -469,11 +418,9 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
         ref={setRefs}
         role="region"
         aria-roledescription="draggable refractive glass lens"
-        aria-label={rest["aria-label"] ?? `Liquid glass lens (${variant})`}
+        aria-label={rest["aria-label"] ?? `Fluid glass lens (${variant})`}
         tabIndex={draggable && !disabled ? 0 : -1}
-        data-glass-host=""
-        data-glass-lens=""
-        data-variant={variant}
+        {...glass.hostAttributes}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}
@@ -481,6 +428,7 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
         onKeyDown={handleKeyDown}
         className={cn(
           "relative select-none outline-none will-change-transform",
+          !glass.enabled && "border border-border bg-surface/80 backdrop-blur-md shadow-sm",
           draggable && !disabled
             ? dragging
               ? "cursor-grabbing touch-none"
@@ -494,27 +442,18 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
             width: widthPx,
             height: heightPx,
             borderRadius: radiusPx,
-            backgroundColor: reducedTransparency
-              ? "rgba(28, 30, 36, 0.92)"
-              : "transparent",
-            border: reducedTransparency
-              ? "1px solid rgba(255, 255, 255, 0.22)"
-              : undefined,
+            ...(glass.enabled ? { backgroundColor: "transparent", ...glass.fallbackStyle } : undefined),
             ...style,
           } as CSSProperties
         }
         {...rest}
       >
-        <GlassLayer
-          material="clear"
+        <FluidGlassEffect
+          resolved={glass}
           variant={variant}
-          presetOverrides={presetOverrides}
-          tint={config.tint}
           backdrop={backdrop}
           cacheBackdrop={cacheBackdrop}
           live={live}
-          pull={false}
-          swell={false}
           disabled={disabled}
         />
 
@@ -548,4 +487,4 @@ export const LiquidGlass = forwardRef<HTMLDivElement, LiquidGlassProps>(
   },
 );
 
-export default LiquidGlass;
+export default FluidGlass;

@@ -2,6 +2,7 @@
 /* eslint-disable no-restricted-imports */
 import type { ComponentDoc, ComponentMeta } from "@/registry/types";
 import { counterMeta } from "@/components/animate/counter/Counter.meta";
+import { fluidNumberMeta } from "@/components/animate/fluid-number/FluidNumber.meta";
 import { countDownMeta } from "@/components/animations/count-down/CountDown.meta";
 import { logoLoopMeta } from "@/components/animations/logo-loop/LogoLoop.meta";
 import { metallicPaintMeta } from "@/components/animations/metallic-paint/MetallicPaint.meta";
@@ -12,7 +13,6 @@ import { commandTabsMeta } from "@/components/blocks/command-tabs/CommandTabs.me
 import { driftWallMeta } from "@/components/blocks/drift-wall/DriftWall.meta";
 import { footerMeta } from "@/components/blocks/footer/Footer.meta";
 import { glassButtonMeta } from "@/components/blocks/glass-button/GlassButton.meta";
-import { liquidGlassMeta } from "@/components/blocks/liquid-glass/LiquidGlass.meta";
 import { pickerMeta } from "@/components/blocks/picker/Picker.meta";
 import { storyCardsMeta } from "@/components/blocks/story-cards/StoryCards.meta";
 import { terminalCodeMeta } from "@/components/blocks/terminal-code/TerminalCode.meta";
@@ -28,6 +28,8 @@ import { revenueChartMeta } from "@/components/charts/revenue-chart/RevenueChart
 import { sankeyChartMeta } from "@/components/charts/sankey-chart/SankeyChart.meta";
 import { scatterChartMeta } from "@/components/charts/scatter-chart/ScatterChart.meta";
 import { likeButtonMeta } from "@/components/effect/like-button/LikeButton.meta";
+import { fluidCardMeta } from "@/components/fluid/fluid-card/FluidCard.meta";
+import { fluidGlassMeta } from "@/components/fluid/fluid-glass/FluidGlass.meta";
 import { chatComposerMeta } from "@/components/kit/chat-composer/ChatComposer.meta";
 import { chatMessageMeta } from "@/components/kit/chat-message/ChatMessage.meta";
 import { voicePillMeta } from "@/components/kit/voice-pill/VoicePill.meta";
@@ -50,7 +52,6 @@ import { breadcrumbMeta } from "@/components/ui/breadcrumb/Breadcrumb.meta";
 import { buttonMeta } from "@/components/ui/button/Button.meta";
 import { calendarMeta } from "@/components/ui/calendar/Calendar.meta";
 import { cardSwapMeta } from "@/components/ui/card-swap/CardSwap.meta";
-import { cardMeta } from "@/components/ui/card/Card.meta";
 import { carouselMeta } from "@/components/ui/carousel/Carousel.meta";
 import { checkboxMeta } from "@/components/ui/checkbox/Checkbox.meta";
 import { circularCarouselMeta } from "@/components/ui/circular-carousel/CircularCarousel.meta";
@@ -129,6 +130,7 @@ function toComponentDoc(meta: ComponentMeta): ComponentDoc {
 
 export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(counterMeta),
+  toComponentDoc(fluidNumberMeta),
   toComponentDoc(countDownMeta),
   toComponentDoc(logoLoopMeta),
   toComponentDoc(metallicPaintMeta),
@@ -139,7 +141,6 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(driftWallMeta),
   toComponentDoc(footerMeta),
   toComponentDoc(glassButtonMeta),
-  toComponentDoc(liquidGlassMeta),
   toComponentDoc(pickerMeta),
   toComponentDoc(storyCardsMeta),
   toComponentDoc(terminalCodeMeta),
@@ -155,6 +156,8 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(sankeyChartMeta),
   toComponentDoc(scatterChartMeta),
   toComponentDoc(likeButtonMeta),
+  toComponentDoc(fluidCardMeta),
+  toComponentDoc(fluidGlassMeta),
   toComponentDoc(chatComposerMeta),
   toComponentDoc(chatMessageMeta),
   toComponentDoc(voicePillMeta),
@@ -177,7 +180,6 @@ export const metaComponentDocs: ComponentDoc[] = [
   toComponentDoc(buttonMeta),
   toComponentDoc(calendarMeta),
   toComponentDoc(cardSwapMeta),
-  toComponentDoc(cardMeta),
   toComponentDoc(carouselMeta),
   toComponentDoc(checkboxMeta),
   toComponentDoc(circularCarouselMeta),

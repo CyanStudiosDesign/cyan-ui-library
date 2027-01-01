@@ -1,8 +1,8 @@
 export {
-  LiquidGlass,
-  type LiquidGlassPosition,
-  type LiquidGlassProps,
-} from "./LiquidGlass";
+  FluidGlass,
+  type FluidGlassPosition,
+  type FluidGlassProps,
+} from "./FluidGlass";
 export {
   GLASS_PRESETS,
   GLASS_PRESET_LIST,

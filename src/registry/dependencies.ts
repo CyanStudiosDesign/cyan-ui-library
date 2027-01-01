@@ -35,6 +35,7 @@ export const utilitySourceFiles = {
   liquidGlass: [
     "src/lib/liquid-glass/index.ts",
     "src/lib/liquid-glass/presets.ts",
+    "src/lib/liquid-glass/fluid-surface.tsx",
     "src/lib/liquid-glass/glass-layer.tsx",
     "src/lib/liquid-glass/glass-surface.tsx",
     "src/lib/liquid-glass/glass-adapt.ts",

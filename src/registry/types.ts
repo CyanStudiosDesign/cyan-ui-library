@@ -88,6 +88,7 @@ export interface ComponentDoc {
 
 export type MetaCategory =
   | "blocks"
+  | "fluid"
   | "inputs"
   | "navigation"
   | "feedback"

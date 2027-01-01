@@ -48,6 +48,7 @@ const newlyAddedLinks: NavigationItem[] = componentLinks.filter(
 );
 
 const blockSlugs = new Set<string>(componentCategories.blocks);
+const fluidSlugs = new Set<string>(componentCategories.fluid);
 const textSlugs = new Set<string>(componentCategories.text);
 const animateSlugs = new Set<string>(componentCategories.animate);
 
@@ -101,10 +102,15 @@ export const docsNavigation: NavigationSection[] = [
       })),
   },
   {
+    title: "Fluid",
+    items: componentLinks.filter((item) => fluidSlugs.has(getSlug(item.href))),
+  },
+  {
     title: "Components",
     items: componentLinks.filter(
       (item) =>
         !blockSlugs.has(getSlug(item.href)) &&
+        !fluidSlugs.has(getSlug(item.href)) &&
         !textSlugs.has(getSlug(item.href)) &&
         !animateSlugs.has(getSlug(item.href)),
     ),

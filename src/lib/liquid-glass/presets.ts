@@ -1,5 +1,8 @@
 export type GlassVariant = "prism-warp" | "deep-dome" | "clear-crystal" | "frost-veil";
 
+/** Selectable Fluid Glass surface preset option, or `"none"` to disable glass optics. */
+export type FluidGlassOption = GlassVariant | "none";
+
 export interface GlassPresetConfig {
   /** Bevel width as a fraction of the shorter lens side (0..0.5). */
   bevel: number;
@@ -107,6 +110,18 @@ export const GLASS_PRESET_LIST: readonly GlassPresetMeta[] = [
     defaults: GLASS_PRESETS["frost-veil"],
   },
 ] as const;
+
+export const FLUID_GLASS_OPTIONS: readonly { id: FluidGlassOption; label: string }[] = [
+  { id: "prism-warp", label: "Prism Warp" },
+  { id: "deep-dome", label: "Deep Dome" },
+  { id: "clear-crystal", label: "Clear Crystal" },
+  { id: "frost-veil", label: "Frost Veil" },
+  { id: "none", label: "None" },
+] as const;
+
+export function isFluidGlassPreset(value?: FluidGlassOption): value is GlassVariant {
+  return Boolean(value && value !== "none");
+}
 
 const clampNum = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 

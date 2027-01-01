@@ -20,7 +20,7 @@ export const homeComponents: HomeComponent[] = [
   { name: "Badge", slug: "badge", symbol: "BG", description: "Compact labels and statuses." },
   { name: "Button", slug: "button", symbol: "BT", description: "Accessible interactive actions." },
   { name: "Calendar", slug: "calendar", symbol: "CA", description: "Date selection interfaces." },
-  { name: "Card", slug: "card", symbol: "CD", description: "Structured content containers." },
+  { name: "Fluid Card", slug: "fluid-card", symbol: "FC", description: "Refractive fluid glass containers." },
   { name: "Date Picker", slug: "date-picker", symbol: "DP", description: "Calendar popover selection." },
   { name: "Carousel", slug: "carousel", symbol: "CR", description: "Scrollable content collections." },
   { name: "Line Chart", slug: "line-chart", symbol: "LC", description: "Interactive data visualization." },
@@ -67,7 +67,7 @@ export const componentCategories: ComponentCategory[] = [
     number: "01",
     title: "Foundations",
     description: "Core visual building blocks for consistent interfaces.",
-    slugs: ["button", "card", "badge", "avatar", "typography", "theme"],
+    slugs: ["button", "fluid-card", "badge", "avatar", "typography", "theme"],
   },
   {
     number: "02",

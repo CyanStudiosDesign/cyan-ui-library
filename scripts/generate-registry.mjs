@@ -218,6 +218,7 @@ ${docsArray}
 function generateMetaCategories(items) {
   const grouped = {
     blocks: [],
+    fluid: [],
     inputs: [],
     navigation: [],
     feedback: [],

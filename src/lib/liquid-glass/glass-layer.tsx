@@ -1199,7 +1199,12 @@ export function GlassLayer({
                 blurPx: presetCfg.blur * minSide,
                 dispersion: presetCfg.dispersion,
                 squircle: presetCfg.squircle,
-                cornerRadiusPx: presetCfg.cornerRadius * minSide,
+                cornerRadiusPx:
+                  presetOverrides?.cornerRadius === undefined && host.hasAttribute('data-glass-match-radius')
+                    ? corner === null
+                      ? minSide / 2
+                      : corner
+                    : presetCfg.cornerRadius * minSide,
                 rim: presetCfg.rim,
                 tiltX: tuneRef.current.tilt?.x ?? 0,
                 tiltY: tuneRef.current.tilt?.y ?? 0,

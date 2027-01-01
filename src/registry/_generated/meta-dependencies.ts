@@ -21,6 +21,25 @@ export const metaComponentDependencies = {
       "tailwindcss"
     ]
   },
+  "fluid-number": {
+    "sourceFiles": [
+      "src/components/animate/fluid-number/FluidNumber.tsx",
+      "src/components/animate/fluid-number/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "cn"
+    ],
+    "packages": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
   "count-down": {
     "sourceFiles": [
       "src/components/animations/count-down/CountDown.tsx",
@@ -203,23 +222,6 @@ export const metaComponentDependencies = {
       "glassMaterial",
       "liquidGlass",
       "wavyMotion"
-    ],
-    "packages": [],
-    "peerDependencies": [
-      "react",
-      "tailwindcss"
-    ]
-  },
-  "liquid-glass": {
-    "sourceFiles": [
-      "src/components/blocks/liquid-glass/LiquidGlass.tsx",
-      "src/components/blocks/liquid-glass/index.ts"
-    ],
-    "components": [],
-    "providers": [],
-    "utilities": [
-      "liquidGlass",
-      "cn"
     ],
     "packages": [],
     "peerDependencies": [
@@ -538,6 +540,40 @@ export const metaComponentDependencies = {
       "clsx",
       "tailwind-merge"
     ],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "fluid-card": {
+    "sourceFiles": [
+      "src/components/fluid/fluid-card/FluidCard.tsx",
+      "src/components/fluid/fluid-card/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "liquidGlass",
+      "cn"
+    ],
+    "packages": [],
+    "peerDependencies": [
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "fluid-glass": {
+    "sourceFiles": [
+      "src/components/fluid/fluid-glass/FluidGlass.tsx",
+      "src/components/fluid/fluid-glass/index.ts"
+    ],
+    "components": [],
+    "providers": [],
+    "utilities": [
+      "liquidGlass",
+      "cn"
+    ],
+    "packages": [],
     "peerDependencies": [
       "react",
       "tailwindcss"
@@ -974,27 +1010,6 @@ export const metaComponentDependencies = {
     "utilities": [],
     "packages": [
       "lucide-react"
-    ],
-    "peerDependencies": [
-      "react",
-      "tailwindcss"
-    ]
-  },
-  "card": {
-    "sourceFiles": [
-      "src/components/ui/card/Card.tsx",
-      "src/components/ui/card/index.ts"
-    ],
-    "components": [],
-    "providers": [],
-    "utilities": [
-      "cn",
-      "liquidGlass",
-      "wavyMotion"
-    ],
-    "packages": [
-      "clsx",
-      "tailwind-merge"
     ],
     "peerDependencies": [
       "react",

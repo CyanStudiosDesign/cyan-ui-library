@@ -1,6 +1,6 @@
 import type { ComponentMeta } from "@/registry/types";
 
-const importCode = `import { LiquidGlass } from "@/components/blocks/liquid-glass";`;
+const importCode = `import { FluidGlass } from "@/components/fluid/fluid-glass";`;
 
 const exampleCode = `<div className="glass-stage relative grid h-[480px] place-items-center overflow-hidden rounded-xl bg-black">
   <img
@@ -9,19 +9,19 @@ const exampleCode = `<div className="glass-stage relative grid h-[480px] place-i
     className="absolute inset-0 size-full object-cover"
   />
   <h2 className="relative z-0 text-6xl font-bold text-white">optic warp</h2>
-  <LiquidGlass variant="prism-warp" backdrop=".glass-stage" />
+  <FluidGlass variant="prism-warp" backdrop=".glass-stage" />
 </div>`;
 
-export const liquidGlassMeta: ComponentMeta = {
-  slug: "liquid-glass",
-  title: "Liquid Glass",
-  category: "blocks",
+export const fluidGlassMeta: ComponentMeta = {
+  slug: "fluid-glass",
+  title: "Fluid Glass",
+  category: "fluid",
   isNew: true,
   gridSpan: "2x2",
   description:
-    "Unified refractive glass lens system with four optical presets (Prism Warp, Deep Dome, Clear Crystal, Frost Veil), cached displacement maps, and separable pre-blur.",
+    "Unified refractive glass lens system with four optical presets (Prism Warp, Deep Dome, Clear Crystal, Frost Veil), configurable roundness, cached displacement maps, and separable pre-blur.",
   installation: {
-    command: "cyan ui liquid-glass",
+    command: "cyan ui fluid-glass",
   },
   dependencies: {
     packages: [],
@@ -32,7 +32,7 @@ export const liquidGlassMeta: ComponentMeta = {
   },
   playground: {
     description:
-      "Switch between the four optical material presets, mix and match across four hero scenes, or override every optical parameter individually.",
+      "Switch between the four optical material presets, tune corner roundness, mix across four hero scenes, or override every optical parameter individually.",
     controls: [
       {
         type: "select",
@@ -60,10 +60,19 @@ export const liquidGlassMeta: ComponentMeta = {
         ],
       },
       {
+        type: "range",
+        name: "roundness",
+        label: "Roundness",
+        defaultValue: 0.25,
+        min: 0,
+        max: 0.5,
+        step: 0.01,
+      },
+      {
         type: "boolean",
         name: "handle",
         label: "Show Grab Handle",
-        defaultValue: true,
+        defaultValue: false,
       },
       {
         type: "range",
@@ -151,16 +160,6 @@ export const liquidGlassMeta: ComponentMeta = {
         when: (v) => v.custom === "true",
       },
       {
-        type: "range",
-        name: "cornerRadius",
-        label: "Corner Radius Fraction",
-        defaultValue: 0.25,
-        min: 0.04,
-        max: 0.5,
-        step: 0.01,
-        when: (v) => v.custom === "true",
-      },
-      {
         type: "boolean",
         name: "squircle",
         label: "Squircle Geometry",
@@ -171,7 +170,10 @@ export const liquidGlassMeta: ComponentMeta = {
     code: (values, imports) => {
       const variant = values.variant || "prism-warp";
       const lines = [`variant="${variant}"`, `backdrop=".glass-stage"`];
-      if (values.handle === "false") lines.push("handle={false}");
+      if (values.roundness && values.roundness !== "0.25") {
+        lines.push(`roundness={${values.roundness}}`);
+      }
+      if (values.handle !== "true") lines.push("handle={false}");
       if (values.sizeFraction && values.sizeFraction !== "0.3") {
         lines.push(`sizeFraction={${values.sizeFraction}}`);
       }
@@ -184,13 +186,12 @@ export const liquidGlassMeta: ComponentMeta = {
           "tint",
           "rim",
           "shadow",
-          "cornerRadius",
         ]) {
           if (values[k] !== undefined) lines.push(`${k}={${values[k]}}`);
         }
         if (values.squircle === "false") lines.push("squircle={false}");
       }
-      return `${imports}\n\n<LiquidGlass\n  ${lines.join("\n  ")}\n/>`;
+      return `${imports}\n\n<FluidGlass\n  ${lines.join("\n  ")}\n/>`;
     },
   },
   examples: [
@@ -205,14 +206,14 @@ export const liquidGlassMeta: ComponentMeta = {
       title: "Four Material Presets Side-by-Side",
       description:
         "All four optical presets rendered by one component over high-contrast black spectrum, soft organic marine photography, sunlit travertine caustics, and warm/cool frosted foliage.",
-      demo: "LiquidGlassMatrix",
-      code: `import { LiquidGlass } from "@/components/blocks/liquid-glass";
+      demo: "FluidGlassMatrix",
+      code: `import { FluidGlass } from "@/components/fluid/fluid-glass";
 
 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-  <LiquidGlass variant="prism-warp" backdrop=".stage-1" />
-  <LiquidGlass variant="deep-dome" backdrop=".stage-2" />
-  <LiquidGlass variant="clear-crystal" backdrop=".stage-3" />
-  <LiquidGlass variant="frost-veil" backdrop=".stage-4" />
+  <FluidGlass variant="prism-warp" backdrop=".stage-1" handle={false} />
+  <FluidGlass variant="deep-dome" backdrop=".stage-2" handle={false} />
+  <FluidGlass variant="clear-crystal" backdrop=".stage-3" handle={false} />
+  <FluidGlass variant="frost-veil" backdrop=".stage-4" handle={false} />
 </div>`,
     },
   ],
@@ -222,6 +223,12 @@ export const liquidGlassMeta: ComponentMeta = {
       type: "\"prism-warp\" | \"deep-dome\" | \"clear-crystal\" | \"frost-veil\"",
       defaultValue: "\"prism-warp\"",
       description: "Optical material preset selecting bevel, displacement, blur, dispersion, and tint defaults.",
+    },
+    {
+      name: "roundness",
+      type: "number",
+      defaultValue: "0.25",
+      description: "Corner roundness as a fraction of the lens side (`0..0.5`, where `0` is square and `0.5` is circular).",
     },
     {
       name: "bevel",
@@ -275,7 +282,7 @@ export const liquidGlassMeta: ComponentMeta = {
       name: "cornerRadius",
       type: "number",
       defaultValue: "0.25",
-      description: "Corner radius as a fraction of the lens side.",
+      description: "Alias for `roundness` as a fraction of the lens side.",
     },
     {
       name: "squircle",

@@ -9,6 +9,10 @@ const CounterPlaygroundPreview = lazy(() =>
   import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.Playground })),
 );
 
+const FluidNumberPlaygroundPreview = lazy(() =>
+  import("@/components/animate/fluid-number/FluidNumber.demo").then((m) => ({ default: m.Playground })),
+);
+
 const CountDownPlaygroundPreview = lazy(() =>
   import("@/components/animations/count-down/CountDown.demo").then((m) => ({ default: m.Playground })),
 );
@@ -43,10 +47,6 @@ const DriftWallPlaygroundPreview = lazy(() =>
 
 const GlassButtonPlaygroundPreview = lazy(() =>
   import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.Playground })),
-);
-
-const LiquidGlassPlaygroundPreview = lazy(() =>
-  import("@/components/blocks/liquid-glass/LiquidGlass.demo").then((m) => ({ default: m.Playground })),
 );
 
 const PickerPlaygroundPreview = lazy(() =>
@@ -99,6 +99,14 @@ const ScatterChartPlaygroundPreview = lazy(() =>
 
 const LikeButtonPlaygroundPreview = lazy(() =>
   import("@/components/effect/like-button/LikeButton.demo").then((m) => ({ default: m.Playground })),
+);
+
+const FluidCardPlaygroundPreview = lazy(() =>
+  import("@/components/fluid/fluid-card/FluidCard.demo").then((m) => ({ default: m.Playground })),
+);
+
+const FluidGlassPlaygroundPreview = lazy(() =>
+  import("@/components/fluid/fluid-glass/FluidGlass.demo").then((m) => ({ default: m.Playground })),
 );
 
 const ChatComposerPlaygroundPreview = lazy(() =>
@@ -171,10 +179,6 @@ const CalendarPlaygroundPreview = lazy(() =>
 
 const CardSwapPlaygroundPreview = lazy(() =>
   import("@/components/ui/card-swap/CardSwap.demo").then((m) => ({ default: m.Playground })),
-);
-
-const CardPlaygroundPreview = lazy(() =>
-  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.Playground })),
 );
 
 const CheckboxPlaygroundPreview = lazy(() =>
@@ -295,6 +299,7 @@ const WavyChipsPlaygroundPreview = lazy(() =>
 
 export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = {
   "counter": CounterPlaygroundPreview,
+  "fluid-number": FluidNumberPlaygroundPreview,
   "count-down": CountDownPlaygroundPreview,
   "logo-loop": LogoLoopPlaygroundPreview,
   "metallic-paint": MetallicPaintPlaygroundPreview,
@@ -304,7 +309,6 @@ export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = 
   "command-tabs": CommandTabsPlaygroundPreview,
   "drift-wall": DriftWallPlaygroundPreview,
   "glass-button": GlassButtonPlaygroundPreview,
-  "liquid-glass": LiquidGlassPlaygroundPreview,
   "picker": PickerPlaygroundPreview,
   "story-cards": StoryCardsPlaygroundPreview,
   "funnel-chart": FunnelChartPlaygroundPreview,
@@ -318,6 +322,8 @@ export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = 
   "sankey-chart": SankeyChartPlaygroundPreview,
   "scatter-chart": ScatterChartPlaygroundPreview,
   "like-button": LikeButtonPlaygroundPreview,
+  "fluid-card": FluidCardPlaygroundPreview,
+  "fluid-glass": FluidGlassPlaygroundPreview,
   "chat-composer": ChatComposerPlaygroundPreview,
   "chat-message": ChatMessagePlaygroundPreview,
   "voice-pill": VoicePillPlaygroundPreview,
@@ -336,7 +342,6 @@ export const playgroundPreviewMap: Record<string, PlaygroundPreviewComponent> = 
   "button": ButtonPlaygroundPreview,
   "calendar": CalendarPlaygroundPreview,
   "card-swap": CardSwapPlaygroundPreview,
-  "card": CardPlaygroundPreview,
   "checkbox": CheckboxPlaygroundPreview,
   "circular-carousel": CircularCarouselPlaygroundPreview,
   "collapsible": CollapsiblePlaygroundPreview,

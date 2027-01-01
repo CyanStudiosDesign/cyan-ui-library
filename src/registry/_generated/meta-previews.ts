@@ -7,6 +7,14 @@ const CounterDefaultPreviewPreview = lazy(() =>
   import("@/components/animate/counter/Counter.demo").then((m) => ({ default: m.DefaultPreview })),
 );
 
+const FluidNumberDefaultPreviewPreview = lazy(() =>
+  import("@/components/animate/fluid-number/FluidNumber.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const FluidNumberFormatShowcasePreview = lazy(() =>
+  import("@/components/animate/fluid-number/FluidNumber.demo").then((m) => ({ default: m.FormatShowcase })),
+);
+
 const CountDownDefaultPreviewPreview = lazy(() =>
   import("@/components/animations/count-down/CountDown.demo").then((m) => ({ default: m.DefaultPreview })),
 );
@@ -69,14 +77,6 @@ const GlassButtonGlassButtonPreviewPreview = lazy(() =>
 
 const GlassButtonGlassButtonVariationsPreview = lazy(() =>
   import("@/components/blocks/glass-button/GlassButton.demo").then((m) => ({ default: m.GlassButtonVariations })),
-);
-
-const LiquidGlassDefaultPreviewPreview = lazy(() =>
-  import("@/components/blocks/liquid-glass/LiquidGlass.demo").then((m) => ({ default: m.DefaultPreview })),
-);
-
-const LiquidGlassLiquidGlassMatrixPreview = lazy(() =>
-  import("@/components/blocks/liquid-glass/LiquidGlass.demo").then((m) => ({ default: m.LiquidGlassMatrix })),
 );
 
 const PickerPickerDefaultPreviewPreview = lazy(() =>
@@ -153,6 +153,22 @@ const ScatterChartDefaultPreviewPreview = lazy(() =>
 
 const LikeButtonDefaultPreviewPreview = lazy(() =>
   import("@/components/effect/like-button/LikeButton.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const FluidCardDefaultPreviewPreview = lazy(() =>
+  import("@/components/fluid/fluid-card/FluidCard.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const FluidCardFluidCardVariantsPreview = lazy(() =>
+  import("@/components/fluid/fluid-card/FluidCard.demo").then((m) => ({ default: m.FluidCardVariants })),
+);
+
+const FluidGlassDefaultPreviewPreview = lazy(() =>
+  import("@/components/fluid/fluid-glass/FluidGlass.demo").then((m) => ({ default: m.DefaultPreview })),
+);
+
+const FluidGlassFluidGlassMatrixPreview = lazy(() =>
+  import("@/components/fluid/fluid-glass/FluidGlass.demo").then((m) => ({ default: m.FluidGlassMatrix })),
 );
 
 const ChatComposerDefaultPreviewPreview = lazy(() =>
@@ -305,18 +321,6 @@ const CalendarCalendarMultipleMonthsPreviewPreview = lazy(() =>
 
 const CardSwapDefaultPreviewPreview = lazy(() =>
   import("@/components/ui/card-swap/CardSwap.demo").then((m) => ({ default: m.DefaultPreview })),
-);
-
-const CardCardDefaultPreviewPreview = lazy(() =>
-  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardDefaultPreview })),
-);
-
-const CardCardFluidPreviewPreview = lazy(() =>
-  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardFluidPreview })),
-);
-
-const CardCardInteractivePreviewPreview = lazy(() =>
-  import("@/components/ui/card/Card.demo").then((m) => ({ default: m.CardInteractivePreview })),
 );
 
 const CarouselCarouselDefaultPreviewPreview = lazy(() =>
@@ -697,6 +701,8 @@ const WavyNavbarWavyNavbarPreviewPreview = lazy(() =>
 
 export const metaPreviewMap: Record<string, PreviewComponent> = {
   "counter--DefaultPreview": CounterDefaultPreviewPreview,
+  "fluid-number--DefaultPreview": FluidNumberDefaultPreviewPreview,
+  "fluid-number--FormatShowcase": FluidNumberFormatShowcasePreview,
   "count-down--DefaultPreview": CountDownDefaultPreviewPreview,
   "logo-loop--DefaultPreview": LogoLoopDefaultPreviewPreview,
   "metallic-paint--DefaultPreview": MetallicPaintDefaultPreviewPreview,
@@ -713,8 +719,6 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "footer--FooterCustomPreview": FooterFooterCustomPreviewPreview,
   "glass-button--GlassButtonPreview": GlassButtonGlassButtonPreviewPreview,
   "glass-button--GlassButtonVariations": GlassButtonGlassButtonVariationsPreview,
-  "liquid-glass--DefaultPreview": LiquidGlassDefaultPreviewPreview,
-  "liquid-glass--LiquidGlassMatrix": LiquidGlassLiquidGlassMatrixPreview,
   "picker--PickerDefaultPreview": PickerPickerDefaultPreviewPreview,
   "picker--PickerSinglePreview": PickerPickerSinglePreviewPreview,
   "story-cards--DefaultPreview": StoryCardsDefaultPreviewPreview,
@@ -734,6 +738,10 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "sankey-chart--DefaultPreview": SankeyChartDefaultPreviewPreview,
   "scatter-chart--DefaultPreview": ScatterChartDefaultPreviewPreview,
   "like-button--DefaultPreview": LikeButtonDefaultPreviewPreview,
+  "fluid-card--DefaultPreview": FluidCardDefaultPreviewPreview,
+  "fluid-card--FluidCardVariants": FluidCardFluidCardVariantsPreview,
+  "fluid-glass--DefaultPreview": FluidGlassDefaultPreviewPreview,
+  "fluid-glass--FluidGlassMatrix": FluidGlassFluidGlassMatrixPreview,
   "chat-composer--DefaultPreview": ChatComposerDefaultPreviewPreview,
   "chat-message--DefaultPreview": ChatMessageDefaultPreviewPreview,
   "voice-pill--DefaultPreview": VoicePillDefaultPreviewPreview,
@@ -772,9 +780,6 @@ export const metaPreviewMap: Record<string, PreviewComponent> = {
   "calendar--CalendarCustomConfigPreview": CalendarCalendarCustomConfigPreviewPreview,
   "calendar--CalendarMultipleMonthsPreview": CalendarCalendarMultipleMonthsPreviewPreview,
   "card-swap--DefaultPreview": CardSwapDefaultPreviewPreview,
-  "card--CardDefaultPreview": CardCardDefaultPreviewPreview,
-  "card--CardFluidPreview": CardCardFluidPreviewPreview,
-  "card--CardInteractivePreview": CardCardInteractivePreviewPreview,
   "carousel--CarouselDefaultPreview": CarouselCarouselDefaultPreviewPreview,
   "carousel--CarouselMultiItemPreview": CarouselCarouselMultiItemPreviewPreview,
   "carousel--CarouselGalleryPreview": CarouselCarouselGalleryPreviewPreview,

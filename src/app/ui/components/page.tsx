@@ -75,6 +75,7 @@ const PRIORITY_INDEX = new Map<string, number>(
 const CATEGORY_TABS: { id: "all" | ComponentCategory; label: string }[] = [
   { id: "all", label: "All" },
   { id: "blocks", label: "Blocks" },
+  { id: "fluid", label: "Fluid" },
   { id: "inputs", label: "Inputs" },
   { id: "navigation", label: "Navigation" },
   { id: "display", label: "Display" },

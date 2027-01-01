@@ -41,7 +41,7 @@ const SURROUNDING_ICONS: {
 }[] = [
   { id: "btn", label: "Button", icon: Box, dx: -210, dy: -74 },
   { id: "txt", label: "Split Text", icon: Sparkles, dx: -105, dy: -96 },
-  { id: "card", label: "Card", icon: LayoutTemplate, dx: 105, dy: -96 },
+  { id: "fluid-card", label: "Fluid Card", icon: LayoutTemplate, dx: 105, dy: -96 },
   { id: "dlg", label: "Dialog", icon: CircleAlert, dx: 210, dy: -74 },
   { id: "toast", label: "Toast", icon: MessageSquare, dx: -220, dy: 64 },
   { id: "slider", label: "Slider", icon: SlidersHorizontal, dx: -110, dy: 94 },

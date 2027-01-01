@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { ArrowRight, Layers, Sparkles } from "lucide-react";
 import { FluidButton } from "@/components/blocks/glass-button";
+import {
+  FluidCard,
+  FluidCardContent,
+  FluidCardDescription,
+  FluidCardHeader,
+  FluidCardTitle,
+} from "@/components/fluid/fluid-card";
 import { useTheme } from "@/components/providers/theme";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Text } from "@/components/ui/typography";
 import { cn } from "@/lib/cn";
 import { EXPLORE_KITS } from "@/site/explore/kits";
@@ -46,8 +52,8 @@ export default function ExploreApplicationUiPage() {
 
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {EXPLORE_KITS.map((kit) => (
-            <Card key={kit.slug} variant="glass" fluid material="clear" className="max-w-none flex flex-col justify-between">
-              <CardHeader>
+            <FluidCard key={kit.slug} variant="clear-crystal" className="max-w-none flex flex-col justify-between text-fg">
+              <FluidCardHeader>
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full border border-border bg-subtle px-2.5 py-0.5 text-[11px] font-medium text-fg-muted">
                     {kit.category}
@@ -57,12 +63,12 @@ export default function ExploreApplicationUiPage() {
                     {kit.badge}
                   </span>
                 </div>
-                <CardTitle className="mt-3 text-xl text-fg">{kit.title}</CardTitle>
-                <CardDescription className="text-sm text-fg-muted">
+                <FluidCardTitle className="mt-3 text-xl text-fg">{kit.title}</FluidCardTitle>
+                <FluidCardDescription className="text-sm text-fg-muted">
                   {kit.subtitle}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
+                </FluidCardDescription>
+              </FluidCardHeader>
+              <FluidCardContent className="flex flex-col gap-4">
                 <div className="flex min-h-[140px] items-center justify-center overflow-hidden rounded-2xl border border-border bg-canvas/80 p-4">
                   {kit.slides[0]?.content}
                 </div>
@@ -80,8 +86,8 @@ export default function ExploreApplicationUiPage() {
                     </Link>
                   </FluidButton>
                 </div>
-              </CardContent>
-            </Card>
+              </FluidCardContent>
+            </FluidCard>
           ))}
         </section>
       </div>

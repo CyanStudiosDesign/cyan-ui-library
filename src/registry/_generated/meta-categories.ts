@@ -5,7 +5,6 @@ export const metaComponentCategories = {
     "drift-wall",
     "footer",
     "glass-button",
-    "liquid-glass",
     "picker",
     "story-cards",
     "terminal-code",
@@ -13,6 +12,10 @@ export const metaComponentCategories = {
     "chat-composer",
     "chat-message",
     "voice-pill"
+  ],
+  "fluid": [
+    "fluid-card",
+    "fluid-glass"
   ],
   "inputs": [
     "like-button",
@@ -70,7 +73,6 @@ export const metaComponentCategories = {
     "accordion",
     "aspect-ratio",
     "card-swap",
-    "card",
     "carousel",
     "circular-carousel",
     "collapsible",
@@ -107,6 +109,7 @@ export const metaComponentCategories = {
   ],
   "animate": [
     "counter",
+    "fluid-number",
     "count-down",
     "logo-loop",
     "metallic-paint",
